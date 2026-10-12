@@ -8,7 +8,7 @@ HTML reports show the EQGM version on the title graphic next to the generated da
 
 ## Layout
 
-- **Left sidebar** — EQGM crest, collapsible section groups (**Gear**, **Spells**, **Augs**, **Quests & Achievements**), gold-rail section buttons, Lucide-style icons, then **Character filter** chips (directly under the nav, not at the bottom of the window). Each open starts with **Gear** expanded on **Team Gear**; the other groups start collapsed. Click a group heading to expand or collapse its tabs.
+- **Left sidebar** — EQGM crest, **Theme** menu, collapsible section groups (**Gear**, **Spells**, **Augs**, **Quests & Achievements**), gold-rail section buttons, Lucide-style icons, then **Character filter** chips (directly under the nav, not at the bottom of the window). Each open starts with **Gear** expanded on **Team Gear**; the other groups start collapsed. Click a group heading to expand or collapse its tabs. **Theme** changes the report colors immediately. The choice is remembered in that browser; a new report still opens in the theme selected as **Report** on the setup screen until you pick another one here.
 - **Main area** — rounded title nameplate (e.g. `Bristlebane Team Inventory`, character count, generation date, and EQGM version), toolbar, and the active section’s table
 - **Footer** — gear-tier color legend when viewing **Team Gear**
 

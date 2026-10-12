@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from inventory_parser import APP_NAME, APP_NAME_SHORT, __version__
+from inventory_parser.appearance import saved_html_theme
 from inventory_parser.achievement_parser import (
     EVERQUEST_BASE_LABEL,
     EXPANSIONS_NEWEST_FIRST,
@@ -48,6 +49,7 @@ from inventory_parser.useful_spells import (
 )
 
 _REPORT_JSON_MARKER = "/*__REPORT_JSON__*/"
+_HTML_THEME_MARKER = "__HTML_THEME__"
 
 # Sidebar groups in the HTML report. Section ids are included only when present.
 HTML_NAV_GROUPS: list[dict[str, object]] = [
@@ -886,6 +888,7 @@ def serialize_report(bundle: ExportBundle) -> dict:
             "spellTiers": SPELL_TIER_COLORS,
         },
         "gearLegend": gear_legend,
+        "htmlTheme": saved_html_theme(),
         "expansionOrder": _expansion_filter_order(),
         "navGroups": HTML_NAV_GROUPS,
         "sections": sections,
@@ -906,9 +909,13 @@ def write_team_html(bundle: ExportBundle, output_path: Path) -> Path:
     template = read_data_text("team_report.html")
     if _REPORT_JSON_MARKER not in template:
         raise ValueError("HTML template is missing the report JSON marker.")
+    if _HTML_THEME_MARKER not in template:
+        raise ValueError("HTML template is missing the theme marker.")
 
+    theme = saved_html_theme()
     payload = json_for_html_script(serialize_report(bundle))
-    html = template.replace(_REPORT_JSON_MARKER, payload, 1)
+    html = template.replace(_HTML_THEME_MARKER, theme, 1)
+    html = html.replace(_REPORT_JSON_MARKER, payload, 1)
     del payload, template, bundle
     output_path.write_text(html, encoding="utf-8")
     del html

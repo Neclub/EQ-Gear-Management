@@ -208,9 +208,16 @@ def test_get_and_set_output_format(tmp_path, monkeypatch) -> None:
     api = WebApi()
     assert api.get_gui_prefs()["outputFormat"] == "both"
     assert api.get_gui_prefs()["lastEqFolder"] is None
+    assert api.get_gui_prefs()["guiTheme"] == "current"
+    assert api.get_gui_prefs()["htmlTheme"] == "current"
+    assert len(api.get_gui_prefs()["themes"]) == 10
     assert api.set_output_format("excel")["outputFormat"] == "excel"
     assert api.get_gui_prefs()["outputFormat"] == "excel"
     assert api.set_output_format("nope")["outputFormat"] == "both"
+    assert api.set_gui_theme("stone")["guiTheme"] == "stone"
+    assert api.set_html_theme("brass")["htmlTheme"] == "brass"
+    assert api.set_gui_theme("nope")["guiTheme"] == "current"
+    assert api.get_gui_prefs()["htmlTheme"] == "brass"
 
 
 def test_pick_folder_remembers_last_directory(tmp_path, monkeypatch) -> None:

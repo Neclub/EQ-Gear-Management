@@ -13,6 +13,8 @@ The app uses a **dark HTML interface** with a split-pane setup screen. When HTML
 
 The main window grows (within the Windows work area, above the taskbar) so Export options stay fully visible, including **Include Anniversary augs**.
 
+**Window** and **Report** (top right, next to Help) pick one of ten appearance themes. **Window** restyles this screen and is saved for the next launch. **Report** is the theme a newly generated HTML file opens in. Gear tier colors are separate and stay the same in every theme.
+
 <p align="center">
   <img src="https://neclub.github.io/EQ-Gear-Management/img/eqgm-setup.png" alt="EQ Gear Management setup screen" width="720">
 </p>

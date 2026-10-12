@@ -42,7 +42,10 @@ def test_html_path_for_workbook() -> None:
     assert html_path_for_workbook(xlsx) == Path("D:/out/Bristlebane_Team_Inventory.html")
 
 
-def test_write_team_html_structure(tmp_path: Path) -> None:
+def test_write_team_html_structure(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.setattr(
+        "inventory_parser.html_export.saved_html_theme", lambda: "emerald"
+    )
     inv = EXAMPLES / "Deflub_bristle-Inventory.txt"
     spell = SPELL_DATA / "Deflub_bristle-PAL-MissingSpells.txt"
     bundle = build_export_bundle([inv, spell], include_achievements=False, include_slot2=False)
@@ -54,6 +57,9 @@ def test_write_team_html_structure(tmp_path: Path) -> None:
     assert "Team Inventory Report" in text
     assert "const REPORT =" in text
     assert 'id="sidebar"' in text
+    assert 'id="reportTheme"' in text
+    assert 'data-theme="emerald"' in text
+    assert "eqgm-report-theme" in text
     assert 'id="navList"' in text
     assert 'id="characterFilter"' in text
     assert 'id="tierLegend"' in text
@@ -91,6 +97,7 @@ def test_write_team_html_structure(tmp_path: Path) -> None:
     assert "eqgm-html-nav-groups" not in text
 
     report = extract_report_json(text)
+    assert report["htmlTheme"] == "emerald"
     assert report["meta"]["version"]
     assert report["meta"]["appNameShort"] == "EQGM"
     assert "${appShort} v${meta.version}" in text

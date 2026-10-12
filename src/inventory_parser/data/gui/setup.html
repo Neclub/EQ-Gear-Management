@@ -6,6 +6,7 @@
 <title>EQ Gear Management</title>
 <link rel="icon" id="favicon" href="">
 <link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="themes.css">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" id="class-icon-sprite">
@@ -71,7 +72,15 @@
         <h1>EQ Gear Management <span class="badge" id="versionBadge"></span></h1>
       </div>
     </div>
-    <button type="button" class="help-link" id="helpBtn">Help ▾</button>
+    <div class="header-tools">
+      <label class="theme-field">Window
+        <select id="guiTheme" aria-label="Window theme"></select>
+      </label>
+      <label class="theme-field">Report
+        <select id="htmlTheme" aria-label="HTML report theme"></select>
+      </label>
+      <button type="button" class="help-link" id="helpBtn">Help ▾</button>
+    </div>
   </header>
 
   <div id="helpMenu" class="help-menu hidden" role="menu">

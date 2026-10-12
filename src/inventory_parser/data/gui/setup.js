@@ -17,8 +17,23 @@ const state = {
   weightEdits: null,
   weightsClassKey: null,
   outputFormat: "both",
+  guiTheme: "current",
+  htmlTheme: "current",
   generating: false,
 };
+
+const THEME_OPTIONS = [
+  ["current", "Current"],
+  ["classic", "Classic EQ"],
+  ["velious", "Velious"],
+  ["luclin", "Luclin"],
+  ["planes", "Planes"],
+  ["parchment", "Parchment"],
+  ["stone", "Stone"],
+  ["emerald", "Emerald"],
+  ["crimson", "Crimson"],
+  ["brass", "Brass"],
+];
 
 const OUTPUT_FORMATS = ["excel", "html", "both"];
 const DEFAULT_WINDOW_WIDTH = 982;
@@ -288,8 +303,59 @@ async function setOutputFormat(format, { persist = true } = {}) {
 let eventsBound = false;
 let startupUpdateChecked = false;
 
+function themeId(value) {
+  return THEME_OPTIONS.some(([id]) => id === value) ? value : "current";
+}
+
+function fillThemeSelect(select, value) {
+  if (!select) return;
+  select.innerHTML = THEME_OPTIONS.map(([id, label]) =>
+    `<option value="${id}">${label}</option>`
+  ).join("");
+  select.value = themeId(value);
+}
+
+function applyGuiTheme(id) {
+  const theme = themeId(id);
+  state.guiTheme = theme;
+  document.documentElement.dataset.theme = theme;
+  const select = $("guiTheme");
+  if (select && select.value !== theme) select.value = theme;
+}
+
+async function setGuiTheme(id, { persist = true } = {}) {
+  applyGuiTheme(id);
+  if (!persist) return;
+  try {
+    const result = await api("set_gui_theme", state.guiTheme);
+    if (result && result.guiTheme) applyGuiTheme(result.guiTheme);
+  } catch (_) {
+    /* preference save is best-effort */
+  }
+}
+
+async function setHtmlTheme(id, { persist = true } = {}) {
+  const theme = themeId(id);
+  state.htmlTheme = theme;
+  const select = $("htmlTheme");
+  if (select) select.value = theme;
+  if (!persist) return;
+  try {
+    const result = await api("set_html_theme", theme);
+    if (result && result.htmlTheme) {
+      state.htmlTheme = themeId(result.htmlTheme);
+      if (select) select.value = state.htmlTheme;
+    }
+  } catch (_) {
+    /* preference save is best-effort */
+  }
+}
+
 async function initApp() {
   resetUI();
+  fillThemeSelect($("guiTheme"), state.guiTheme);
+  fillThemeSelect($("htmlTheme"), state.htmlTheme);
+  applyGuiTheme(state.guiTheme);
   bindEvents();
   syncOutputFormatChips();
   refreshUI();
@@ -313,6 +379,12 @@ async function initApp() {
     if (prefs && prefs.outputFormat) {
       await setOutputFormat(prefs.outputFormat, { persist: false });
     }
+    if (prefs && prefs.guiTheme) {
+      await setGuiTheme(prefs.guiTheme, { persist: false });
+    }
+    if (prefs && prefs.htmlTheme) {
+      await setHtmlTheme(prefs.htmlTheme, { persist: false });
+    }
   } catch (_) {
     /* defaults already applied */
   }
@@ -334,6 +406,9 @@ function bindEvents() {
 
   const header = document.querySelector(".app-header");
   if (header) header.addEventListener("mousedown", startWindowDrag);
+
+  $("guiTheme").addEventListener("change", () => setGuiTheme($("guiTheme").value));
+  $("htmlTheme").addEventListener("change", () => setHtmlTheme($("htmlTheme").value));
 
   $("helpBtn").addEventListener("click", (e) => {
     e.stopPropagation();

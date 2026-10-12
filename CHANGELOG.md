@@ -5,6 +5,10 @@ All notable changes to EQ Gear Management (EQGM) are documented here. Version nu
 
 ## [Unreleased]
 
+### Added
+
+- **Themes:** the window and HTML reports each have ten looks (Current, Classic EQ, Velious, Luclin, Planes, Parchment, Stone, Emerald, Crimson, Brass). The window choice and the report default are saved for the next launch. A Theme menu in the report sidebar switches that file in the browser.
+
 ## [1.35.18] - 2026-10-10
 
 ### Changed

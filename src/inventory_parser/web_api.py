@@ -18,6 +18,13 @@ from inventory_parser import __version__
 from inventory_parser.achievement_files import collect_achievement_paths
 from inventory_parser.app_updates import check_for_updates as fetch_app_updates
 from inventory_parser.app_updates import download_and_launch_installer
+from inventory_parser.appearance import (
+    save_gui_theme,
+    save_html_theme,
+    saved_gui_theme,
+    saved_html_theme,
+    theme_choices,
+)
 from inventory_parser.character_column_order import (
     ColumnRosterEntry,
     build_column_roster,
@@ -330,10 +337,19 @@ class WebApi:
         return {
             "outputFormat": saved_output_format(),
             "lastEqFolder": saved_eq_folder(),
+            "guiTheme": saved_gui_theme(),
+            "htmlTheme": saved_html_theme(),
+            "themes": theme_choices(),
         }
 
     def set_output_format(self, value: str) -> dict:
         return {"outputFormat": save_output_format(value)}
+
+    def set_gui_theme(self, value: str) -> dict:
+        return {"guiTheme": save_gui_theme(value)}
+
+    def set_html_theme(self, value: str) -> dict:
+        return {"htmlTheme": save_html_theme(value)}
 
     def get_class_weight_defaults(
         self, class_abbr: str | None = None, profile: str | None = None
