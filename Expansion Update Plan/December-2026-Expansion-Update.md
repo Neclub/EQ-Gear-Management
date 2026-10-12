@@ -2,7 +2,7 @@
 
 Target: **December 2026** EQ expansion — **Favors of Fortune**. Scrape-only checklist: [`Scrapes-Needed.md`](Scrapes-Needed.md). This repo does not scrape at runtime — it uses **bundled JSON** built from EQ Resource pages plus **regex/name rules** for gear, runes, and craft mats. Every new expansion touches the same pipeline Shattering of Ro (SoR) uses today.
 
-**Status (2026-10-09):** Official name **Favors of Fortune** (EQ Resource: 33rd expansion). Codes for this worksheet: display **FoF**, JSON/scraper key **fof**, tier prefix **FOF**. Daybreak announced it in the [September 2026 Producer’s Letter](https://www.everquest.com/news/eq-producers-letter-september-2026); beta and pre-order opened 2026-10-06. Logged-in [fof.eqresource.com](https://fof.eqresource.com/) shows the home page and armor matrices. Vendor, zone, spell-guide, and Creating Armor URLs are still 404. **Beta prep is documentation only** — do not change production code, scrapers, tests, or bundled JSON until a later implementation pass. Do not invent rune names or skip rules. Gear phrases below are beta candidates from EQ Resource, not in-game dumps.
+**Status (2026-10-12):** Official name **Favors of Fortune** (EQ Resource: 33rd expansion). Codes for this worksheet: display **FoF**, JSON/scraper key **fof**, tier prefix **FOF**. Daybreak announced it in the [September 2026 Producer’s Letter](https://www.everquest.com/news/eq-producers-letter-september-2026); beta and pre-order opened 2026-10-06. Logged-in [fof.eqresource.com](https://fof.eqresource.com/) shows the home page and armor matrices. Vendor, zone, spell-guide, and Creating Armor URLs are still 404. Armor ids, names, and stats, plus the beta spell catalog, are drafted for a launch diff ([`Scrapes-Needed.md`](Scrapes-Needed.md)). **Beta prep is documentation only** — do not change production code, scrapers, tests, or bundled JSON until a later implementation pass. Do not invent rune names or skip rules. Gear phrases below are beta candidates from EQ Resource, not in-game dumps.
 
 How to use this file: fill every **Needed information** blank in order. Each section lists when you can fill it, where to look, and which files consume the values. Cursor prompts under a section are optional. Phase 2–4 stay blocked until those blanks are filled.
 
@@ -38,8 +38,9 @@ flowchart LR
 | When | Action |
 |------|--------|
 | **Official name + logged-in beta skeleton (2026-10-09)** | Section 1.1 and the site map filled. Armor tier phrases recorded as candidates in 1.6. Production code unchanged. |
-| **Beta / PTR** | Confirm 1.6 phrases from inventory dumps once placeholder gear names are gone. Fill 1.5 and 1.7 (runes, unmade mats). |
-| **EQ Resource vendor and spell pages have finished items** | Confirm 1.2 vendor URL + skip list; 1.4 spell image. Then run scrapers. 1.11 `expacimages` stem `fof` is already observed. |
+| **Beta drafts (2026-10-11 / 2026-10-12)** | 560 armor ids, names, and stats. Beta spell rows for 16 classes (`images/fof.jpg`, levels 126–130). Diff targets only; scrapers not run. |
+| **Beta / PTR** | Confirm 1.6 phrases from inventory dumps once placeholder gear names are gone. Confirm the 1.5 rune spelling `Arful Strategem` on an item, then fill the level band and 1.7 (unmade mats). |
+| **Vendor page lists items, and spell search is `source=live`** | Confirm 1.2 vendor URL + skip list. Spell image `fof.jpg` is already known from beta. Diff the drafts, then run scrapers. 1.11 `expacimages` stem `fof` is already observed. |
 | **Launch + 1–3 days** | Patch skip rules, tier regex, unmade mat rules from real bag items. Fill 1.8 / 1.10 / 1.12 from dumps. |
 | **Before your guild's next audit** | Full pytest + HTML/Excel export smoke test |
 
@@ -131,7 +132,7 @@ Armor matrices are `.armor-matrix` tables, one per tier: 16 classes by Wrist, Ha
 | Confirmed R1 vendor URL | `TBD` — do not scrape until this URL lists `items.php?id=` links. Armor matrices in the site map are the beta keyword source, not the vendor JSON input |
 | Tier code | `FOF-R1` |
 | Skip — tradeskill mat prefix/suffix + 2–3 example names | `TBD` |
-| Skip — spell rune turn-ins + 2–3 example names | `TBD` |
+| Skip — spell rune turn-ins + 2–3 example names | Expected phrase `Arful Strategem` (1.5). Examples: `Minor Arful Strategem`, `Glowing Arful Strategem`. Confirm on the vendor page before writing `should_skip()` |
 | Skip — containers / junk + 2–3 example names | `TBD` |
 
 Do not scrape until the chosen URL lists real items.
@@ -169,9 +170,9 @@ Do not scrape until the chosen URL lists real items.
 
 ### 1.4 Spell expansion catalog (levels 121–130, possibly 131–135)
 
-**When:** When spells.eqresource.com shows FoF icons on Rk. III rows.
+**When:** Beta rows captured 2026-10-11. Re-scrape `source=live` before changing production spell files.
 
-**Where to look:** A level 126+ (or 131+) Rk. III spell page; class search URLs in [`Examples/SpellData/Class120_130.txt`](../Examples/SpellData/Class120_130.txt).
+**Where to look:** Logged-in beta search `spellsearch.php?class={code}&level=126&range=greater&expac=fof&source=beta`. Snapshot: [FoF-Spell-Draft.md](FoF-Spell-Draft.md) and [FoF-Spell-Draft.json](FoF-Spell-Draft.json). Class codes are in [`Examples/SpellData/Class120_130.txt`](../Examples/SpellData/Class120_130.txt).
 
 **Where it goes:**
 - [`src/inventory_parser/spell_scrape.py`](../src/inventory_parser/spell_scrape.py) — `EXPANSION_BY_IMAGE` and `LEVEL_MAX`
@@ -181,12 +182,12 @@ Do not scrape until the chosen URL lists real items.
 
 | Field | Value |
 |-------|--------|
-| Expansion column image filename | `TBD` — item pages use `expacimages/fof.jpg` (see 1.11). Confirm the spell-row file is `images/fof.jpg` |
+| Expansion column image filename | `fof.jpg` — observed 2026-10-11 on beta spell rows (`images/fof.jpg`). Do not add it to `EXPANSION_BY_IMAGE` until `source=live` |
 | Canonical expansion name string | `Favors of Fortune` |
-| New `LEVEL_MAX` | `130` (sampled FoF armor requires 130; bump only if a spell row is above 130) |
-| Spell level block for FoF | `TBD–TBD` (today 126–130 is SoR-only) |
-| Class URL file needs a new min level? | `TBD` (yes / no) |
-| If yes: 16 class URLs | `TBD` |
+| New `LEVEL_MAX` | `130` (beta FoF spells are 126–130; no level above 130 in the snapshot) |
+| Spell level block for FoF | `126–130` (beta). Today’s shipping catalog still treats 126–130 as SoR-only |
+| Class URL file needs a new min level? | no |
+| If yes: 16 class URLs | n/a. Beta URLs swap `expac=fof` and `source=beta` onto the existing 16 class codes |
 
 Existing class URL template:
 ```
@@ -194,16 +195,16 @@ https://spells.eqresource.com/spellsearch.php?name=&class=wiz&level=121&range=gr
 ```
 
 **Prompt (image):**
-> On spells.eqresource.com, open a level 126+ Rk. III spell from Favors of Fortune. What is the `<img src="images/____">` filename? Previous mappings: `sor.jpg` → Shattering of Ro, `tob.jpg` → The Outer Brood, `ls.jpg` → Laurion's Song.
+> Beta rows already use `images/fof.jpg`. On `source=live`, confirm a level 126+ Rk. III Favors of Fortune spell still uses that filename before adding it to `EXPANSION_BY_IMAGE`. Previous mappings: `sor.jpg` → Shattering of Ro, `tob.jpg` → The Outer Brood, `ls.jpg` → Laurion's Song.
 
 **Prompt (level range):**
-> Does Favors of Fortune add spells above level 130? If yes, what is the new max level? Which level block owns FoF spells?
+> Beta FoF spells are 126–130. On `source=live`, does Favors of Fortune add any spell above level 130? If yes, what is the new max level?
 
 ---
 
 ### 1.5 Spell rune turn-in items (Missing Runes + Rune Inventory)
 
-**When:** Beta / launch — from bags or the FoF vendor page.
+**When:** Base name recorded 2026-10-12. Confirm the spelling on an item or bag before any code change. Level band and inert variants are still open.
 
 **Where to look:** Inventory dump rune stacks; vendor skip list from 1.2; SoR/ToB/LS patterns below.
 
@@ -216,13 +217,25 @@ https://spells.eqresource.com/spellsearch.php?name=&class=wiz&level=121&range=gr
 
 | Field | Value |
 |-------|--------|
-| Turn-in pattern (`{Tier}` = Minor / Lesser / Median / Greater / Glowing) | `TBD` |
-| Prefix (if any) | `TBD` |
-| Suffix | `TBD` |
+| Turn-in pattern (`{Tier}` = Minor / Lesser / Median / Greater / Glowing) | `{Tier} Arful Strategem` |
+| Prefix (if any) | none |
+| Suffix | `Arful Strategem` |
 | Family id / label | `fof` / `FoF` |
 | Items to exclude (inert / vendor junk) | `TBD` |
 | Level band (`level_start`–`level_end`) | `TBD` |
 | `count_runes` | `true` (unless this band should not be counted) |
+
+The five raid spell runes that grant spells:
+
+| Tier | Item name |
+|---|---|
+| Minor | Minor Arful Strategem |
+| Lesser | Lesser Arful Strategem |
+| Median | Median Arful Strategem |
+| Greater | Greater Arful Strategem |
+| Glowing | Glowing Arful Strategem |
+
+Spelling is recorded as given. It has not been seen on an EQ Resource item page. Confirm it before editing `spell_rune_inventory.json`. Do not add the family during beta prep.
 
 Examples of existing patterns:
 - SoR: `{Tier} Mirrorshard of Relic`
@@ -230,7 +243,7 @@ Examples of existing patterns:
 - LS: `{Tier} Emblem of the Forge`
 
 **Prompt:**
-> For Favors of Fortune, what are the five spell rune turn-in item names (Minor through Glowing)? Also list any inert or vendor-junk variants we must NOT count.
+> Favors of Fortune raid spell runes are `{Tier} Arful Strategem` (Minor, Lesser, Median, Greater, Glowing). Confirm that spelling on an item. List any inert or vendor-junk variants we must NOT count, and the level band.
 
 ---
 
@@ -238,7 +251,7 @@ Examples of existing patterns:
 
 **When:** Beta notes recorded 2026-10-09 from logged-in armor matrices. Confirm from an inventory dump before any code change.
 
-**Where to look:** `grouparmor.php` and `raidarmor.php`. Finished armor is `{ClassSet} {piece} of {TierPhrase}`. Non-armor rows on `groupgear.php` / `raidgear.php` are still placeholders (`all back //GT1 ACstrsta`, `petclasses ear //GT1`, `all back //RT1 ACstrsta`).
+**Where to look:** `grouparmor.php` and `raidarmor.php`. Finished armor is `{ClassSet} {piece} of {TierPhrase}`. Full id, name, and stat snapshot (names 2026-10-11, stats 2026-10-12, 560 items): [FoF-Armor-Draft.md](FoF-Armor-Draft.md) and [FoF-Armor-Draft.json](FoF-Armor-Draft.json). Every armor name contains its tier phrase. Twenty hand items (Ranger, Rogue, Shaman, Berserker) are spelled `Guantlets` on EQ Resource. Non-armor rows on `groupgear.php` / `raidgear.php` are still placeholders (`all back //GT1 ACstrsta`, `petclasses ear //GT1`, `all back //RT1 ACstrsta`).
 
 **Where it goes:** [`src/inventory_parser/gear_tiers.py`](../src/inventory_parser/gear_tiers.py) — new `GearTier` rows at **top** of `_GEAR_TIERS` (newest first). Tradeskill exclusions also go in `_is_tradeskill_item()` and vendor `should_skip()`. **Do not edit that file during beta prep.**
 
@@ -433,7 +446,7 @@ Tradeskill exclusions (must NOT match gear tiers):
 
 ## Phase 2 — Run scrapers and commit data
 
-Do not run this phase during beta prep. Blocked until 1.2 has a **content-filled** vendor URL (`raidvendor.php` is 404 as of 2026-10-09) and 1.4 has a confirmed spell-row image filename.
+Do not run this phase during beta prep. Vendor scrape stays blocked while `raidvendor.php` is 404 (still true on 2026-10-12). Spell image filename is `fof.jpg` on the beta draft. Add that mapping and run the spell scraper only after `source=live` returns those rows. Run the spell scraper without `--cache`.
 
 1. **Add vendor page** to [`scripts/build_vendor_json.py`](../scripts/build_vendor_json.py):
    ```python
@@ -446,11 +459,11 @@ Do not run this phase during beta prep. Blocked until 1.2 has a **content-filled
    ```
 4. **Add image mapping** in [`spell_scrape.py`](../src/inventory_parser/spell_scrape.py); bump `LEVEL_MAX` if needed.
    ```python
-   "fof.jpg": "Favors of Fortune",  # confirm filename in 1.4
+   "fof.jpg": "Favors of Fortune",  # beta filename; add only after source=live
    ```
-5. **Refresh spell catalog** (uses cache after first fetch):
+5. **Refresh spell catalog** (16 live fetches; do not reuse the pre-FoF HTML cache):
    ```powershell
-   py -3 scripts/scrape_spell_expansions.py --cache
+   py -3 scripts/scrape_spell_expansions.py
    ```
 6. **Refresh useful-spell list** only if 1.14 xlsx exists:
    ```powershell
@@ -516,9 +529,9 @@ py -3 -m pytest
 - [x] **1.1** Expansion name, abbrev, year, subdomain recorded — *Favors of Fortune / FoF / fof / FOF; official 2026-10-09; 33rd expansion. Production code unchanged*
 - [ ] **1.2** R1 raid vendor URL confirmed with real items; skip rules documented — *menu URL `raidvendor.php` is 404; `raidvendorgood.php` is not in the menu*
 - [ ] **1.3** Anniversary raid URL (or marked N/A)
-- [ ] **1.4** Spell expansion image filename confirmed; level range decided — *item `expacimages/fof.jpg` observed; spell `images/fof.jpg` still unconfirmed; LEVEL_MAX stays 130*
-- [ ] **1.5** Rune turn-in item naming pattern confirmed; level band assigned
-- [ ] **1.6** Gear tier keywords for FOF-R1/R2/G1–G3 documented; tradeskill exclusions listed — *beta candidates recorded (Veiled Whispers, Gilded Thorns, Sworn Devotion, the Unraveling Mind, Mirrored Coins); exclusions still TBD; not in code*
+- [ ] **1.4** Spell expansion image filename confirmed; level range decided — *beta image `fof.jpg` and levels 126–130 are known (359 rows, 56 Rk. III). Shipping catalog stays unchanged until `source=live`*
+- [ ] **1.5** Rune turn-in item naming pattern confirmed; level band assigned — *pattern `{Tier} Arful Strategem` recorded 2026-10-12; spelling not seen on an item page; level band and exclusions still TBD; not in code*
+- [ ] **1.6** Gear tier keywords for FOF-R1/R2/G1–G3 documented; tradeskill exclusions listed — *560 armor ids, names, and item stats in FoF-Armor-Draft; exclusions still TBD; not in code*
 - [ ] **1.7** Unmade T1 containers + T2 mat examples collected
 - [ ] **1.8** Achievement dump header string verified
 - [ ] **1.9** Color buckets / gear set keys / legend strings decided
@@ -528,7 +541,7 @@ py -3 -m pytest
 - [ ] **1.13** raidloot.com source string confirmed
 - [ ] **1.14** Useful-spells xlsx (or skipped)
 - [ ] **2** `build_vendor_json.py` updated; vendor JSON scraped and committed — *blocked until 1.2 content live; do not run during beta prep*
-- [ ] **2** `spell_scrape.py` updated; spell catalog scraped and committed — *blocked until 1.4 image known*
+- [ ] **2** `spell_scrape.py` updated; spell catalog scraped and committed — *`fof.jpg` known on beta; blocked until `source=live`. Do not use `--cache`*
 - [ ] **3** gear/rune/achievement/color/aug/raid-bis configs updated
 - [ ] **4** Tests updated; `pytest` green; sample exports reviewed
 

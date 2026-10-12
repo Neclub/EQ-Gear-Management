@@ -1,0 +1,3101 @@
+{
+  "captured": "2026-10-11",
+  "source": "beta",
+  "expansion_image": "fof.jpg",
+  "level_min": 126,
+  "level_max": 130,
+  "url_template": "https://spells.eqresource.com/spellsearch.php?name=&class={class}&level=126&range=greater&expac=fof&source=beta&searchname=true",
+  "note": "Beta draft for later diff. Not loaded by the app. Do not copy into src/inventory_parser/data/ until source=live is scraped.",
+  "spell_count": 359,
+  "rk_iii_count": 56,
+  "classes": [
+    {
+      "class": "brd",
+      "class_name": "Bard",
+      "levels": [
+        126,
+        127,
+        128,
+        129,
+        130
+      ],
+      "spell_count": 31,
+      "rk_iii_count": 6,
+      "expansion_image": "fof.jpg"
+    },
+    {
+      "class": "bst",
+      "class_name": "Beastlord",
+      "levels": [
+        126,
+        127,
+        128,
+        129,
+        130
+      ],
+      "spell_count": 22,
+      "rk_iii_count": 4,
+      "expansion_image": "fof.jpg"
+    },
+    {
+      "class": "ber",
+      "class_name": "Berserker",
+      "levels": [
+        126,
+        129,
+        130
+      ],
+      "spell_count": 13,
+      "rk_iii_count": 2,
+      "expansion_image": "fof.jpg"
+    },
+    {
+      "class": "clr",
+      "class_name": "Cleric",
+      "levels": [
+        126,
+        128,
+        129,
+        130
+      ],
+      "spell_count": 22,
+      "rk_iii_count": 3,
+      "expansion_image": "fof.jpg"
+    },
+    {
+      "class": "dru",
+      "class_name": "Druid",
+      "levels": [
+        126,
+        128,
+        130
+      ],
+      "spell_count": 16,
+      "rk_iii_count": 2,
+      "expansion_image": "fof.jpg"
+    },
+    {
+      "class": "enc",
+      "class_name": "Enchanter",
+      "levels": [
+        126,
+        127,
+        128,
+        129,
+        130
+      ],
+      "spell_count": 17,
+      "rk_iii_count": 4,
+      "expansion_image": "fof.jpg"
+    },
+    {
+      "class": "mag",
+      "class_name": "Magician",
+      "levels": [
+        126,
+        127,
+        128,
+        129,
+        130
+      ],
+      "spell_count": 21,
+      "rk_iii_count": 5,
+      "expansion_image": "fof.jpg"
+    },
+    {
+      "class": "mnk",
+      "class_name": "Monk",
+      "levels": [
+        126,
+        127,
+        128,
+        129
+      ],
+      "spell_count": 22,
+      "rk_iii_count": 3,
+      "expansion_image": "fof.jpg"
+    },
+    {
+      "class": "nec",
+      "class_name": "Necromancer",
+      "levels": [
+        126,
+        127,
+        128,
+        129,
+        130
+      ],
+      "spell_count": 23,
+      "rk_iii_count": 3,
+      "expansion_image": "fof.jpg"
+    },
+    {
+      "class": "pal",
+      "class_name": "Paladin",
+      "levels": [
+        126,
+        127,
+        128,
+        129
+      ],
+      "spell_count": 31,
+      "rk_iii_count": 3,
+      "expansion_image": "fof.jpg"
+    },
+    {
+      "class": "rng",
+      "class_name": "Ranger",
+      "levels": [
+        126,
+        127,
+        128,
+        129,
+        130
+      ],
+      "spell_count": 19,
+      "rk_iii_count": 4,
+      "expansion_image": "fof.jpg"
+    },
+    {
+      "class": "rog",
+      "class_name": "Rogue",
+      "levels": [
+        126,
+        127,
+        128,
+        129,
+        130
+      ],
+      "spell_count": 25,
+      "rk_iii_count": 5,
+      "expansion_image": "fof.jpg"
+    },
+    {
+      "class": "shd",
+      "class_name": "Shadow Knight",
+      "levels": [
+        126,
+        127,
+        128,
+        129
+      ],
+      "spell_count": 34,
+      "rk_iii_count": 3,
+      "expansion_image": "fof.jpg"
+    },
+    {
+      "class": "shm",
+      "class_name": "Shaman",
+      "levels": [
+        126,
+        127,
+        128,
+        129,
+        130
+      ],
+      "spell_count": 20,
+      "rk_iii_count": 3,
+      "expansion_image": "fof.jpg"
+    },
+    {
+      "class": "war",
+      "class_name": "Warrior",
+      "levels": [
+        126,
+        127,
+        128,
+        130
+      ],
+      "spell_count": 19,
+      "rk_iii_count": 3,
+      "expansion_image": "fof.jpg"
+    },
+    {
+      "class": "wiz",
+      "class_name": "Wizard",
+      "levels": [
+        126,
+        127,
+        128,
+        130
+      ],
+      "spell_count": 24,
+      "rk_iii_count": 3,
+      "expansion_image": "fof.jpg"
+    }
+  ],
+  "spells": [
+    {
+      "class": "brd",
+      "class_name": "Bard",
+      "level": 126,
+      "spell_id": 74300,
+      "name": "Diametric Psalm",
+      "rk_iii": false
+    },
+    {
+      "class": "brd",
+      "class_name": "Bard",
+      "level": 126,
+      "spell_id": 74291,
+      "name": "Requiem for the Lost III",
+      "rk_iii": false
+    },
+    {
+      "class": "brd",
+      "class_name": "Bard",
+      "level": 126,
+      "spell_id": 74294,
+      "name": "Requiem for the Lost Effect III Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "brd",
+      "class_name": "Bard",
+      "level": 126,
+      "spell_id": 74292,
+      "name": "Requiem for the Lost III Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "brd",
+      "class_name": "Bard",
+      "level": 126,
+      "spell_id": 74295,
+      "name": "Requiem for the Lost Effect III Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "brd",
+      "class_name": "Bard",
+      "level": 126,
+      "spell_id": 74293,
+      "name": "Requiem for the Lost III Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "brd",
+      "class_name": "Bard",
+      "level": 126,
+      "spell_id": 74296,
+      "name": "Requiem for the Lost Effect III Caza",
+      "rk_iii": false
+    },
+    {
+      "class": "brd",
+      "class_name": "Bard",
+      "level": 126,
+      "spell_id": 74322,
+      "name": "Troubadour's Demeanor",
+      "rk_iii": false
+    },
+    {
+      "class": "brd",
+      "class_name": "Bard",
+      "level": 126,
+      "spell_id": 74325,
+      "name": "Troubadour's Demeanor Effect",
+      "rk_iii": false
+    },
+    {
+      "class": "brd",
+      "class_name": "Bard",
+      "level": 126,
+      "spell_id": 74323,
+      "name": "Troubadour's Demeanor Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "brd",
+      "class_name": "Bard",
+      "level": 126,
+      "spell_id": 74326,
+      "name": "Troubadour's Demeanor Effect II",
+      "rk_iii": false
+    },
+    {
+      "class": "brd",
+      "class_name": "Bard",
+      "level": 126,
+      "spell_id": 74324,
+      "name": "Troubadour's Demeanor Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "brd",
+      "class_name": "Bard",
+      "level": 126,
+      "spell_id": 74327,
+      "name": "Troubadour's Demeanor Effect III",
+      "rk_iii": false
+    },
+    {
+      "class": "brd",
+      "class_name": "Bard",
+      "level": 127,
+      "spell_id": 74288,
+      "name": "Dirge of the Dryads IX",
+      "rk_iii": false
+    },
+    {
+      "class": "brd",
+      "class_name": "Bard",
+      "level": 127,
+      "spell_id": 74289,
+      "name": "Dirge of the Dryads IX Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "brd",
+      "class_name": "Bard",
+      "level": 127,
+      "spell_id": 74290,
+      "name": "Dirge of the Dryads IX Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "brd",
+      "class_name": "Bard",
+      "level": 128,
+      "spell_id": 74297,
+      "name": "Cutting Disdain X",
+      "rk_iii": false
+    },
+    {
+      "class": "brd",
+      "class_name": "Bard",
+      "level": 128,
+      "spell_id": 74298,
+      "name": "Cutting Disdain X Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "brd",
+      "class_name": "Bard",
+      "level": 128,
+      "spell_id": 74299,
+      "name": "Cutting Disdain X Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "brd",
+      "class_name": "Bard",
+      "level": 129,
+      "spell_id": 74313,
+      "name": "Amalithea's Demand",
+      "rk_iii": false
+    },
+    {
+      "class": "brd",
+      "class_name": "Bard",
+      "level": 129,
+      "spell_id": 74314,
+      "name": "Amalithea's Demand Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "brd",
+      "class_name": "Bard",
+      "level": 129,
+      "spell_id": 74315,
+      "name": "Amalithea's Demand Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "brd",
+      "class_name": "Bard",
+      "level": 129,
+      "spell_id": 74294,
+      "name": "Requiem for the Lost Effect III Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "brd",
+      "class_name": "Bard",
+      "level": 129,
+      "spell_id": 74295,
+      "name": "Requiem for the Lost Effect III Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "brd",
+      "class_name": "Bard",
+      "level": 129,
+      "spell_id": 74296,
+      "name": "Requiem for the Lost Effect III Caza",
+      "rk_iii": false
+    },
+    {
+      "class": "brd",
+      "class_name": "Bard",
+      "level": 130,
+      "spell_id": 74316,
+      "name": "Pact of Sticks and Stones",
+      "rk_iii": false
+    },
+    {
+      "class": "brd",
+      "class_name": "Bard",
+      "level": 130,
+      "spell_id": 74319,
+      "name": "Fulmination of Broken Bones VI Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "brd",
+      "class_name": "Bard",
+      "level": 130,
+      "spell_id": 74317,
+      "name": "Pact of Sticks and Stones Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "brd",
+      "class_name": "Bard",
+      "level": 130,
+      "spell_id": 74320,
+      "name": "Fulmination of Broken Bones VI Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "brd",
+      "class_name": "Bard",
+      "level": 130,
+      "spell_id": 74318,
+      "name": "Pact of Sticks and Stones Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "brd",
+      "class_name": "Bard",
+      "level": 130,
+      "spell_id": 74321,
+      "name": "Fulmination of Broken Bones VI Caza",
+      "rk_iii": false
+    },
+    {
+      "class": "bst",
+      "class_name": "Beastlord",
+      "level": 126,
+      "spell_id": 74585,
+      "name": "Diametric Fury",
+      "rk_iii": false
+    },
+    {
+      "class": "bst",
+      "class_name": "Beastlord",
+      "level": 127,
+      "spell_id": 74494,
+      "name": "Auspice of Shadows VII",
+      "rk_iii": false
+    },
+    {
+      "class": "bst",
+      "class_name": "Beastlord",
+      "level": 127,
+      "spell_id": 74495,
+      "name": "Auspice of Shadows VII Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "bst",
+      "class_name": "Beastlord",
+      "level": 127,
+      "spell_id": 74496,
+      "name": "Auspice of Shadows VII Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "bst",
+      "class_name": "Beastlord",
+      "level": 128,
+      "spell_id": 74592,
+      "name": "Venomous Pact",
+      "rk_iii": false
+    },
+    {
+      "class": "bst",
+      "class_name": "Beastlord",
+      "level": 128,
+      "spell_id": 74595,
+      "name": "Venomous Fulmination VI Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "bst",
+      "class_name": "Beastlord",
+      "level": 128,
+      "spell_id": 74593,
+      "name": "Venomous Pact Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "bst",
+      "class_name": "Beastlord",
+      "level": 128,
+      "spell_id": 74596,
+      "name": "Venomous Fulmination VI Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "bst",
+      "class_name": "Beastlord",
+      "level": 128,
+      "spell_id": 74594,
+      "name": "Venomous Pact Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "bst",
+      "class_name": "Beastlord",
+      "level": 128,
+      "spell_id": 74597,
+      "name": "Venomous Fulmination VI Caza",
+      "rk_iii": false
+    },
+    {
+      "class": "bst",
+      "class_name": "Beastlord",
+      "level": 129,
+      "spell_id": 74607,
+      "name": "Apostetrios' Demeanor",
+      "rk_iii": false
+    },
+    {
+      "class": "bst",
+      "class_name": "Beastlord",
+      "level": 129,
+      "spell_id": 74610,
+      "name": "Apostetrios' Demeanor Effect",
+      "rk_iii": false
+    },
+    {
+      "class": "bst",
+      "class_name": "Beastlord",
+      "level": 129,
+      "spell_id": 74608,
+      "name": "Apostetrios' Demeanor Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "bst",
+      "class_name": "Beastlord",
+      "level": 129,
+      "spell_id": 74611,
+      "name": "Apostetrios' Demeanor Effect II",
+      "rk_iii": false
+    },
+    {
+      "class": "bst",
+      "class_name": "Beastlord",
+      "level": 129,
+      "spell_id": 74609,
+      "name": "Apostetrios' Demeanor Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "bst",
+      "class_name": "Beastlord",
+      "level": 129,
+      "spell_id": 74612,
+      "name": "Apostetrios' Demeanor Effect III",
+      "rk_iii": false
+    },
+    {
+      "class": "bst",
+      "class_name": "Beastlord",
+      "level": 130,
+      "spell_id": 74598,
+      "name": "Al`ele's Vindication VI",
+      "rk_iii": false
+    },
+    {
+      "class": "bst",
+      "class_name": "Beastlord",
+      "level": 130,
+      "spell_id": 74601,
+      "name": "Al`ele's Vindication Effect VI Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "bst",
+      "class_name": "Beastlord",
+      "level": 130,
+      "spell_id": 74599,
+      "name": "Al`ele's Vindication VI Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "bst",
+      "class_name": "Beastlord",
+      "level": 130,
+      "spell_id": 74602,
+      "name": "Al`ele's Vindication Effect VI Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "bst",
+      "class_name": "Beastlord",
+      "level": 130,
+      "spell_id": 74600,
+      "name": "Al`ele's Vindication VI Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "bst",
+      "class_name": "Beastlord",
+      "level": 130,
+      "spell_id": 74603,
+      "name": "Al`ele's Vindication Effect VI Caza",
+      "rk_iii": false
+    },
+    {
+      "class": "ber",
+      "class_name": "Berserker",
+      "level": 126,
+      "spell_id": 74616,
+      "name": "Diametric Rage",
+      "rk_iii": false
+    },
+    {
+      "class": "ber",
+      "class_name": "Berserker",
+      "level": 129,
+      "spell_id": 74613,
+      "name": "Arcblade VII",
+      "rk_iii": false
+    },
+    {
+      "class": "ber",
+      "class_name": "Berserker",
+      "level": 129,
+      "spell_id": 74614,
+      "name": "Arcblade VII Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "ber",
+      "class_name": "Berserker",
+      "level": 129,
+      "spell_id": 74615,
+      "name": "Arcblade VII Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "ber",
+      "class_name": "Berserker",
+      "level": 130,
+      "spell_id": 74629,
+      "name": "Obliterator's Pact",
+      "rk_iii": false
+    },
+    {
+      "class": "ber",
+      "class_name": "Berserker",
+      "level": 130,
+      "spell_id": 74632,
+      "name": "Obliterator's Pact Trigger VI Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "ber",
+      "class_name": "Berserker",
+      "level": 130,
+      "spell_id": 74635,
+      "name": "Obliterator's Pact Selection VI Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "ber",
+      "class_name": "Berserker",
+      "level": 130,
+      "spell_id": 74630,
+      "name": "Obliterator's Pact Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "ber",
+      "class_name": "Berserker",
+      "level": 130,
+      "spell_id": 74633,
+      "name": "Obliterator's Pact Trigger VI Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "ber",
+      "class_name": "Berserker",
+      "level": 130,
+      "spell_id": 74636,
+      "name": "Obliterator's Pact Selection VI Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "ber",
+      "class_name": "Berserker",
+      "level": 130,
+      "spell_id": 74631,
+      "name": "Obliterator's Pact Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "ber",
+      "class_name": "Berserker",
+      "level": 130,
+      "spell_id": 74634,
+      "name": "Obliterator's Pact Trigger VI Caza",
+      "rk_iii": false
+    },
+    {
+      "class": "ber",
+      "class_name": "Berserker",
+      "level": 130,
+      "spell_id": 74637,
+      "name": "Obliterator's Pact Selection VI Caza",
+      "rk_iii": false
+    },
+    {
+      "class": "clr",
+      "class_name": "Cleric",
+      "level": 126,
+      "spell_id": 74053,
+      "name": "Diametric Blessing",
+      "rk_iii": false
+    },
+    {
+      "class": "clr",
+      "class_name": "Cleric",
+      "level": 128,
+      "spell_id": 74047,
+      "name": "Anticipated Interposition VII",
+      "rk_iii": false
+    },
+    {
+      "class": "clr",
+      "class_name": "Cleric",
+      "level": 128,
+      "spell_id": 74050,
+      "name": "Anticipated Healing VII Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "clr",
+      "class_name": "Cleric",
+      "level": 128,
+      "spell_id": 74048,
+      "name": "Anticipated Interposition VII Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "clr",
+      "class_name": "Cleric",
+      "level": 128,
+      "spell_id": 74051,
+      "name": "Anticipated Healing VII Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "clr",
+      "class_name": "Cleric",
+      "level": 128,
+      "spell_id": 74049,
+      "name": "Anticipated Interposition VII Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "clr",
+      "class_name": "Cleric",
+      "level": 128,
+      "spell_id": 74052,
+      "name": "Anticipated Healing VII Caza",
+      "rk_iii": false
+    },
+    {
+      "class": "clr",
+      "class_name": "Cleric",
+      "level": 129,
+      "spell_id": 74066,
+      "name": "Divine Response VI",
+      "rk_iii": false
+    },
+    {
+      "class": "clr",
+      "class_name": "Cleric",
+      "level": 129,
+      "spell_id": 74069,
+      "name": "Responsive Light VI Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "clr",
+      "class_name": "Cleric",
+      "level": 129,
+      "spell_id": 74067,
+      "name": "Divine Response VI Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "clr",
+      "class_name": "Cleric",
+      "level": 129,
+      "spell_id": 74070,
+      "name": "Responsive Light VI Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "clr",
+      "class_name": "Cleric",
+      "level": 129,
+      "spell_id": 74068,
+      "name": "Divine Response VI Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "clr",
+      "class_name": "Cleric",
+      "level": 129,
+      "spell_id": 74071,
+      "name": "Responsive Light VI Caza",
+      "rk_iii": false
+    },
+    {
+      "class": "clr",
+      "class_name": "Cleric",
+      "level": 130,
+      "spell_id": 74038,
+      "name": "Erud's Retort X",
+      "rk_iii": false
+    },
+    {
+      "class": "clr",
+      "class_name": "Cleric",
+      "level": 130,
+      "spell_id": 74041,
+      "name": "Erud's Channeled Mark X Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "clr",
+      "class_name": "Cleric",
+      "level": 130,
+      "spell_id": 74044,
+      "name": "Erud's Retort Effect X Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "clr",
+      "class_name": "Cleric",
+      "level": 130,
+      "spell_id": 74039,
+      "name": "Erud's Retort X Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "clr",
+      "class_name": "Cleric",
+      "level": 130,
+      "spell_id": 74042,
+      "name": "Erud's Channeled Mark X Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "clr",
+      "class_name": "Cleric",
+      "level": 130,
+      "spell_id": 74045,
+      "name": "Erud's Retort Effect X Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "clr",
+      "class_name": "Cleric",
+      "level": 130,
+      "spell_id": 74040,
+      "name": "Erud's Retort X Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "clr",
+      "class_name": "Cleric",
+      "level": 130,
+      "spell_id": 74043,
+      "name": "Erud's Channeled Mark X Caza",
+      "rk_iii": false
+    },
+    {
+      "class": "clr",
+      "class_name": "Cleric",
+      "level": 130,
+      "spell_id": 74046,
+      "name": "Erud's Retort Effect X Caza",
+      "rk_iii": false
+    },
+    {
+      "class": "dru",
+      "class_name": "Druid",
+      "level": 126,
+      "spell_id": 74211,
+      "name": "Diametric Winds",
+      "rk_iii": false
+    },
+    {
+      "class": "dru",
+      "class_name": "Druid",
+      "level": 128,
+      "spell_id": 74205,
+      "name": "Mysterious Ways VII",
+      "rk_iii": false
+    },
+    {
+      "class": "dru",
+      "class_name": "Druid",
+      "level": 128,
+      "spell_id": 74208,
+      "name": "Mending Mystery VII Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "dru",
+      "class_name": "Druid",
+      "level": 128,
+      "spell_id": 74206,
+      "name": "Mysterious Ways VII Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "dru",
+      "class_name": "Druid",
+      "level": 128,
+      "spell_id": 74209,
+      "name": "Mending Mystery VII Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "dru",
+      "class_name": "Druid",
+      "level": 128,
+      "spell_id": 74207,
+      "name": "Mysterious Ways VII Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "dru",
+      "class_name": "Druid",
+      "level": 128,
+      "spell_id": 74210,
+      "name": "Mending Mystery VII Caza",
+      "rk_iii": false
+    },
+    {
+      "class": "dru",
+      "class_name": "Druid",
+      "level": 130,
+      "spell_id": 74198,
+      "name": "Arboreal Absolution III",
+      "rk_iii": false
+    },
+    {
+      "class": "dru",
+      "class_name": "Druid",
+      "level": 130,
+      "spell_id": 74201,
+      "name": "Arboreal Infusion III Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "dru",
+      "class_name": "Druid",
+      "level": 130,
+      "spell_id": 74204,
+      "name": "Arboreal Absolution III Illusion",
+      "rk_iii": false
+    },
+    {
+      "class": "dru",
+      "class_name": "Druid",
+      "level": 130,
+      "spell_id": 74199,
+      "name": "Arboreal Absolution III Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "dru",
+      "class_name": "Druid",
+      "level": 130,
+      "spell_id": 74202,
+      "name": "Arboreal Infusion III Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "dru",
+      "class_name": "Druid",
+      "level": 130,
+      "spell_id": 74204,
+      "name": "Arboreal Absolution III Illusion",
+      "rk_iii": false
+    },
+    {
+      "class": "dru",
+      "class_name": "Druid",
+      "level": 130,
+      "spell_id": 74200,
+      "name": "Arboreal Absolution III Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "dru",
+      "class_name": "Druid",
+      "level": 130,
+      "spell_id": 74203,
+      "name": "Arboreal Infusion III Caza",
+      "rk_iii": false
+    },
+    {
+      "class": "dru",
+      "class_name": "Druid",
+      "level": 130,
+      "spell_id": 74204,
+      "name": "Arboreal Absolution III Illusion",
+      "rk_iii": false
+    },
+    {
+      "class": "enc",
+      "class_name": "Enchanter",
+      "level": 126,
+      "spell_id": 74544,
+      "name": "Diametric Reinforcement",
+      "rk_iii": false
+    },
+    {
+      "class": "enc",
+      "class_name": "Enchanter",
+      "level": 127,
+      "spell_id": 74566,
+      "name": "Enticer's Auspice VI",
+      "rk_iii": false
+    },
+    {
+      "class": "enc",
+      "class_name": "Enchanter",
+      "level": 127,
+      "spell_id": 74567,
+      "name": "Enticer's Auspice VI Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "enc",
+      "class_name": "Enchanter",
+      "level": 127,
+      "spell_id": 74568,
+      "name": "Enticer's Auspice VI Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "enc",
+      "class_name": "Enchanter",
+      "level": 128,
+      "spell_id": 74560,
+      "name": "Chromatic Pact",
+      "rk_iii": false
+    },
+    {
+      "class": "enc",
+      "class_name": "Enchanter",
+      "level": 128,
+      "spell_id": 74563,
+      "name": "Chromatic Fulmination VI Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "enc",
+      "class_name": "Enchanter",
+      "level": 128,
+      "spell_id": 74561,
+      "name": "Chromatic Pact Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "enc",
+      "class_name": "Enchanter",
+      "level": 128,
+      "spell_id": 74564,
+      "name": "Chromatic Fulmination VI Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "enc",
+      "class_name": "Enchanter",
+      "level": 128,
+      "spell_id": 74562,
+      "name": "Chromatic Pact Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "enc",
+      "class_name": "Enchanter",
+      "level": 128,
+      "spell_id": 74565,
+      "name": "Chromatic Fulmination VI Caza",
+      "rk_iii": false
+    },
+    {
+      "class": "enc",
+      "class_name": "Enchanter",
+      "level": 129,
+      "spell_id": 74569,
+      "name": "Enticer's Demand VI",
+      "rk_iii": false
+    },
+    {
+      "class": "enc",
+      "class_name": "Enchanter",
+      "level": 129,
+      "spell_id": 74570,
+      "name": "Enticer's Demand VI Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "enc",
+      "class_name": "Enchanter",
+      "level": 129,
+      "spell_id": 74571,
+      "name": "Enticer's Demand VI Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "enc",
+      "class_name": "Enchanter",
+      "level": 130,
+      "spell_id": 74557,
+      "name": "Gravity Flux VI",
+      "rk_iii": false
+    },
+    {
+      "class": "enc",
+      "class_name": "Enchanter",
+      "level": 130,
+      "spell_id": 74558,
+      "name": "Gravity Flux VI Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "enc",
+      "class_name": "Enchanter",
+      "level": 130,
+      "spell_id": 74559,
+      "name": "Gravity Flux VI Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "enc",
+      "class_name": "Enchanter",
+      "level": 130,
+      "spell_id": 74572,
+      "name": "Illusion: Oakstead Citizen",
+      "rk_iii": false
+    },
+    {
+      "class": "mag",
+      "class_name": "Magician",
+      "level": 126,
+      "spell_id": 74523,
+      "name": "Diametric Companion",
+      "rk_iii": false
+    },
+    {
+      "class": "mag",
+      "class_name": "Magician",
+      "level": 126,
+      "spell_id": 74519,
+      "name": "Lightning Strike",
+      "rk_iii": false
+    },
+    {
+      "class": "mag",
+      "class_name": "Magician",
+      "level": 127,
+      "spell_id": 74494,
+      "name": "Auspice of Shadows VII",
+      "rk_iii": false
+    },
+    {
+      "class": "mag",
+      "class_name": "Magician",
+      "level": 127,
+      "spell_id": 74495,
+      "name": "Auspice of Shadows VII Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "mag",
+      "class_name": "Magician",
+      "level": 127,
+      "spell_id": 74496,
+      "name": "Auspice of Shadows VII Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "mag",
+      "class_name": "Magician",
+      "level": 128,
+      "spell_id": 74497,
+      "name": "Fossilized Kismet Bolt",
+      "rk_iii": false
+    },
+    {
+      "class": "mag",
+      "class_name": "Magician",
+      "level": 128,
+      "spell_id": 74498,
+      "name": "Fossilized Kismet Bolt Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "mag",
+      "class_name": "Magician",
+      "level": 128,
+      "spell_id": 74499,
+      "name": "Fossilized Kismet Bolt Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "mag",
+      "class_name": "Magician",
+      "level": 129,
+      "spell_id": 74491,
+      "name": "Flame Arc XI",
+      "rk_iii": false
+    },
+    {
+      "class": "mag",
+      "class_name": "Magician",
+      "level": 129,
+      "spell_id": 74492,
+      "name": "Flame Arc XI Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "mag",
+      "class_name": "Magician",
+      "level": 129,
+      "spell_id": 74493,
+      "name": "Flame Arc XI Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "mag",
+      "class_name": "Magician",
+      "level": 130,
+      "spell_id": 74536,
+      "name": "Firebound Pact",
+      "rk_iii": false
+    },
+    {
+      "class": "mag",
+      "class_name": "Magician",
+      "level": 130,
+      "spell_id": 74539,
+      "name": "Firebound Fulmination VI Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "mag",
+      "class_name": "Magician",
+      "level": 130,
+      "spell_id": 74537,
+      "name": "Firebound Pact Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "mag",
+      "class_name": "Magician",
+      "level": 130,
+      "spell_id": 74540,
+      "name": "Firebound Fulmination VI Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "mag",
+      "class_name": "Magician",
+      "level": 130,
+      "spell_id": 74538,
+      "name": "Firebound Pact Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "mag",
+      "class_name": "Magician",
+      "level": 130,
+      "spell_id": 74541,
+      "name": "Firebound Fulmination VI Caza",
+      "rk_iii": false
+    },
+    {
+      "class": "mag",
+      "class_name": "Magician",
+      "level": 130,
+      "spell_id": 74500,
+      "name": "Summon Cauldron of Xev",
+      "rk_iii": false
+    },
+    {
+      "class": "mag",
+      "class_name": "Magician",
+      "level": 130,
+      "spell_id": 74501,
+      "name": "Summon Cauldron of Xev Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "mag",
+      "class_name": "Magician",
+      "level": 130,
+      "spell_id": 74502,
+      "name": "Summon Cauldron of Xev Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "mag",
+      "class_name": "Magician",
+      "level": 130,
+      "spell_id": 74542,
+      "name": "Summon Orb of Flame XVIII",
+      "rk_iii": false
+    },
+    {
+      "class": "mnk",
+      "class_name": "Monk",
+      "level": 126,
+      "spell_id": 74242,
+      "name": "Diametric Form",
+      "rk_iii": false
+    },
+    {
+      "class": "mnk",
+      "class_name": "Monk",
+      "level": 127,
+      "spell_id": 74264,
+      "name": "Lifewalker's Pact",
+      "rk_iii": false
+    },
+    {
+      "class": "mnk",
+      "class_name": "Monk",
+      "level": 127,
+      "spell_id": 74267,
+      "name": "Lifewalker's Pact Trigger VI Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "mnk",
+      "class_name": "Monk",
+      "level": 127,
+      "spell_id": 74270,
+      "name": "Lifewalker's Pact Selection VI Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "mnk",
+      "class_name": "Monk",
+      "level": 127,
+      "spell_id": 74265,
+      "name": "Lifewalker's Pact Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "mnk",
+      "class_name": "Monk",
+      "level": 127,
+      "spell_id": 74268,
+      "name": "Lifewalker's Pact Trigger VI Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "mnk",
+      "class_name": "Monk",
+      "level": 127,
+      "spell_id": 74271,
+      "name": "Lifewalker's Pact Selection VI Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "mnk",
+      "class_name": "Monk",
+      "level": 127,
+      "spell_id": 74266,
+      "name": "Lifewalker's Pact Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "mnk",
+      "class_name": "Monk",
+      "level": 127,
+      "spell_id": 74269,
+      "name": "Lifewalker's Pact Trigger VI Caza",
+      "rk_iii": false
+    },
+    {
+      "class": "mnk",
+      "class_name": "Monk",
+      "level": 127,
+      "spell_id": 74272,
+      "name": "Lifewalker's Pact Selection VI Caza",
+      "rk_iii": false
+    },
+    {
+      "class": "mnk",
+      "class_name": "Monk",
+      "level": 128,
+      "spell_id": 74255,
+      "name": "Curse of Eighteen Desires",
+      "rk_iii": false
+    },
+    {
+      "class": "mnk",
+      "class_name": "Monk",
+      "level": 128,
+      "spell_id": 74258,
+      "name": "Curse of Eighteen Desires I",
+      "rk_iii": false
+    },
+    {
+      "class": "mnk",
+      "class_name": "Monk",
+      "level": 128,
+      "spell_id": 74256,
+      "name": "Curse of Eighteen Desires Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "mnk",
+      "class_name": "Monk",
+      "level": 128,
+      "spell_id": 74259,
+      "name": "Curse of Eighteen Desires II",
+      "rk_iii": false
+    },
+    {
+      "class": "mnk",
+      "class_name": "Monk",
+      "level": 128,
+      "spell_id": 74257,
+      "name": "Curse of Eighteen Desires Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "mnk",
+      "class_name": "Monk",
+      "level": 128,
+      "spell_id": 74260,
+      "name": "Curse of Eighteen Desires III",
+      "rk_iii": false
+    },
+    {
+      "class": "mnk",
+      "class_name": "Monk",
+      "level": 129,
+      "spell_id": 74282,
+      "name": "Lifewalker's Precision Strike",
+      "rk_iii": false
+    },
+    {
+      "class": "mnk",
+      "class_name": "Monk",
+      "level": 129,
+      "spell_id": 74285,
+      "name": "Lifewalker's Precision Effect",
+      "rk_iii": false
+    },
+    {
+      "class": "mnk",
+      "class_name": "Monk",
+      "level": 129,
+      "spell_id": 74283,
+      "name": "Lifewalker's Precision Strike Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "mnk",
+      "class_name": "Monk",
+      "level": 129,
+      "spell_id": 74286,
+      "name": "Lifewalker's Precision Effect II",
+      "rk_iii": false
+    },
+    {
+      "class": "mnk",
+      "class_name": "Monk",
+      "level": 129,
+      "spell_id": 74284,
+      "name": "Lifewalker's Precision Strike Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "mnk",
+      "class_name": "Monk",
+      "level": 129,
+      "spell_id": 74287,
+      "name": "Lifewalker's Precision Effect III",
+      "rk_iii": false
+    },
+    {
+      "class": "nec",
+      "class_name": "Necromancer",
+      "level": 126,
+      "spell_id": 74433,
+      "name": "Diametric Paroxysm",
+      "rk_iii": false
+    },
+    {
+      "class": "nec",
+      "class_name": "Necromancer",
+      "level": 127,
+      "spell_id": 74441,
+      "name": "Malevolent Pact",
+      "rk_iii": false
+    },
+    {
+      "class": "nec",
+      "class_name": "Necromancer",
+      "level": 127,
+      "spell_id": 74444,
+      "name": "Malevolent Fulmination VI Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "nec",
+      "class_name": "Necromancer",
+      "level": 127,
+      "spell_id": 74442,
+      "name": "Malevolent Pact Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "nec",
+      "class_name": "Necromancer",
+      "level": 127,
+      "spell_id": 74445,
+      "name": "Malevolent Fulmination VI Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "nec",
+      "class_name": "Necromancer",
+      "level": 127,
+      "spell_id": 74443,
+      "name": "Malevolent Pact Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "nec",
+      "class_name": "Necromancer",
+      "level": 127,
+      "spell_id": 74446,
+      "name": "Malevolent Fulmination VI Caza",
+      "rk_iii": false
+    },
+    {
+      "class": "nec",
+      "class_name": "Necromancer",
+      "level": 128,
+      "spell_id": 74421,
+      "name": "Remote Sphere of Decay X",
+      "rk_iii": false
+    },
+    {
+      "class": "nec",
+      "class_name": "Necromancer",
+      "level": 128,
+      "spell_id": 74424,
+      "name": "Decay Effect X Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "nec",
+      "class_name": "Necromancer",
+      "level": 128,
+      "spell_id": 74422,
+      "name": "Remote Sphere of Decay X Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "nec",
+      "class_name": "Necromancer",
+      "level": 128,
+      "spell_id": 74425,
+      "name": "Decay Effect X Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "nec",
+      "class_name": "Necromancer",
+      "level": 128,
+      "spell_id": 74423,
+      "name": "Remote Sphere of Decay X Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "nec",
+      "class_name": "Necromancer",
+      "level": 128,
+      "spell_id": 74426,
+      "name": "Decay Effect X Caza",
+      "rk_iii": false
+    },
+    {
+      "class": "nec",
+      "class_name": "Necromancer",
+      "level": 129,
+      "spell_id": 74430,
+      "name": "Burning Poison IV Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "nec",
+      "class_name": "Necromancer",
+      "level": 129,
+      "spell_id": 74431,
+      "name": "Burning Poison IV Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "nec",
+      "class_name": "Necromancer",
+      "level": 129,
+      "spell_id": 74432,
+      "name": "Burning Poison IV Caza",
+      "rk_iii": false
+    },
+    {
+      "class": "nec",
+      "class_name": "Necromancer",
+      "level": 129,
+      "spell_id": 74427,
+      "name": "Flesh to Poison IV",
+      "rk_iii": false
+    },
+    {
+      "class": "nec",
+      "class_name": "Necromancer",
+      "level": 129,
+      "spell_id": 74430,
+      "name": "Burning Poison IV Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "nec",
+      "class_name": "Necromancer",
+      "level": 129,
+      "spell_id": 74428,
+      "name": "Flesh to Poison IV Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "nec",
+      "class_name": "Necromancer",
+      "level": 129,
+      "spell_id": 74431,
+      "name": "Burning Poison IV Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "nec",
+      "class_name": "Necromancer",
+      "level": 129,
+      "spell_id": 74429,
+      "name": "Flesh to Poison IV Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "nec",
+      "class_name": "Necromancer",
+      "level": 129,
+      "spell_id": 74432,
+      "name": "Burning Poison IV Caza",
+      "rk_iii": false
+    },
+    {
+      "class": "nec",
+      "class_name": "Necromancer",
+      "level": 130,
+      "spell_id": 74440,
+      "name": "Pustim's Grip of Decay",
+      "rk_iii": false
+    },
+    {
+      "class": "pal",
+      "class_name": "Paladin",
+      "level": 126,
+      "spell_id": 74099,
+      "name": "Diametric Force",
+      "rk_iii": false
+    },
+    {
+      "class": "pal",
+      "class_name": "Paladin",
+      "level": 127,
+      "spell_id": 74093,
+      "name": "Penitent Mending VII Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "pal",
+      "class_name": "Paladin",
+      "level": 127,
+      "spell_id": 74096,
+      "name": "Penitent Reward VII Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "pal",
+      "class_name": "Paladin",
+      "level": 127,
+      "spell_id": 74094,
+      "name": "Penitent Mending VII Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "pal",
+      "class_name": "Paladin",
+      "level": 127,
+      "spell_id": 74097,
+      "name": "Penitent Reward VII Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "pal",
+      "class_name": "Paladin",
+      "level": 127,
+      "spell_id": 74095,
+      "name": "Penitent Mending VII Caza",
+      "rk_iii": false
+    },
+    {
+      "class": "pal",
+      "class_name": "Paladin",
+      "level": 127,
+      "spell_id": 74098,
+      "name": "Penitent Reward VII Caza",
+      "rk_iii": false
+    },
+    {
+      "class": "pal",
+      "class_name": "Paladin",
+      "level": 127,
+      "spell_id": 74096,
+      "name": "Penitent Reward VII Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "pal",
+      "class_name": "Paladin",
+      "level": 127,
+      "spell_id": 74097,
+      "name": "Penitent Reward VII Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "pal",
+      "class_name": "Paladin",
+      "level": 127,
+      "spell_id": 74098,
+      "name": "Penitent Reward VII Caza",
+      "rk_iii": false
+    },
+    {
+      "class": "pal",
+      "class_name": "Paladin",
+      "level": 127,
+      "spell_id": 74090,
+      "name": "Reverent Penitence VII",
+      "rk_iii": false
+    },
+    {
+      "class": "pal",
+      "class_name": "Paladin",
+      "level": 127,
+      "spell_id": 74093,
+      "name": "Penitent Mending VII Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "pal",
+      "class_name": "Paladin",
+      "level": 127,
+      "spell_id": 74091,
+      "name": "Reverent Penitence VII Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "pal",
+      "class_name": "Paladin",
+      "level": 127,
+      "spell_id": 74094,
+      "name": "Penitent Mending VII Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "pal",
+      "class_name": "Paladin",
+      "level": 127,
+      "spell_id": 74092,
+      "name": "Reverent Penitence VII Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "pal",
+      "class_name": "Paladin",
+      "level": 127,
+      "spell_id": 74095,
+      "name": "Penitent Mending VII Caza",
+      "rk_iii": false
+    },
+    {
+      "class": "pal",
+      "class_name": "Paladin",
+      "level": 128,
+      "spell_id": 74112,
+      "name": "Harmonious Blessing VI",
+      "rk_iii": false
+    },
+    {
+      "class": "pal",
+      "class_name": "Paladin",
+      "level": 128,
+      "spell_id": 74115,
+      "name": "Harmonious Illumination VI Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "pal",
+      "class_name": "Paladin",
+      "level": 128,
+      "spell_id": 74113,
+      "name": "Harmonious Blessing VI Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "pal",
+      "class_name": "Paladin",
+      "level": 128,
+      "spell_id": 74116,
+      "name": "Harmonious Illumination VI Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "pal",
+      "class_name": "Paladin",
+      "level": 128,
+      "spell_id": 74114,
+      "name": "Harmonious Blessing VI Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "pal",
+      "class_name": "Paladin",
+      "level": 128,
+      "spell_id": 74117,
+      "name": "Harmonious Illumination VI Caza",
+      "rk_iii": false
+    },
+    {
+      "class": "pal",
+      "class_name": "Paladin",
+      "level": 129,
+      "spell_id": 74084,
+      "name": "Valiant Deflection VII",
+      "rk_iii": false
+    },
+    {
+      "class": "pal",
+      "class_name": "Paladin",
+      "level": 129,
+      "spell_id": 74087,
+      "name": "Valiant Healing VII Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "pal",
+      "class_name": "Paladin",
+      "level": 129,
+      "spell_id": 74085,
+      "name": "Valiant Deflection VII Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "pal",
+      "class_name": "Paladin",
+      "level": 129,
+      "spell_id": 74088,
+      "name": "Valiant Healing VII Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "pal",
+      "class_name": "Paladin",
+      "level": 129,
+      "spell_id": 74086,
+      "name": "Valiant Deflection VII Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "pal",
+      "class_name": "Paladin",
+      "level": 129,
+      "spell_id": 74089,
+      "name": "Valiant Healing VII Caza",
+      "rk_iii": false
+    },
+    {
+      "class": "pal",
+      "class_name": "Paladin",
+      "level": 129,
+      "spell_id": 74087,
+      "name": "Valiant Healing VII Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "pal",
+      "class_name": "Paladin",
+      "level": 129,
+      "spell_id": 74088,
+      "name": "Valiant Healing VII Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "pal",
+      "class_name": "Paladin",
+      "level": 129,
+      "spell_id": 74089,
+      "name": "Valiant Healing VII Caza",
+      "rk_iii": false
+    },
+    {
+      "class": "rng",
+      "class_name": "Ranger",
+      "level": 126,
+      "spell_id": 74127,
+      "name": "Diametric Fusillade",
+      "rk_iii": false
+    },
+    {
+      "class": "rng",
+      "class_name": "Ranger",
+      "level": 127,
+      "spell_id": 74121,
+      "name": "Storm of Arrows X",
+      "rk_iii": false
+    },
+    {
+      "class": "rng",
+      "class_name": "Ranger",
+      "level": 127,
+      "spell_id": 74122,
+      "name": "Storm of Arrows X Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "rng",
+      "class_name": "Ranger",
+      "level": 127,
+      "spell_id": 74123,
+      "name": "Storm of Arrows X Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "rng",
+      "class_name": "Ranger",
+      "level": 128,
+      "spell_id": 74134,
+      "name": "Grovestalker's Covariance",
+      "rk_iii": false
+    },
+    {
+      "class": "rng",
+      "class_name": "Ranger",
+      "level": 128,
+      "spell_id": 74137,
+      "name": "Convergence of Flame VI Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "rng",
+      "class_name": "Ranger",
+      "level": 128,
+      "spell_id": 74135,
+      "name": "Grovestalker's Covariance Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "rng",
+      "class_name": "Ranger",
+      "level": 128,
+      "spell_id": 74138,
+      "name": "Convergence of Flame VI Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "rng",
+      "class_name": "Ranger",
+      "level": 128,
+      "spell_id": 74136,
+      "name": "Grovestalker's Covariance Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "rng",
+      "class_name": "Ranger",
+      "level": 128,
+      "spell_id": 74139,
+      "name": "Convergence of Flame VI Caza",
+      "rk_iii": false
+    },
+    {
+      "class": "rng",
+      "class_name": "Ranger",
+      "level": 129,
+      "spell_id": 74124,
+      "name": "Focused Storm of Arrows X",
+      "rk_iii": false
+    },
+    {
+      "class": "rng",
+      "class_name": "Ranger",
+      "level": 129,
+      "spell_id": 74125,
+      "name": "Focused Storm of Arrows X Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "rng",
+      "class_name": "Ranger",
+      "level": 129,
+      "spell_id": 74126,
+      "name": "Focused Storm of Arrows X Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "rng",
+      "class_name": "Ranger",
+      "level": 130,
+      "spell_id": 74143,
+      "name": "Grovestalker's Demeanor",
+      "rk_iii": false
+    },
+    {
+      "class": "rng",
+      "class_name": "Ranger",
+      "level": 130,
+      "spell_id": 74146,
+      "name": "Grovestalker's Demeanor Effect",
+      "rk_iii": false
+    },
+    {
+      "class": "rng",
+      "class_name": "Ranger",
+      "level": 130,
+      "spell_id": 74144,
+      "name": "Grovestalker's Demeanor Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "rng",
+      "class_name": "Ranger",
+      "level": 130,
+      "spell_id": 74147,
+      "name": "Grovestalker's Demeanor Effect II",
+      "rk_iii": false
+    },
+    {
+      "class": "rng",
+      "class_name": "Ranger",
+      "level": 130,
+      "spell_id": 74145,
+      "name": "Grovestalker's Demeanor Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "rng",
+      "class_name": "Ranger",
+      "level": 130,
+      "spell_id": 74148,
+      "name": "Grovestalker's Demeanor Effect III",
+      "rk_iii": false
+    },
+    {
+      "class": "rog",
+      "class_name": "Rogue",
+      "level": 126,
+      "spell_id": 74355,
+      "name": "Diametric Weapons",
+      "rk_iii": false
+    },
+    {
+      "class": "rog",
+      "class_name": "Rogue",
+      "level": 127,
+      "spell_id": 74343,
+      "name": "Poison Spike Trap V",
+      "rk_iii": false
+    },
+    {
+      "class": "rog",
+      "class_name": "Rogue",
+      "level": 127,
+      "spell_id": 74346,
+      "name": "Poison Spike Trap Effect V Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "rog",
+      "class_name": "Rogue",
+      "level": 127,
+      "spell_id": 74344,
+      "name": "Poison Spike Trap V Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "rog",
+      "class_name": "Rogue",
+      "level": 127,
+      "spell_id": 74347,
+      "name": "Poison Spike Trap Effect V Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "rog",
+      "class_name": "Rogue",
+      "level": 127,
+      "spell_id": 74345,
+      "name": "Poison Spike Trap V Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "rog",
+      "class_name": "Rogue",
+      "level": 127,
+      "spell_id": 74348,
+      "name": "Poison Spike Trap Effect V Caza",
+      "rk_iii": false
+    },
+    {
+      "class": "rog",
+      "class_name": "Rogue",
+      "level": 128,
+      "spell_id": 74368,
+      "name": "Poisonous Pact",
+      "rk_iii": false
+    },
+    {
+      "class": "rog",
+      "class_name": "Rogue",
+      "level": 128,
+      "spell_id": 74371,
+      "name": "Poisonous Pact Effect VI Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "rog",
+      "class_name": "Rogue",
+      "level": 128,
+      "spell_id": 74369,
+      "name": "Poisonous Pact Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "rog",
+      "class_name": "Rogue",
+      "level": 128,
+      "spell_id": 74372,
+      "name": "Poisonous Pact Effect VI Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "rog",
+      "class_name": "Rogue",
+      "level": 128,
+      "spell_id": 74370,
+      "name": "Poisonous Pact Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "rog",
+      "class_name": "Rogue",
+      "level": 128,
+      "spell_id": 74373,
+      "name": "Poisonous Pact Effect VI Caza",
+      "rk_iii": false
+    },
+    {
+      "class": "rog",
+      "class_name": "Rogue",
+      "level": 129,
+      "spell_id": 74377,
+      "name": "Disassociative Puncture VI",
+      "rk_iii": false
+    },
+    {
+      "class": "rog",
+      "class_name": "Rogue",
+      "level": 129,
+      "spell_id": 74378,
+      "name": "Disassociative Puncture VI Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "rog",
+      "class_name": "Rogue",
+      "level": 129,
+      "spell_id": 74379,
+      "name": "Disassociative Puncture VI Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "rog",
+      "class_name": "Rogue",
+      "level": 130,
+      "spell_id": 74349,
+      "name": "Conditioned Reflexes III",
+      "rk_iii": false
+    },
+    {
+      "class": "rog",
+      "class_name": "Rogue",
+      "level": 130,
+      "spell_id": 74352,
+      "name": "Conditioned Reflexes Trigger III Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "rog",
+      "class_name": "Rogue",
+      "level": 130,
+      "spell_id": 74350,
+      "name": "Conditioned Reflexes III Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "rog",
+      "class_name": "Rogue",
+      "level": 130,
+      "spell_id": 74353,
+      "name": "Conditioned Reflexes Trigger III Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "rog",
+      "class_name": "Rogue",
+      "level": 130,
+      "spell_id": 74351,
+      "name": "Conditioned Reflexes III Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "rog",
+      "class_name": "Rogue",
+      "level": 130,
+      "spell_id": 74354,
+      "name": "Conditioned Reflexes Trigger III Caza",
+      "rk_iii": false
+    },
+    {
+      "class": "rog",
+      "class_name": "Rogue",
+      "level": 130,
+      "spell_id": 74380,
+      "name": "Twisted Chance Discipline II",
+      "rk_iii": false
+    },
+    {
+      "class": "rog",
+      "class_name": "Rogue",
+      "level": 130,
+      "spell_id": 74381,
+      "name": "Twisted Chance Discipline II Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "rog",
+      "class_name": "Rogue",
+      "level": 130,
+      "spell_id": 74382,
+      "name": "Twisted Chance Discipline II Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "shd",
+      "class_name": "Shadow Knight",
+      "level": 126,
+      "spell_id": 74173,
+      "name": "Diametric Fang",
+      "rk_iii": false
+    },
+    {
+      "class": "shd",
+      "class_name": "Shadow Knight",
+      "level": 127,
+      "spell_id": 74167,
+      "name": "Insolent Agitation VII Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "shd",
+      "class_name": "Shadow Knight",
+      "level": 127,
+      "spell_id": 74168,
+      "name": "Insolent Agitation VII Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "shd",
+      "class_name": "Shadow Knight",
+      "level": 127,
+      "spell_id": 74169,
+      "name": "Insolent Agitation VII Caza",
+      "rk_iii": false
+    },
+    {
+      "class": "shd",
+      "class_name": "Shadow Knight",
+      "level": 127,
+      "spell_id": 74170,
+      "name": "Insolent Influence Heal VII Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "shd",
+      "class_name": "Shadow Knight",
+      "level": 127,
+      "spell_id": 74171,
+      "name": "Insolent Influence Heal VII Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "shd",
+      "class_name": "Shadow Knight",
+      "level": 127,
+      "spell_id": 74172,
+      "name": "Insolent Influence Heal VII Caza",
+      "rk_iii": false
+    },
+    {
+      "class": "shd",
+      "class_name": "Shadow Knight",
+      "level": 127,
+      "spell_id": 74161,
+      "name": "Insolent Influence VII",
+      "rk_iii": false
+    },
+    {
+      "class": "shd",
+      "class_name": "Shadow Knight",
+      "level": 127,
+      "spell_id": 74164,
+      "name": "Insolent Reward VII Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "shd",
+      "class_name": "Shadow Knight",
+      "level": 127,
+      "spell_id": 74162,
+      "name": "Insolent Influence VII Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "shd",
+      "class_name": "Shadow Knight",
+      "level": 127,
+      "spell_id": 74165,
+      "name": "Insolent Reward VII Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "shd",
+      "class_name": "Shadow Knight",
+      "level": 127,
+      "spell_id": 74163,
+      "name": "Insolent Influence VII Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "shd",
+      "class_name": "Shadow Knight",
+      "level": 127,
+      "spell_id": 74166,
+      "name": "Insolent Reward VII Caza",
+      "rk_iii": false
+    },
+    {
+      "class": "shd",
+      "class_name": "Shadow Knight",
+      "level": 127,
+      "spell_id": 74164,
+      "name": "Insolent Reward VII Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "shd",
+      "class_name": "Shadow Knight",
+      "level": 127,
+      "spell_id": 74167,
+      "name": "Insolent Agitation VII Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "shd",
+      "class_name": "Shadow Knight",
+      "level": 127,
+      "spell_id": 74170,
+      "name": "Insolent Influence Heal VII Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "shd",
+      "class_name": "Shadow Knight",
+      "level": 127,
+      "spell_id": 74165,
+      "name": "Insolent Reward VII Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "shd",
+      "class_name": "Shadow Knight",
+      "level": 127,
+      "spell_id": 74168,
+      "name": "Insolent Agitation VII Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "shd",
+      "class_name": "Shadow Knight",
+      "level": 127,
+      "spell_id": 74171,
+      "name": "Insolent Influence Heal VII Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "shd",
+      "class_name": "Shadow Knight",
+      "level": 127,
+      "spell_id": 74166,
+      "name": "Insolent Reward VII Caza",
+      "rk_iii": false
+    },
+    {
+      "class": "shd",
+      "class_name": "Shadow Knight",
+      "level": 127,
+      "spell_id": 74169,
+      "name": "Insolent Agitation VII Caza",
+      "rk_iii": false
+    },
+    {
+      "class": "shd",
+      "class_name": "Shadow Knight",
+      "level": 127,
+      "spell_id": 74172,
+      "name": "Insolent Influence Heal VII Caza",
+      "rk_iii": false
+    },
+    {
+      "class": "shd",
+      "class_name": "Shadow Knight",
+      "level": 128,
+      "spell_id": 74180,
+      "name": "Harmonious Disruption VI",
+      "rk_iii": false
+    },
+    {
+      "class": "shd",
+      "class_name": "Shadow Knight",
+      "level": 128,
+      "spell_id": 74183,
+      "name": "Precise Disruption VI Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "shd",
+      "class_name": "Shadow Knight",
+      "level": 128,
+      "spell_id": 74181,
+      "name": "Harmonious Disruption VI Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "shd",
+      "class_name": "Shadow Knight",
+      "level": 128,
+      "spell_id": 74184,
+      "name": "Precise Disruption VI Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "shd",
+      "class_name": "Shadow Knight",
+      "level": 128,
+      "spell_id": 74182,
+      "name": "Harmonious Disruption VI Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "shd",
+      "class_name": "Shadow Knight",
+      "level": 128,
+      "spell_id": 74185,
+      "name": "Precise Disruption VI Caza",
+      "rk_iii": false
+    },
+    {
+      "class": "shd",
+      "class_name": "Shadow Knight",
+      "level": 129,
+      "spell_id": 74192,
+      "name": "Bloodletting Pact",
+      "rk_iii": false
+    },
+    {
+      "class": "shd",
+      "class_name": "Shadow Knight",
+      "level": 129,
+      "spell_id": 74195,
+      "name": "Bloodletting Fulmination VI Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "shd",
+      "class_name": "Shadow Knight",
+      "level": 129,
+      "spell_id": 74193,
+      "name": "Bloodletting Pact Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "shd",
+      "class_name": "Shadow Knight",
+      "level": 129,
+      "spell_id": 74196,
+      "name": "Bloodletting Fulmination VI Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "shd",
+      "class_name": "Shadow Knight",
+      "level": 129,
+      "spell_id": 74194,
+      "name": "Bloodletting Pact Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "shd",
+      "class_name": "Shadow Knight",
+      "level": 129,
+      "spell_id": 74197,
+      "name": "Bloodletting Fulmination VI Caza",
+      "rk_iii": false
+    },
+    {
+      "class": "shm",
+      "class_name": "Shaman",
+      "level": 126,
+      "spell_id": 74386,
+      "name": "Diametric Roar",
+      "rk_iii": false
+    },
+    {
+      "class": "shm",
+      "class_name": "Shaman",
+      "level": 127,
+      "spell_id": 74400,
+      "name": "Responsive Spirit V",
+      "rk_iii": false
+    },
+    {
+      "class": "shm",
+      "class_name": "Shaman",
+      "level": 127,
+      "spell_id": 74403,
+      "name": "Spiritual Restitution V Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "shm",
+      "class_name": "Shaman",
+      "level": 127,
+      "spell_id": 74401,
+      "name": "Responsive Spirit V Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "shm",
+      "class_name": "Shaman",
+      "level": 127,
+      "spell_id": 74404,
+      "name": "Spiritual Restitution V Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "shm",
+      "class_name": "Shaman",
+      "level": 127,
+      "spell_id": 74402,
+      "name": "Responsive Spirit V Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "shm",
+      "class_name": "Shaman",
+      "level": 127,
+      "spell_id": 74405,
+      "name": "Spiritual Restitution V Caza",
+      "rk_iii": false
+    },
+    {
+      "class": "shm",
+      "class_name": "Shaman",
+      "level": 128,
+      "spell_id": 74383,
+      "name": "Spiritual Surge V",
+      "rk_iii": false
+    },
+    {
+      "class": "shm",
+      "class_name": "Shaman",
+      "level": 128,
+      "spell_id": 74384,
+      "name": "Spiritual Surge V Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "shm",
+      "class_name": "Shaman",
+      "level": 128,
+      "spell_id": 74385,
+      "name": "Spiritual Surge V Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "shm",
+      "class_name": "Shaman",
+      "level": 129,
+      "spell_id": 74399,
+      "name": "Pustim's Pandemic",
+      "rk_iii": false
+    },
+    {
+      "class": "shm",
+      "class_name": "Shaman",
+      "level": 130,
+      "spell_id": 74406,
+      "name": "Chaotic Venom VI",
+      "rk_iii": false
+    },
+    {
+      "class": "shm",
+      "class_name": "Shaman",
+      "level": 130,
+      "spell_id": 74409,
+      "name": "Tserik's Bite Chance",
+      "rk_iii": false
+    },
+    {
+      "class": "shm",
+      "class_name": "Shaman",
+      "level": 130,
+      "spell_id": 74410,
+      "name": "Tserik's Spear of Venom Chance",
+      "rk_iii": false
+    },
+    {
+      "class": "shm",
+      "class_name": "Shaman",
+      "level": 130,
+      "spell_id": 74407,
+      "name": "Chaotic Venom VI Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "shm",
+      "class_name": "Shaman",
+      "level": 130,
+      "spell_id": 74409,
+      "name": "Tserik's Bite Chance",
+      "rk_iii": false
+    },
+    {
+      "class": "shm",
+      "class_name": "Shaman",
+      "level": 130,
+      "spell_id": 74410,
+      "name": "Tserik's Spear of Venom Chance",
+      "rk_iii": false
+    },
+    {
+      "class": "shm",
+      "class_name": "Shaman",
+      "level": 130,
+      "spell_id": 74408,
+      "name": "Chaotic Venom VI Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "shm",
+      "class_name": "Shaman",
+      "level": 130,
+      "spell_id": 74409,
+      "name": "Tserik's Bite Chance",
+      "rk_iii": false
+    },
+    {
+      "class": "shm",
+      "class_name": "Shaman",
+      "level": 130,
+      "spell_id": 74410,
+      "name": "Tserik's Spear of Venom Chance",
+      "rk_iii": false
+    },
+    {
+      "class": "war",
+      "class_name": "Warrior",
+      "level": 126,
+      "spell_id": 74004,
+      "name": "Diametric Shield",
+      "rk_iii": false
+    },
+    {
+      "class": "war",
+      "class_name": "Warrior",
+      "level": 127,
+      "spell_id": 74017,
+      "name": "Enigmatic Expanse",
+      "rk_iii": false
+    },
+    {
+      "class": "war",
+      "class_name": "Warrior",
+      "level": 127,
+      "spell_id": 74020,
+      "name": "Enigmatic Expanse Effect",
+      "rk_iii": false
+    },
+    {
+      "class": "war",
+      "class_name": "Warrior",
+      "level": 127,
+      "spell_id": 74018,
+      "name": "Enigmatic Expanse Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "war",
+      "class_name": "Warrior",
+      "level": 127,
+      "spell_id": 74021,
+      "name": "Enigmatic Expanse Effect II",
+      "rk_iii": false
+    },
+    {
+      "class": "war",
+      "class_name": "Warrior",
+      "level": 127,
+      "spell_id": 74019,
+      "name": "Enigmatic Expanse Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "war",
+      "class_name": "Warrior",
+      "level": 127,
+      "spell_id": 74022,
+      "name": "Enigmatic Expanse Effect III",
+      "rk_iii": false
+    },
+    {
+      "class": "war",
+      "class_name": "Warrior",
+      "level": 128,
+      "spell_id": 74026,
+      "name": "Enigmatic Precision",
+      "rk_iii": false
+    },
+    {
+      "class": "war",
+      "class_name": "Warrior",
+      "level": 128,
+      "spell_id": 74029,
+      "name": "Enigmatic Precision Effect",
+      "rk_iii": false
+    },
+    {
+      "class": "war",
+      "class_name": "Warrior",
+      "level": 128,
+      "spell_id": 74027,
+      "name": "Enigmatic Precision Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "war",
+      "class_name": "Warrior",
+      "level": 128,
+      "spell_id": 74030,
+      "name": "Enigmatic Precision Effect II",
+      "rk_iii": false
+    },
+    {
+      "class": "war",
+      "class_name": "Warrior",
+      "level": 128,
+      "spell_id": 74028,
+      "name": "Enigmatic Precision Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "war",
+      "class_name": "Warrior",
+      "level": 128,
+      "spell_id": 74031,
+      "name": "Enigmatic Precision Effect III",
+      "rk_iii": false
+    },
+    {
+      "class": "war",
+      "class_name": "Warrior",
+      "level": 130,
+      "spell_id": 74000,
+      "name": "Shield Topple IX",
+      "rk_iii": false
+    },
+    {
+      "class": "war",
+      "class_name": "Warrior",
+      "level": 130,
+      "spell_id": 74003,
+      "name": "Bracing Stance IX",
+      "rk_iii": false
+    },
+    {
+      "class": "war",
+      "class_name": "Warrior",
+      "level": 130,
+      "spell_id": 74001,
+      "name": "Shield Topple IX Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "war",
+      "class_name": "Warrior",
+      "level": 130,
+      "spell_id": 74003,
+      "name": "Bracing Stance IX",
+      "rk_iii": false
+    },
+    {
+      "class": "war",
+      "class_name": "Warrior",
+      "level": 130,
+      "spell_id": 74002,
+      "name": "Shield Topple IX Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "war",
+      "class_name": "Warrior",
+      "level": 130,
+      "spell_id": 74003,
+      "name": "Bracing Stance IX",
+      "rk_iii": false
+    },
+    {
+      "class": "wiz",
+      "class_name": "Wizard",
+      "level": 126,
+      "spell_id": 74460,
+      "name": "Diametric Fire",
+      "rk_iii": false
+    },
+    {
+      "class": "wiz",
+      "class_name": "Wizard",
+      "level": 126,
+      "spell_id": 74519,
+      "name": "Lightning Strike",
+      "rk_iii": false
+    },
+    {
+      "class": "wiz",
+      "class_name": "Wizard",
+      "level": 127,
+      "spell_id": 74467,
+      "name": "Frostbound Pact",
+      "rk_iii": false
+    },
+    {
+      "class": "wiz",
+      "class_name": "Wizard",
+      "level": 127,
+      "spell_id": 74470,
+      "name": "Frostbound Fulmination VI Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "wiz",
+      "class_name": "Wizard",
+      "level": 127,
+      "spell_id": 74468,
+      "name": "Frostbound Pact Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "wiz",
+      "class_name": "Wizard",
+      "level": 127,
+      "spell_id": 74471,
+      "name": "Frostbound Fulmination VI Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "wiz",
+      "class_name": "Wizard",
+      "level": 127,
+      "spell_id": 74469,
+      "name": "Frostbound Pact Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "wiz",
+      "class_name": "Wizard",
+      "level": 127,
+      "spell_id": 74472,
+      "name": "Frostbound Fulmination VI Caza",
+      "rk_iii": false
+    },
+    {
+      "class": "wiz",
+      "class_name": "Wizard",
+      "level": 128,
+      "spell_id": 74450,
+      "name": "Mana Vortex Effect IX",
+      "rk_iii": false
+    },
+    {
+      "class": "wiz",
+      "class_name": "Wizard",
+      "level": 128,
+      "spell_id": 74447,
+      "name": "Mana Vortex IX",
+      "rk_iii": false
+    },
+    {
+      "class": "wiz",
+      "class_name": "Wizard",
+      "level": 128,
+      "spell_id": 74450,
+      "name": "Mana Vortex Effect IX",
+      "rk_iii": false
+    },
+    {
+      "class": "wiz",
+      "class_name": "Wizard",
+      "level": 128,
+      "spell_id": 74448,
+      "name": "Mana Vortex IX Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "wiz",
+      "class_name": "Wizard",
+      "level": 128,
+      "spell_id": 74450,
+      "name": "Mana Vortex Effect IX",
+      "rk_iii": false
+    },
+    {
+      "class": "wiz",
+      "class_name": "Wizard",
+      "level": 128,
+      "spell_id": 74449,
+      "name": "Mana Vortex IX Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "wiz",
+      "class_name": "Wizard",
+      "level": 128,
+      "spell_id": 74450,
+      "name": "Mana Vortex Effect IX",
+      "rk_iii": false
+    },
+    {
+      "class": "wiz",
+      "class_name": "Wizard",
+      "level": 130,
+      "spell_id": 74451,
+      "name": "Bucolic Gambit VII",
+      "rk_iii": false
+    },
+    {
+      "class": "wiz",
+      "class_name": "Wizard",
+      "level": 130,
+      "spell_id": 74454,
+      "name": "Bucolic Refreshment VII Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "wiz",
+      "class_name": "Wizard",
+      "level": 130,
+      "spell_id": 74457,
+      "name": "Bucolic Reflection VII Azia",
+      "rk_iii": false
+    },
+    {
+      "class": "wiz",
+      "class_name": "Wizard",
+      "level": 130,
+      "spell_id": 74452,
+      "name": "Bucolic Gambit VII Rk. II",
+      "rk_iii": false
+    },
+    {
+      "class": "wiz",
+      "class_name": "Wizard",
+      "level": 130,
+      "spell_id": 74455,
+      "name": "Bucolic Refreshment VII Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "wiz",
+      "class_name": "Wizard",
+      "level": 130,
+      "spell_id": 74458,
+      "name": "Bucolic Reflection VII Beza",
+      "rk_iii": false
+    },
+    {
+      "class": "wiz",
+      "class_name": "Wizard",
+      "level": 130,
+      "spell_id": 74453,
+      "name": "Bucolic Gambit VII Rk. III",
+      "rk_iii": true
+    },
+    {
+      "class": "wiz",
+      "class_name": "Wizard",
+      "level": 130,
+      "spell_id": 74456,
+      "name": "Bucolic Refreshment VII Caza",
+      "rk_iii": false
+    },
+    {
+      "class": "wiz",
+      "class_name": "Wizard",
+      "level": 130,
+      "spell_id": 74459,
+      "name": "Bucolic Reflection VII Caza",
+      "rk_iii": false
+    }
+  ]
+}
