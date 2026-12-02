@@ -713,6 +713,11 @@ select:focus, .text-input:focus {
   line-height: 1.35;
 }
 .slot2-options { margin-top: 10px; }
+.expansion-select {
+  width: 100%;
+  margin-top: 4px;
+  display: block;
+}
 .options-tabs {
   display: flex;
   gap: 0;

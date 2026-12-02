@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import base64
+import shutil
 import urllib.error
 from collections.abc import Callable
 from pathlib import Path
@@ -36,6 +37,13 @@ def icon_png_path(icon_id: str | int, *, cache_dir: Path | None = None) -> Path:
     return root / f"{icon_id}.png"
 
 
+def icon_png_path_sharded(icon_id: str | int, *, cache_dir: Path | None = None) -> Path:
+    """GitHub-safe path: ``item_icons/{id // 1000}/{id}.png``."""
+    root = cache_dir if cache_dir is not None else icon_cache_dir()
+    text = str(icon_id)
+    return root / icon_shard_name(text) / f"{text}.png"
+
+
 def resolve_icon_png_path(icon_id: str | int, *, cache_dir: Path | None = None) -> Path | None:
     """Return an existing icon path (sharded preferred, flat legacy fallback)."""
     root = cache_dir if cache_dir is not None else icon_cache_dir()
@@ -49,6 +57,50 @@ def resolve_icon_png_path(icon_id: str | int, *, cache_dir: Path | None = None) 
     if legacy.is_file():
         return legacy
     return None
+
+
+def collect_icon_png_sources(icons_src: Path) -> dict[str, Path]:
+    """Map icon id → source PNG (sharded preferred over flat)."""
+    found: dict[str, Path] = {}
+    if not icons_src.is_dir():
+        return found
+    for path in icons_src.glob("*.png"):
+        if path.stem.isdigit():
+            found[path.stem] = path
+    for shard_dir in icons_src.iterdir():
+        if not shard_dir.is_dir() or not shard_dir.name.isdigit():
+            continue
+        for path in shard_dir.glob("*.png"):
+            if path.stem.isdigit():
+                found[path.stem] = path
+    return found
+
+
+def export_icons_sharded(icons_src: Path, icons_dest: Path) -> int:
+    """Write icons into GitHub-safe shards under ``icons_dest``.
+
+    Flat AppData ``{id}.png`` files and already-sharded trees are both accepted.
+    Expansion art (``expac-*.jpg`` / ``.png``) stays at the icon root.
+    Returns the number of files written.
+    """
+    if icons_dest.exists():
+        shutil.rmtree(icons_dest)
+    icons_dest.mkdir(parents=True, exist_ok=True)
+    written = 0
+    for icon_id, src in collect_icon_png_sources(icons_src).items():
+        dest = icon_png_path_sharded(icon_id, cache_dir=icons_dest)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, dest)
+        written += 1
+    if icons_src.is_dir():
+        for path in icons_src.iterdir():
+            if not path.is_file():
+                continue
+            name = path.name.lower()
+            if name.startswith("expac-") and name.endswith((".jpg", ".jpeg", ".png")):
+                shutil.copy2(path, icons_dest / path.name)
+                written += 1
+    return written
 
 
 def collect_icon_data_uris(

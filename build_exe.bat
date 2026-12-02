@@ -21,7 +21,7 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-py -3 -m pip install -q "nuitka>=2.0"
+py -3 -m pip install -q --upgrade "nuitka>=4.3.5"
 if errorlevel 1 (
   echo.
   echo ERROR: pip install nuitka failed.

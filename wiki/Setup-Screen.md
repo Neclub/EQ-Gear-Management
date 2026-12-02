@@ -7,13 +7,12 @@ The app uses a **dark HTML interface** with a split-pane setup screen. When HTML
 | Area | Contents |
 |------|----------|
 | **Left** | **Team characters** roster with class icons; **EQ Folder** below the list |
-| **Right (top)** | **Export options** — **Spells**, **Achievements**, **Type 7/8 Augs**, **Type 5 Augs**, **Type 18/19 Augs**, and **Raid BiS** chips |
+| **Right (top)** | **Expansion** — **Gear up to** dropdown (defaults to the newest finished expansion) |
+| **Right (middle)** | **Gear tier colors**; when inventories are loaded and Gear-up-to is Laurion’s Song or later, **Aug options** (Anniversary augs) and **Advanced weights** |
 | **Right (bottom)** | **Output folder** path and **Browse…**; **Up** / **Down** / **Remove** / **Clear** for the roster |
 | **Footer** | Status line; **Excel** / **HTML** / **Both** output chips; **Generate Report** |
 
-The main window grows (within the Windows work area, above the taskbar) so Export options stay fully visible, including **Include Anniversary augs**.
-
-**Window** and **Report** (top right, next to Help) pick one of ten appearance themes. **Window** restyles this screen and is saved for the next launch. **Report** is the theme a newly generated HTML file opens in. Gear tier colors are separate and stay the same in every theme.
+**Theme** (top right, next to Help) restyles this screen. The choice is saved for the next launch. Report colors are chosen in the HTML file. Gear tier colors are separate and stay the same in every theme.
 
 <p align="center">
   <img src="https://neclub.github.io/EQ-Gear-Management/img/eqgm-setup.png" alt="EQ Gear Management setup screen" width="720">
@@ -30,20 +29,26 @@ The main window grows (within the Windows work area, above the taskbar) so Expor
 - **Remove** — take the selected character off the export list
 - **Clear** — empty the roster and start over
 
-## Export options
+## Expansion
 
-- **Spells** chip — checked automatically when matching spell files are found; uncheck to skip spell tabs
-- **Achievements** chip — checked automatically when matching achievement files are found; uncheck to skip achievement tabs
-- **Type 7/8 Augs** chip — on by default when inventories are loaded; uncheck to skip type 7/8 aug sheets (no catalog fetch). When on, optional **Include Anniversary augs** appears, plus **Advanced weights** for a single-character roster. Generate shows a progress bar; the status line names the step (`Downloading catalog cache from GitHub…`, `Fetching from EQ Resource…`, cached catalog, or raidloot fallback). First generate (and after Clear Cache) seeds catalogs from the shared GitHub cache; later runs reuse `%LOCALAPPDATA%\EQGM\`.
-- **Type 5 Augs** chip — on by default when inventories are loaded; uncheck to skip the Type 5 display sheet. Uses parent-item socket maps (cached with Type 7/8).
-- **Type 18/19 Augs** chip — on by default when inventories are loaded; uncheck to skip Type 18/19 sheets. First generate seeds from GitHub; later runs reuse the `%LOCALAPPDATA%\EQGM\` search cache.
-- **Raid BiS** chip — on by default when inventories are loaded; uncheck to skip the Raid BiS sheet and catalog fetch. Only items that class can wear are recommended. First generate seeds from GitHub; later runs reuse the `%LOCALAPPDATA%\EQGM\` catalog cache (usable classes are stored per item). After updating to **1.35.5** or newer, regenerate once so class lists stay current and armor stubs get real names and icons.
+**Gear up to** — choose the expansion you are working toward. Choices match expansions that have Raid BiS catalogs (Favors of Fortune through Rain of Fear; Veil of Alaris, House of Thule, and The Serpent’s Spine are omitted). That choice is treated as **current**: the report includes that expansion and older content only for spells, runes, achievements, Raid BiS, Type 7/8 recommendations, Type 18/19 catalog/suggestions, Unmade Gear, and gear “current” coloring. Inventory-truth views still show what you have equipped (Team Gear, Type 5 Augs, Item Inspect); Type 5 blanks the Expansion label when an equipped aug is newer than Gear-up-to. The newest expansion (**Favors of Fortune**) is the default. Your last choice is saved under `%LOCALAPPDATA%\EQGM\` and restored the next time you open the app.
 
-Details for each report type: [[Gear]], [[Spells]], [[Augs]], [[Quests and Achievements]].
+Spells and Achievements tabs are included automatically when matching files are found. Type 5 / 7/8 / 18/19 augs and Raid BiS are included whenever inventories are loaded.
 
 ## Gear tier colors
 
-Between Export options and Output folder. Click a swatch to change the five Team Gear / Gear T-Level bucket colors (color wheel). Your choices are saved under `%LOCALAPPDATA%\EQGM\` and apply the next time you open the app and when you generate Excel or HTML reports. **Reset to default** restores the built-in palette. **Help → Gear tier colors** shows the same palette (including your custom colors) with more detail.
+Click a swatch to change the five Team Gear / Gear T-Level bucket colors (color wheel). Your choices are saved under `%LOCALAPPDATA%\EQGM\` and apply the next time you open the app and when you generate Excel or HTML reports. **Reset to default** restores the built-in palette. **Help → Gear tier colors** shows the same palette (including your custom colors) with more detail.
+
+When inventories are loaded **and Gear-up-to is Laurion’s Song or later**, **Aug options** appears here:
+
+- **Include Anniversary augs** — Gems of Distant Echoes for Type 7/8 (off by default)
+- **Advanced weights** — available for a single-character roster; edit class scoring weights for that generate
+
+For Night of Shadows and older, Aug options stay hidden and Anniversary augs stay off.
+
+Generate shows a progress bar; the status line names the step (`Downloading catalog cache from GitHub…`, `Fetching from EQ Resource…`, or cached catalog). First generate (and after Clear Cache) seeds catalogs from the shared GitHub cache; later runs reuse `%LOCALAPPDATA%\EQGM\`.
+
+Details for each report type: [[Gear]], [[Spells]], [[Augs]], [[Quests and Achievements]].
 
 ## Output
 

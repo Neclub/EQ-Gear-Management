@@ -48,6 +48,47 @@ def test_resonant_fracture_with_final_augment_not_evolver() -> None:
     assert equipped_item_is_evolver(equipped["Ear-1"].name) is False
 
 
+def test_fof_gilded_thorns_with_final_augment_not_evolver() -> None:
+    items = [
+        InventoryItem("Back", "Guardian's Cloak of Gilded Thorns", 178900, 1, 6),
+        InventoryItem("Back-Slot1", "Empty", 0, 0, 0),
+        InventoryItem("Back-Slot6", "Some Augment", 123, 1, 6),
+    ]
+    data = InventoryData("Test", "bristle", "test.txt", items=items)
+    equipped, evolver_keys = extract_equipped_items(data)
+    assert "Back" not in evolver_keys
+    assert equipped_item_is_evolver(equipped["Back"].name) is False
+
+
+def test_fof_cloak_of_fortunes_fool_is_evolver() -> None:
+    from inventory_parser.gear_tiers import classify_gear_tier, tier_code_for_item
+
+    names = (
+        "Drained Rusted Cloak of Fortune's Fool",
+        "Glinting Cloak of Fortune's Fool",
+    )
+    for name in names:
+        assert classify_gear_tier(name) is None
+        assert tier_code_for_item(name) is None
+        assert equipped_item_is_evolver(name) is True
+    items = [
+        InventoryItem("Back", "Glinting Cloak of Fortune's Fool", 178950, 1, 6),
+        InventoryItem("Back-Slot1", "Empty", 0, 0, 0),
+        InventoryItem("Back-Slot6", "Some Augment", 123, 1, 6),
+    ]
+    data = InventoryData("Test", "bristle", "test.txt", items=items)
+    _equipped, evolver_keys = extract_equipped_items(data)
+    assert "Back" in evolver_keys
+
+
+def test_fof_evolver_cloaks_not_in_vendor_json() -> None:
+    from inventory_parser.package_data import data_dir
+
+    text = (data_dir() / "fof_r1_vendor_items.json").read_text(encoding="utf-8")
+    assert "Fortune's Fool" not in text
+    assert "Fortune&#039;s Fool" not in text
+
+
 def test_evolver_keys_from_dump() -> None:
     data = parse_inventory_file(EXAMPLES / "Deflub_bristle-Inventory.txt")
     assert data is not None

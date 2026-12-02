@@ -56,16 +56,16 @@ Raid runes people already have in bags or bank.
 What is still incomplete. For collections, you can also see who on the team already has the item. The Zone column uses a `(Zone)` suffix on the collection name, or a `{Zone} Scavenger` grouping. In the web report, hover a collection name for where it drops, and click a missing item name to copy it. **Hunters** lists unfinished zone kill achievements. **Slayer** shows Megadeath progress (A Force of Nature, Highly Decorated, Progressive), including when Megadeath is already complete. **Tradeskills** shows skill levels from completed `Skill (N)` achievements (one card per character; Alchemy / Tinkering / Poisonmaking only when present; HTML **Achievements** chip notes levels are not live skill). **Heroic AA** shows Fortitude / Resolution / Vitality ranks from the Fanra wiki list vs each character’s achievement dump. The left-panel character filter shows that character's totals, the same as the Character dropdown. Hover **F** / **R** / **V** for those names; click an achievement name to open EQ Resource.
 
 ### 💎 Type 7/8 Augs
-Suggested augs to wear or farm, ranked by class weights (**DRU** Spell Damage first, then HWis). If an aug should move to another slot, Upgrade to shows what replaces it. Hover **Slot recommendations** for a reminder that these are suggestions. **Need** / **Have** Focus chips open EQ Resource. Catalog reuses disk cache after the first fetch.
+Suggested augs to wear or farm, ranked by class weights (**DRU** Spell Damage first, then HWis). If an aug should move to another slot, Upgrade to shows what replaces it. Hover **Slot recommendations** for a reminder that these are suggestions. **Need** / **Have** Focus chips open EQ Resource. For Favors of Fortune, the best new Type 7 aug is placed first (Lore and Lore Equipped Group limits apply) and the other holes use older augs. Catalog reuses disk cache after the first fetch.
 
 ### 💠 Type 5 Augs
-Shows which type 5 augs people already have equipped (and empty holes). Vanquisher rewards use short Expansion labels (`Vanq ToL`, `Vanq NoS`, `Vanq LS`, `Vanq ToB`, `Vanq SoR`) linked to the achievement. Preference only — no upgrade suggestions.
+Shows which type 5 augs people already have equipped (and empty holes). Vanquisher rewards use short Expansion labels (`Vanq ToL`, `Vanq NoS`, `Vanq LS`, `Vanq ToB`, `Vanq SoR`, `Vanq FoF`) linked to the achievement. A Recommended column suggests the best Type 5 aug for the character's focus stat (a Lore aug in one hole, the best non-Lore aug in the rest).
 
 ### 🔮 Type 18/19 Augs
 Per-class suggestions from the Zarax cheat sheet (Primary / Optional / Filler), plus the full catalog. Pick a character to set class and see what they already own (and which gear slot if equipped). Alternatives show Owned + slot when equipped, otherwise a craft anvil. Catalog reuses disk cache after the first fetch.
 
 ### 👑 Raid BiS
-Compares what you are wearing to this expansion’s raid armor and jewelry. Only items that class can wear are recommended. MAG/BST/NEC keep a pet-focus ear ranked by Enhanced Minion level. The paperdoll uses real item icons (not class/slot labels). Catalog reuses disk cache after the first fetch (usable classes are stored per item).
+Compares what you are wearing to the **Gear up to** expansion’s raid armor and jewelry. Only items that class can wear are recommended. MAG/BST/NEC keep a pet-focus ear ranked by Enhanced Minion level. The paperdoll uses real item icons (not class/slot labels). Catalog reuses disk cache after the first fetch (usable classes are stored per item).
 
 Enter raid coins on each character card to highlight the best vendor upgrade. When coins cover more than one, those rows show **1st**, **2nd**, **3rd** (best stats per coin first). Evolvers still get a Best in slot pick, but that slot is skipped when spending coins. Item pages looked up on EQ Resource are saved after the first fetch and reused until **Help → Clear Cache**.
 
@@ -117,15 +117,12 @@ That’s all you do in-game.
 **5.** The left side lists who will be in the report. Drag a name to move it; a gap shows where it will land. You can also use **Up** or **Down**.
 -# The first name becomes the first column.
 
-**6.** On the right, leave the extra options on unless you want a smaller report:
-> 📜 **Spells** — runes and missing spells
-> 🏆 **Achievements** — collections, quests, raid progress
-> 💎 **Type 7/8 Augs** — aug suggestions
-> 💠 **Type 5 Augs** — equipped type 5 augs (display only)
-> 🔮 **Type 18/19 Augs** — class suggestions
-> 👑 **Raid BiS** — best-in-slot raid gear comparison
+**6.** On the right, under **Expansion**, set **Gear up to** if you are working on an older expansion (defaults to Favors of Fortune). Spells and Achievements turn on from the files you loaded; Type 5 / 7/8 / 18/19 augs and Raid BiS run whenever inventories are loaded.
 
-Optional: under **Gear tier colors**, click a swatch to change the report colors. Your choices are saved and still apply the next time you open the app. Use **Reset to default** to undo.
+Optional:
+> 🎨 **Theme** (top right) — restyles the setup window; the choice is saved for next launch. In the HTML report, use the sidebar **Theme** menu for that file.
+> 🟢 **Gear tier colors** — click a swatch to change Team Gear / Gear T-Level colors. Saved for next launch. **Reset to default** undoes it.
+> 💎 **Include Anniversary augs** / **Advanced weights** — appear under Gear tier colors when inventories are loaded and Gear-up-to is Laurion’s Song or later.
 
 **7.** Choose **Excel**, **HTML** (web page), or **Both**.
 -# **HTML** is fine for most people.

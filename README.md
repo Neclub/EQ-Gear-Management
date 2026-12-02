@@ -6,7 +6,7 @@
 
 Turn EverQuest inventory output files into a team **Excel workbook** and optional **HTML report** covering **Gear**, **Spells**, **Augs**, and **Quests & Achievements**.
 
-Built for **EverQuest Live** only (not TLP or progression). Gear, runes, and related tracking go back as far as **Laurion's Song**.
+Built for **EverQuest Live** only (not TLP or progression). **Gear up to** covers Favors of Fortune back through Rain of Fear.
 
 ---
 
@@ -41,7 +41,7 @@ EQ writes those files to the root of your **EverQuest** folder (not the Logs sub
 
 1. Open **EQ Gear Management**.
 2. Click **EQ Folder** and pick the root of your EverQuest folder; select which characters to import.
-3. Drag names in **Team characters** to set column order if you want. Adjust **Export options** on the right if needed. Under **Gear tier colors**, click a swatch to customize Team Gear / Gear T-Level colors — they persist the next time you open the app. **Browse…** under **Output folder** picks where to save; the file is always named `{Server}_Team Inventory.xlsx` (or `{Character}_…` for a single character).
+3. Drag names in **Team characters** to set column order if you want. Choose **Gear up to** under **Expansion** if you are working on an older expansion (defaults to Favors of Fortune). Reports keep that expansion and older content. **Theme** (top right) restyles the window and is saved for the next launch; an HTML report has its own **Theme** menu in the sidebar, and the browser remembers that choice. Under **Gear tier colors**, click a swatch to customize Team Gear / Gear T-Level colors — they follow the Gear up to expansion and persist the next time you open the app. **Browse…** under **Output folder** picks where to save; the file is always named `{Server}_Team Inventory.xlsx` (or `{Character}_…` for a single character).
 4. Choose **Excel**, **HTML**, or **Both**, then click **Generate Report**.
 
 <p align="center">
@@ -59,8 +59,8 @@ Choose **Excel**, **HTML**, or **Both**. Excel uses a dark theme on every sheet.
 - **Team Gear** — equipped items by slot, color-coded by tier. In HTML, hover an item name for an inspect card
 - **Gear T-Level** — expansion tier codes per slot (unknown items looked up on EQ Resource); codes link to the item. In HTML, hover a T-code for an inspect card; Excel shows the item name on hover
 - **Unmade Gear** — raid craft mats and T1 containers still sitting in bags. Personas that share a name are listed once, without a class; two of the same mat in that inventory stay as separate rows
-- **Raid BiS** — optional current-expansion raid T1/T2 armor and jewelry vs equipped gear (on by default). Only items that class can wear are recommended. MAG/BST/NEC keep a pet-focus ear ranked by Enhanced Minion level. Evolvers still get a Best in slot pick but are skipped for coin purchases (magenta gem on hover). Gold nameplate and Character filter. Enter raid coins to highlight the best vendor upgrade; when coins cover more than one, rows show **1st**, **2nd**, **3rd** (best stats per coin first)
-- **Missing Ores** — how many raid-vendor ores (linings, clasps, cloths, etc.) each character still needs for Raid BiS upgrades. Same character-column matrix as Missing Runes; Evolver slots show the purple crystal and are excluded from counts and Total. Waist ore is omitted when a T2 ore belt is already equipped. Bag stock is not subtracted (see Unmade Gear). Shown when Raid BiS is on.
+- **Raid BiS** — raid T1/T2 armor and jewelry for the selected **Gear up to** expansion vs equipped gear. Only items that class can wear are recommended. MAG/BST/NEC keep a pet-focus ear ranked by Enhanced Minion level. Evolvers still get a Best in slot pick but are skipped for coin purchases (magenta gem on hover). Gold nameplate and Character filter. Enter raid coins to highlight the best vendor upgrade; when coins cover more than one, rows show **1st**, **2nd**, **3rd** (best stats per coin first)
+- **Missing Ores** — how many raid-vendor ores (linings, clasps, cloths, etc.) each character still needs for Raid BiS upgrades. Same character-column matrix as Missing Runes; Evolver slots show the purple crystal and are excluded from counts and Total. Waist ore is omitted when a T2 ore belt is already equipped. Bag stock is not subtracted (see Unmade Gear).
 
 #### Spells *(MissingSpells files; Rune Inventory also uses bags)*
 
@@ -69,7 +69,7 @@ Choose **Excel**, **HTML**, or **Both**. Excel uses a dark theme on every sheet.
 - **Missing Useful Spells** — Raccoo’s useful list still in the MissingSpells file (all levels). **Current Rank** is the rank already owned (the log lists the next rank to buy)
 - **Rune Inventory** — raid runes on hand in bags, bank, and shared bank
 
-#### Augs *(optional; on by default)*
+#### Augs *(included when inventories are loaded)*
 
 - **Type 7/8 Augs** — recommendations ranked by class weights (**DRU** Spell Damage first, then HWis); only augs that fit type 7/8 holes; equipped Velium Empowered Gem of Freezing is kept as a must-have; if an aug should move to another slot, **Upgrade to** lists the replacement for the hole it leaves
 - **Type 5 Augs** — equipped type 5 augs and Empty holes; expansion + heroic stats; Vanquisher rewards use short labels (`Vanq ToL`, `Vanq NoS`, etc.) linked to the achievement; sortable HTML columns; no upgrade suggestions; link to the EQ Resource Type 5 list

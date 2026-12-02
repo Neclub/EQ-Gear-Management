@@ -73,12 +73,13 @@ def test_raid_bis_progress_names_source():
         },
         hydrate=False,
         embed_icons=False,
+        expansion="Shattering of Ro",
     )
     assert events
     messages = [str(e["message"]) for e in events]
     assert any("Fetching from EQ Resource" in m for m in messages)
     assert not any("Fetching current-expansion raid gear catalog" in m for m in messages)
-    assert any("Comparing equipped gear to Raid BiS" in m for m in messages)
+    assert any("Raid BiS (SoR): Comparing equipped gear" in m for m in messages)
     fractions = [float(e["fraction"]) for e in events]
     assert all(0.0 <= f <= 1.0 for f in fractions)
     assert all(a <= b for a, b in zip(fractions, fractions[1:]))

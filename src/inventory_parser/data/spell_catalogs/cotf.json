@@ -1,0 +1,581 @@
+{
+  "version": 1,
+  "slug": "cotf",
+  "expansion": "Call of the Forsaken",
+  "source": "https://spells.eqresource.com/spellsearch.php",
+  "fetched_at": "2026-12-01T23:56:33.171065+00:00",
+  "spells": {
+    "BRD": {
+      "96|war chorus of protan": {
+        "level": 96,
+        "name": "War Chorus of Protan Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40256
+      },
+      "97|garath's insult": {
+        "level": 97,
+        "name": "Garath's Insult Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40265
+      },
+      "98|psalm of the forsaken": {
+        "level": 98,
+        "name": "Psalm of the Forsaken Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40259
+      },
+      "99|corpseflower's assonant binding": {
+        "level": 99,
+        "name": "Corpseflower's Assonant Binding Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40268
+      },
+      "100|brusco's burning call": {
+        "level": 100,
+        "name": "Brusco's Burning Call Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40262
+      }
+    },
+    "BST": {
+      "96|monkey's spirit discipline": {
+        "level": 96,
+        "name": "Monkey's Spirit Discipline Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40521
+      },
+      "97|fatiguing bite": {
+        "level": 97,
+        "name": "Fatiguing Bite Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40527
+      },
+      "98|focused clamor of claws": {
+        "level": 98,
+        "name": "Focused Clamor of Claws Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40518
+      },
+      "99|warder's unity": {
+        "level": 99,
+        "name": "Warder's Unity Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40533
+      },
+      "100|spiritual unity": {
+        "level": 100,
+        "name": "Spiritual Unity Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40524
+      }
+    },
+    "BER": {
+      "96|open wound": {
+        "level": 96,
+        "name": "Open Wound Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40551
+      },
+      "97|conditioned retaliation": {
+        "level": 97,
+        "name": "Conditioned Retaliation Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40572
+      },
+      "98|festering rage": {
+        "level": 98,
+        "name": "Festering Rage Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40557
+      },
+      "99|arcblade": {
+        "level": 99,
+        "name": "Arcblade Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40581
+      },
+      "100|phantom assailant": {
+        "level": 100,
+        "name": "Phantom Assailant Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40566
+      }
+    },
+    "CLR": {
+      "97|anticipated interposition": {
+        "level": 97,
+        "name": "Anticipated Interposition Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40038
+      },
+      "97|hammer of reverence": {
+        "level": 97,
+        "name": "Hammer of Reverence Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40059
+      },
+      "98|syllable of renewal": {
+        "level": 98,
+        "name": "Syllable of Renewal Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40044
+      },
+      "99|cleansing acquittal": {
+        "level": 99,
+        "name": "Cleansing Acquittal Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40047
+      },
+      "100|aura of divinity": {
+        "level": 100,
+        "name": "Aura of Divinity Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40053
+      }
+    },
+    "DRU": {
+      "96|nurturing growth": {
+        "level": 96,
+        "name": "Nurturing Growth Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40198
+      },
+      "97|pillar of ro": {
+        "level": 97,
+        "name": "Pillar of Ro Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40186
+      },
+      "98|mysterious ways": {
+        "level": 98,
+        "name": "Mysterious Ways Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40204
+      },
+      "99|remote moonfire": {
+        "level": 99,
+        "name": "Remote Moonfire Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40189
+      },
+      "100|natural unity": {
+        "level": 100,
+        "name": "Natural Unity Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40195
+      }
+    },
+    "ENC": {
+      "96|mental appropriation": {
+        "level": 96,
+        "name": "Mental Appropriation Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40482
+      },
+      "97|empowered minion": {
+        "level": 97,
+        "name": "Empowered Minion Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40494
+      },
+      "97|shield of fate": {
+        "level": 97,
+        "name": "Shield of Fate Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40365
+      },
+      "98|aegis of the keeper": {
+        "level": 98,
+        "name": "Aegis of the Keeper Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40488
+      },
+      "98|mirror": {
+        "level": 98,
+        "name": "Mirror Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40368
+      },
+      "99|slackening glance": {
+        "level": 99,
+        "name": "Slackening Glance Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40500
+      },
+      "100|legion of the keeper": {
+        "level": 100,
+        "name": "Legion of the Keeper Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40491
+      }
+    },
+    "MAG": {
+      "96|maloseniac eminence": {
+        "level": 96,
+        "name": "Maloseniac Eminence Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40446
+      },
+      "97|call of the heroes": {
+        "level": 97,
+        "name": "Call of the Heroes Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40458
+      },
+      "97|shield of fate": {
+        "level": 97,
+        "name": "Shield of Fate Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40365
+      },
+      "98|iron bolt": {
+        "level": 98,
+        "name": "Iron Bolt Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40452
+      },
+      "98|mirror": {
+        "level": 98,
+        "name": "Mirror Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40368
+      },
+      "99|summon cauldron of endless bounty": {
+        "level": 99,
+        "name": "Summon Cauldron of Endless Bounty Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40461
+      },
+      "100|remote relentless servant": {
+        "level": 100,
+        "name": "Remote Relentless Servant Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40455
+      }
+    },
+    "MNK": {
+      "96|sting of the wasp": {
+        "level": 96,
+        "name": "Sting of the Wasp Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40222
+      },
+      "97|technique of the crimson fist": {
+        "level": 97,
+        "name": "Technique of the Crimson Fist Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40238
+      },
+      "98|reflex": {
+        "level": 98,
+        "name": "Reflex Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40225
+      },
+      "99|contraforce discipline": {
+        "level": 99,
+        "name": "Contraforce Discipline Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40247
+      },
+      "100|phantom partisan": {
+        "level": 100,
+        "name": "Phantom Partisan Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40231
+      }
+    },
+    "NEC": {
+      "96|pact of fate": {
+        "level": 96,
+        "name": "Pact of Fate Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40374
+      },
+      "97|scourge of fates": {
+        "level": 97,
+        "name": "Scourge of Fates Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40389
+      },
+      "97|shield of fate": {
+        "level": 97,
+        "name": "Shield of Fate Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40365
+      },
+      "98|mirror": {
+        "level": 98,
+        "name": "Mirror Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40368
+      },
+      "98|soulrip": {
+        "level": 98,
+        "name": "Soulrip Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40380
+      },
+      "99|flesh to poison": {
+        "level": 99,
+        "name": "Flesh to Poison Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40392
+      },
+      "100|dark leech": {
+        "level": 100,
+        "name": "Dark Leech Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40383
+      }
+    },
+    "PAL": {
+      "96|doctrine of abrogation": {
+        "level": 96,
+        "name": "Doctrine of Abrogation Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40077
+      },
+      "97|reverent penitence": {
+        "level": 97,
+        "name": "Reverent Penitence Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40089
+      },
+      "98|valiant deflection": {
+        "level": 98,
+        "name": "Valiant Deflection Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40080
+      },
+      "99|blunted blade": {
+        "level": 99,
+        "name": "Blunted Blade Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40098
+      },
+      "100|force of abrogation": {
+        "level": 100,
+        "name": "Force of Abrogation Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40086
+      }
+    },
+    "RNG": {
+      "96|storm of blades": {
+        "level": 96,
+        "name": "Storm of Blades Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40107
+      },
+      "97|ro's burning cloak": {
+        "level": 97,
+        "name": "Ro's Burning Cloak Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40119
+      },
+      "98|focused storm of blades": {
+        "level": 98,
+        "name": "Focused Storm of Blades Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40110
+      },
+      "100|bosquetender's unity": {
+        "level": 100,
+        "name": "Bosquetender's Unity Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40113
+      },
+      "100|pureshot discipline": {
+        "level": 100,
+        "name": "Pureshot Discipline Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40125
+      },
+      "100|shout of the bosquestalker": {
+        "level": 100,
+        "name": "Shout of the Bosquestalker Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40116
+      }
+    },
+    "ROG": {
+      "96|thief's vision": {
+        "level": 96,
+        "name": "Thief's Vision Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40296
+      },
+      "97|conditioned reflexes": {
+        "level": 97,
+        "name": "Conditioned Reflexes Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40308
+      },
+      "98|knifeplay discipline": {
+        "level": 98,
+        "name": "Knifeplay Discipline Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40299
+      },
+      "99|holdout blade": {
+        "level": 99,
+        "name": "Holdout Blade Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40317
+      },
+      "100|phantom assassin": {
+        "level": 100,
+        "name": "Phantom Assassin Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40302
+      }
+    },
+    "SHD": {
+      "96|mental terror": {
+        "level": 96,
+        "name": "Mental Terror Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40138
+      },
+      "97|insolent influence": {
+        "level": 97,
+        "name": "Insolent Influence Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40156
+      },
+      "98|insidious deflection": {
+        "level": 98,
+        "name": "Insidious Deflection Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40147
+      },
+      "99|spite of ronak": {
+        "level": 99,
+        "name": "Spite of Ronak Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40165
+      },
+      "100|torrent of agony": {
+        "level": 100,
+        "name": "Torrent of Agony Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40150
+      }
+    },
+    "SHM": {
+      "96|putrescent decay": {
+        "level": 96,
+        "name": "Putrescent Decay Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40326
+      },
+      "97|spirit bolstering": {
+        "level": 97,
+        "name": "Spirit Bolstering Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40332
+      },
+      "98|flock's breath": {
+        "level": 98,
+        "name": "Flock's Breath Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40329
+      },
+      "99|crippling counterbias": {
+        "level": 99,
+        "name": "Crippling Counterbias Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40344
+      },
+      "100|spiritual surge": {
+        "level": 100,
+        "name": "Spiritual Surge Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40335
+      }
+    },
+    "WAR": {
+      "96|no time to bleed": {
+        "level": 96,
+        "name": "No Time to Bleed Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40002
+      },
+      "97|determined reprisal": {
+        "level": 97,
+        "name": "Determined Reprisal Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40020
+      },
+      "98|last stand discipline": {
+        "level": 98,
+        "name": "Last Stand Discipline Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40008
+      },
+      "99|wade into battle": {
+        "level": 99,
+        "name": "Wade into Battle Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40029
+      },
+      "100|phantom aggressor": {
+        "level": 100,
+        "name": "Phantom Aggressor Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40014
+      }
+    },
+    "WIZ": {
+      "96|depart": {
+        "level": 96,
+        "name": "Depart Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40407
+      },
+      "97|permeating ether": {
+        "level": 97,
+        "name": "Permeating Ether Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40424
+      },
+      "97|shield of fate": {
+        "level": 97,
+        "name": "Shield of Fate Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40365
+      },
+      "98|mirror": {
+        "level": 98,
+        "name": "Mirror Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40368
+      },
+      "98|permeating blaze": {
+        "level": 98,
+        "name": "Permeating Blaze Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40413
+      },
+      "98|permeating ice": {
+        "level": 98,
+        "name": "Permeating Ice Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40417
+      },
+      "99|bucolic gambit": {
+        "level": 99,
+        "name": "Bucolic Gambit Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40428
+      },
+      "100|splash of pyroxene": {
+        "level": 100,
+        "name": "Splash of Pyroxene Rk. III",
+        "expansion": "Call of the Forsaken",
+        "spell_id": 40421
+      }
+    }
+  }
+}

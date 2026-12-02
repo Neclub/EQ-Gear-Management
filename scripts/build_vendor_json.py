@@ -4,12 +4,14 @@ from __future__ import annotations
 
 import json
 import re
+from html import unescape
 import urllib.request
 from pathlib import Path
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "src" / "inventory_parser" / "data"
 
 PAGES = {
+    "fof_r1_vendor_items.json": ("https://fof.eqresource.com/raidvendor.php", "FOF-R1", "fof"),
     "sor_r1_vendor_items.json": ("https://sor.eqresource.com/raidvendorgood.php", "SOR-R1", "sor"),
     "tob_r1_vendor_items.json": ("https://tob.eqresource.com/raidvendor.php", "TOB-R1", "tob"),
     "ls_r1_vendor_items.json": ("https://ls.eqresource.com/raidvendor.php", "LS-R1", "ls"),
@@ -34,12 +36,22 @@ TRADESKILL_SUFFIXES = (
 )
 
 LINK_RE = re.compile(
-    r'<a\s+href=(?:"|\')?(?:https?://items\.eqresource\.com/)?items\.php\?id=(?P<id>\d+)(?:"|\')?>(?P<name>[^<]+)</a>',
+    r'<a\s+(?:[^>]*?\s)?href=(?:"|\')?(?:https?://items\.eqresource\.com/)?items\.php\?id=(?P<id>\d+)(?:"|\')?[^>]*>(?P<name>[^<]+)</a>',
     re.I,
 )
 
 
 def should_skip(name: str, expansion: str) -> bool:
+    if expansion == "fof":
+        # Wearable Gilded Thorns mats (tradeskill suffixes). Keep Gilded Claymore of the Covetous.
+        if name.startswith("Gilded") and any(suffix in name for suffix in TRADESKILL_SUFFIXES):
+            return True
+        if "Artful Strategem" in name:
+            return True
+        if name.startswith("Forlorn") and "Armor of Veiled Whispers" in name:
+            return True
+        if name == "Trunk of Treachery":
+            return True
     if expansion == "sor" and name.startswith("Fractured"):
         return any(suffix in name for suffix in TRADESKILL_SUFFIXES)
     if expansion == "sor" and " Mirrorshard of Relic" in name:
@@ -64,12 +76,20 @@ def should_skip(name: str, expansion: str) -> bool:
 
 
 def extract_items(html: str) -> list[tuple[str, int]]:
-    return [(match.group("name").strip(), int(match.group("id"))) for match in LINK_RE.finditer(html)]
+    return [
+        (unescape(match.group("name")).strip(), int(match.group("id")))
+        for match in LINK_RE.finditer(html)
+    ]
 
 
-def main() -> None:
+def main(only: list[str] | None = None) -> None:
+    """Rebuild vendor JSON. Pass file names (e.g. fof_r1_vendor_items.json) to limit the run."""
     for filename, (url, tier, exp) in PAGES.items():
-        html = urllib.request.urlopen(url, timeout=60).read().decode("utf-8", "replace")
+        if only and filename not in only:
+            continue
+        # EQ Resource returns 403 for the default Python user agent.
+        request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        html = urllib.request.urlopen(request, timeout=60).read().decode("utf-8", "replace")
         items = []
         seen: set[str] = set()
         for name, item_id in extract_items(html):
@@ -84,4 +104,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+
+    main(sys.argv[1:] or None)

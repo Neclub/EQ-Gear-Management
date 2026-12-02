@@ -1,20 +1,21 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=84.2.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "inventory-parser"
 dynamic = ["version"]
 description = "EQ Gear Management (EQGM) — EverQuest multi-character inventory dumps to equipped-gear Excel and optional interactive HTML reports"
-license = { text = "Apache-2.0" }
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 requires-python = ">=3.10"
 dependencies = [
-    "openpyxl>=3.1",
-    "pywebview>=5.0",
+    "openpyxl>=3.1.5",
+    "pywebview>=6.2.1",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=7.0"]
+dev = ["pytest>=9.2.0"]
 
 [project.scripts]
 eqgm = "inventory_parser.cli:main"
@@ -29,8 +30,15 @@ version = { attr = "inventory_parser.__version__" }
 where = ["src"]
 
 [tool.setuptools.package-data]
-inventory_parser = ["data/*.json", "data/*.html", "data/gui/**", "data/weights/**", "assets/*"]
-"inventory_parser.data" = ["*.json", "*.html"]
+inventory_parser = [
+    "data/*.json",
+    "data/*.html",
+    "data/gui/**",
+    "data/weights/**",
+    "data/spell_catalogs/**",
+    "assets/*",
+]
+"inventory_parser.data" = ["*.json", "*.html", "spell_catalogs/**"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

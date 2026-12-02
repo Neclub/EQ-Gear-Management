@@ -7,9 +7,7 @@ from inventory_parser.appearance import (
     THEME_LABELS,
     normalize_theme,
     save_gui_theme,
-    save_html_theme,
     saved_gui_theme,
-    saved_html_theme,
     theme_background,
 )
 from inventory_parser.package_data import read_data_text, read_gui_text
@@ -30,13 +28,10 @@ def test_save_and_load_themes(tmp_path, monkeypatch) -> None:
     settings_file = tmp_path / "settings.json"
     monkeypatch.setattr(settings, "settings_path", lambda: settings_file)
     assert saved_gui_theme() == "current"
-    assert saved_html_theme() == "current"
-    assert save_gui_theme("parchment") == "parchment"
-    assert save_html_theme("classic") == "classic"
-    assert saved_gui_theme() == "parchment"
-    assert saved_html_theme() == "classic"
+    assert save_gui_theme("leather") == "leather"
+    assert saved_gui_theme() == "leather"
+    assert normalize_theme("parchment") == "leather"
     assert save_gui_theme("nope") == "current"
-    assert saved_html_theme() == "classic"
     assert saved_gui_theme() == "current"
 
 
@@ -47,7 +42,7 @@ def test_gui_theme_css_lists_each_background() -> None:
     script = read_gui_text("setup.js")
     assert 'href="themes.css"' in setup
     assert 'id="guiTheme"' in setup
-    assert 'id="htmlTheme"' in setup
+    assert 'id="htmlTheme"' not in setup
     assert f"--bg: {THEME_BACKGROUNDS['current']}" in shared
     for theme_id, background in THEME_BACKGROUNDS.items():
         assert theme_id in script
@@ -69,19 +64,15 @@ def test_report_template_embeds_theme_switcher() -> None:
             assert f'[data-theme="{theme_id}"]' in html
 
 
-def test_write_team_html_applies_saved_theme(tmp_path, monkeypatch) -> None:
-    from inventory_parser.html_export import extract_report_json, write_team_html
+def test_write_team_html_opens_on_current_theme(tmp_path, monkeypatch) -> None:
+    from inventory_parser.html_export import write_team_html
 
     monkeypatch.setattr(
-        "inventory_parser.html_export.saved_html_theme", lambda: "emerald"
-    )
-    monkeypatch.setattr(
         "inventory_parser.html_export.serialize_report",
-        lambda _bundle: {"htmlTheme": "emerald"},
+        lambda _bundle: {"meta": {}},
     )
     out = tmp_path / "report.html"
     write_team_html(object(), out)
     text = out.read_text(encoding="utf-8")
-    assert 'data-theme="emerald"' in text
+    assert 'data-theme="current"' in text
     assert "__HTML_THEME__" not in text
-    assert extract_report_json(text)["htmlTheme"] == "emerald"

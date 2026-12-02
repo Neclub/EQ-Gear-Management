@@ -12,7 +12,7 @@ THEME_IDS = (
     "velious",
     "luclin",
     "planes",
-    "parchment",
+    "leather",
     "stone",
     "emerald",
     "crimson",
@@ -20,14 +20,16 @@ THEME_IDS = (
 )
 DEFAULT_THEME = "current"
 _THEME_ID_SET = frozenset(THEME_IDS)
+# Parchment was the bright paper look; keep that saved choice on the dark replacement.
+_THEME_ALIASES = {"parchment": "leather"}
 
 THEME_LABELS: dict[str, str] = {
-    "current": "Current",
+    "current": "Default",
     "classic": "Classic EQ",
     "velious": "Velious",
     "luclin": "Luclin",
     "planes": "Planes",
-    "parchment": "Parchment",
+    "leather": "Leather",
     "stone": "Stone",
     "emerald": "Emerald",
     "crimson": "Crimson",
@@ -41,7 +43,7 @@ THEME_BACKGROUNDS: dict[str, str] = {
     "velious": "#071018",
     "luclin": "#0c0814",
     "planes": "#100c0a",
-    "parchment": "#f4efe4",
+    "leather": "#16120e",
     "stone": "#121416",
     "emerald": "#07110c",
     "crimson": "#10080a",
@@ -50,8 +52,10 @@ THEME_BACKGROUNDS: dict[str, str] = {
 
 
 def normalize_theme(value: object) -> str:
-    if isinstance(value, str) and value in _THEME_ID_SET:
-        return value
+    if isinstance(value, str):
+        value = _THEME_ALIASES.get(value, value)
+        if value in _THEME_ID_SET:
+            return value
     return DEFAULT_THEME
 
 
@@ -79,11 +83,3 @@ def save_gui_theme(value: object) -> str:
 
 def saved_gui_theme() -> str:
     return normalize_theme(settings_store.load_settings().get("gui_theme"))
-
-
-def save_html_theme(value: object) -> str:
-    return _save_theme("html_theme", value)
-
-
-def saved_html_theme() -> str:
-    return normalize_theme(settings_store.load_settings().get("html_theme"))

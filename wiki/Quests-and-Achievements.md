@@ -1,6 +1,6 @@
 # Quests and Achievements
 
-These tabs use **`/outputfile achievements`** files. Enable or disable with the **Achievements** chip on the [[Setup Screen]]. File naming and folders: [[In-Game Output Files]].
+These tabs use **`/outputfile achievements`** files. They are included automatically when matching achievement files are loaded. The report keeps the [[Setup Screen]] **Gear up to** expansion and older content only. CLI users can skip them with `--no-achievements`. File naming and folders: [[In-Game Output Files]].
 
 Personas of the same character share one achievement file — rows are once per character, not per class column.
 
@@ -76,7 +76,7 @@ Skill levels inferred from completed **`Skill (N)`** achievements under **Trades
 
 ## Heroic AA
 
-Ranks of **Hero's Fortitude**, **Hero's Resolution**, and **Hero's Vitality** from completing the wiki list of Hero's Special AAs. Each `/outputfile achievements` dump is compared to that list (in-game names, with wiki aliases). Incomplete entries stay listed so you can see what is left. Not every achievement awards all three ranks — HTML only shows F / R / V chips for ranks that achievement grants (lit when Completed, muted when still Incomplete); Excel leaves Fortitude / Resolution / Vitality blank when that rank is not awarded. Achievement names link to [EQ Resource](https://achievements.eqresource.com/) when the catalog includes an id.
+Ranks of **Hero's Fortitude**, **Hero's Resolution**, and **Hero's Vitality** from completing the wiki list of Hero's Special AAs. Each `/outputfile achievements` dump is compared to that list (in-game names, with wiki aliases). Incomplete entries stay listed so you can see what is left. Not every achievement awards all three ranks — HTML only shows F / R / V chips for ranks that achievement grants (lit when Completed, muted when still Incomplete); Excel leaves Fortitude / Resolution / Vitality blank when that rank is not awarded. Achievement names link to [EQ Resource](https://achievements.eqresource.com/) when the catalog includes an id. Favors of Fortune adds eight Hero / Savior rows (Plane of Love, Greed, Luck, and Averness); the in-game name is used and the wiki / EQ Resource wording (for example *The Doorman*, *Xev Tests Fate*) is matched as an alias.
 
 **Excel columns:** Character · Expansion · Achievement · Fortitude · Resolution · Vitality · Status (`Completed` / `Incomplete`)
 

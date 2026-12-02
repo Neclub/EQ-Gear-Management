@@ -145,7 +145,7 @@ def test_gear_legend_on_a26_a30(tmp_path: Path) -> None:
     wb = load_workbook(out, data_only=False)
     ws = wb["Team gear"]
     assert ws.cell(25, 1).value == "Gear tier colors"
-    assert ws.cell(26, 2).value == "SOR-R2 (current SoR raid)"
+    assert ws.cell(26, 2).value == "FOF-R2 (current raid)"
     assert ws.cell(30, 2).value == "Evolver"
 
 

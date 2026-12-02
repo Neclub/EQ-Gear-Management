@@ -122,8 +122,14 @@ def write_team_workbook(
     type5=None,
     type18=None,
     raid_bis=None,
+    target_expansion: str | None = None,
 ) -> Path:
     """Write team gear workbook with item sheet and SOR gap tracking sheet."""
+    from inventory_parser.excel_theme import set_active_target_expansion
+    from inventory_parser.target_expansion import normalize_target_expansion
+
+    if target_expansion is not None:
+        set_active_target_expansion(normalize_target_expansion(target_expansion))
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
 

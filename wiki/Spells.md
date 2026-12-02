@@ -2,7 +2,7 @@
 
 Spell and rune tabs use **MissingSpells** files. **Rune Inventory** also reads bags from inventory files. Spell names link to [EQ Resource spells](https://spells.eqresource.com).
 
-Enable or disable with the **Spells** chip on the [[Setup Screen]].
+These tabs are included automatically when matching MissingSpells files are loaded. The report keeps the [[Setup Screen]] **Gear up to** expansion and older content only (newer spell expansions are omitted). CLI users can skip spell tabs with `--no-spells`.
 
 ---
 
@@ -15,6 +15,7 @@ How many Minor / Lesser / Median / Greater / Glowing runes each character still 
 | Laurion's Song (LS) | `{Tier} Emblem of the Forge` |
 | The Outer Brood (ToB) | `Energized {Tier} Engram` |
 | Shattering of Ro (SoR) | `{Tier} Mirrorshard of Relic` |
+| Favors of Fortune (FoF) | `{Tier} Artful Strategem` |
 
 `{Tier}` = Minor, Lesser, Median, Greater, or Glowing (one per spell level). Each expansion gets its own matrix on the **Missing Runes** sheet and HTML tab — a character missing both LS and ToB spells at level 123 shows separate LS and ToB rune counts. In HTML, **Sort** reorders character columns (roster, name, class, or most missing); **Expansion** narrows to one expansion.
 
@@ -26,7 +27,7 @@ Every missing **Rk. III** spell at levels 121–130, including missing **Rk. II*
 
 **Columns:** Character · Level · Rune · Expansion · Spell
 
-Expansion is looked up from a bundled EQ Resource catalog for levels **121–130**. The same level band can mix expansions — e.g. a level 123 wizard may need Laurion's Song runes for some spells and The Outer Brood runes for others. Use Excel or HTML filters on **Expansion** or **Rune type** to narrow the list.
+Expansion is looked up from a bundled EQ Resource catalog for levels **121–130** (levels 126–130 now include Favors of Fortune spells next to Shattering of Ro). The same level band can mix expansions — e.g. a level 123 wizard may need Laurion's Song runes for some spells and The Outer Brood runes for others. Use Excel or HTML filters on **Expansion** or **Rune type** to narrow the list.
 
 Missing Rk. II lines and never-purchased rank 1 spells at rune-relevant levels count toward **Missing Runes** the same as Rk. III. Spells not in the catalog (gates, Mastery lines, etc.) may list with a blank expansion and are not counted on **Missing Runes**.
 
@@ -50,7 +51,7 @@ Matching is by class (worn Chest when known, otherwise the MissingSpells filenam
 
 On-hand raid spell rune items in **General**, **Bank**, and **Shared Bank** — no MissingSpells file required.
 
-Four sections (NoS, LS, ToB, SoR), each with a tier × character matrix. Cells show the stack count when > 0; otherwise blank. Inert and Covariant Engrams are not counted (ToB uses **Energized** engrams only).
+Five sections (NoS, LS, ToB, SoR, FoF), each with a tier × character matrix. Cells show the stack count when > 0; otherwise blank. Inert and Covariant Engrams are not counted (ToB uses **Energized** engrams only).
 
 | Family | Item pattern |
 |--------|----------------|
@@ -58,5 +59,6 @@ Four sections (NoS, LS, ToB, SoR), each with a tier × character matrix. Cells s
 | LS | `{Tier} Emblem of the Forge` |
 | ToB | `Energized {Tier} Engram` |
 | SoR | `{Tier} Mirrorshard of Relic` |
+| FoF | `{Tier} Artful Strategem` |
 
 See also: [[In-Game Output Files]], [[HTML Report]].

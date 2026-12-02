@@ -1,0 +1,377 @@
+{
+  "version": 1,
+  "slug": "fof",
+  "expansion": "Favors of Fortune",
+  "source": "https://spells.eqresource.com/spellsearch.php",
+  "fetched_at": "2026-12-01T23:50:13.872564+00:00",
+  "spells": {
+    "BRD": {
+      "126|requiem for the lost iii": {
+        "level": 126,
+        "name": "Requiem for the Lost III Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74293
+      },
+      "126|troubadour's demeanor": {
+        "level": 126,
+        "name": "Troubadour's Demeanor Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74324
+      },
+      "127|dirge of the dryads ix": {
+        "level": 127,
+        "name": "Dirge of the Dryads IX Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74290
+      },
+      "128|cutting disdain x": {
+        "level": 128,
+        "name": "Cutting Disdain X Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74299
+      },
+      "129|amalithea's demand": {
+        "level": 129,
+        "name": "Amalithea's Demand Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74315
+      },
+      "130|pact of sticks and stones": {
+        "level": 130,
+        "name": "Pact of Sticks and Stones Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74318
+      }
+    },
+    "BST": {
+      "127|auspice of shadows vii": {
+        "level": 127,
+        "name": "Auspice of Shadows VII Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74496
+      },
+      "128|venomous pact": {
+        "level": 128,
+        "name": "Venomous Pact Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74594
+      },
+      "129|apostetrios' demeanor": {
+        "level": 129,
+        "name": "Apostetrios' Demeanor Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74609
+      },
+      "130|al`ele's vindication vi": {
+        "level": 130,
+        "name": "Al`ele's Vindication VI Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74600
+      }
+    },
+    "BER": {
+      "129|arcblade vii": {
+        "level": 129,
+        "name": "Arcblade VII Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74615
+      },
+      "130|obliterator's pact": {
+        "level": 130,
+        "name": "Obliterator's Pact Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74631
+      }
+    },
+    "CLR": {
+      "128|anticipated interposition vii": {
+        "level": 128,
+        "name": "Anticipated Interposition VII Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74049
+      },
+      "129|divine response vi": {
+        "level": 129,
+        "name": "Divine Response VI Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74068
+      },
+      "130|erud's retort x": {
+        "level": 130,
+        "name": "Erud's Retort X Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74040
+      }
+    },
+    "DRU": {
+      "128|mysterious ways vii": {
+        "level": 128,
+        "name": "Mysterious Ways VII Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74207
+      },
+      "130|arboreal absolution iii": {
+        "level": 130,
+        "name": "Arboreal Absolution III Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74200
+      }
+    },
+    "ENC": {
+      "127|enticer's auspice vi": {
+        "level": 127,
+        "name": "Enticer's Auspice VI Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74568
+      },
+      "128|chromatic pact": {
+        "level": 128,
+        "name": "Chromatic Pact Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74562
+      },
+      "129|enticer's demand vi": {
+        "level": 129,
+        "name": "Enticer's Demand VI Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74571
+      },
+      "130|gravity flux vi": {
+        "level": 130,
+        "name": "Gravity Flux VI Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74559
+      }
+    },
+    "MAG": {
+      "126|summon cauldron of xev": {
+        "level": 126,
+        "name": "Summon Cauldron of Xev Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74502
+      },
+      "127|auspice of shadows vii": {
+        "level": 127,
+        "name": "Auspice of Shadows VII Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74496
+      },
+      "128|fossilized kismet bolt": {
+        "level": 128,
+        "name": "Fossilized Kismet Bolt Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74499
+      },
+      "129|flame arc xi": {
+        "level": 129,
+        "name": "Flame Arc XI Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74493
+      },
+      "130|firebound pact": {
+        "level": 130,
+        "name": "Firebound Pact Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74538
+      }
+    },
+    "MNK": {
+      "127|lifewalker's pact": {
+        "level": 127,
+        "name": "Lifewalker's Pact Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74266
+      },
+      "128|curse of eighteen desires": {
+        "level": 128,
+        "name": "Curse of Eighteen Desires Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74257
+      },
+      "129|lifewalker's precision strike": {
+        "level": 129,
+        "name": "Lifewalker's Precision Strike Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74284
+      }
+    },
+    "NEC": {
+      "127|malevolent pact": {
+        "level": 127,
+        "name": "Malevolent Pact Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74443
+      },
+      "128|remote sphere of decay x": {
+        "level": 128,
+        "name": "Remote Sphere of Decay X Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74423
+      },
+      "129|flesh to poison iv": {
+        "level": 129,
+        "name": "Flesh to Poison IV Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74429
+      }
+    },
+    "PAL": {
+      "127|reverent penitence vii": {
+        "level": 127,
+        "name": "Reverent Penitence VII Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74092
+      },
+      "128|harmonious blessing vi": {
+        "level": 128,
+        "name": "Harmonious Blessing VI Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74114
+      },
+      "129|valiant deflection vii": {
+        "level": 129,
+        "name": "Valiant Deflection VII Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74086
+      }
+    },
+    "RNG": {
+      "127|storm of arrows x": {
+        "level": 127,
+        "name": "Storm of Arrows X Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74123
+      },
+      "128|grovestalker's covariance": {
+        "level": 128,
+        "name": "Grovestalker's Covariance Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74136
+      },
+      "129|focused storm of blades vii": {
+        "level": 129,
+        "name": "Focused Storm of Blades VII Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74126
+      },
+      "130|grovestalker's demeanor": {
+        "level": 130,
+        "name": "Grovestalker's Demeanor Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74145
+      }
+    },
+    "ROG": {
+      "126|twisted chance discipline ii": {
+        "level": 126,
+        "name": "Twisted Chance Discipline II Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74382
+      },
+      "127|poison spike trap v": {
+        "level": 127,
+        "name": "Poison Spike Trap V Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74345
+      },
+      "128|poisonous pact": {
+        "level": 128,
+        "name": "Poisonous Pact Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74370
+      },
+      "129|disassociative puncture vi": {
+        "level": 129,
+        "name": "Disassociative Puncture VI Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74379
+      },
+      "130|conditioned reflexes iii": {
+        "level": 130,
+        "name": "Conditioned Reflexes III Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74351
+      }
+    },
+    "SHD": {
+      "127|insolent influence vii": {
+        "level": 127,
+        "name": "Insolent Influence VII Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74163
+      },
+      "128|harmonious disruption vi": {
+        "level": 128,
+        "name": "Harmonious Disruption VI Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74182
+      },
+      "129|bloodletting pact": {
+        "level": 129,
+        "name": "Bloodletting Pact Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74194
+      }
+    },
+    "SHM": {
+      "127|responsive spirit v": {
+        "level": 127,
+        "name": "Responsive Spirit V Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74402
+      },
+      "128|spiritual surge v": {
+        "level": 128,
+        "name": "Spiritual Surge V Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74385
+      },
+      "130|chaotic venom vi": {
+        "level": 130,
+        "name": "Chaotic Venom VI Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74408
+      }
+    },
+    "WAR": {
+      "127|enigmatic expanse": {
+        "level": 127,
+        "name": "Enigmatic Expanse Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74019
+      },
+      "128|enigmatic precision": {
+        "level": 128,
+        "name": "Enigmatic Precision Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74028
+      },
+      "130|shield topple ix": {
+        "level": 130,
+        "name": "Shield Topple IX Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74002
+      }
+    },
+    "WIZ": {
+      "127|frostbound pact": {
+        "level": 127,
+        "name": "Frostbound Pact Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74469
+      },
+      "128|mana vortex ix": {
+        "level": 128,
+        "name": "Mana Vortex IX Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74449
+      },
+      "130|bucolic gambit vii": {
+        "level": 130,
+        "name": "Bucolic Gambit VII Rk. III",
+        "expansion": "Favors of Fortune",
+        "spell_id": 74453
+      }
+    }
+  }
+}

@@ -1,0 +1,311 @@
+{
+  "version": 1,
+  "slug": "tbl",
+  "expansion": "The Burning Lands",
+  "source": "https://spells.eqresource.com/spellsearch.php",
+  "fetched_at": "2026-12-01T23:54:40.351029+00:00",
+  "spells": {
+    "BRD": {
+      "107|dirge of lost horizons": {
+        "level": 107,
+        "name": "Dirge of Lost Horizons Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 58060
+      },
+      "109|dawnbreeze's demand": {
+        "level": 109,
+        "name": "Dawnbreeze's Demand Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 58063
+      },
+      "110|covenant of sticks and stones": {
+        "level": 110,
+        "name": "Covenant of Sticks and Stones Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 58066
+      }
+    },
+    "BST": {
+      "107|auspice of esianti": {
+        "level": 107,
+        "name": "Auspice of Esianti Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 58193
+      },
+      "108|venomous covenant": {
+        "level": 108,
+        "name": "Venomous Covenant Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 58247
+      },
+      "110|venon's vindication": {
+        "level": 110,
+        "name": "Venon's Vindication Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 58253
+      }
+    },
+    "BER": {
+      "107|axe of empyr": {
+        "level": 107,
+        "name": "Axe of Empyr Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 58275
+      },
+      "109|arcsteel": {
+        "level": 109,
+        "name": "Arcsteel Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 58278
+      },
+      "110|mangler's covenant": {
+        "level": 110,
+        "name": "Mangler's Covenant Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 58281
+      }
+    },
+    "CLR": {
+      "107|anticipated intervention": {
+        "level": 107,
+        "name": "Anticipated Intervention Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 57852
+      },
+      "108|divine reaction": {
+        "level": 108,
+        "name": "Divine Reaction Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 57858
+      },
+      "110|curate's retort": {
+        "level": 110,
+        "name": "Curate's Retort Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 57864
+      }
+    },
+    "DRU": {
+      "108|ethereal ways": {
+        "level": 108,
+        "name": "Ethereal Ways Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 57982
+      },
+      "109|fungusoid assault": {
+        "level": 109,
+        "name": "Fungusoid Assault Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 57988
+      }
+    },
+    "ENC": {
+      "107|transfixer's auspice": {
+        "level": 107,
+        "name": "Transfixer's Auspice Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 58224
+      },
+      "108|chromatic covenant": {
+        "level": 108,
+        "name": "Chromatic Covenant Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 58227
+      },
+      "109|transfixer's demand": {
+        "level": 109,
+        "name": "Transfixer's Demand Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 58233
+      }
+    },
+    "MAG": {
+      "107|auspice of esianti": {
+        "level": 107,
+        "name": "Auspice of Esianti Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 58193
+      },
+      "108|korascian bolt": {
+        "level": 108,
+        "name": "Korascian Bolt Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 58196
+      },
+      "109|grant frostbound paradox": {
+        "level": 109,
+        "name": "Grant Frostbound Paradox Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 58199
+      },
+      "110|firebound covenant": {
+        "level": 110,
+        "name": "Firebound Covenant Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 58205
+      }
+    },
+    "MNK": {
+      "107|firewalker's covenant": {
+        "level": 107,
+        "name": "Firewalker's Covenant Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 58014
+      },
+      "108|curse of fourteen fists": {
+        "level": 108,
+        "name": "Curse of Fourteen Fists Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 58032
+      },
+      "109|firewalker's precision strike": {
+        "level": 109,
+        "name": "Firewalker's Precision Strike Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 58041
+      }
+    },
+    "NEC": {
+      "107|malevolent covenant": {
+        "level": 107,
+        "name": "Malevolent Covenant Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 58132
+      },
+      "108|scourge of destiny": {
+        "level": 108,
+        "name": "Scourge of Destiny Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 58138
+      },
+      "109|remote sphere of blight": {
+        "level": 109,
+        "name": "Remote Sphere of Blight Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 58141
+      }
+    },
+    "PAL": {
+      "107|merciful penitence": {
+        "level": 107,
+        "name": "Merciful Penitence Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 57889
+      },
+      "110|valiant diversion": {
+        "level": 110,
+        "name": "Valiant Diversion Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 57898
+      }
+    },
+    "RNG": {
+      "108|wildstalker's covenant": {
+        "level": 108,
+        "name": "Wildstalker's Covenant Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 57911
+      },
+      "109|focused gale of blades": {
+        "level": 109,
+        "name": "Focused Gale of Blades Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 57920
+      },
+      "110|wildstalker's enrichment": {
+        "level": 110,
+        "name": "Wildstalker's Enrichment Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 57923
+      }
+    },
+    "ROG": {
+      "108|poisonous covenant": {
+        "level": 108,
+        "name": "Poisonous Covenant Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 58088
+      },
+      "109|vexatious puncture": {
+        "level": 109,
+        "name": "Vexatious Puncture Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 58097
+      }
+    },
+    "SHD": {
+      "108|concordant disruption": {
+        "level": 108,
+        "name": "Concordant Disruption Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 57936
+      },
+      "109|bloodletting covenant": {
+        "level": 109,
+        "name": "Bloodletting Covenant Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 57948
+      },
+      "110|impenitent influence": {
+        "level": 110,
+        "name": "Impenitent Influence Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 57954
+      }
+    },
+    "SHM": {
+      "109|chaotic poison": {
+        "level": 109,
+        "name": "Chaotic Poison Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 58114
+      },
+      "110|spiritual squall": {
+        "level": 110,
+        "name": "Spiritual Squall Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 58119
+      }
+    },
+    "WAR": {
+      "107|concordant expanse": {
+        "level": 107,
+        "name": "Concordant Expanse Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 57815
+      },
+      "108|concordant precision": {
+        "level": 108,
+        "name": "Concordant Precision Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 57824
+      },
+      "110|shield sunder": {
+        "level": 110,
+        "name": "Shield Sunder Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 57836
+      }
+    },
+    "WIZ": {
+      "107|frostbound covenant": {
+        "level": 107,
+        "name": "Frostbound Covenant Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 58158
+      },
+      "108|stormjolt vortex": {
+        "level": 108,
+        "name": "Stormjolt Vortex Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 58164
+      },
+      "110|musing gambit": {
+        "level": 110,
+        "name": "Musing Gambit Rk. III",
+        "expansion": "The Burning Lands",
+        "spell_id": 58168
+      }
+    }
+  }
+}

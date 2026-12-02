@@ -1,0 +1,3149 @@
+{
+  "version": 1,
+  "slug": "tds",
+  "expansion": "The Darkened Sea",
+  "source": "https://spells.eqresource.com/spellsearch.php",
+  "fetched_at": "2026-12-01T23:56:11.036274+00:00",
+  "spells": {
+    "BRD": {
+      "101|aria of maetanrus": {
+        "level": 101,
+        "name": "Aria of Maetanrus Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44003
+      },
+      "101|echoing barrier": {
+        "level": 101,
+        "name": "Echoing Barrier Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44012
+      },
+      "101|horthin's chant of disease": {
+        "level": 101,
+        "name": "Horthin's Chant of Disease Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44018
+      },
+      "101|lullaby of silisia": {
+        "level": 101,
+        "name": "Lullaby of Silisia Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44006
+      },
+      "101|pulse of sionachie": {
+        "level": 101,
+        "name": "Pulse of Sionachie Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44009
+      },
+      "101|silence of silisia": {
+        "level": 101,
+        "name": "Silence of Silisia Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44021
+      },
+      "102|aura of sionachie": {
+        "level": 102,
+        "name": "Aura of Sionachie Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44024
+      },
+      "102|echo of sionachie": {
+        "level": 102,
+        "name": "Echo of Sionachie Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44030
+      },
+      "102|fatesong of jocelyn": {
+        "level": 102,
+        "name": "Fatesong of Jocelyn Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44036
+      },
+      "102|fjilnauk's insult": {
+        "level": 102,
+        "name": "Fjilnauk's Insult Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44042
+      },
+      "102|kirchen's chant of frost": {
+        "level": 102,
+        "name": "Kirchen's Chant of Frost Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44039
+      },
+      "103|allaying accelerando": {
+        "level": 103,
+        "name": "Allaying Accelerando Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44045
+      },
+      "103|chorus of sionachie": {
+        "level": 103,
+        "name": "Chorus of Sionachie Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44048
+      },
+      "103|horthin's psalm of potency": {
+        "level": 103,
+        "name": "Horthin's Psalm of Potency Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44051
+      },
+      "103|nilsara's aria": {
+        "level": 103,
+        "name": "Nilsara's Aria Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44057
+      },
+      "103|rytan's reckless renewal": {
+        "level": 103,
+        "name": "Rytan's Reckless Renewal Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44054
+      },
+      "103|serisaria's chant of poison": {
+        "level": 103,
+        "name": "Serisaria's Chant of Poison Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44060
+      },
+      "104|fjilnauk's song of suffering": {
+        "level": 104,
+        "name": "Fjilnauk's Song of Suffering Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44069
+      },
+      "104|silisia's lively crescendo": {
+        "level": 104,
+        "name": "Silisia's Lively Crescendo Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44063
+      },
+      "104|slumber of silisia": {
+        "level": 104,
+        "name": "Slumber of Silisia Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44075
+      },
+      "104|voice of silisia": {
+        "level": 104,
+        "name": "Voice of Silisia Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44078
+      },
+      "104|war march of jocelyn": {
+        "level": 104,
+        "name": "War March of Jocelyn Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44081
+      },
+      "105|arcane melody": {
+        "level": 105,
+        "name": "Arcane Melody Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44084
+      },
+      "105|aura of maetanrus": {
+        "level": 105,
+        "name": "Aura of Maetanrus Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44093
+      },
+      "105|echo of maetanrus": {
+        "level": 105,
+        "name": "Echo of Maetanrus Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44099
+      },
+      "105|fjilnauk's spiteful lyric": {
+        "level": 105,
+        "name": "Fjilnauk's Spiteful Lyric Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44105
+      },
+      "105|nilsara's chant of flame": {
+        "level": 105,
+        "name": "Nilsara's Chant of Flame Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44111
+      },
+      "105|wave of torpor": {
+        "level": 105,
+        "name": "Wave of Torpor Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44114
+      }
+    },
+    "BST": {
+      "101|breather": {
+        "level": 101,
+        "name": "Breather Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43002
+      },
+      "101|focus of okasi": {
+        "level": 101,
+        "name": "Focus of Okasi Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45087
+      },
+      "101|glistenwing blood": {
+        "level": 101,
+        "name": "Glistenwing Blood Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45099
+      },
+      "101|natural affiliation": {
+        "level": 101,
+        "name": "Natural Affiliation Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45078
+      },
+      "101|salve of clorith": {
+        "level": 101,
+        "name": "Salve of Clorith Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45096
+      },
+      "101|sekmoset's aggression": {
+        "level": 101,
+        "name": "Sekmoset's Aggression Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45090
+      },
+      "101|sekmoset's protection": {
+        "level": 101,
+        "name": "Sekmoset's Protection Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45093
+      },
+      "102|hemocoraxius' endemic": {
+        "level": 102,
+        "name": "Hemocoraxius' Endemic Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45111
+      },
+      "102|kromtus lance": {
+        "level": 102,
+        "name": "Kromtus Lance Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45102
+      },
+      "102|sabhattin's mending": {
+        "level": 102,
+        "name": "Sabhattin's Mending Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45108
+      },
+      "102|spiritual vivification": {
+        "level": 102,
+        "name": "Spiritual Vivification Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45114
+      },
+      "102|tempest of claws": {
+        "level": 102,
+        "name": "Tempest of Claws Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45105
+      },
+      "102|tirik's melioration": {
+        "level": 102,
+        "name": "Tirik's Melioration Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45117
+      },
+      "103|frozen miasma": {
+        "level": 103,
+        "name": "Frozen Miasma Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45138
+      },
+      "103|kreig's bite": {
+        "level": 103,
+        "name": "Kreig's Bite Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45132
+      },
+      "103|mending warder": {
+        "level": 103,
+        "name": "Mending Warder Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45123
+      },
+      "103|promised invigoration": {
+        "level": 103,
+        "name": "Promised Invigoration Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44706
+      },
+      "103|spiritual elaboration": {
+        "level": 103,
+        "name": "Spiritual Elaboration Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45129
+      },
+      "104|aegis of japac": {
+        "level": 104,
+        "name": "Aegis of Japac Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44365
+      },
+      "104|growl of the leopard": {
+        "level": 104,
+        "name": "Growl of the Leopard Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45154
+      },
+      "104|kirchen's chill": {
+        "level": 104,
+        "name": "Kirchen's Chill Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45148
+      },
+      "104|kromtus roar": {
+        "level": 104,
+        "name": "Kromtus Roar Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45151
+      },
+      "104|maul": {
+        "level": 104,
+        "name": "Maul Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45166
+      },
+      "104|spirit of visoracius": {
+        "level": 104,
+        "name": "Spirit of Visoracius Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45160
+      },
+      "105|cry at the moon": {
+        "level": 105,
+        "name": "Cry at the Moon Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45181
+      },
+      "105|krenk's feralgia": {
+        "level": 105,
+        "name": "Krenk's Feralgia Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45169
+      },
+      "105|spellbreaker's palisade": {
+        "level": 105,
+        "name": "Spellbreaker's Palisade Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45186
+      },
+      "105|stormblood's unity": {
+        "level": 105,
+        "name": "Stormblood's Unity Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45178
+      },
+      "105|visoracius' maelstrom": {
+        "level": 105,
+        "name": "Visoracius' Maelstrom Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45192
+      }
+    },
+    "BER": {
+      "101|breather": {
+        "level": 101,
+        "name": "Breather Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43002
+      },
+      "101|demolishing frenzy": {
+        "level": 101,
+        "name": "Demolishing Frenzy Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45223
+      },
+      "101|prior retaliation": {
+        "level": 101,
+        "name": "Prior Retaliation Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45217
+      },
+      "101|tendon tear": {
+        "level": 101,
+        "name": "Tendon Tear Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45226
+      },
+      "102|bubbling rage": {
+        "level": 102,
+        "name": "Bubbling Rage Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45235
+      },
+      "102|kick in the shins": {
+        "level": 102,
+        "name": "Kick in the Shins Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45229
+      },
+      "102|vicious cyclone": {
+        "level": 102,
+        "name": "Vicious Cyclone Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45232
+      },
+      "103|demolishing axe throw": {
+        "level": 103,
+        "name": "Demolishing Axe Throw Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45250
+      },
+      "103|temple demolish": {
+        "level": 103,
+        "name": "Temple Demolish Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45253
+      },
+      "104|amplified frenzy": {
+        "level": 104,
+        "name": "Amplified Frenzy Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45256
+      },
+      "104|demolishing volley": {
+        "level": 104,
+        "name": "Demolishing Volley Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45265
+      },
+      "104|jarring smite": {
+        "level": 104,
+        "name": "Jarring Smite Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45268
+      },
+      "105|axe of numicia": {
+        "level": 105,
+        "name": "Axe of Numicia Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45286
+      },
+      "105|shared cruelty": {
+        "level": 105,
+        "name": "Shared Cruelty Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45280
+      },
+      "105|stormwild frenzy": {
+        "level": 105,
+        "name": "Stormwild Frenzy Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45271
+      }
+    },
+    "CLR": {
+      "101|awecrush": {
+        "level": 101,
+        "name": "Awecrush Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43080
+      },
+      "101|benediction of piety": {
+        "level": 101,
+        "name": "Benediction of Piety Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43093
+      },
+      "101|eradicate the undead": {
+        "level": 101,
+        "name": "Eradicate the Undead Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43086
+      },
+      "101|pacifying glow": {
+        "level": 101,
+        "name": "Pacifying Glow Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43090
+      },
+      "101|spiritual remedy": {
+        "level": 101,
+        "name": "Spiritual Remedy Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43096
+      },
+      "101|symbol of nonia": {
+        "level": 101,
+        "name": "Symbol of Nonia Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43099
+      },
+      "101|unity of nonia": {
+        "level": 101,
+        "name": "Unity of Nonia Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43102
+      },
+      "101|vow of vigor": {
+        "level": 101,
+        "name": "Vow of Vigor Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43105
+      },
+      "101|ward of the ardent": {
+        "level": 101,
+        "name": "Ward of the Ardent Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43117
+      },
+      "101|word of convalescence": {
+        "level": 101,
+        "name": "Word of Convalescence Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43114
+      },
+      "101|yaulp xiv": {
+        "level": 101,
+        "name": "Yaulp XIV Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43120
+      },
+      "102|ardent elixir": {
+        "level": 102,
+        "name": "Ardent Elixir Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43132
+      },
+      "102|divine indemnification": {
+        "level": 102,
+        "name": "Divine Indemnification Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43129
+      },
+      "102|divine indemnity": {
+        "level": 102,
+        "name": "Divine Indemnity Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43126
+      },
+      "102|justice": {
+        "level": 102,
+        "name": "Justice Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43141
+      },
+      "102|surety": {
+        "level": 102,
+        "name": "Surety Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43138
+      },
+      "102|unified surety": {
+        "level": 102,
+        "name": "Unified Surety Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43144
+      },
+      "102|ward of censure": {
+        "level": 102,
+        "name": "Ward of Censure Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43147
+      },
+      "102|ward of surety": {
+        "level": 102,
+        "name": "Ward of Surety Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43153
+      },
+      "103|ardent light": {
+        "level": 103,
+        "name": "Ardent Light Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43159
+      },
+      "103|greater ward of vie": {
+        "level": 103,
+        "name": "Greater Ward of Vie Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43174
+      },
+      "103|issuance of spirit": {
+        "level": 103,
+        "name": "Issuance of Spirit Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43168
+      },
+      "103|mystical intervention": {
+        "level": 103,
+        "name": "Mystical Intervention Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43162
+      },
+      "103|promised rehabilitation": {
+        "level": 103,
+        "name": "Promised Rehabilitation Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43180
+      },
+      "103|sermon of justice": {
+        "level": 103,
+        "name": "Sermon of Justice Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43189
+      },
+      "103|sound of thunder": {
+        "level": 103,
+        "name": "Sound of Thunder Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43192
+      },
+      "103|syllable of convalescence": {
+        "level": 103,
+        "name": "Syllable of Convalescence Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43186
+      },
+      "103|vow of virulence": {
+        "level": 103,
+        "name": "Vow of Virulence Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43195
+      },
+      "104|ardent acquittal": {
+        "level": 104,
+        "name": "Ardent Acquittal Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43219
+      },
+      "104|ardent hammer of zeal": {
+        "level": 104,
+        "name": "Ardent Hammer of Zeal Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43210
+      },
+      "104|chromabash": {
+        "level": 104,
+        "name": "Chromabash Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43204
+      },
+      "104|glorious judgment": {
+        "level": 104,
+        "name": "Glorious Judgment Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43216
+      },
+      "104|mark of the vicarum": {
+        "level": 104,
+        "name": "Mark of the Vicarum Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43207
+      },
+      "104|nullify corruption": {
+        "level": 104,
+        "name": "Nullify Corruption Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43213
+      },
+      "104|shining bulwark": {
+        "level": 104,
+        "name": "Shining Bulwark Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43222
+      },
+      "104|silent behest": {
+        "level": 104,
+        "name": "Silent Behest Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43231
+      },
+      "104|tectonic destruction": {
+        "level": 104,
+        "name": "Tectonic Destruction Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43077
+      },
+      "104|unblemished blood": {
+        "level": 104,
+        "name": "Unblemished Blood Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43074
+      },
+      "105|ardent contravention": {
+        "level": 105,
+        "name": "Ardent Contravention Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43249
+      },
+      "105|armor of the ardent": {
+        "level": 105,
+        "name": "Armor of the Ardent Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43234
+      },
+      "105|convalescent splash": {
+        "level": 105,
+        "name": "Convalescent Splash Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43240
+      },
+      "105|elixir of the seas": {
+        "level": 105,
+        "name": "Elixir of the Seas Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43258
+      },
+      "105|fervid renewal": {
+        "level": 105,
+        "name": "Fervid Renewal Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43243
+      },
+      "105|hand of surety": {
+        "level": 105,
+        "name": "Hand of Surety Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43261
+      },
+      "105|rallied greater ward of vie": {
+        "level": 105,
+        "name": "Rallied Greater Ward of Vie Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43264
+      },
+      "105|unified hand of nonia": {
+        "level": 105,
+        "name": "Unified Hand of Nonia Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43237
+      },
+      "105|unified hand of surety": {
+        "level": 105,
+        "name": "Unified Hand of Surety Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43246
+      },
+      "105|word of greater reformation": {
+        "level": 105,
+        "name": "Word of Greater Reformation Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43267
+      }
+    },
+    "DRU": {
+      "101|beast's bidding": {
+        "level": 101,
+        "name": "Beast's Bidding Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43758
+      },
+      "101|consuming sunray": {
+        "level": 101,
+        "name": "Consuming Sunray Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43777
+      },
+      "101|copsetender's breeze": {
+        "level": 101,
+        "name": "Copsetender's Breeze Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43767
+      },
+      "101|crush of ro": {
+        "level": 101,
+        "name": "Crush of Ro Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43783
+      },
+      "101|daggerthorn": {
+        "level": 101,
+        "name": "Daggerthorn Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43773
+      },
+      "101|heliacal pyre": {
+        "level": 101,
+        "name": "Heliacal Pyre Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43764
+      },
+      "101|nature's serenity": {
+        "level": 101,
+        "name": "Nature's Serenity Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43770
+      },
+      "101|plummeting hail": {
+        "level": 101,
+        "name": "Plummeting Hail Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43761
+      },
+      "101|spirit of the faithful": {
+        "level": 101,
+        "name": "Spirit of the Faithful Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43742
+      },
+      "101|typhoon of the stormborn": {
+        "level": 101,
+        "name": "Typhoon of the Stormborn Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43780
+      },
+      "102|blizzard breath": {
+        "level": 102,
+        "name": "Blizzard Breath Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43789
+      },
+      "102|chant of the kromtus": {
+        "level": 102,
+        "name": "Chant of the Kromtus Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43748
+      },
+      "102|column of ro": {
+        "level": 102,
+        "name": "Column of Ro Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43813
+      },
+      "102|daggerspur bulwark": {
+        "level": 102,
+        "name": "Daggerspur Bulwark Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43795
+      },
+      "102|ferocious growth": {
+        "level": 102,
+        "name": "Ferocious Growth Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43745
+      },
+      "102|panavida": {
+        "level": 102,
+        "name": "Panavida Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43801
+      },
+      "102|promised regeneration": {
+        "level": 102,
+        "name": "Promised Regeneration Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43816
+      },
+      "102|shieldstone skin": {
+        "level": 102,
+        "name": "Shieldstone Skin Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43798
+      },
+      "102|windborne chill": {
+        "level": 102,
+        "name": "Windborne Chill Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43804
+      },
+      "103|anabatic roar": {
+        "level": 103,
+        "name": "Anabatic Roar Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43843
+      },
+      "103|daggerspur coat": {
+        "level": 103,
+        "name": "Daggerspur Coat Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43825
+      },
+      "103|eradicate the unnatural": {
+        "level": 103,
+        "name": "Eradicate the Unnatural Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43751
+      },
+      "103|frostweave aura": {
+        "level": 103,
+        "name": "Frostweave Aura Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43828
+      },
+      "103|horde of aculeids": {
+        "level": 103,
+        "name": "Horde of Aculeids Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43822
+      },
+      "103|remote sunflash": {
+        "level": 103,
+        "name": "Remote Sunflash Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43837
+      },
+      "103|survival of the serendipitous": {
+        "level": 103,
+        "name": "Survival of the Serendipitous Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43846
+      },
+      "103|unblemished blood": {
+        "level": 103,
+        "name": "Unblemished Blood Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43074
+      },
+      "103|winter's wildflame": {
+        "level": 103,
+        "name": "Winter's Wildflame Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43849
+      },
+      "104|adrenaline torrent": {
+        "level": 104,
+        "name": "Adrenaline Torrent Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43879
+      },
+      "104|argent moonbeam": {
+        "level": 104,
+        "name": "Argent Moonbeam Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43864
+      },
+      "104|argent thornmaw": {
+        "level": 104,
+        "name": "Argent Thornmaw Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43867
+      },
+      "104|moonbright frost": {
+        "level": 104,
+        "name": "Moonbright Frost Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43858
+      },
+      "104|pellicle of the reptile": {
+        "level": 104,
+        "name": "Pellicle of the Reptile Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43870
+      },
+      "104|remote moonflame": {
+        "level": 104,
+        "name": "Remote Moonflame Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43885
+      },
+      "104|summer sunfire": {
+        "level": 104,
+        "name": "Summer Sunfire Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43900
+      },
+      "104|sunfire blessing": {
+        "level": 104,
+        "name": "Sunfire Blessing Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43891
+      },
+      "104|sunflash": {
+        "level": 104,
+        "name": "Sunflash Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43897
+      },
+      "104|talisman of the faithful": {
+        "level": 104,
+        "name": "Talisman of the Faithful Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43755
+      },
+      "105|chill of the copsetender": {
+        "level": 105,
+        "name": "Chill of the Copsetender Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43918
+      },
+      "105|copsetender's unity": {
+        "level": 105,
+        "name": "Copsetender's Unity Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43930
+      },
+      "105|daggerthorn rush": {
+        "level": 105,
+        "name": "Daggerthorn Rush Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43933
+      },
+      "105|frostweave crystals": {
+        "level": 105,
+        "name": "Frostweave Crystals Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43909
+      },
+      "105|legacy of daggerspurs": {
+        "level": 105,
+        "name": "Legacy of Daggerspurs Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43903
+      },
+      "105|lunasoothe": {
+        "level": 105,
+        "name": "Lunasoothe Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43915
+      },
+      "105|mask of the copsetender": {
+        "level": 105,
+        "name": "Mask of the Copsetender Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43912
+      },
+      "105|nature's fiery wrath": {
+        "level": 105,
+        "name": "Nature's Fiery Wrath Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43927
+      },
+      "105|resurgence": {
+        "level": 105,
+        "name": "Resurgence Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43924
+      },
+      "105|shieldstone blessing": {
+        "level": 105,
+        "name": "Shieldstone Blessing Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43906
+      },
+      "105|tectonic destruction": {
+        "level": 105,
+        "name": "Tectonic Destruction Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43077
+      }
+    },
+    "ENC": {
+      "101|aegis of the indagator": {
+        "level": 101,
+        "name": "Aegis of the Indagator Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44879
+      },
+      "101|bewilder": {
+        "level": 101,
+        "name": "Bewilder Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44852
+      },
+      "101|chromatic blink": {
+        "level": 101,
+        "name": "Chromatic Blink Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44873
+      },
+      "101|enticer's rune": {
+        "level": 101,
+        "name": "Enticer's Rune Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44861
+      },
+      "101|gordianus' animation": {
+        "level": 101,
+        "name": "Gordianus' Animation Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44855
+      },
+      "101|intellectual appropriation": {
+        "level": 101,
+        "name": "Intellectual Appropriation Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44867
+      },
+      "101|rune of lucem": {
+        "level": 101,
+        "name": "Rune of Lucem Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44858
+      },
+      "101|shield of the pellarus": {
+        "level": 101,
+        "name": "Shield of the Pellarus Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44359
+      },
+      "101|speed of prokev": {
+        "level": 101,
+        "name": "Speed of Prokev Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44864
+      },
+      "101|tears of visius": {
+        "level": 101,
+        "name": "Tears of Visius Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44882
+      },
+      "102|bewildering flash": {
+        "level": 102,
+        "name": "Bewildering Flash Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44891
+      },
+      "102|captivation": {
+        "level": 102,
+        "name": "Captivation Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44918
+      },
+      "102|chromarift": {
+        "level": 102,
+        "name": "Chromarift Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44912
+      },
+      "102|decree of tashan": {
+        "level": 102,
+        "name": "Decree of Tashan Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44915
+      },
+      "102|enticer's aura": {
+        "level": 102,
+        "name": "Enticer's Aura Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44894
+      },
+      "102|enticer's echo": {
+        "level": 102,
+        "name": "Enticer's Echo Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44900
+      },
+      "102|legion of the indagator": {
+        "level": 102,
+        "name": "Legion of the Indagator Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44921
+      },
+      "102|pacified mind": {
+        "level": 102,
+        "name": "Pacified Mind Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44906
+      },
+      "102|remote color concourse": {
+        "level": 102,
+        "name": "Remote Color Concourse Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44909
+      },
+      "102|runic torrent aura": {
+        "level": 102,
+        "name": "Runic Torrent Aura Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44885
+      },
+      "102|shield of consequence": {
+        "level": 102,
+        "name": "Shield of Consequence Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44362
+      },
+      "103|aegis of gordianus": {
+        "level": 103,
+        "name": "Aegis of Gordianus Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44924
+      },
+      "103|augmenting aura": {
+        "level": 103,
+        "name": "Augmenting Aura Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44933
+      },
+      "103|bafflement": {
+        "level": 103,
+        "name": "Bafflement Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44971
+      },
+      "103|chaotic bewildering": {
+        "level": 103,
+        "name": "Chaotic Bewildering Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44939
+      },
+      "103|drown": {
+        "level": 103,
+        "name": "Drown Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44943
+      },
+      "103|frightening rune": {
+        "level": 103,
+        "name": "Frightening Rune Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44977
+      },
+      "103|mana reciprocation": {
+        "level": 103,
+        "name": "Mana Reciprocation Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44953
+      },
+      "103|pacifying issuance": {
+        "level": 103,
+        "name": "Pacifying Issuance Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44927
+      },
+      "103|polyrefractive assault": {
+        "level": 103,
+        "name": "Polyrefractive Assault Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44974
+      },
+      "103|precognition": {
+        "level": 103,
+        "name": "Precognition Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44949
+      },
+      "103|undermining helix": {
+        "level": 103,
+        "name": "Undermining Helix Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44946
+      },
+      "104|bewildering constriction": {
+        "level": 104,
+        "name": "Bewildering Constriction Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44981
+      },
+      "104|brimstone resolution": {
+        "level": 104,
+        "name": "Brimstone Resolution Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44984
+      },
+      "104|color concourse": {
+        "level": 104,
+        "name": "Color Concourse Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44987
+      },
+      "104|darkened auspice": {
+        "level": 104,
+        "name": "Darkened Auspice Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45011
+      },
+      "104|darkened rune": {
+        "level": 104,
+        "name": "Darkened Rune Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45005
+      },
+      "104|deadening wave": {
+        "level": 104,
+        "name": "Deadening Wave Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45002
+      },
+      "104|dizzying storm": {
+        "level": 104,
+        "name": "Dizzying Storm Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44990
+      },
+      "104|echo of pacification": {
+        "level": 104,
+        "name": "Echo of Pacification Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44993
+      },
+      "104|hastening of prokev": {
+        "level": 104,
+        "name": "Hastening of Prokev Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45014
+      },
+      "104|legion of lucem": {
+        "level": 104,
+        "name": "Legion of Lucem Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44999
+      },
+      "105|anodyne stare": {
+        "level": 105,
+        "name": "Anodyne Stare Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45033
+      },
+      "105|enticer's command": {
+        "level": 105,
+        "name": "Enticer's Command Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45037
+      },
+      "105|enticer's unity": {
+        "level": 105,
+        "name": "Enticer's Unity Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45057
+      },
+      "105|issuance of mana reciprocation": {
+        "level": 105,
+        "name": "Issuance of Mana Reciprocation Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45024
+      },
+      "105|mana reciprocation aura": {
+        "level": 105,
+        "name": "Mana Reciprocation Aura Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45018
+      },
+      "105|mind storm": {
+        "level": 105,
+        "name": "Mind Storm Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45027
+      },
+      "105|mindsunder": {
+        "level": 105,
+        "name": "Mindsunder Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45030
+      },
+      "105|perilous bafflement": {
+        "level": 105,
+        "name": "Perilous Bafflement Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45044
+      },
+      "105|polyrefractive rune": {
+        "level": 105,
+        "name": "Polyrefractive Rune Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45051
+      },
+      "105|voice of precognition": {
+        "level": 105,
+        "name": "Voice of Precognition Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45060
+      },
+      "105|ward of the enticer": {
+        "level": 105,
+        "name": "Ward of the Enticer Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 45063
+      }
+    },
+    "MAG": {
+      "101|bolt of molten shieldstone": {
+        "level": 101,
+        "name": "Bolt of Molten Shieldstone Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44712
+      },
+      "101|burnout xii": {
+        "level": 101,
+        "name": "Burnout XII Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44715
+      },
+      "101|flameweave coat": {
+        "level": 101,
+        "name": "Flameweave Coat Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44719
+      },
+      "101|malosenete": {
+        "level": 101,
+        "name": "Malosenete Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44202
+      },
+      "101|shield of the pellarus": {
+        "level": 101,
+        "name": "Shield of the Pellarus Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44359
+      },
+      "102|beam of molten shieldstone": {
+        "level": 102,
+        "name": "Beam of Molten Shieldstone Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44726
+      },
+      "102|praetorian guardian": {
+        "level": 102,
+        "name": "Praetorian Guardian Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44732
+      },
+      "102|shield of consequence": {
+        "level": 102,
+        "name": "Shield of Consequence Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44362
+      },
+      "102|shock of darksteel": {
+        "level": 102,
+        "name": "Shock of Darksteel Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44736
+      },
+      "102|storm of many": {
+        "level": 102,
+        "name": "Storm of Many Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44729
+      },
+      "102|wand of dark modulation": {
+        "level": 102,
+        "name": "Wand of Dark Modulation Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44739
+      },
+      "103|coronal rain": {
+        "level": 103,
+        "name": "Coronal Rain Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44843
+      },
+      "103|coronal skin": {
+        "level": 103,
+        "name": "Coronal Skin Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44746
+      },
+      "103|eradicate the unnatural": {
+        "level": 103,
+        "name": "Eradicate the Unnatural Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43751
+      },
+      "103|promised invigoration": {
+        "level": 103,
+        "name": "Promised Invigoration Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44706
+      },
+      "103|renewal of calix": {
+        "level": 103,
+        "name": "Renewal of Calix Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44757
+      },
+      "103|searing sands": {
+        "level": 103,
+        "name": "Searing Sands Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44743
+      },
+      "103|shieldstone stance": {
+        "level": 103,
+        "name": "Shieldstone Stance Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44772
+      },
+      "103|summon mutinous servant": {
+        "level": 103,
+        "name": "Summon Mutinous Servant Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44760
+      },
+      "104|aegis of japac": {
+        "level": 104,
+        "name": "Aegis of Japac Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44365
+      },
+      "104|chaotic benefaction": {
+        "level": 104,
+        "name": "Chaotic Benefaction Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44788
+      },
+      "104|circle of flameweaving": {
+        "level": 104,
+        "name": "Circle of Flameweaving Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44776
+      },
+      "104|darksteel malosenete": {
+        "level": 104,
+        "name": "Darksteel Malosenete Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44785
+      },
+      "104|iceflame armaments": {
+        "level": 104,
+        "name": "Iceflame Armaments Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44779
+      },
+      "104|rain of cutlasses": {
+        "level": 104,
+        "name": "Rain of Cutlasses Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44794
+      },
+      "104|searing blast": {
+        "level": 104,
+        "name": "Searing Blast Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44797
+      },
+      "105|dark symbiosis": {
+        "level": 105,
+        "name": "Dark Symbiosis Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44819
+      },
+      "105|fickle conflagration": {
+        "level": 105,
+        "name": "Fickle Conflagration Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44800
+      },
+      "105|mass dark transvergence": {
+        "level": 105,
+        "name": "Mass Dark Transvergence Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44806
+      },
+      "105|remorseless servant": {
+        "level": 105,
+        "name": "Remorseless Servant Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44810
+      },
+      "105|remote remorseless servant": {
+        "level": 105,
+        "name": "Remote Remorseless Servant Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44813
+      },
+      "105|shieldstone bodyguard": {
+        "level": 105,
+        "name": "Shieldstone Bodyguard Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44837
+      },
+      "105|spear of molten shieldstone": {
+        "level": 105,
+        "name": "Spear of Molten Shieldstone Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44816
+      },
+      "105|summon mutinous minion": {
+        "level": 105,
+        "name": "Summon Mutinous Minion Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44825
+      }
+    },
+    "MNK": {
+      "101|breather": {
+        "level": 101,
+        "name": "Breather Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43002
+      },
+      "101|darkened apparition": {
+        "level": 101,
+        "name": "Darkened Apparition Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43949
+      },
+      "101|doomwalker's synergy": {
+        "level": 101,
+        "name": "Doomwalker's Synergy Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43945
+      },
+      "102|dragon's balance": {
+        "level": 102,
+        "name": "Dragon's Balance Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43952
+      },
+      "102|nimble reflexes": {
+        "level": 102,
+        "name": "Nimble Reflexes Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43961
+      },
+      "103|echo of deceit": {
+        "level": 103,
+        "name": "Echo of Deceit Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43970
+      },
+      "104|strike through": {
+        "level": 104,
+        "name": "Strike Through Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43014
+      },
+      "104|torrent of fists": {
+        "level": 104,
+        "name": "Torrent of Fists Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43976
+      },
+      "105|eight breaths": {
+        "level": 105,
+        "name": "Eight Breaths Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43985
+      },
+      "105|refuse death": {
+        "level": 105,
+        "name": "Refuse Death Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43979
+      }
+    },
+    "NEC": {
+      "101|grip of jabaum": {
+        "level": 101,
+        "name": "Grip of Jabaum Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44377
+      },
+      "101|hemorrhage essence": {
+        "level": 101,
+        "name": "Hemorrhage Essence Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44371
+      },
+      "101|liquefying venin": {
+        "level": 101,
+        "name": "Liquefying Venin Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44368
+      },
+      "101|livianus' decay": {
+        "level": 101,
+        "name": "Livianus' Decay Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44374
+      },
+      "101|serisaria's swift venom": {
+        "level": 101,
+        "name": "Serisaria's Swift Venom Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44380
+      },
+      "101|shield of the pellarus": {
+        "level": 101,
+        "name": "Shield of the Pellarus Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44359
+      },
+      "102|annihilation": {
+        "level": 102,
+        "name": "Annihilation Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44387
+      },
+      "102|cascading doomshield": {
+        "level": 102,
+        "name": "Cascading Doomshield Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44399
+      },
+      "102|liquefaction": {
+        "level": 102,
+        "name": "Liquefaction Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44390
+      },
+      "102|marmat's swift deconstruction": {
+        "level": 102,
+        "name": "Marmat's Swift Deconstruction Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44393
+      },
+      "102|plexipharia's grasp": {
+        "level": 102,
+        "name": "Plexipharia's Grasp Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44383
+      },
+      "102|shield of consequence": {
+        "level": 102,
+        "name": "Shield of Consequence Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44362
+      },
+      "102|sigil of the doomscale": {
+        "level": 102,
+        "name": "Sigil of the Doomscale Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44396
+      },
+      "103|bestow doom": {
+        "level": 103,
+        "name": "Bestow Doom Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44414
+      },
+      "103|chaotic liquefaction": {
+        "level": 103,
+        "name": "Chaotic Liquefaction Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44420
+      },
+      "103|darkwater manacles": {
+        "level": 103,
+        "name": "Darkwater Manacles Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44438
+      },
+      "103|deadskin": {
+        "level": 103,
+        "name": "Deadskin Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44435
+      },
+      "103|dreadful shriek": {
+        "level": 103,
+        "name": "Dreadful Shriek Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44429
+      },
+      "103|icy mending": {
+        "level": 103,
+        "name": "Icy Mending Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44432
+      },
+      "103|mazub's flashblaze": {
+        "level": 103,
+        "name": "Mazub's Flashblaze Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44441
+      },
+      "103|pyre of the lost": {
+        "level": 103,
+        "name": "Pyre of the Lost Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44444
+      },
+      "103|soulrend": {
+        "level": 103,
+        "name": "Soulrend Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44447
+      },
+      "104|aegis of japac": {
+        "level": 104,
+        "name": "Aegis of Japac Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44365
+      },
+      "104|forgottenside": {
+        "level": 104,
+        "name": "Forgottenside Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44453
+      },
+      "104|grasping darkness": {
+        "level": 104,
+        "name": "Grasping Darkness Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44462
+      },
+      "104|ignite synapses": {
+        "level": 104,
+        "name": "Ignite Synapses Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44465
+      },
+      "104|ilsaria's swift sickness": {
+        "level": 104,
+        "name": "Ilsaria's Swift Sickness Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44459
+      },
+      "104|mind extraction": {
+        "level": 104,
+        "name": "Mind Extraction Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44468
+      },
+      "104|plexipharia's pallid haze": {
+        "level": 104,
+        "name": "Plexipharia's Pallid Haze Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44450
+      },
+      "104|pyre of jorobb": {
+        "level": 104,
+        "name": "Pyre of Jorobb Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44456
+      },
+      "105|call remorseless skeleton": {
+        "level": 105,
+        "name": "Call Remorseless Skeleton Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44480
+      },
+      "105|combust bones": {
+        "level": 105,
+        "name": "Combust Bones Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44499
+      },
+      "105|glistenwing venom": {
+        "level": 105,
+        "name": "Glistenwing Venom Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44477
+      },
+      "105|imbue ally": {
+        "level": 105,
+        "name": "Imbue Ally Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44489
+      },
+      "105|impose for blood": {
+        "level": 105,
+        "name": "Impose for Blood Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44483
+      },
+      "105|marmat's swift lifedraw": {
+        "level": 105,
+        "name": "Marmat's Swift Lifedraw Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44495
+      },
+      "105|mortiferous wounds": {
+        "level": 105,
+        "name": "Mortiferous Wounds Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44502
+      },
+      "105|plexipharia's command": {
+        "level": 105,
+        "name": "Plexipharia's Command Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44474
+      },
+      "105|smouldering shadow": {
+        "level": 105,
+        "name": "Smouldering Shadow Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44509
+      }
+    },
+    "PAL": {
+      "101|ardent force": {
+        "level": 101,
+        "name": "Ardent Force Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43306
+      },
+      "101|ardent purity": {
+        "level": 101,
+        "name": "Ardent Purity Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43300
+      },
+      "101|ardent touch": {
+        "level": 101,
+        "name": "Ardent Touch Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43303
+      },
+      "101|breather": {
+        "level": 101,
+        "name": "Breather Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43002
+      },
+      "101|consecration": {
+        "level": 101,
+        "name": "Consecration Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43309
+      },
+      "101|depurate": {
+        "level": 101,
+        "name": "Depurate Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43294
+      },
+      "101|doctrine of rescission": {
+        "level": 101,
+        "name": "Doctrine of Rescission Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43297
+      },
+      "101|dulcify": {
+        "level": 101,
+        "name": "Dulcify Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43318
+      },
+      "101|mark of krausig": {
+        "level": 101,
+        "name": "Mark of Krausig Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43315
+      },
+      "102|admonish": {
+        "level": 102,
+        "name": "Admonish Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43333
+      },
+      "102|blessed light": {
+        "level": 102,
+        "name": "Blessed Light Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43339
+      },
+      "102|crush of the darkened sea": {
+        "level": 102,
+        "name": "Crush of the Darkened Sea Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43330
+      },
+      "102|impose for honor": {
+        "level": 102,
+        "name": "Impose for Honor Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43324
+      },
+      "102|lesson of grief": {
+        "level": 102,
+        "name": "Lesson of Grief Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43342
+      },
+      "102|stormbound keeper": {
+        "level": 102,
+        "name": "Stormbound Keeper Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43321
+      },
+      "102|symbol of niparson": {
+        "level": 102,
+        "name": "Symbol of Niparson Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43345
+      },
+      "103|ardent cleansing": {
+        "level": 103,
+        "name": "Ardent Cleansing Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43363
+      },
+      "103|armor of ardency": {
+        "level": 103,
+        "name": "Armor of Ardency Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43348
+      },
+      "103|armor of formidable spirit": {
+        "level": 103,
+        "name": "Armor of Formidable Spirit Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43357
+      },
+      "103|burst of dayspring": {
+        "level": 103,
+        "name": "Burst of Dayspring Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43360
+      },
+      "103|repel": {
+        "level": 103,
+        "name": "Repel Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43285
+      },
+      "103|skalber mantle": {
+        "level": 103,
+        "name": "Skalber Mantle Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43366
+      },
+      "103|splash of atonement": {
+        "level": 103,
+        "name": "Splash of Atonement Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43372
+      },
+      "104|brell's stalwart bulwark": {
+        "level": 104,
+        "name": "Brell's Stalwart Bulwark Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43375
+      },
+      "104|force of ardency": {
+        "level": 104,
+        "name": "Force of Ardency Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43378
+      },
+      "104|grief": {
+        "level": 104,
+        "name": "Grief Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43387
+      },
+      "104|mark of the commander": {
+        "level": 104,
+        "name": "Mark of the Commander Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43384
+      },
+      "104|staunch stance": {
+        "level": 104,
+        "name": "Staunch Stance Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43291
+      },
+      "104|unflinching affirmation": {
+        "level": 104,
+        "name": "Unflinching Affirmation Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43390
+      },
+      "104|wave of grief": {
+        "level": 104,
+        "name": "Wave of Grief Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43399
+      },
+      "105|ardent fury": {
+        "level": 105,
+        "name": "Ardent Fury Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43408
+      },
+      "105|aurora of dayspring": {
+        "level": 105,
+        "name": "Aurora of Dayspring Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43402
+      },
+      "105|brilliant vindication": {
+        "level": 105,
+        "name": "Brilliant Vindication Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43417
+      },
+      "105|crush of povar": {
+        "level": 105,
+        "name": "Crush of Povar Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43405
+      },
+      "105|force of the darkened sea": {
+        "level": 105,
+        "name": "Force of the Darkened Sea Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43414
+      },
+      "105|hand of the stormbound keeper": {
+        "level": 105,
+        "name": "Hand of the Stormbound Keeper Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43420
+      },
+      "105|protective proclamation": {
+        "level": 105,
+        "name": "Protective Proclamation Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43423
+      }
+    },
+    "RNG": {
+      "101|anticipated shots": {
+        "level": 101,
+        "name": "Anticipated Shots Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43438
+      },
+      "101|blisterbeetle swarm": {
+        "level": 101,
+        "name": "Blisterbeetle Swarm Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43453
+      },
+      "101|breather": {
+        "level": 101,
+        "name": "Breather Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43002
+      },
+      "101|cloudfont": {
+        "level": 101,
+        "name": "Cloudfont Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43450
+      },
+      "101|drifting darkness": {
+        "level": 101,
+        "name": "Drifting Darkness Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43441
+      },
+      "101|shield of nettlespears": {
+        "level": 101,
+        "name": "Shield of NettlespearsRk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43456
+      },
+      "101|shimmering veil": {
+        "level": 101,
+        "name": "Shimmering Veil Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43444
+      },
+      "101|squall of blades": {
+        "level": 101,
+        "name": "Squall of Blades Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43459
+      },
+      "102|bellow of the predator": {
+        "level": 102,
+        "name": "Bellow of the Predator Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43483
+      },
+      "102|cloak of nettlespears": {
+        "level": 102,
+        "name": "Cloak of Nettlespears Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43462
+      },
+      "102|enraging cut kicks": {
+        "level": 102,
+        "name": "Enraging Cut Kicks Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43465
+      },
+      "102|frozen wind": {
+        "level": 102,
+        "name": "Frozen Wind Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43480
+      },
+      "102|jolting cut kicks": {
+        "level": 102,
+        "name": "Jolting Cut Kicks Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43468
+      },
+      "102|jolting swords": {
+        "level": 102,
+        "name": "Jolting Swords Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43471
+      },
+      "102|lingering darkness": {
+        "level": 102,
+        "name": "Lingering Darkness Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43486
+      },
+      "102|strength of the copsestalker": {
+        "level": 102,
+        "name": "Strength of the Copsestalker Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43477
+      },
+      "102|windgale boon": {
+        "level": 102,
+        "name": "Windgale Boon Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43489
+      },
+      "103|copsestalker's vigor": {
+        "level": 103,
+        "name": "Copsestalker's Vigor Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43511
+      },
+      "103|kromtus balm": {
+        "level": 103,
+        "name": "Kromtus Balm Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43502
+      },
+      "103|nettlespear coat": {
+        "level": 103,
+        "name": "Nettlespear Coat Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43508
+      },
+      "103|swarm of glistenwings": {
+        "level": 103,
+        "name": "Swarm of Glistenwings Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43493
+      },
+      "103|wildfire ash": {
+        "level": 103,
+        "name": "Wildfire Ash Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43505
+      },
+      "103|wildfire boon": {
+        "level": 103,
+        "name": "Wildfire Boon Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43514
+      },
+      "104|cyclone of arrows": {
+        "level": 104,
+        "name": "Cyclone of Arrows Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43530
+      },
+      "104|desperate dousing": {
+        "level": 104,
+        "name": "Desperate Dousing Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43518
+      },
+      "104|devastating swords": {
+        "level": 104,
+        "name": "Devastating Swords Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43521
+      },
+      "104|eyes of the harrier": {
+        "level": 104,
+        "name": "Eyes of the Harrier Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43527
+      },
+      "104|ravencoat": {
+        "level": 104,
+        "name": "Ravencoat Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43533
+      },
+      "104|shout of the copsestalker": {
+        "level": 104,
+        "name": "Shout of the Copsestalker Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43545
+      },
+      "104|summer's cyclone": {
+        "level": 104,
+        "name": "Summer's Cyclone Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43536
+      },
+      "105|arrowrain": {
+        "level": 105,
+        "name": "Arrowrain Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43569
+      },
+      "105|copsestalker's discipline": {
+        "level": 105,
+        "name": "Copsestalker's Discipline Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43554
+      },
+      "105|copsestalker's unity": {
+        "level": 105,
+        "name": "Copsestalker's Unity Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43575
+      },
+      "105|energized by the hunt": {
+        "level": 105,
+        "name": "Energized by the Hunt Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43563
+      },
+      "105|focused arrowrain": {
+        "level": 105,
+        "name": "Focused Arrowrain Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43572
+      },
+      "105|heartsplit": {
+        "level": 105,
+        "name": "Heartsplit Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43557
+      },
+      "105|protection of the forest": {
+        "level": 105,
+        "name": "Protection of the Forest Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43560
+      },
+      "105|roaring weapons": {
+        "level": 105,
+        "name": "Roaring Weapons Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43548
+      }
+    },
+    "ROG": {
+      "101|breather": {
+        "level": 101,
+        "name": "Breather Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43002
+      },
+      "101|surprise attack": {
+        "level": 101,
+        "name": "Surprise Attack Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44126
+      },
+      "101|wide-eyed mark": {
+        "level": 101,
+        "name": "Wide-Eyed Mark Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44132
+      },
+      "102|blinding burst": {
+        "level": 102,
+        "name": "Blinding Burst Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44129
+      },
+      "102|jugular hack": {
+        "level": 102,
+        "name": "Jugular Hack Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44138
+      },
+      "103|exuberant dagger-throw": {
+        "level": 103,
+        "name": "Exuberant Dagger-Throw Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44150
+      },
+      "103|hack": {
+        "level": 103,
+        "name": "Hack Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44153
+      },
+      "103|reefcrawler blade": {
+        "level": 103,
+        "name": "Reefcrawler Blade Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44141
+      },
+      "104|arcwork discipline": {
+        "level": 104,
+        "name": "Arcwork Discipline Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44171
+      },
+      "104|disorientation": {
+        "level": 104,
+        "name": "Disorientation Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44156
+      },
+      "104|hidden blade": {
+        "level": 104,
+        "name": "Hidden Blade Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44162
+      },
+      "105|audacious escape": {
+        "level": 105,
+        "name": "Audacious Escape Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44183
+      },
+      "105|barrage": {
+        "level": 105,
+        "name": "Barrage Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44174
+      },
+      "105|daggergash": {
+        "level": 105,
+        "name": "Daggergash Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44180
+      },
+      "105|smokeshade": {
+        "level": 105,
+        "name": "Smokeshade Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44187
+      }
+    },
+    "SHD": {
+      "101|bond of bonemaw": {
+        "level": 101,
+        "name": "Bond of Bonemaw Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43597
+      },
+      "101|bonemaw's bite": {
+        "level": 101,
+        "name": "Bonemaw's Bite Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43603
+      },
+      "101|breather": {
+        "level": 101,
+        "name": "Breather Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43002
+      },
+      "101|mental dread": {
+        "level": 101,
+        "name": "Mental Dread Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43612
+      },
+      "101|terror of narus": {
+        "level": 101,
+        "name": "Terror of Narus Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43609
+      },
+      "101|vizat's horror": {
+        "level": 101,
+        "name": "Vizat's Horror Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43588
+      },
+      "102|blood of bonemaw": {
+        "level": 102,
+        "name": "Blood of Bonemaw Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43618
+      },
+      "102|impose for power": {
+        "level": 102,
+        "name": "Impose for Power Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43621
+      },
+      "102|lacerating blade": {
+        "level": 102,
+        "name": "Lacerating Blade Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43639
+      },
+      "102|plague of holmein": {
+        "level": 102,
+        "name": "Plague of Holmein Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43630
+      },
+      "102|shroud of the doomscale": {
+        "level": 102,
+        "name": "Shroud of the Doomscale Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43633
+      },
+      "102|spreading darkness": {
+        "level": 102,
+        "name": "Spreading Darkness Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43627
+      },
+      "103|deceitful deflection": {
+        "level": 103,
+        "name": "Deceitful Deflection Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43642
+      },
+      "103|doomscale mantle": {
+        "level": 103,
+        "name": "Doomscale Mantle Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43657
+      },
+      "103|gift of lutzen": {
+        "level": 103,
+        "name": "Gift of Lutzen Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43645
+      },
+      "103|livio's covenant": {
+        "level": 103,
+        "name": "Livio's Covenant Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43648
+      },
+      "103|minion of vizat": {
+        "level": 103,
+        "name": "Minion of Vizat Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43663
+      },
+      "103|repel": {
+        "level": 103,
+        "name": "Repel Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43285
+      },
+      "103|vizat's carapace": {
+        "level": 103,
+        "name": "Vizat's Carapace Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43651
+      },
+      "104|deceitful blight": {
+        "level": 104,
+        "name": "Deceitful Blight Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43672
+      },
+      "104|disgust": {
+        "level": 104,
+        "name": "Disgust Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43675
+      },
+      "104|distasteful bargain": {
+        "level": 104,
+        "name": "Distasteful Bargain Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43687
+      },
+      "104|drape of the wrathforged": {
+        "level": 104,
+        "name": "Drape of the Wrathforged Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43666
+      },
+      "104|spear of vizat": {
+        "level": 104,
+        "name": "Spear of Vizat Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43669
+      },
+      "104|staunch stance": {
+        "level": 104,
+        "name": "Staunch Stance Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43291
+      },
+      "104|unflinching acrimony": {
+        "level": 104,
+        "name": "Unflinching Acrimony Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43678
+      },
+      "105|carmine blade": {
+        "level": 105,
+        "name": "Carmine Blade Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43703
+      },
+      "105|dire declaration": {
+        "level": 105,
+        "name": "Dire Declaration Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43691
+      },
+      "105|dire strangulation": {
+        "level": 105,
+        "name": "Dire Strangulation Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43694
+      },
+      "105|torrent of misery": {
+        "level": 105,
+        "name": "Torrent of Misery Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43718
+      },
+      "105|touch of holmein": {
+        "level": 105,
+        "name": "Touch of Holmein Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43712
+      },
+      "105|touch of lutzen": {
+        "level": 105,
+        "name": "Touch of Lutzen Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43709
+      },
+      "105|vizat's skin": {
+        "level": 105,
+        "name": "Vizat's Skin Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43697
+      }
+    },
+    "SHM": {
+      "101|breath of hemocoraxius": {
+        "level": 101,
+        "name": "Breath of Hemocoraxius Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44205
+      },
+      "101|doomscale focusing": {
+        "level": 101,
+        "name": "Doomscale Focusing Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44222
+      },
+      "101|ferocious growth": {
+        "level": 101,
+        "name": "Ferocious Growth Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43745
+      },
+      "101|serisaria's spear of venom": {
+        "level": 101,
+        "name": "Serisaria's Spear of Venom Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44208
+      },
+      "101|spirit of dedication": {
+        "level": 101,
+        "name": "Spirit of Dedication Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44225
+      },
+      "101|spirit of the faithful": {
+        "level": 101,
+        "name": "Spirit of the Faithful Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43742
+      },
+      "101|talisman of the leopard": {
+        "level": 101,
+        "name": "Talisman of the Leopard Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44211
+      },
+      "101|unity of the doomscale": {
+        "level": 101,
+        "name": "Unity of the Doomscale Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44217
+      },
+      "102|krasir's recourse": {
+        "level": 102,
+        "name": "Krasir's Recourse Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44238
+      },
+      "102|livio's affliction": {
+        "level": 102,
+        "name": "Livio's Affliction Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44256
+      },
+      "102|malosenete": {
+        "level": 102,
+        "name": "Malosenete Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44202
+      },
+      "102|olesira's faithful": {
+        "level": 102,
+        "name": "Olesira's Faithful Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44268
+      },
+      "102|sephry's malady": {
+        "level": 102,
+        "name": "Sephry's Malady Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44253
+      },
+      "102|sluggishness": {
+        "level": 102,
+        "name": "Sluggishness Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44228
+      },
+      "102|sraskus' drowse": {
+        "level": 102,
+        "name": "Sraskus' Drowse Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44262
+      },
+      "103|halcyon bluster": {
+        "level": 103,
+        "name": "Halcyon Bluster Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44287
+      },
+      "103|historian's intervention": {
+        "level": 103,
+        "name": "Historian's Intervention Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44281
+      },
+      "103|krasir's mending": {
+        "level": 103,
+        "name": "Krasir's Mending Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44293
+      },
+      "103|reefmaw's bite": {
+        "level": 103,
+        "name": "Reefmaw's Bite Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44284
+      },
+      "103|regenerating counterbias": {
+        "level": 103,
+        "name": "Regenerating Counterbias Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44271
+      },
+      "103|spirespine's pandemic": {
+        "level": 103,
+        "name": "Spirespine's Pandemic Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44290
+      },
+      "103|tribal pact": {
+        "level": 103,
+        "name": "Tribal Pact Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44278
+      },
+      "104|chant of the kromtus": {
+        "level": 104,
+        "name": "Chant of the Kromtus Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43748
+      },
+      "104|garugaru": {
+        "level": 104,
+        "name": "Garugaru Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44299
+      },
+      "104|ice squall": {
+        "level": 104,
+        "name": "Ice Squall Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44302
+      },
+      "104|livio's malosenia": {
+        "level": 104,
+        "name": "Livio's Malosenia Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44296
+      },
+      "104|nectar of woe": {
+        "level": 104,
+        "name": "Nectar of Woe Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44305
+      },
+      "104|serpentil's venom": {
+        "level": 104,
+        "name": "Serpentil's Venom Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44311
+      },
+      "104|talisman of the faithful": {
+        "level": 104,
+        "name": "Talisman of the Faithful Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43755
+      },
+      "105|blood of rivans": {
+        "level": 105,
+        "name": "Blood of Rivans Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44314
+      },
+      "105|glacial gift": {
+        "level": 105,
+        "name": "Glacial Gift Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44317
+      },
+      "105|pack of olesira": {
+        "level": 105,
+        "name": "Pack of Olesira Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44320
+      },
+      "105|reckless regeneration": {
+        "level": 105,
+        "name": "Reckless Regeneration Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44329
+      },
+      "105|reef crawler blood": {
+        "level": 105,
+        "name": "Reef Crawler Blood Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44335
+      },
+      "105|shear of renewal": {
+        "level": 105,
+        "name": "Shear of Renewal Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44326
+      },
+      "105|sraskus' curse": {
+        "level": 105,
+        "name": "Sraskus' Curse Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44347
+      },
+      "105|talisman of the doomscale": {
+        "level": 105,
+        "name": "Talisman of the Doomscale Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44338
+      },
+      "105|ward of regeneration": {
+        "level": 105,
+        "name": "Ward of Regeneration Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44341
+      }
+    },
+    "WAR": {
+      "101|armor of darkened runes": {
+        "level": 101,
+        "name": "Armor of Darkened Runes Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43017
+      },
+      "101|breather": {
+        "level": 101,
+        "name": "Breather Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43002
+      },
+      "101|cyclone roar": {
+        "level": 101,
+        "name": "Cyclone Roar Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43023
+      },
+      "102|unflinching attention": {
+        "level": 102,
+        "name": "Unflinching Attention Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43026
+      },
+      "103|insult": {
+        "level": 103,
+        "name": "Insult Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43035
+      },
+      "103|tormenting shout": {
+        "level": 103,
+        "name": "Tormenting Shout Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43041
+      },
+      "104|calculated strike": {
+        "level": 104,
+        "name": "Calculated Strike Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43047
+      },
+      "104|stormstrike blades": {
+        "level": 104,
+        "name": "Stormstrike Blades Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43050
+      },
+      "104|warrior's bulwark": {
+        "level": 104,
+        "name": "Warrior's Bulwark Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43053
+      },
+      "105|field protector": {
+        "level": 105,
+        "name": "Field Protector Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43059
+      },
+      "105|stout defense": {
+        "level": 105,
+        "name": "Stout Defense Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43062
+      },
+      "105|strike through": {
+        "level": 105,
+        "name": "Strike Through Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 43014
+      }
+    },
+    "WIZ": {
+      "101|aegis of satum": {
+        "level": 101,
+        "name": "Aegis of Satum Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44520
+      },
+      "101|claw of the indagatori": {
+        "level": 101,
+        "name": "Claw of the Indagatori Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44523
+      },
+      "101|combusting beam": {
+        "level": 101,
+        "name": "Combusting Beam Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44558
+      },
+      "101|concussive storm": {
+        "level": 101,
+        "name": "Concussive Storm Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44549
+      },
+      "101|katelanara": {
+        "level": 101,
+        "name": "Katelanara Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44569
+      },
+      "101|lure of the depths": {
+        "level": 101,
+        "name": "Lure of the Depths Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44563
+      },
+      "101|shield of the pellarus": {
+        "level": 101,
+        "name": "Shield of the Pellarus Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44359
+      },
+      "101|tears of narendi": {
+        "level": 101,
+        "name": "Tears of Narendi Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44566
+      },
+      "101|wildflash barrage": {
+        "level": 101,
+        "name": "Wildflash Barrage Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44572
+      },
+      "102|cloudburst stormstrike": {
+        "level": 102,
+        "name": "Cloudburst Stormstrike Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44594
+      },
+      "102|corona of flame": {
+        "level": 102,
+        "name": "Corona of Flame Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44588
+      },
+      "102|ethereal flash": {
+        "level": 102,
+        "name": "Ethereal Flash Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44579
+      },
+      "102|leap of stormbolts": {
+        "level": 102,
+        "name": "Leap of Stormbolts Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44585
+      },
+      "102|quiescent harvest": {
+        "level": 102,
+        "name": "Quiescent Harvest Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44591
+      },
+      "102|shield of consequence": {
+        "level": 102,
+        "name": "Shield of Consequence Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44362
+      },
+      "102|silverstorm pillar": {
+        "level": 102,
+        "name": "Silverstorm Pillar Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44582
+      },
+      "102|synapsefreeze": {
+        "level": 102,
+        "name": "Synapsefreeze Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44575
+      },
+      "103|armor of the codex": {
+        "level": 103,
+        "name": "Armor of the Codex Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44599
+      },
+      "103|chaos scintillation": {
+        "level": 103,
+        "name": "Chaos Scintillation Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44631
+      },
+      "103|claw of the flameweaver": {
+        "level": 103,
+        "name": "Claw of the Flameweaver Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44610
+      },
+      "103|darkmist guard": {
+        "level": 103,
+        "name": "Darkmist Guard Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44634
+      },
+      "103|flashrime": {
+        "level": 103,
+        "name": "Flashrime Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44616
+      },
+      "103|forked lightning": {
+        "level": 103,
+        "name": "Forked Lightning Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44628
+      },
+      "103|funnel of the frostdeep": {
+        "level": 103,
+        "name": "Funnel of the Frostdeep Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44602
+      },
+      "103|lightning storm": {
+        "level": 103,
+        "name": "Lightning Storm Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44625
+      },
+      "103|plasmalure": {
+        "level": 103,
+        "name": "Plasmalure Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44607
+      },
+      "104|doomscale husk": {
+        "level": 104,
+        "name": "Doomscale Husk Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44640
+      },
+      "104|ethereal rimeblast": {
+        "level": 104,
+        "name": "Ethereal Rimeblast Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44643
+      },
+      "104|flashchar": {
+        "level": 104,
+        "name": "Flashchar Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44646
+      },
+      "104|magmatic burst": {
+        "level": 104,
+        "name": "Magmatic Burst Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44661
+      },
+      "104|rimeblast cascade": {
+        "level": 104,
+        "name": "Rimeblast Cascade Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44655
+      },
+      "104|skyblaze pillar": {
+        "level": 104,
+        "name": "Skyblaze Pillar Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44637
+      },
+      "104|yulin's pyroblade": {
+        "level": 104,
+        "name": "Yulin's Pyroblade Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44658
+      },
+      "105|claw of the oceanlord": {
+        "level": 105,
+        "name": "Claw of the Oceanlord Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44667
+      },
+      "105|darkwater torrent": {
+        "level": 105,
+        "name": "Darkwater Torrent Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44673
+      },
+      "105|ethereal fuse": {
+        "level": 105,
+        "name": "Ethereal Fuse Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44691
+      },
+      "105|ethereal skyblaze": {
+        "level": 105,
+        "name": "Ethereal Skyblaze Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44664
+      },
+      "105|narendi's fire": {
+        "level": 105,
+        "name": "Narendi's Fire Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44676
+      },
+      "105|telanara": {
+        "level": 105,
+        "name": "Telanara Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44682
+      },
+      "105|thricewoven stormstrike": {
+        "level": 105,
+        "name": "Thricewoven Stormstrike Rk. III",
+        "expansion": "The Darkened Sea",
+        "spell_id": 44685
+      }
+    }
+  }
+}

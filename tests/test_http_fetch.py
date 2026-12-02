@@ -19,6 +19,26 @@ def test_http_get_rejects_foreign_host() -> None:
         http_get_text("https://example.com/", timeout=1, user_agent="EQGM-test")
 
 
+def test_host_allowed_accepts_eqresource_subdomains() -> None:
+    from inventory_parser.http_fetch import ALLOWED_HOSTS, _host_allowed
+
+    assert _host_allowed("nos.eqresource.com", ALLOWED_HOSTS)
+    assert _host_allowed("spells.eqresource.com", ALLOWED_HOSTS)
+    assert _host_allowed("eqresource.com", ALLOWED_HOSTS)
+    assert _host_allowed("www.raidloot.com", ALLOWED_HOSTS)
+    assert not _host_allowed("example.com", ALLOWED_HOSTS)
+    assert not _host_allowed("evil-eqresource.com", ALLOWED_HOSTS)
+
+
+def test_http_get_allows_expansion_host_url_check() -> None:
+    from inventory_parser.http_fetch import _require_allowed_url
+
+    _require_allowed_url("https://nos.eqresource.com/raidarmor.php")
+    _require_allowed_url("https://spells.eqresource.com/spellsearch.php")
+    with pytest.raises(urllib.error.URLError):
+        _require_allowed_url("https://example.com/")
+
+
 def test_http_post_rejects_userinfo() -> None:
     with pytest.raises(urllib.error.URLError):
         http_post_text(

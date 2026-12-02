@@ -25,7 +25,7 @@ ACH_ROW_RE = re.compile(
     re.I | re.S,
 )
 
-# Expansion category bases on achievements.eqresource.com (COTF through SoR).
+# Expansion category bases on achievements.eqresource.com (COTF through FoF).
 EXPANSION_BASES = {
     "Call of the Forsaken": 2100,
     "The Darkened Sea": 2200,
@@ -40,6 +40,7 @@ EXPANSION_BASES = {
     "Laurion's Song": 3100,
     "The Outer Brood": 3200,
     "Shattering of Ro": 3300,
+    "Favors of Fortune": 3400,
 }
 
 

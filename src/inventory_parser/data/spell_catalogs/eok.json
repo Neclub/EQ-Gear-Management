@@ -1,0 +1,353 @@
+{
+  "version": 1,
+  "slug": "eok",
+  "expansion": "Empires of Kunark",
+  "source": "https://spells.eqresource.com/spellsearch.php",
+  "fetched_at": "2026-12-01T23:55:26.361131+00:00",
+  "spells": {
+    "BRD": {
+      "102|alliance of sticks and stones": {
+        "level": 102,
+        "name": "Alliance of Sticks and Stones Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50197
+      },
+      "102|silisia's demand": {
+        "level": 102,
+        "name": "Silisia's Demand Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50194
+      },
+      "105|reflexive rejoinder": {
+        "level": 105,
+        "name": "Reflexive Rejoinder Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50203
+      },
+      "105|tsaph's insult": {
+        "level": 105,
+        "name": "Tsaph's Insult Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50209
+      }
+    },
+    "BST": {
+      "101|venomous alliance": {
+        "level": 101,
+        "name": "Venomous Alliance Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50346
+      },
+      "102|al`ele's vindication": {
+        "level": 102,
+        "name": "Al`ele's Vindication Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50355
+      },
+      "105|reflexive sundering": {
+        "level": 105,
+        "name": "Reflexive Sundering Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50364
+      }
+    },
+    "BER": {
+      "102|axe of the aeons": {
+        "level": 102,
+        "name": "Axe of the Aeons Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50373
+      },
+      "103|sapping strikes": {
+        "level": 103,
+        "name": "Sapping Strikes Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50376
+      },
+      "104|disconcerting discipline": {
+        "level": 104,
+        "name": "Disconcerting Discipline Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50385
+      },
+      "105|demolisher's alliance": {
+        "level": 105,
+        "name": "Demolisher's Alliance Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50388
+      }
+    },
+    "CLR": {
+      "102|divine response": {
+        "level": 102,
+        "name": "Divine Response Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50027
+      },
+      "103|divine alliance": {
+        "level": 103,
+        "name": "Divine Alliance Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50036
+      },
+      "105|vicarum's retort": {
+        "level": 105,
+        "name": "Vicarum's Retort Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50045
+      }
+    },
+    "DRU": {
+      "101|nature's response": {
+        "level": 101,
+        "name": "Nature's Response Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50137
+      },
+      "102|bosquetender's alliance": {
+        "level": 102,
+        "name": "Bosquetender's Alliance Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50146
+      },
+      "102|bosquetender's fortitude": {
+        "level": 102,
+        "name": "Bosquetender's Fortitude Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50158
+      }
+    },
+    "ENC": {
+      "101|chromatic alliance": {
+        "level": 101,
+        "name": "Chromatic Alliance Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50330
+      },
+      "102|enticer's auspice": {
+        "level": 102,
+        "name": "Enticer's Auspice Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50336
+      },
+      "104|enticer's demand": {
+        "level": 104,
+        "name": "Enticer's Demand Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50339
+      }
+    },
+    "MAG": {
+      "101|firebound alliance": {
+        "level": 101,
+        "name": "Firebound Alliance Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50308
+      },
+      "102|summon firebound orb": {
+        "level": 102,
+        "name": "Summon Firebound Orb Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50314
+      },
+      "105|chaotic fire": {
+        "level": 105,
+        "name": "Chaotic Fire Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50320
+      }
+    },
+    "MNK": {
+      "102|doomwalker's alliance": {
+        "level": 102,
+        "name": "Doomwalker's Alliance Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50164
+      },
+      "104|doomwalker's precision strike": {
+        "level": 104,
+        "name": "Doomwalker's Precision Strike Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50179
+      },
+      "105|phantom pummeling": {
+        "level": 105,
+        "name": "Phantom Pummeling Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50185
+      }
+    },
+    "NEC": {
+      "101|pact of destiny": {
+        "level": 101,
+        "name": "Pact of Destiny Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50258
+      },
+      "102|malevolent alliance": {
+        "level": 102,
+        "name": "Malevolent Alliance Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50264
+      },
+      "104|remote sphere of decay": {
+        "level": 104,
+        "name": "Remote Sphere of Decay Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50270
+      }
+    },
+    "PAL": {
+      "103|harmonious blessing": {
+        "level": 103,
+        "name": "Harmonious Blessing Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50057
+      },
+      "104|holy alliance": {
+        "level": 104,
+        "name": "Holy Alliance Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50066
+      },
+      "105|reflexive reverence": {
+        "level": 105,
+        "name": "Reflexive Reverence Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50078
+      },
+      "105|valiant defense": {
+        "level": 105,
+        "name": "Valiant Defense Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50072
+      }
+    },
+    "RNG": {
+      "103|bosquestalker's alliance": {
+        "level": 103,
+        "name": "Bosquestalker's Alliance Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50088
+      },
+      "103|focused squall of blades": {
+        "level": 103,
+        "name": "Focused Squall of Blades Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50085
+      },
+      "103|silent shot": {
+        "level": 103,
+        "name": "Silent Shot Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50097
+      },
+      "105|reflexive nettlespears": {
+        "level": 105,
+        "name": "Reflexive Nettlespears Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50100
+      }
+    },
+    "ROG": {
+      "102|shadow-hunter's dagger": {
+        "level": 102,
+        "name": "Shadow-Hunter's Dagger Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50212
+      },
+      "103|poisonous alliance": {
+        "level": 103,
+        "name": "Poisonous Alliance Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50215
+      },
+      "104|disassociative puncture": {
+        "level": 104,
+        "name": "Disassociative Puncture Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50224
+      }
+    },
+    "SHD": {
+      "103|harmonious disruption": {
+        "level": 103,
+        "name": "Harmonious Disruption Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50109
+      },
+      "104|bloodletting alliance": {
+        "level": 104,
+        "name": "Bloodletting Alliance Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50118
+      },
+      "104|reflexive revulsion": {
+        "level": 104,
+        "name": "Reflexive Revulsion Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50124
+      }
+    },
+    "SHM": {
+      "101|responsive spirit": {
+        "level": 101,
+        "name": "Responsive Spirit Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50231
+      },
+      "103|ancient alliance": {
+        "level": 103,
+        "name": "Ancient Alliance Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50249
+      },
+      "104|chaotic venom": {
+        "level": 104,
+        "name": "Chaotic Venom Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50240
+      }
+    },
+    "WAR": {
+      "102|harmonious expanse": {
+        "level": 102,
+        "name": "Harmonious Expanse Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50002
+      },
+      "103|harmonious precision": {
+        "level": 103,
+        "name": "Harmonious Precision Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50011
+      },
+      "104|shield break": {
+        "level": 104,
+        "name": "Shield Break Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50023
+      }
+    },
+    "WIZ": {
+      "102|frostbound alliance": {
+        "level": 102,
+        "name": "Frostbound Alliance Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50282
+      },
+      "104|ice grinder": {
+        "level": 104,
+        "name": "Ice Grinder Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50297
+      },
+      "104|quiescent gambit": {
+        "level": 104,
+        "name": "Quiescent Gambit Rk. III",
+        "expansion": "Empires of Kunark",
+        "spell_id": 50288
+      }
+    }
+  }
+}

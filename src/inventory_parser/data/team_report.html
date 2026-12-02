@@ -6,11 +6,15 @@
 (function () {
   var allowed = {
     current: 1, classic: 1, velious: 1, luclin: 1, planes: 1,
-    parchment: 1, stone: 1, emerald: 1, crimson: 1, brass: 1
+    leather: 1, stone: 1, emerald: 1, crimson: 1, brass: 1
   };
   try {
     var saved = localStorage.getItem("eqgm-report-theme");
-    if (saved && allowed[saved]) document.documentElement.setAttribute("data-theme", saved);
+    if (saved === "parchment") saved = "leather";
+    if (saved && allowed[saved]) {
+      document.documentElement.setAttribute("data-theme", saved);
+      localStorage.setItem("eqgm-report-theme", saved);
+    }
   } catch (e) {}
 })();
 </script>
@@ -1793,20 +1797,18 @@ th.copy-col-head {
   --quest-check-bg: #100c0a; --slot-bg: #241810; --slot-border: #5a4030; --doll-bg: #120e0c;
   --doll-glow: #3a2418; --doll-text: #c4a898; --plate-text: #ffe8d4; --body-text: #f0d8c8; --hint: #ffc49a;
 }
-[data-theme="parchment"] {
-  --color-scheme: light;
-  --bg: #f4efe4; --panel: #fffaf2; --panel-hover: #efe6d4; --input: #fffdf8; --header: #efe4d0;
-  --text: #3a2e22; --muted: #7a6854; --link: #8a4b12; --border: #d4c4a8; --accent: #8a4b12;
-  --accent-soft: rgba(138, 75, 18, 0.12); --gold: #8a5a18; --gold-soft: rgba(138, 90, 24, 0.18);
-  --empty: #ebe4d4; --row-alt: #f7f1e6; --nav-active: #8a4b12; --on-accent: #fffaf2;
-  --row-even: #f7f1e6; --row-odd: #fffaf2; --sticky-cell: #fffaf2;
-  --chip-bg: #efe4d0; --chip-text: #6b3a12; --chip-border: #c4a078; --chip-muted: #9a8870;
-  --component-bg: #8a4b12; --component-text: #fffaf2;
-  --ok: #15703c; --bad: #b42318;
-  --quest-bg: #fffaf2; --quest-border: #8a5a18; --quest-outline: #c4a078; --quest-ink: #6b4a28;
-  --quest-ink-dim: #8a7860; --quest-title: #3a2e22; --quest-icon: #8a4b12; --quest-rule: #d4c4a8;
-  --quest-check-bg: #fffaf2; --slot-bg: #efe6d4; --slot-border: #c4b49a; --doll-bg: #e8dfd0;
-  --doll-glow: #f7f1e6; --doll-text: #6b5844; --plate-text: #3a2e22; --body-text: #4a3c2e; --hint: #8a5a18;
+[data-theme="leather"] {
+  --bg: #16120e; --panel: #221c16; --panel-hover: #2e261e; --input: #1a1612; --header: #2a221a;
+  --text: #e6d7c3; --muted: #a09078; --link: #c9aa82; --border: #4a3c2c; --accent: #8a6240;
+  --accent-soft: rgba(166, 124, 82, 0.18); --gold: #c4a06a; --gold-soft: rgba(196, 160, 106, 0.22);
+  --empty: #12100c; --row-alt: #1c1814; --nav-active: #4a3828; --on-accent: #f3e6d4;
+  --row-even: #14110e; --row-odd: #1e1a16; --sticky-cell: #1e1a16;
+  --chip-bg: #2e261e; --chip-text: #e0c8a8; --chip-border: #5a4834; --chip-muted: #8a7a64;
+  --component-bg: #4a3828; --component-text: #e0c8a8;
+  --quest-bg: #14110e; --quest-border: #a67c52; --quest-outline: #5a4834; --quest-ink: #c4a882;
+  --quest-ink-dim: #8a7860; --quest-title: #e6d7c3; --quest-icon: #c9aa82; --quest-rule: #4a3c2c;
+  --quest-check-bg: #12100c; --slot-bg: #241c16; --slot-border: #5a4834; --doll-bg: #12100c;
+  --doll-glow: #2a2218; --doll-text: #b8a48c; --plate-text: #e6d7c3; --body-text: #d4c4ae; --hint: #d4b896;
 }
 [data-theme="stone"] {
   --bg: #121416; --panel: #1c2024; --panel-hover: #262c32; --input: #181c20; --header: #242a30;
@@ -1961,12 +1963,12 @@ th.copy-col-head {
     <div class="report-theme">
       <label for="reportTheme">Theme</label>
       <select id="reportTheme" aria-label="Report theme">
-        <option value="current">Current</option>
+        <option value="current">Default</option>
         <option value="classic">Classic EQ</option>
         <option value="velious">Velious</option>
         <option value="luclin">Luclin</option>
         <option value="planes">Planes</option>
-        <option value="parchment">Parchment</option>
+        <option value="leather">Leather</option>
         <option value="stone">Stone</option>
         <option value="emerald">Emerald</option>
         <option value="crimson">Crimson</option>
@@ -2023,6 +2025,13 @@ const SECTION_ICONS = {
   raid_bis: "icon-armor",
   missing_ores: "icon-anvil",
 };
+
+function sectionIconName(sectionId) {
+  if (SECTION_ICONS[sectionId]) return SECTION_ICONS[sectionId];
+  if (sectionId && String(sectionId).startsWith("raid_bis")) return "icon-armor";
+  if (sectionId && String(sectionId).startsWith("missing_ores")) return "icon-anvil";
+  return "icon-chest";
+}
 const CHAR_COLORS = [
   { border: "#3b82f6", dot: "#3b82f6" },
   { border: "#22c55e", dot: "#22c55e" },
@@ -3985,6 +3994,7 @@ function updateType5AugsContent(panel, section) {
     { key: "hagi", label: "HAgi", value: (r) => (r.empty || !r.name ? -1 : Number(r.hagi) || 0) },
     { key: "hdex", label: "HDex", value: (r) => (r.empty || !r.name ? -1 : Number(r.hdex) || 0) },
     { key: "hcha", label: "HCha", value: (r) => (r.empty || !r.name ? -1 : Number(r.hcha) || 0) },
+    { key: "recommendedName", label: "Recommended", value: (r) => r.recommendedName || "" },
   ];
 
   function groupRows(list) {
@@ -4103,6 +4113,11 @@ function updateType5AugsContent(panel, section) {
       ["hstr", "hsta", "hint", "hwis", "hagi", "hdex", "hcha"].forEach((k) => {
         cells.push(empty ? '<td class="num muted-cell">—</td>' : `<td class="num">${Number(r[k]) || 0}</td>`);
       });
+      cells.push(
+        r.recommendedName
+          ? `<td class="col-aug">${slot2ItemLink(url, r.recommendedName, r.recommendedId)}</td>`
+          : '<td class="muted-cell">—</td>'
+      );
       tr.innerHTML = cells.join("");
       type5Rows.push({ tr, data: r });
       tbody.appendChild(tr);
@@ -4744,8 +4759,8 @@ const RAID_BIS_LAYOUT = [
   "Primary", "Secondary", "Range", "Ammo",
 ];
 
-function raidBisMatchesChar(ch) {
-  const toolbar = state.chars.raid_bis || "";
+function raidBisMatchesChar(ch, sectionId) {
+  const toolbar = state.chars[sectionId || "raid_bis"] || "";
   if (toolbar) {
     return ch.personaKey === toolbar || ch.displayName === toolbar || ch.character === toolbar;
   }
@@ -5157,7 +5172,7 @@ function updateRaidBisContent(panel, section) {
   if (data.warnings && data.warnings.length) {
     data.warnings.forEach((w) => root.appendChild(el("p", "empty-msg", w)));
   }
-  const chars = (data.characters || []).filter(raidBisMatchesChar);
+  const chars = (data.characters || []).filter((ch) => raidBisMatchesChar(ch, section.id));
   if (!chars.length) {
     root.appendChild(el("p", "empty-msg", "No characters match the current filter."));
     panel.appendChild(root);
@@ -5671,7 +5686,7 @@ function init() {
       const btn = el("button", "nav-btn");
       btn.type = "button";
       btn.dataset.idx = String(idx);
-      btn.appendChild(icon(SECTION_ICONS[section.id] || "icon-chest"));
+      btn.appendChild(icon(sectionIconName(section.id)));
       btn.appendChild(document.createTextNode(section.title));
       btn.addEventListener("click", () => setActiveTab(idx));
       items.appendChild(btn);

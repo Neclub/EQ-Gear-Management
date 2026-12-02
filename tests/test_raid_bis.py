@@ -722,6 +722,7 @@ def test_html_section_present(tmp_path: Path):
     assert "raid_bis" in ids
     section = next(s for s in report["sections"] if s["id"] == "raid_bis")
     assert section["data"]["characters"]
+    assert section["data"].get("expansion") == "Favors of Fortune"
     html = out.read_text(encoding="utf-8")
     assert "raid-bis-legend" in html
     assert "raid-bis-heading" in html
@@ -737,7 +738,7 @@ def test_html_section_present(tmp_path: Path):
     assert "Paper doll missing icon" in html
     assert "s-fingers1 { grid-column: 2; grid-row: 7; }" in html
     assert "section.type === \"raid_bis\" && (section.data.characters || []).length" in html
-    assert "state.chars.raid_bis" in html
+    assert "function raidBisMatchesChar(ch, sectionId)" in html
     assert "state.raidBisWaist" in html
     assert "state.raidBisCoins" in html
     assert "data-raid-bis-waist" in html
@@ -1896,4 +1897,39 @@ def test_missing_ores_excel_sheet(tmp_path: Path):
     assert ws["A1"].value == MISSING_ORES_SHEET_NAME
     names = [ws.cell(r, 1).value for r in range(1, ws.max_row + 1)]
     assert "Fractured Chest Armor Lining" in names
+
+
+def test_raid_bis_follows_gear_up_to_expansion():
+    inv = EXAMPLES / "Deflub_bristle-Inventory.txt"
+    overrides = {
+        "raidarmor": ARMOR_HTML.read_text(encoding="utf-8"),
+        "raidgear:back": GEAR_HTML.read_text(encoding="utf-8"),
+        "raidvendor": VENDOR_HTML.read_text(encoding="utf-8"),
+    }
+    common = dict(
+        include_spells=False,
+        include_achievements=False,
+        include_slot2=False,
+        include_raid_bis=True,
+        raid_bis_html_overrides=overrides,
+        raid_bis_allow_network=False,
+        raid_bis_hydrate=False,
+        raid_bis_embed_icons=False,
+        skip_prebuilt_cache=True,
+    )
+    sor = build_export_bundle(
+        [inv],
+        target_expansion="Shattering of Ro",
+        **common,
+    )
+    assert sor.raid_bis is not None
+    assert sor.raid_bis.expansion == "Shattering of Ro"
+
+    hot = build_export_bundle(
+        [inv],
+        target_expansion="House of Thule",
+        **common,
+    )
+    assert hot.raid_bis is not None
+    assert hot.raid_bis.expansion == "House of Thule"
 

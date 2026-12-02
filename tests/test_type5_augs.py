@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from pathlib import Path
 
 from openpyxl import load_workbook
@@ -131,7 +132,12 @@ def test_type5_serialize_empty_and_stats() -> None:
 
 
 def test_vanquisher_catalog_labels() -> None:
-    assert len(VANQUISHER_AUGS) == 5
+    assert len(VANQUISHER_AUGS) == 6
+    lucky = vanquisher_label(None, "Lucky Deck")
+    assert lucky is not None
+    assert lucky[0] == "Vanq FoF"
+    assert lucky[2] == "Vanquisher of Favors of Fortune"
+    assert "achievements.php?id=34010009" in lucky[1]
     expected = {
         163995: ("Vanq ToL", "Vanquisher of Terror of Luclin"),
         164196: ("Vanq NoS", "Vanquisher of Night of Shadows"),
@@ -213,3 +219,165 @@ def test_type5_vanquisher_expansion_override(tmp_path: Path) -> None:
     ear_row = rows["Ear-1"]
     assert ws.cell(ear_row, 3).value == "The Outer Brood"
     assert ws.cell(ear_row, 3).hyperlink is None
+
+
+# --- Favors of Fortune Type 5 recommendations ---------------------------------
+
+
+def _fof_type5_catalog():
+    from inventory_parser.slot2_augs.eqresource_search import parse_eqresource_search_html
+    from inventory_parser.type5_augs.recommend import build_type5_catalog
+
+    rows = parse_eqresource_search_html(
+        (FIXTURES / "eqresource_type5_fof_search.html").read_text(encoding="utf-8")
+    )
+    pages = {
+        178174: "eqresource_fof_type5_nonlore_178174.html",
+        178376: "eqresource_fof_type5_lore_178376.html",
+    }
+    html = {i: (FIXTURES / n).read_text(encoding="utf-8") for i, n in pages.items()}
+    catalog = build_type5_catalog(rows, item_html_by_id=html, allow_network=False)
+    # Item pages for the other augs are not saved as fixtures. These ids carry the
+    # Lore flag on the live EQ Resource pages (checked when this list was captured).
+    lore_ids = {
+        178577, 178582, 178374, 178583, 178580, 178377, 178375,
+        178378, 178379, 178376, 178578, 178579, 178581, 178380,
+    }
+    return [replace(a, lore=a.item_id in lore_ids) for a in catalog]
+
+
+def test_type5_catalog_url_is_fof_search() -> None:
+    assert TYPE5_CATALOG_URL == "https://items.eqresource.com/itemsearch.php?searchid=519280"
+
+
+def test_lore_flag_reads_flag_line_not_item_lore_text() -> None:
+    from inventory_parser.slot2_augs.eqresource_augs import (
+        parse_eqresource_item_flags,
+        parse_eqresource_lore_flag,
+    )
+
+    lore = (FIXTURES / "eqresource_fof_type5_lore_178376.html").read_text(encoding="utf-8")
+    plain = (FIXTURES / "eqresource_fof_type5_nonlore_178174.html").read_text(encoding="utf-8")
+    assert "lore" in parse_eqresource_item_flags(lore)
+    assert parse_eqresource_lore_flag(lore) is True
+    assert parse_eqresource_lore_flag(plain) is False
+    equipped = (FIXTURES / "eqresource_fof_type7_lore_equipped_178370.html").read_text(
+        encoding="utf-8"
+    )
+    assert parse_eqresource_lore_flag(equipped) is True
+
+
+def test_type5_catalog_marks_lore_from_item_page() -> None:
+    by_id = {a.item_id: a for a in _fof_type5_catalog()}
+    assert len(by_id) == 21
+    assert by_id[178376].name == "Mark of Undying Cruelty"
+    assert by_id[178376].lore is True
+    assert by_id[178174].name == "Totem of Reckless Luck"
+    assert by_id[178174].lore is False
+
+
+def test_type5_lore_best_aug_goes_in_one_slot_rest_non_lore() -> None:
+    from inventory_parser.type5_augs.recommend import recommend_type5_slots
+
+    catalog = _fof_type5_catalog()
+    # Melee class focuses on HDex. Best HDex aug is Lore, so it can be used once.
+    picks = recommend_type5_slots(["Head", "Chest", "Legs"], catalog, "WAR")
+    names = [picks[k].name for k in ("Head", "Chest", "Legs")]
+    assert names[0] == "Nimble Gem of Mirrored Coins"
+    assert names[1] == names[2] == "Totem of Reckless Luck"
+
+
+def test_type5_lore_home_slot_uses_slot_that_wears_it() -> None:
+    from inventory_parser.type5_augs.recommend import recommend_type5_slots
+
+    catalog = _fof_type5_catalog()
+    picks = recommend_type5_slots(
+        ["Head", "Chest", "Legs"], catalog, "WAR", lore_home_slot="Legs"
+    )
+    assert picks["Legs"].name == "Nimble Gem of Mirrored Coins"
+    assert picks["Head"].name == picks["Chest"].name == "Totem of Reckless Luck"
+
+
+def test_type5_non_lore_best_aug_fills_every_slot() -> None:
+    from inventory_parser.type5_augs.recommend import Type5CatalogAug, recommend_type5_slots
+
+    catalog = [
+        Type5CatalogAug(1, "Plain Best", {"hdex": 200}, lore=False),
+        Type5CatalogAug(2, "Lore Second", {"hdex": 150}, lore=True),
+    ]
+    picks = recommend_type5_slots(["A", "B", "C"], catalog, "ROG")
+    assert {p.name for p in picks.values()} == {"Plain Best"}
+
+
+def test_type5_focus_stat_follows_class() -> None:
+    from inventory_parser.type5_augs.recommend import focus_stat_for_class
+
+    assert focus_stat_for_class("WAR") == "hdex"
+    assert focus_stat_for_class("WIZ") == "hint"
+    assert focus_stat_for_class("CLR") == "hwis"
+
+
+def test_type5_skips_vanquisher_slots() -> None:
+    from inventory_parser.type5_augs.recommend import recommend_type5_slots
+
+    catalog = _fof_type5_catalog()
+    picks = recommend_type5_slots(
+        ["Head", "Chest"], catalog, "WIZ", skip_slots=frozenset({"Head"})
+    )
+    assert picks["Head"] is None
+    assert picks["Chest"] is not None
+
+
+def test_type5_export_adds_recommendations_to_html_and_excel(tmp_path: Path) -> None:
+    from inventory_parser.parser import InventoryData, InventoryItem
+    from inventory_parser.team_report import CharacterGear, TeamGearReport
+    from inventory_parser.type5_augs.build import build_type5_export
+
+    data = InventoryData(
+        character="Tester",
+        server="bristle",
+        filepath="x",
+        class_abbr="WAR",
+        items=[
+            InventoryItem("Head", "Helm of Tests", 175860, 1, 3),
+            InventoryItem("Head-Slot1", "Empty", 0, 0, 0),
+            InventoryItem("Ear", "Earring A", 175914, 1, 4),
+            InventoryItem("Ear-Slot2", "Empty", 0, 0, 0),
+        ],
+    )
+    char = CharacterGear(
+        character="Tester",
+        server="bristle",
+        filepath="x",
+        class_abbr="WAR",
+        inventory_data=data,
+    )
+    team = TeamGearReport(characters=[char], warnings=[])
+    export = build_type5_export(
+        team,
+        type5_slot_by_parent_id={175860: 1, 175914: 2},
+        fetch_eqr_augs=False,
+        fetch_expansions=False,
+        catalog=_fof_type5_catalog(),
+    )
+    payload = serialize_type5_section(export)
+    by_slot = {r["gearSlot"]: r for r in payload["rows"]}
+    assert by_slot["Head"]["recommendedName"] == "Nimble Gem of Mirrored Coins"
+    assert by_slot["Ear-1"]["recommendedName"] == "Totem of Reckless Luck"
+    assert by_slot["Head"]["recommendedId"] == 178579
+
+    out = tmp_path / "type5_rec.xlsx"
+    write_team_workbook(team, out, type5=export)
+    ws = load_workbook(out)[SHEET_NAME]
+    assert ws.cell(1, 12).value == "Recommended"
+    values = {ws.cell(r, 2).value: ws.cell(r, 12).value for r in range(2, 4)}
+    assert values["Head"] == "Nimble Gem of Mirrored Coins"
+    assert values["Ear-1"] == "Totem of Reckless Luck"
+
+
+def test_type5_html_template_shows_recommended_column() -> None:
+    from inventory_parser.package_data import read_data_text
+
+    html = read_data_text("team_report.html")
+    assert 'label: "Recommended"' in html
+    assert "recommendedName" in html

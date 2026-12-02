@@ -1,0 +1,2987 @@
+{
+  "version": 1,
+  "slug": "tov",
+  "expansion": "Torment of Velious",
+  "source": "https://spells.eqresource.com/spellsearch.php",
+  "fetched_at": "2026-12-01T23:54:17.927847+00:00",
+  "spells": {
+    "BRD": {
+      "111|aria of margidor": {
+        "level": 111,
+        "name": "Aria of Margidor Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59465
+      },
+      "111|lullaby of zburator": {
+        "level": 111,
+        "name": "Lullaby of Zburator Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59468
+      },
+      "111|pulse of vhal`sera": {
+        "level": 111,
+        "name": "Pulse of Vhal`Sera Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59471
+      },
+      "111|silence of zburator": {
+        "level": 111,
+        "name": "Silence of Zburator Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59483
+      },
+      "111|tonitruous barrier": {
+        "level": 111,
+        "name": "Tonitruous Barrier Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59474
+      },
+      "111|zlexak's chant of disease": {
+        "level": 111,
+        "name": "Zlexak's Chant of Disease Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59480
+      },
+      "112|aura of vhal`sera": {
+        "level": 112,
+        "name": "Aura of Vhal`Sera Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59486
+      },
+      "112|echo of vhal`sera": {
+        "level": 112,
+        "name": "Echo of Vhal`Sera Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59492
+      },
+      "112|fatesong of radiwol": {
+        "level": 112,
+        "name": "Fatesong of Radiwol Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59498
+      },
+      "112|omorden's insult": {
+        "level": 112,
+        "name": "Omorden's Insult Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59504
+      },
+      "112|yelinak's chant of frost": {
+        "level": 112,
+        "name": "Yelinak's Chant of Frost Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59501
+      },
+      "113|chorus of vhal`sera": {
+        "level": 113,
+        "name": "Chorus of Vhal`Sera Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59516
+      },
+      "113|kellek's spry sonata": {
+        "level": 113,
+        "name": "Kellek's Spry Sonata Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59510
+      },
+      "113|malvus's chant of poison": {
+        "level": 113,
+        "name": "Malvus's Chant of Poison Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59528
+      },
+      "113|placating accelerando": {
+        "level": 113,
+        "name": "Placating Accelerando Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59513
+      },
+      "113|psalm of the restless": {
+        "level": 113,
+        "name": "Psalm of the Restless Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59507
+      },
+      "113|reivaj's reckless renewal": {
+        "level": 113,
+        "name": "Reivaj's Reckless Renewal Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59522
+      },
+      "113|sontalak's aria": {
+        "level": 113,
+        "name": "Sontalak's Aria Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59525
+      },
+      "113|velketor's psalm of potency": {
+        "level": 113,
+        "name": "Velketor's Psalm of Potency Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59519
+      },
+      "114|mahaha's assonant binding": {
+        "level": 114,
+        "name": "Mahaha's Assonant Binding Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59531
+      },
+      "114|omorden's song of suffering": {
+        "level": 114,
+        "name": "Omorden's Song of Suffering Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59540
+      },
+      "114|radiwol's melodic binding": {
+        "level": 114,
+        "name": "Radiwol's Melodic Binding Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59546
+      },
+      "114|slumber of zburator": {
+        "level": 114,
+        "name": "Slumber of Zburator Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59549
+      },
+      "114|voice of zburator": {
+        "level": 114,
+        "name": "Voice of Zburator Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59552
+      },
+      "114|war march of radiwol": {
+        "level": 114,
+        "name": "War March of Radiwol Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59555
+      },
+      "114|zburator's lively crescendo": {
+        "level": 114,
+        "name": "Zburator's Lively Crescendo Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59534
+      },
+      "115|arcane symphony": {
+        "level": 115,
+        "name": "Arcane Symphony Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59558
+      },
+      "115|aura of margidor": {
+        "level": 115,
+        "name": "Aura of Margidor Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59570
+      },
+      "115|echo of margidor": {
+        "level": 115,
+        "name": "Echo of Margidor Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59576
+      },
+      "115|omorden's spiteful lyric": {
+        "level": 115,
+        "name": "Omorden's Spiteful Lyric Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59582
+      },
+      "115|sofia's burning call": {
+        "level": 115,
+        "name": "Sofia's Burning Call Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59567
+      },
+      "115|sontalak's chant of flame": {
+        "level": 115,
+        "name": "Sontalak's Chant of Flame Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59588
+      },
+      "115|wave of sleep": {
+        "level": 115,
+        "name": "Wave of Sleep Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59591
+      }
+    },
+    "BST": {
+      "111|horasug's aggression": {
+        "level": 111,
+        "name": "Horasug's Aggression Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60594
+      },
+      "111|horasug's protection": {
+        "level": 111,
+        "name": "Horasug's Protection Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60597
+      },
+      "111|ikatiar's blood": {
+        "level": 111,
+        "name": "Ikatiar's Blood Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60603
+      },
+      "111|natural alliance": {
+        "level": 111,
+        "name": "Natural Alliance Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60582
+      },
+      "111|relax": {
+        "level": 111,
+        "name": "Relax Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58502
+      },
+      "111|salve of tobart": {
+        "level": 111,
+        "name": "Salve of Tobart Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60600
+      },
+      "112|bethun's mending": {
+        "level": 112,
+        "name": "Bethun's Mending Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60621
+      },
+      "112|depleting bite": {
+        "level": 112,
+        "name": "Depleting Bite Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60606
+      },
+      "112|kallis' melioration": {
+        "level": 112,
+        "name": "Kallis' Melioration Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60630
+      },
+      "112|maelstrom of claws": {
+        "level": 112,
+        "name": "Maelstrom of Claws Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60618
+      },
+      "112|neemzaq's endemic": {
+        "level": 112,
+        "name": "Neemzaq's Endemic Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60624
+      },
+      "112|restless lance": {
+        "level": 112,
+        "name": "Restless Lance Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60615
+      },
+      "113|astounding velocity": {
+        "level": 113,
+        "name": "Astounding Velocity Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60719
+      },
+      "113|bloodmaw's bite": {
+        "level": 113,
+        "name": "Bloodmaw's Bite Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60645
+      },
+      "113|frozen malignance": {
+        "level": 113,
+        "name": "Frozen Malignance Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60651
+      },
+      "113|promised healing": {
+        "level": 113,
+        "name": "Promised Healing Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60576
+      },
+      "113|sympathetic warder": {
+        "level": 113,
+        "name": "Sympathetic Warder Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60636
+      },
+      "114|aegis of orfur": {
+        "level": 114,
+        "name": "Aegis of Orfur Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59849
+      },
+      "114|batter": {
+        "level": 114,
+        "name": "Batter Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60680
+      },
+      "114|endaroky's chill": {
+        "level": 114,
+        "name": "Endaroky's Chill Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60662
+      },
+      "114|growl of the lioness": {
+        "level": 114,
+        "name": "Growl of the Lioness Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60668
+      },
+      "114|restless roar": {
+        "level": 114,
+        "name": "Restless Roar Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60665
+      },
+      "114|spirit of mandrikai": {
+        "level": 114,
+        "name": "Spirit of Mandrikai Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60674
+      },
+      "115|bay at the moon": {
+        "level": 115,
+        "name": "Bay at the Moon Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60693
+      },
+      "115|griklor's feralgia": {
+        "level": 115,
+        "name": "Griklor's Feralgia Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60683
+      },
+      "115|spellbreaker's citadel": {
+        "level": 115,
+        "name": "Spellbreaker's Citadel Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60698
+      },
+      "115|vkjen's maelstrom": {
+        "level": 115,
+        "name": "Vkjen's Maelstrom Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60704
+      }
+    },
+    "BER": {
+      "111|premature retaliation": {
+        "level": 111,
+        "name": "Premature Retaliation Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60723
+      },
+      "111|relax": {
+        "level": 111,
+        "name": "Relax Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58502
+      },
+      "111|tendon rip": {
+        "level": 111,
+        "name": "Tendon Rip Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60732
+      },
+      "111|vindicating frenzy": {
+        "level": 111,
+        "name": "Vindicating Frenzy Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60729
+      },
+      "112|rabbit punch": {
+        "level": 112,
+        "name": "Rabbit Punch Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60735
+      },
+      "112|seething rage": {
+        "level": 112,
+        "name": "Seething Rage Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60741
+      },
+      "112|vicious revolution": {
+        "level": 112,
+        "name": "Vicious Revolution Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60738
+      },
+      "113|reflexive retaliation": {
+        "level": 113,
+        "name": "Reflexive Retaliation Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60750
+      },
+      "113|temple crack": {
+        "level": 113,
+        "name": "Temple Crack Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60762
+      },
+      "113|vindicating axe throw": {
+        "level": 113,
+        "name": "Vindicating Axe Throw Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60759
+      },
+      "114|jarring shock": {
+        "level": 114,
+        "name": "Jarring Shock Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60774
+      },
+      "114|magnified frenzy": {
+        "level": 114,
+        "name": "Magnified Frenzy Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60765
+      },
+      "114|vindicating volley": {
+        "level": 114,
+        "name": "Vindicating Volley Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60771
+      },
+      "115|axe of derakor": {
+        "level": 115,
+        "name": "Axe of Derakor Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60789
+      },
+      "115|restless frenzy": {
+        "level": 115,
+        "name": "Restless Frenzy Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60777
+      },
+      "115|shared atavism": {
+        "level": 115,
+        "name": "Shared Atavism Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60783
+      }
+    },
+    "CLR": {
+      "111|aweflash": {
+        "level": 111,
+        "name": "Aweflash Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58568
+      },
+      "111|infusion of sincerity": {
+        "level": 111,
+        "name": "Infusion of Sincerity Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58611
+      },
+      "111|obliterate the undead": {
+        "level": 111,
+        "name": "Obliterate the Undead Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58574
+      },
+      "111|placating glow": {
+        "level": 111,
+        "name": "Placating Glow Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58578
+      },
+      "111|sincere remedy": {
+        "level": 111,
+        "name": "Sincere Remedy Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58584
+      },
+      "111|vow of veracity": {
+        "level": 111,
+        "name": "Vow of Veracity Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58593
+      },
+      "111|word of soothing": {
+        "level": 111,
+        "name": "Word of Soothing Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58602
+      },
+      "111|yaulp xvi": {
+        "level": 111,
+        "name": "Yaulp XVI Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58608
+      },
+      "112|divine intermediation": {
+        "level": 112,
+        "name": "Divine Intermediation Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58632
+      },
+      "112|divine keep": {
+        "level": 112,
+        "name": "Divine Keep Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58629
+      },
+      "112|hammer of obliteration": {
+        "level": 112,
+        "name": "Hammer of Obliteration Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58620
+      },
+      "112|injunction": {
+        "level": 112,
+        "name": "Injunction Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58641
+      },
+      "112|seventeenth rejuvenation": {
+        "level": 112,
+        "name": "Seventeenth Rejuvenation Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58617
+      },
+      "112|sincere elixir": {
+        "level": 112,
+        "name": "Sincere Elixir Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58635
+      },
+      "112|ward of injunction": {
+        "level": 112,
+        "name": "Ward of Injunction Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58647
+      },
+      "112|ward of righteousness": {
+        "level": 112,
+        "name": "Ward of Righteousness Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58653
+      },
+      "113|greater protection of vie": {
+        "level": 113,
+        "name": "Greater Protection of Vie Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58674
+      },
+      "113|issuance of sincerity": {
+        "level": 113,
+        "name": "Issuance of Sincerity Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58668
+      },
+      "113|promised redemption": {
+        "level": 113,
+        "name": "Promised Redemption Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58680
+      },
+      "113|purified ground": {
+        "level": 113,
+        "name": "Purified Ground Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58704
+      },
+      "113|sermon of injunction": {
+        "level": 113,
+        "name": "Sermon of Injunction Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58689
+      },
+      "113|sincere intervention": {
+        "level": 113,
+        "name": "Sincere Intervention Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58662
+      },
+      "113|sincere light": {
+        "level": 113,
+        "name": "Sincere Light Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58659
+      },
+      "113|sound of rebuke": {
+        "level": 113,
+        "name": "Sound of Rebuke Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58692
+      },
+      "113|syllable of soothing": {
+        "level": 113,
+        "name": "Syllable of Soothing Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58686
+      },
+      "113|vow of vituperation": {
+        "level": 113,
+        "name": "Vow of Vituperation Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58695
+      },
+      "114|chromaflare": {
+        "level": 114,
+        "name": "Chromaflare Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58714
+      },
+      "114|hand of sincere infusion": {
+        "level": 114,
+        "name": "Hand of Sincere Infusion Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58711
+      },
+      "114|mark of wenglawks": {
+        "level": 114,
+        "name": "Mark of Wenglawks Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58717
+      },
+      "114|shining aegis": {
+        "level": 114,
+        "name": "Shining Aegis Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58729
+      },
+      "114|silent writ": {
+        "level": 114,
+        "name": "Silent Writ Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58738
+      },
+      "114|sincere acquittal": {
+        "level": 114,
+        "name": "Sincere Acquittal Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58726
+      },
+      "114|tectonic frostheave": {
+        "level": 114,
+        "name": "Tectonic Frostheave Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58565
+      },
+      "114|unyielding censure": {
+        "level": 114,
+        "name": "Unyielding Censure Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58723
+      },
+      "114|unyielding hammer of obliteration": {
+        "level": 114,
+        "name": "Unyielding Hammer of Obliteration Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58720
+      },
+      "115|armor of sincerity": {
+        "level": 115,
+        "name": "Armor of Sincerity Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58741
+      },
+      "115|dire renewal": {
+        "level": 115,
+        "name": "Dire Renewal Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58750
+      },
+      "115|elixir of transcendence": {
+        "level": 115,
+        "name": "Elixir of Transcendence Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58765
+      },
+      "115|hand of righteousness": {
+        "level": 115,
+        "name": "Hand of Righteousness Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58768
+      },
+      "115|rallied greater protection of vie": {
+        "level": 115,
+        "name": "Rallied Greater Protection of Vie Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58771
+      },
+      "115|restoring splash": {
+        "level": 115,
+        "name": "Restoring Splash Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58747
+      },
+      "115|sincere contravention": {
+        "level": 115,
+        "name": "Sincere Contravention Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58756
+      },
+      "115|word of greater replenishment": {
+        "level": 115,
+        "name": "Word of Greater Replenishment Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58774
+      }
+    },
+    "DRU": {
+      "111|beast's beckoning": {
+        "level": 111,
+        "name": "Beast's Beckoning Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59265
+      },
+      "111|clasp of ro": {
+        "level": 111,
+        "name": "Clasp of Ro Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59287
+      },
+      "111|erupting sunray": {
+        "level": 111,
+        "name": "Erupting Sunray Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59281
+      },
+      "111|heliacal embers": {
+        "level": 111,
+        "name": "Heliacal Embers Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59268
+      },
+      "111|maelstrom of the stormborn": {
+        "level": 111,
+        "name": "Maelstrom of the Stormborn Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59284
+      },
+      "111|nature's sustenance": {
+        "level": 111,
+        "name": "Nature's Sustenance Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59274
+      },
+      "111|sustaining growth": {
+        "level": 111,
+        "name": "Sustaining Growth Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59259
+      },
+      "111|tempestuous hail": {
+        "level": 111,
+        "name": "Tempestuous Hail Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59252
+      },
+      "111|vinespike": {
+        "level": 111,
+        "name": "Vinespike Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59277
+      },
+      "112|frenzied growth": {
+        "level": 112,
+        "name": "Frenzied Growth Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59249
+      },
+      "112|glare of ro": {
+        "level": 112,
+        "name": "Glare of Ro Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59311
+      },
+      "112|icerend breath": {
+        "level": 112,
+        "name": "Icerend Breath Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59293
+      },
+      "112|icerend chill": {
+        "level": 112,
+        "name": "Icerend Chill Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59308
+      },
+      "112|promised refreshment": {
+        "level": 112,
+        "name": "Promised Refreshment Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59314
+      },
+      "112|viridavida": {
+        "level": 112,
+        "name": "Viridavida Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59305
+      },
+      "113|horde of hyperboreads": {
+        "level": 113,
+        "name": "Horde of Hyperboreads Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59320
+      },
+      "113|icebriar coat": {
+        "level": 113,
+        "name": "Icebriar Coat Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59323
+      },
+      "113|icerend aura": {
+        "level": 113,
+        "name": "Icerend Aura Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59326
+      },
+      "113|obliterate the unnatural": {
+        "level": 113,
+        "name": "Obliterate the Unnatural Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59255
+      },
+      "113|remote sunshock": {
+        "level": 113,
+        "name": "Remote Sunshock Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59335
+      },
+      "113|survival of the favored": {
+        "level": 113,
+        "name": "Survival of the Favored Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59344
+      },
+      "113|typhonic roar": {
+        "level": 113,
+        "name": "Typhonic Roar Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59341
+      },
+      "113|winter's wildshock": {
+        "level": 113,
+        "name": "Winter's Wildshock Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59347
+      },
+      "114|adrenaline deluge": {
+        "level": 114,
+        "name": "Adrenaline Deluge Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59375
+      },
+      "114|defense of the reptile": {
+        "level": 114,
+        "name": "Defense of the Reptile Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59366
+      },
+      "114|opaline moonbeam": {
+        "level": 114,
+        "name": "Opaline Moonbeam Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59362
+      },
+      "114|remote moonrake": {
+        "level": 114,
+        "name": "Remote Moonrake Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59381
+      },
+      "114|restless frost": {
+        "level": 114,
+        "name": "Restless Frost Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59356
+      },
+      "114|summer sunshock": {
+        "level": 114,
+        "name": "Summer Sunshock Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59396
+      },
+      "114|sunrake blessing": {
+        "level": 114,
+        "name": "Sunrake Blessing Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59387
+      },
+      "114|sunshock": {
+        "level": 114,
+        "name": "Sunshock Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59393
+      },
+      "115|chill of the arbor tender": {
+        "level": 115,
+        "name": "Chill of the Arbor Tender Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59414
+      },
+      "115|icerend crystals": {
+        "level": 115,
+        "name": "Icerend Crystals Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59405
+      },
+      "115|lunalesce": {
+        "level": 115,
+        "name": "Lunalesce Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59411
+      },
+      "115|mask of the arbor tender": {
+        "level": 115,
+        "name": "Mask of the Arbor Tender Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59408
+      },
+      "115|nature's fervid wrath": {
+        "level": 115,
+        "name": "Nature's Fervid Wrath Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59423
+      },
+      "115|rejuvenescence": {
+        "level": 115,
+        "name": "Rejuvenescence Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59420
+      },
+      "115|tectonic frostheave": {
+        "level": 115,
+        "name": "Tectonic Frostheave Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58565
+      }
+    },
+    "ENC": {
+      "111|aegis of cekenar": {
+        "level": 111,
+        "name": "Aegis of Cekenar Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60385
+      },
+      "111|chromatic stab": {
+        "level": 111,
+        "name": "Chromatic Stab Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60379
+      },
+      "111|deceive": {
+        "level": 111,
+        "name": "Deceive Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60358
+      },
+      "111|deviser's rune": {
+        "level": 111,
+        "name": "Deviser's Rune Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60367
+      },
+      "111|ideological appropriation": {
+        "level": 111,
+        "name": "Ideological Appropriation Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60373
+      },
+      "111|omica's animation": {
+        "level": 111,
+        "name": "Omica's Animation Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60361
+      },
+      "111|rune of kildrukaun": {
+        "level": 111,
+        "name": "Rune of Kildrukaun Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60364
+      },
+      "111|shield of restless ice": {
+        "level": 111,
+        "name": "Shield of Restless Ice Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59843
+      },
+      "111|tears of aaryonar": {
+        "level": 111,
+        "name": "Tears of Aaryonar Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60388
+      },
+      "112|chromashock": {
+        "level": 112,
+        "name": "Chromashock Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60419
+      },
+      "112|deceiving flash": {
+        "level": 112,
+        "name": "Deceiving Flash Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60398
+      },
+      "112|deviser's aura": {
+        "level": 112,
+        "name": "Deviser's Aura Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60401
+      },
+      "112|deviser's echo": {
+        "level": 112,
+        "name": "Deviser's Echo Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60407
+      },
+      "112|enrapture": {
+        "level": 112,
+        "name": "Enrapture Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60425
+      },
+      "112|legion of cekenar": {
+        "level": 112,
+        "name": "Legion of Cekenar Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60428
+      },
+      "112|proclamation of tashan": {
+        "level": 112,
+        "name": "Proclamation of Tashan Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60422
+      },
+      "112|remote color cascade": {
+        "level": 112,
+        "name": "Remote Color Cascade Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60416
+      },
+      "112|runic luminescense aura": {
+        "level": 112,
+        "name": "Runic Luminescense Aura Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60392
+      },
+      "112|serene mind": {
+        "level": 112,
+        "name": "Serene Mind Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60413
+      },
+      "112|shield of destiny": {
+        "level": 112,
+        "name": "Shield of Destiny Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59846
+      },
+      "113|aegis of omica": {
+        "level": 113,
+        "name": "Aegis of Omica Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60431
+      },
+      "113|chaotic deception": {
+        "level": 113,
+        "name": "Chaotic Deception Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60446
+      },
+      "113|constraining coil": {
+        "level": 113,
+        "name": "Constraining Coil Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60453
+      },
+      "113|fortifying aura": {
+        "level": 113,
+        "name": "Fortifying Aura Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60440
+      },
+      "113|horrendous rune": {
+        "level": 113,
+        "name": "Horrendous Rune Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60483
+      },
+      "113|mana replication": {
+        "level": 113,
+        "name": "Mana Replication Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60459
+      },
+      "113|neutralize": {
+        "level": 113,
+        "name": "Neutralize Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60477
+      },
+      "113|placating issuance": {
+        "level": 113,
+        "name": "Placating Issuance Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60434
+      },
+      "113|polycascading assault": {
+        "level": 113,
+        "name": "Polycascading Assault Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60480
+      },
+      "113|pulmonary grip": {
+        "level": 113,
+        "name": "Pulmonary Grip Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60450
+      },
+      "114|brimstone fortitude": {
+        "level": 114,
+        "name": "Brimstone Fortitude Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60493
+      },
+      "114|color cascade": {
+        "level": 114,
+        "name": "Color Cascade Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60496
+      },
+      "114|crepuscular auspice": {
+        "level": 114,
+        "name": "Crepuscular Auspice Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60514
+      },
+      "114|crepuscular rune": {
+        "level": 114,
+        "name": "Crepuscular Rune Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60508
+      },
+      "114|deceiving constriction": {
+        "level": 114,
+        "name": "Deceiving Constriction Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60490
+      },
+      "114|dizzying coil": {
+        "level": 114,
+        "name": "Dizzying Coil Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60499
+      },
+      "114|legion of kildrukaun": {
+        "level": 114,
+        "name": "Legion of Kildrukaun Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60502
+      },
+      "114|neutralizing glance": {
+        "level": 114,
+        "name": "Neutralizing Glance Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60487
+      },
+      "114|neutralizing wave": {
+        "level": 114,
+        "name": "Neutralizing Wave Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60505
+      },
+      "115|deceiving stare": {
+        "level": 115,
+        "name": "Deceiving Stare Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60536
+      },
+      "115|deviser's command": {
+        "level": 115,
+        "name": "Deviser's Command Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60540
+      },
+      "115|issuance of mana replication": {
+        "level": 115,
+        "name": "Issuance of Mana Replication Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60527
+      },
+      "115|mana replication aura": {
+        "level": 115,
+        "name": "Mana Replication Aura Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60521
+      },
+      "115|mind coil": {
+        "level": 115,
+        "name": "Mind Coil Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60530
+      },
+      "115|mindrift": {
+        "level": 115,
+        "name": "Mindrift Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60533
+      },
+      "115|perilous neutralization": {
+        "level": 115,
+        "name": "Perilous Neutralization Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60547
+      },
+      "115|polycascading rune": {
+        "level": 115,
+        "name": "Polycascading Rune Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60554
+      },
+      "115|ward of the deviser": {
+        "level": 115,
+        "name": "Ward of the Deviser Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60564
+      }
+    },
+    "MAG": {
+      "111|bolt of molten komatiite": {
+        "level": 111,
+        "name": "Bolt of Molten Komatiite Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60199
+      },
+      "111|burnout xiv": {
+        "level": 111,
+        "name": "Burnout XIV Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60202
+      },
+      "111|crash of sand": {
+        "level": 111,
+        "name": "Crash of Sand Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60196
+      },
+      "111|malosinara": {
+        "level": 111,
+        "name": "Malosinara Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59683
+      },
+      "111|shield of restless ice": {
+        "level": 111,
+        "name": "Shield of Restless Ice Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59843
+      },
+      "112|beam of molten komatiite": {
+        "level": 112,
+        "name": "Beam of Molten Komatiite Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60213
+      },
+      "112|restless guardian": {
+        "level": 112,
+        "name": "Restless Guardian Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60219
+      },
+      "112|shield of destiny": {
+        "level": 112,
+        "name": "Shield of Destiny Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59846
+      },
+      "112|shock of burning steel": {
+        "level": 112,
+        "name": "Shock of Burning Steel Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60223
+      },
+      "112|shockwave of many": {
+        "level": 112,
+        "name": "Shockwave of Many Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60216
+      },
+      "112|wand of frozen modulation": {
+        "level": 112,
+        "name": "Wand of Frozen Modulation Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60226
+      },
+      "113|beam of scimitars": {
+        "level": 113,
+        "name": "Beam of Scimitars Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60230
+      },
+      "113|burning skin": {
+        "level": 113,
+        "name": "Burning Skin Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60239
+      },
+      "113|incinerating sands": {
+        "level": 113,
+        "name": "Incinerating Sands Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60236
+      },
+      "113|obliterate the unnatural": {
+        "level": 113,
+        "name": "Obliterate the Unnatural Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59255
+      },
+      "113|promised healing": {
+        "level": 113,
+        "name": "Promised Healing Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60576
+      },
+      "113|pyroxene stance": {
+        "level": 113,
+        "name": "Pyroxene Stance Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60265
+      },
+      "113|rain of molten komatiite": {
+        "level": 113,
+        "name": "Rain of Molten Komatiite Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60233
+      },
+      "113|renewal of evreth": {
+        "level": 113,
+        "name": "Renewal of Evreth Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60250
+      },
+      "113|summon imperative servant": {
+        "level": 113,
+        "name": "Summon Imperative Servant Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60253
+      },
+      "114|aegis of orfur": {
+        "level": 114,
+        "name": "Aegis of Orfur Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59849
+      },
+      "114|chaotic bestowal": {
+        "level": 114,
+        "name": "Chaotic Bestowal Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60285
+      },
+      "114|exothermic veil": {
+        "level": 114,
+        "name": "Exothermic Veil Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60269
+      },
+      "114|iceflame rampart": {
+        "level": 114,
+        "name": "Iceflame Rampart Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60278
+      },
+      "114|rain of scimitars": {
+        "level": 114,
+        "name": "Rain of Scimitars Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60291
+      },
+      "115|chaotic pyroclasm": {
+        "level": 115,
+        "name": "Chaotic Pyroclasm Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60294
+      },
+      "115|gather potency": {
+        "level": 115,
+        "name": "Gather Potency Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60318
+      },
+      "115|pyroxenite bodyguard": {
+        "level": 115,
+        "name": "Pyroxenite Bodyguard Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60333
+      },
+      "115|remote riotous servant": {
+        "level": 115,
+        "name": "Remote Riotous Servant Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60306
+      },
+      "115|restless symbiosis": {
+        "level": 115,
+        "name": "Restless Symbiosis Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60312
+      },
+      "115|riotous servant": {
+        "level": 115,
+        "name": "Riotous Servant Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60303
+      },
+      "115|spear of molten komatiite": {
+        "level": 115,
+        "name": "Spear of Molten Komatiite Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60309
+      },
+      "115|summon imperative minion": {
+        "level": 115,
+        "name": "Summon Imperative Minion Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60321
+      }
+    },
+    "MNK": {
+      "111|frostblurred apparition": {
+        "level": 111,
+        "name": "Frostblurred Apparition Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59434
+      },
+      "111|icewalker's synergy": {
+        "level": 111,
+        "name": "Icewalker's Synergy Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59430
+      },
+      "111|relax": {
+        "level": 111,
+        "name": "Relax Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58502
+      },
+      "112|eagle's poise": {
+        "level": 112,
+        "name": "Eagle's Poise Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59437
+      },
+      "112|heron stance": {
+        "level": 112,
+        "name": "Heron Stance Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59443
+      },
+      "113|breath of tranquility": {
+        "level": 113,
+        "name": "Breath of Tranquility Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59450
+      },
+      "113|echo of disorientation": {
+        "level": 113,
+        "name": "Echo of Disorientation Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59446
+      },
+      "114|zlexak's fang": {
+        "level": 114,
+        "name": "Zlexak's Fang Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59453
+      },
+      "115|barrage of fists": {
+        "level": 115,
+        "name": "Barrage of Fists Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59456
+      },
+      "115|rescind death": {
+        "level": 115,
+        "name": "Rescind Death Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59459
+      }
+    },
+    "NEC": {
+      "111|danvid's decay": {
+        "level": 111,
+        "name": "Danvid's Decay Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59858
+      },
+      "111|draw essence": {
+        "level": 111,
+        "name": "Draw Essence Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59855
+      },
+      "111|grip of zorglim": {
+        "level": 111,
+        "name": "Grip of Zorglim Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59861
+      },
+      "111|quivering veil of neemzaq": {
+        "level": 111,
+        "name": "Quivering Veil of Neemzaq Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59867
+      },
+      "111|searing venin": {
+        "level": 111,
+        "name": "Searing Venin Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59852
+      },
+      "111|shield of restless ice": {
+        "level": 111,
+        "name": "Shield of Restless Ice Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59843
+      },
+      "111|vilefang's swift venom": {
+        "level": 111,
+        "name": "Vilefang's Swift Venom Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59864
+      },
+      "112|cascading dreadshield": {
+        "level": 112,
+        "name": "Cascading Dreadshield Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59888
+      },
+      "112|lexelan's swift deconstruction": {
+        "level": 112,
+        "name": "Lexelan's Swift Deconstruction Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59882
+      },
+      "112|miasma": {
+        "level": 112,
+        "name": "Miasma Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59879
+      },
+      "112|oblivion": {
+        "level": 112,
+        "name": "Oblivion Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59876
+      },
+      "112|scent of mortality": {
+        "level": 112,
+        "name": "Scent of Mortality Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59870
+      },
+      "112|shield of destiny": {
+        "level": 112,
+        "name": "Shield of Destiny Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59846
+      },
+      "112|sigil of decay": {
+        "level": 112,
+        "name": "Sigil of Decay Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59885
+      },
+      "112|tserrina's grasp": {
+        "level": 112,
+        "name": "Tserrina's Grasp Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59873
+      },
+      "113|bestow dread": {
+        "level": 113,
+        "name": "Bestow Dread Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59903
+      },
+      "113|chaotic miasma": {
+        "level": 113,
+        "name": "Chaotic Miasma Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59909
+      },
+      "113|frozen skin": {
+        "level": 113,
+        "name": "Frozen Skin Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59924
+      },
+      "113|icy revival": {
+        "level": 113,
+        "name": "Icy Revival Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59921
+      },
+      "113|nightmarish shriek": {
+        "level": 113,
+        "name": "Nightmarish Shriek Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59918
+      },
+      "113|otatomik's flashblaze": {
+        "level": 113,
+        "name": "Otatomik's Flashblaze Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59930
+      },
+      "113|pyre of the wretched": {
+        "level": 113,
+        "name": "Pyre of the Wretched Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59933
+      },
+      "113|shadowbone manacles": {
+        "level": 113,
+        "name": "Shadowbone Manacles Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59927
+      },
+      "113|soulgouge": {
+        "level": 113,
+        "name": "Soulgouge Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59936
+      },
+      "114|aegis of orfur": {
+        "level": 114,
+        "name": "Aegis of Orfur Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59849
+      },
+      "114|dracnia's pallid haze": {
+        "level": 114,
+        "name": "Dracnia's Pallid Haze Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59939
+      },
+      "114|gloomside": {
+        "level": 114,
+        "name": "Gloomside Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59942
+      },
+      "114|ignite intellect": {
+        "level": 114,
+        "name": "Ignite Intellect Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59954
+      },
+      "114|lairsaf's swift sickness": {
+        "level": 114,
+        "name": "Lairsaf's Swift Sickness Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59948
+      },
+      "114|mind erosion": {
+        "level": 114,
+        "name": "Mind Erosion Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59957
+      },
+      "114|pyre of klraggek": {
+        "level": 114,
+        "name": "Pyre of Klraggek Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59945
+      },
+      "114|tormenting darkness": {
+        "level": 114,
+        "name": "Tormenting Darkness Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59951
+      },
+      "115|assert for blood": {
+        "level": 115,
+        "name": "Assert for Blood Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59978
+      },
+      "115|broiling shadow": {
+        "level": 115,
+        "name": "Broiling Shadow Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60004
+      },
+      "115|call riotous skeleton": {
+        "level": 115,
+        "name": "Call Riotous Skeleton Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59975
+      },
+      "115|char bones": {
+        "level": 115,
+        "name": "Char Bones Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59995
+      },
+      "115|crystal crawler venom": {
+        "level": 115,
+        "name": "Crystal Crawler Venom Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59972
+      },
+      "115|frozen leech": {
+        "level": 115,
+        "name": "Frozen Leech Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59963
+      },
+      "115|incite ally": {
+        "level": 115,
+        "name": "Incite Ally Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59984
+      },
+      "115|septic wounds": {
+        "level": 115,
+        "name": "Septic Wounds Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59998
+      },
+      "115|tserrina's command": {
+        "level": 115,
+        "name": "Tserrina's Command Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59969
+      },
+      "115|tserrina's swift lifedraw": {
+        "level": 115,
+        "name": "Tserrina's Swift Lifedraw Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59992
+      }
+    },
+    "PAL": {
+      "111|doctrine of abolishment": {
+        "level": 111,
+        "name": "Doctrine of Abolishment Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58786
+      },
+      "111|mark of sevalak": {
+        "level": 111,
+        "name": "Mark of Sevalak Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58804
+      },
+      "111|placating words": {
+        "level": 111,
+        "name": "Placating Words Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58807
+      },
+      "111|relax": {
+        "level": 111,
+        "name": "Relax Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58502
+      },
+      "111|requiem": {
+        "level": 111,
+        "name": "Requiem Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58798
+      },
+      "111|sincere force": {
+        "level": 111,
+        "name": "Sincere Force Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58795
+      },
+      "111|sincere touch": {
+        "level": 111,
+        "name": "Sincere Touch Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58792
+      },
+      "112|crush of the grotto": {
+        "level": 112,
+        "name": "Crush of the Grotto Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58819
+      },
+      "112|fervent audacity": {
+        "level": 112,
+        "name": "Fervent Audacity Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58831
+      },
+      "112|lesson of propitiation": {
+        "level": 112,
+        "name": "Lesson of Propitiation Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58834
+      },
+      "112|protest for honor": {
+        "level": 112,
+        "name": "Protest for Honor Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58813
+      },
+      "112|remonstrate": {
+        "level": 112,
+        "name": "Remonstrate Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58822
+      },
+      "112|sincere light": {
+        "level": 112,
+        "name": "Sincere Light Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58828
+      },
+      "113|armor of sincerity": {
+        "level": 113,
+        "name": "Armor of Sincerity Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58846
+      },
+      "113|armor of steadfast grace": {
+        "level": 113,
+        "name": "Armor of Steadfast Grace Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58855
+      },
+      "113|burst of wakening": {
+        "level": 113,
+        "name": "Burst of Wakening Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58858
+      },
+      "113|mantle of the sapphire cohort": {
+        "level": 113,
+        "name": "Mantle of the Sapphire Cohort Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58864
+      },
+      "113|righteous antipathy": {
+        "level": 113,
+        "name": "Righteous Antipathy Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58840
+      },
+      "113|sincere cleansing": {
+        "level": 113,
+        "name": "Sincere Cleansing Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58861
+      },
+      "113|splash of exaltation": {
+        "level": 113,
+        "name": "Splash of Exaltation Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58870
+      },
+      "113|thwart": {
+        "level": 113,
+        "name": "Thwart Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58780
+      },
+      "114|mark of the jade cohort": {
+        "level": 114,
+        "name": "Mark of the Jade Cohort Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58882
+      },
+      "114|propitiation": {
+        "level": 114,
+        "name": "Propitiation Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58885
+      },
+      "114|renewing steel": {
+        "level": 114,
+        "name": "Renewing Steel Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58873
+      },
+      "114|stormwall stance": {
+        "level": 114,
+        "name": "Stormwall Stance Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58783
+      },
+      "114|unending affirmation": {
+        "level": 114,
+        "name": "Unending Affirmation Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58888
+      },
+      "114|wave of propitiation": {
+        "level": 114,
+        "name": "Wave of Propitiation Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58897
+      },
+      "115|aurora of wakening": {
+        "level": 115,
+        "name": "Aurora of Wakening Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58909
+      },
+      "115|brilliant exculpation": {
+        "level": 115,
+        "name": "Brilliant Exculpation Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58924
+      },
+      "115|crush of restless ice": {
+        "level": 115,
+        "name": "Crush of Restless Ice Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58912
+      },
+      "115|force of the grotto": {
+        "level": 115,
+        "name": "Force of the Grotto Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58921
+      },
+      "115|force of the jade cohort": {
+        "level": 115,
+        "name": "Force of the Jade Cohort Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58906
+      },
+      "115|preservation of the grotto": {
+        "level": 115,
+        "name": "Preservation of the Grotto Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58900
+      },
+      "115|protective consecration": {
+        "level": 115,
+        "name": "Protective Consecration Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58930
+      },
+      "115|sincere fury": {
+        "level": 115,
+        "name": "Sincere Fury Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58915
+      }
+    },
+    "RNG": {
+      "111|blizzard of blades": {
+        "level": 111,
+        "name": "Blizzard of Blades Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58960
+      },
+      "111|drifting snowshower": {
+        "level": 111,
+        "name": "Drifting Snowshower Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58942
+      },
+      "111|frostveil": {
+        "level": 111,
+        "name": "Frostveil Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58945
+      },
+      "111|ice burrower swarm": {
+        "level": 111,
+        "name": "Ice Burrower Swarm Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58954
+      },
+      "111|marked shots": {
+        "level": 111,
+        "name": "Marked Shots Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58939
+      },
+      "111|meltwater spring": {
+        "level": 111,
+        "name": "Meltwater Spring Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58951
+      },
+      "111|relax": {
+        "level": 111,
+        "name": "Relax Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58502
+      },
+      "112|enraging axe kicks": {
+        "level": 112,
+        "name": "Enraging Axe Kicks Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58972
+      },
+      "112|jolting axe kicks": {
+        "level": 112,
+        "name": "Jolting Axe Kicks Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58975
+      },
+      "112|jolting velium": {
+        "level": 112,
+        "name": "Jolting Velium Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58978
+      },
+      "112|lingering snowshower": {
+        "level": 112,
+        "name": "Lingering Snowshower Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58993
+      },
+      "112|mistral boon": {
+        "level": 112,
+        "name": "Mistral Boon Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58996
+      },
+      "112|outrider's ever-burning cloak": {
+        "level": 112,
+        "name": "Outrider's Ever-Burning Cloak Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58963
+      },
+      "112|restless wind": {
+        "level": 112,
+        "name": "Restless Wind Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58987
+      },
+      "113|pyroclastic ash": {
+        "level": 113,
+        "name": "Pyroclastic Ash Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59012
+      },
+      "113|pyroclastic boon": {
+        "level": 113,
+        "name": "Pyroclastic Boon Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59021
+      },
+      "113|rimespur coat": {
+        "level": 113,
+        "name": "Rimespur Coat Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59015
+      },
+      "113|swarm of hyperboreads": {
+        "level": 113,
+        "name": "Swarm of Hyperboreads Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59000
+      },
+      "113|wakening balm": {
+        "level": 113,
+        "name": "Wakening Balm Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59009
+      },
+      "114|blizzard of arrows": {
+        "level": 114,
+        "name": "Blizzard of Arrows Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59040
+      },
+      "114|desperate meltwater": {
+        "level": 114,
+        "name": "Desperate Meltwater Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59028
+      },
+      "114|devastating velium": {
+        "level": 114,
+        "name": "Devastating Velium Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59031
+      },
+      "114|eyes of the visionary": {
+        "level": 114,
+        "name": "Eyes of the Visionary Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59037
+      },
+      "114|summer's sleet": {
+        "level": 114,
+        "name": "Summer's Sleet Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59046
+      },
+      "115|arbor stalker's discipline": {
+        "level": 115,
+        "name": "Arbor Stalker's Discipline Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59064
+      },
+      "115|focused blizzard of arrows": {
+        "level": 115,
+        "name": "Focused Blizzard of Arrows Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59079
+      },
+      "115|heartsunder": {
+        "level": 115,
+        "name": "Heartsunder Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59067
+      },
+      "115|howling blades": {
+        "level": 115,
+        "name": "Howling Blades Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59058
+      },
+      "115|provoked by the hunt": {
+        "level": 115,
+        "name": "Provoked by the Hunt Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59073
+      }
+    },
+    "ROG": {
+      "111|bushwhack": {
+        "level": 111,
+        "name": "Bushwhack Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59597
+      },
+      "111|naive mark": {
+        "level": 111,
+        "name": "Naive Mark Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59600
+      },
+      "111|relax": {
+        "level": 111,
+        "name": "Relax Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58502
+      },
+      "112|blinding glint": {
+        "level": 112,
+        "name": "Blinding Glint Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59606
+      },
+      "112|cloaking speed discipline": {
+        "level": 112,
+        "name": "Cloaking Speed Discipline Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59612
+      },
+      "112|jugular cut": {
+        "level": 112,
+        "name": "Jugular Cut Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59609
+      },
+      "113|drachnid blade": {
+        "level": 113,
+        "name": "Drachnid Blade Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59618
+      },
+      "113|powerful dagger-throw": {
+        "level": 113,
+        "name": "Powerful Dagger-Throw Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59624
+      },
+      "113|slash": {
+        "level": 113,
+        "name": "Slash Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59627
+      },
+      "114|chelicerae discipline": {
+        "level": 114,
+        "name": "Chelicerae Discipline Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59645
+      },
+      "114|cloaked blade": {
+        "level": 114,
+        "name": "Cloaked Blade Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59639
+      },
+      "114|cozen": {
+        "level": 114,
+        "name": "Cozen Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59633
+      },
+      "114|pinpoint defects": {
+        "level": 114,
+        "name": "Pinpoint Defects Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59630
+      },
+      "115|blitzstrike": {
+        "level": 115,
+        "name": "Blitzstrike Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59648
+      },
+      "115|bold escape": {
+        "level": 115,
+        "name": "Bold Escape Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59657
+      },
+      "115|daggerslash": {
+        "level": 115,
+        "name": "Daggerslash Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59654
+      },
+      "115|smokeveil": {
+        "level": 115,
+        "name": "Smokeveil Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59662
+      }
+    },
+    "SHD": {
+      "111|bond of vulak": {
+        "level": 111,
+        "name": "Bond of Vulak Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59098
+      },
+      "111|cadcane's horror": {
+        "level": 111,
+        "name": "Cadcane's Horror Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59089
+      },
+      "111|mental torment": {
+        "level": 111,
+        "name": "Mental Torment Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59110
+      },
+      "111|relax": {
+        "level": 111,
+        "name": "Relax Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58502
+      },
+      "111|specter skin": {
+        "level": 111,
+        "name": "Specter Skin Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59086
+      },
+      "111|terror of mirenilla": {
+        "level": 111,
+        "name": "Terror of Mirenilla Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59107
+      },
+      "111|vulak's bite": {
+        "level": 111,
+        "name": "Vulak's Bite Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59101
+      },
+      "112|blood of ikatiar": {
+        "level": 112,
+        "name": "Blood of Ikatiar Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59128
+      },
+      "112|pestilent darkness": {
+        "level": 112,
+        "name": "Pestilent Darkness Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59137
+      },
+      "112|plague of zlandicar": {
+        "level": 112,
+        "name": "Plague of Zlandicar Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59140
+      },
+      "112|protest for power": {
+        "level": 112,
+        "name": "Protest for Power Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59131
+      },
+      "112|rending blade": {
+        "level": 112,
+        "name": "Rending Blade Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59149
+      },
+      "112|shroud of the restless": {
+        "level": 112,
+        "name": "Shroud of the Restless Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59143
+      },
+      "112|treacherous audacity": {
+        "level": 112,
+        "name": "Treacherous Audacity Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59116
+      },
+      "113|cadcane's carapace": {
+        "level": 113,
+        "name": "Cadcane's Carapace Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59161
+      },
+      "113|gift of drendar": {
+        "level": 113,
+        "name": "Gift of Drendar Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59155
+      },
+      "113|insidious rejection": {
+        "level": 113,
+        "name": "Insidious Rejection Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59152
+      },
+      "113|minion of drendar": {
+        "level": 113,
+        "name": "Minion of Drendar Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59173
+      },
+      "113|restless mantle": {
+        "level": 113,
+        "name": "Restless Mantle Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59167
+      },
+      "113|syl`tor covenant": {
+        "level": 113,
+        "name": "Syl`Tor Covenant Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59158
+      },
+      "113|thwart": {
+        "level": 113,
+        "name": "Thwart Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58780
+      },
+      "114|abhorrent bargain": {
+        "level": 114,
+        "name": "Abhorrent Bargain Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59206
+      },
+      "114|call of twilight": {
+        "level": 114,
+        "name": "Call of Twilight Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59176
+      },
+      "114|contempt": {
+        "level": 114,
+        "name": "Contempt Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59194
+      },
+      "114|drape of the iceforged": {
+        "level": 114,
+        "name": "Drape of the Iceforged Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59185
+      },
+      "114|nefarious blight": {
+        "level": 114,
+        "name": "Nefarious Blight Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59191
+      },
+      "114|spear of cadcane": {
+        "level": 114,
+        "name": "Spear of Cadcane Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59188
+      },
+      "114|spite of mirenilla": {
+        "level": 114,
+        "name": "Spite of Mirenilla Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59179
+      },
+      "114|stormwall stance": {
+        "level": 114,
+        "name": "Stormwall Stance Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58783
+      },
+      "114|unending acrimony": {
+        "level": 114,
+        "name": "Unending Acrimony Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59197
+      },
+      "115|cadcane's skin": {
+        "level": 115,
+        "name": "Cadcane's Skin Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59216
+      },
+      "115|cerise blade": {
+        "level": 115,
+        "name": "Cerise Blade Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59222
+      },
+      "115|dire convulsion": {
+        "level": 115,
+        "name": "Dire Convulsion Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59213
+      },
+      "115|dire indictment": {
+        "level": 115,
+        "name": "Dire Indictment Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59210
+      },
+      "115|torrent of anguish": {
+        "level": 115,
+        "name": "Torrent of Anguish Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59237
+      },
+      "115|touch of drendar": {
+        "level": 115,
+        "name": "Touch of Drendar Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59228
+      },
+      "115|touch of zlandicar": {
+        "level": 115,
+        "name": "Touch of Zlandicar Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59231
+      }
+    },
+    "SHM": {
+      "111|breath of bledrek": {
+        "level": 111,
+        "name": "Breath of Bledrek Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59689
+      },
+      "111|frenzied growth": {
+        "level": 111,
+        "name": "Frenzied Growth Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59249
+      },
+      "111|narandi's spear of venom": {
+        "level": 111,
+        "name": "Narandi's Spear of Venom Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59692
+      },
+      "111|noxious decay": {
+        "level": 111,
+        "name": "Noxious Decay Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59686
+      },
+      "111|talisman of the lioness": {
+        "level": 111,
+        "name": "Talisman of the Lioness Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59695
+      },
+      "112|amontehepna's drowse": {
+        "level": 112,
+        "name": "Amontehepna's Drowse Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59751
+      },
+      "112|ennui": {
+        "level": 112,
+        "name": "Ennui Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59717
+      },
+      "112|grondo's faithful": {
+        "level": 112,
+        "name": "Grondo's Faithful Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59757
+      },
+      "112|malosinara": {
+        "level": 112,
+        "name": "Malosinara Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59683
+      },
+      "112|malvus's malady": {
+        "level": 112,
+        "name": "Malvus's Malady Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59742
+      },
+      "112|svartmane's affliction": {
+        "level": 112,
+        "name": "Svartmane's Affliction Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59745
+      },
+      "112|zrelik's recourse": {
+        "level": 112,
+        "name": "Zrelik's Recourse Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59727
+      },
+      "113|ancient bargain": {
+        "level": 113,
+        "name": "Ancient Bargain Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59770
+      },
+      "113|bolman's pandemic": {
+        "level": 113,
+        "name": "Bolman's Pandemic Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59782
+      },
+      "113|direfang's bite": {
+        "level": 113,
+        "name": "Direfang's Bite Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59776
+      },
+      "113|dracolich breath": {
+        "level": 113,
+        "name": "Dracolich Breath Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59760
+      },
+      "113|halcyon wind": {
+        "level": 113,
+        "name": "Halcyon Wind Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59779
+      },
+      "113|primordial intervention": {
+        "level": 113,
+        "name": "Primordial Intervention Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59773
+      },
+      "113|refreshing counterbias": {
+        "level": 113,
+        "name": "Refreshing Counterbias Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59763
+      },
+      "113|sjeon's mending": {
+        "level": 113,
+        "name": "Sjeon's Mending Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59785
+      },
+      "114|evil eye": {
+        "level": 114,
+        "name": "Evil Eye Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59789
+      },
+      "114|ice salvo": {
+        "level": 114,
+        "name": "Ice Salvo Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59792
+      },
+      "114|nectar of misery": {
+        "level": 114,
+        "name": "Nectar of Misery Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59795
+      },
+      "114|xalgoti's venom": {
+        "level": 114,
+        "name": "Xalgoti's Venom Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59801
+      },
+      "115|marlek's curse": {
+        "level": 115,
+        "name": "Marlek's Curse Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59837
+      },
+      "115|pack of the black fang": {
+        "level": 115,
+        "name": "Pack of The Black Fang Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59810
+      },
+      "115|reckless renewal": {
+        "level": 115,
+        "name": "Reckless Renewal Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59819
+      },
+      "115|restless blood": {
+        "level": 115,
+        "name": "Restless Blood Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59825
+      },
+      "115|spectre of renewal": {
+        "level": 115,
+        "name": "Spectre of Renewal Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59816
+      },
+      "115|ward of recuperation": {
+        "level": 115,
+        "name": "Ward of Recuperation Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59831
+      },
+      "115|wintry gift": {
+        "level": 115,
+        "name": "Wintry Gift Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59807
+      }
+    },
+    "WAR": {
+      "111|armor of relentless runes": {
+        "level": 111,
+        "name": "Armor of Relentless Runes Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58505
+      },
+      "111|kragek's roar": {
+        "level": 111,
+        "name": "Kragek's Roar Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58511
+      },
+      "111|relax": {
+        "level": 111,
+        "name": "Relax Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58502
+      },
+      "112|finish the fight": {
+        "level": 112,
+        "name": "Finish the Fight Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58523
+      },
+      "112|unending attention": {
+        "level": 112,
+        "name": "Unending Attention Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58514
+      },
+      "113|aggravate": {
+        "level": 113,
+        "name": "Aggravate Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58529
+      },
+      "113|oppressing shout": {
+        "level": 113,
+        "name": "Oppressing Shout Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58535
+      },
+      "113|ultimate stand discipline": {
+        "level": 113,
+        "name": "Ultimate Stand Discipline Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58541
+      },
+      "114|precision strike": {
+        "level": 114,
+        "name": "Precision Strike Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58547
+      },
+      "114|tempest blades": {
+        "level": 114,
+        "name": "Tempest Blades Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58550
+      },
+      "114|warrior's rampart": {
+        "level": 114,
+        "name": "Warrior's Rampart Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58553
+      },
+      "115|courageous defense": {
+        "level": 115,
+        "name": "Courageous Defense Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58559
+      },
+      "115|paragon champion": {
+        "level": 115,
+        "name": "Paragon Champion Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 58556
+      }
+    },
+    "WIZ": {
+      "111|aegis of the icebound": {
+        "level": 111,
+        "name": "Aegis of the Icebound Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60013
+      },
+      "111|claw of feshlak": {
+        "level": 111,
+        "name": "Claw of Feshlak Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60016
+      },
+      "111|concussive shock": {
+        "level": 111,
+        "name": "Concussive Shock Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60042
+      },
+      "111|katelanaga": {
+        "level": 111,
+        "name": "Katelanaga Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60062
+      },
+      "111|lure of restless ice": {
+        "level": 111,
+        "name": "Lure of Restless Ice Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60056
+      },
+      "111|scorching beam": {
+        "level": 111,
+        "name": "Scorching Beam Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60051
+      },
+      "111|shield of restless ice": {
+        "level": 111,
+        "name": "Shield of Restless Ice Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59843
+      },
+      "111|tears of wildfire": {
+        "level": 111,
+        "name": "Tears of Wildfire Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60059
+      },
+      "111|wildscorch strike": {
+        "level": 111,
+        "name": "Wildscorch Strike Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60065
+      },
+      "112|cloudburst stormbolt": {
+        "level": 112,
+        "name": "Cloudburst Stormbolt Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60096
+      },
+      "112|ethereal blast": {
+        "level": 112,
+        "name": "Ethereal Blast Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60081
+      },
+      "112|leap of stormsparks": {
+        "level": 112,
+        "name": "Leap of Stormsparks Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60087
+      },
+      "112|loop of flame": {
+        "level": 112,
+        "name": "Loop of Flame Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60090
+      },
+      "112|neurofreeze": {
+        "level": 112,
+        "name": "Neurofreeze Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60077
+      },
+      "112|quiet harvest": {
+        "level": 112,
+        "name": "Quiet Harvest Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60093
+      },
+      "112|restless ice pillar": {
+        "level": 112,
+        "name": "Restless Ice Pillar Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60084
+      },
+      "112|shield of destiny": {
+        "level": 112,
+        "name": "Shield of Destiny Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 59846
+      },
+      "113|aegis of the crystalwing": {
+        "level": 113,
+        "name": "Aegis of the Crystalwing Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60101
+      },
+      "113|chaos inferno": {
+        "level": 113,
+        "name": "Chaos Inferno Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60133
+      },
+      "113|claw of sontalak": {
+        "level": 113,
+        "name": "Claw of Sontalak Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60112
+      },
+      "113|coldburst": {
+        "level": 113,
+        "name": "Coldburst Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60118
+      },
+      "113|coldmist guard": {
+        "level": 113,
+        "name": "Coldmist Guard Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60136
+      },
+      "113|funnel of restless ice": {
+        "level": 113,
+        "name": "Funnel of Restless Ice Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60104
+      },
+      "113|lightning roar": {
+        "level": 113,
+        "name": "Lightning Roar Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60127
+      },
+      "113|lure of sontalak": {
+        "level": 113,
+        "name": "Lure of Sontalak Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60109
+      },
+      "113|spiked lightning": {
+        "level": 113,
+        "name": "Spiked Lightning Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60130
+      },
+      "114|fiery pillar": {
+        "level": 114,
+        "name": "Fiery Pillar Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60139
+      },
+      "114|flashbrand": {
+        "level": 114,
+        "name": "Flashbrand Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60148
+      },
+      "114|frostscale husk": {
+        "level": 114,
+        "name": "Frostscale Husk Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60142
+      },
+      "114|restless ice cascade": {
+        "level": 114,
+        "name": "Restless Ice Cascade Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60157
+      },
+      "114|restless ice comet": {
+        "level": 114,
+        "name": "Restless Ice Comet Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60145
+      },
+      "114|ricartine's pyroblade": {
+        "level": 114,
+        "name": "Ricartine's Pyroblade Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60160
+      },
+      "114|volcanic downpour": {
+        "level": 114,
+        "name": "Volcanic Downpour Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60163
+      },
+      "115|claw of gozzrem": {
+        "level": 115,
+        "name": "Claw of Gozzrem Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60169
+      },
+      "115|coldburst torrent": {
+        "level": 115,
+        "name": "Coldburst Torrent Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60175
+      },
+      "115|dagarn's fire": {
+        "level": 115,
+        "name": "Dagarn's Fire Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60178
+      },
+      "115|ethereal brand": {
+        "level": 115,
+        "name": "Ethereal Brand Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60166
+      },
+      "115|telajaga": {
+        "level": 115,
+        "name": "Telajaga Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60181
+      },
+      "115|thricewoven radiance": {
+        "level": 115,
+        "name": "Thricewoven Radiance Rk. III",
+        "expansion": "Torment of Velious",
+        "spell_id": 60184
+      }
+    }
+  }
+}

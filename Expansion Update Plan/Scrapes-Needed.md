@@ -4,6 +4,8 @@ Target: **December 2026** EQ expansion — **Favors of Fortune** (official; EQ R
 
 Full phased procedure (gear regex, runes, achievements, tests): [`December-2026-Expansion-Update.md`](December-2026-Expansion-Update.md).
 
+**Launch status (2026-12-01):** scrapes **1** (`fof_r1_vendor_items.json`, 55 items) and **3** (spell catalog, 56 FoF rows at 126–130) were run against the live pages. Scrape **2** (anniversary) was not checked. Scrape **4** was skipped (no FoF useful-spell list). The Type 5 list is now `searchid=519280` and the Type 7 list is `searchid=519279`; both are read when a report is generated, not scraped into JSON. Heroic AA ids were filled with `enrich_heroic_aa_eqresource_ids.py` (base `3400`). The notes below are the original beta-era status.
+
 **Status (2026-10-12):** Logged-in [fof.eqresource.com](https://fof.eqresource.com/) has a live home page and armor matrices. **Raid Vendor `raidvendor.php` is 404.** `raidvendorgood.php` is not in the FoF menu. Beta spell rows use `images/fof.jpg` (levels 126–130). Item pages use `expacimages/fof.jpg`. **Do not change production code or run scrapes during beta prep.** Run scrapes **1** and **3** only when those live pages list finished items. Armor and beta-spell drafts below are launch diffs, not scraper inputs.
 
 Existing vendor pages were re-scraped successfully (SoR 64, ToB 63, LS 60, NoS 63, ANI27 14). Added SoR skip for `Mirrorshard of Relic` spell runes that appeared on the raid vendor page. New `fof_r1_vendor_items.json` **PAGES** entry and `should_skip()` rules remain blocked until `raidvendor.php` lists `items.php?id=` links (section 1.2). Do not invent those skip rules from the armor draft.
@@ -44,7 +46,11 @@ Re-scrapes all existing vendor pages too: SoR, ToB, LS, NoS, ANI27.
 **Phase 1 record:**
 - R1 vendor URL: `https://fof.eqresource.com/raidvendor.php` (404 as of 2026-10-12; content not confirmed)
 - Tier code: `FOF-R1`
-- Skip rules: rune phrase `Arful Strategem` is recorded in 1.5. Tradeskill mats and containers are still `TBD`. Do not write `should_skip()` until this page lists real rows
+- Raid currency: **Duplicitous Mark** (item id `178972`, [EQ Resource](https://items.eqresource.com/items.php?id=178972); beta 2026-11-19). Use as `currency_fallback` when FoF enters Raid BiS
+- Skip rules (drafted from [FoF-Vendor-Draft.json](FoF-Vendor-Draft.json); not in `should_skip()` yet):
+  - Tradeskill: `Gilded` + suffix list (`Lining`, `Polishing Cloth`, `Fastener`, `Clasp`, `Buckle`, `Enarmes`, `String Serving`, `Essence of`). Do not skip `Gilded Claymore of the Covetous`
+  - Containers: `Forlorn {slot} Armor of Veiled Whispers`
+  - Runes: `{Tier} Artful Strategem`
 
 The armor matrices are not this scrape. Anonymous fetches of `grouparmor.php` / `raidarmor.php` return the construction page. `build_vendor_json.py` does not read them.
 
@@ -131,10 +137,10 @@ py -3 scripts/convert_useful_spells.py
 
 | # | What | Pages / fetches | Script | Ready? |
 |---|------|-----------------|--------|--------|
-| 1 | FoF R1 raid vendor | 1 new page (+ re-fetch of 4–5 existing) | `build_vendor_json.py` | Blocked — `raidvendor.php` is 404 |
-| 2 | Anniversary raid (optional) | 0 or 1 | `build_vendor_json.py` | Blocked — TBD / N/A |
-| 3 | Spell catalog by class | **16** | `scrape_spell_expansions.py` | Blocked — `fof.jpg` known on beta; add the map only after `source=live` |
-| 4 | Useful spells | 0 (manual xlsx + convert) | `convert_useful_spells.py` | Skip — no FoF xlsx |
+| 1 | FoF R1 raid vendor | 1 new page | `build_vendor_json.py fof_r1_vendor_items.json` | Done 2026-12-01 |
+| 2 | Anniversary raid (optional) | 0 or 1 | `build_vendor_json.py` | Not checked |
+| 3 | Spell catalog by class | **16** | `scrape_spell_expansions.py` | Done 2026-12-01 |
+| 4 | Useful spells | 0 (manual xlsx + convert) | `convert_useful_spells.py` | Skipped — no FoF xlsx |
 
 **Minimum for launch day:** scrapes **1** and **3**. Add **2** if there is an anniversary set; add **4** when Raccoo’s list is updated.
 
@@ -148,23 +154,24 @@ These files are not loaded by the app and are not outputs of the scripts above.
 |---|---|---|
 | [FoF-Armor-Draft.json](FoF-Armor-Draft.json) | 2026-10-11 names; 2026-10-12 stats. 560 group/raid armor pieces | Diff `item_id`, `name`, and `stats` against the logged-in item pages. Anonymous item pages hide beta stats. Required level 130; group purity 50; raid purity 75 |
 | [FoF-Spell-Draft.json](FoF-Spell-Draft.json) | 2026-10-11 beta search, 16 classes | Diff against the same class URLs with `source=live` before scrape **3**. Expect `fof.jpg` and levels 126–130 |
+| [FoF-Vendor-Draft.json](FoF-Vendor-Draft.json) | 2026-11-20 in-game costs + Firefox EQ Resource ids. 88 rows (finished / ore / T1 container / spell rune) | Diff costs and ids against live `raidvendor.php` before scrape **1**. Finished list may be incomplete. Spell rune costs were not on the screenshot |
 
 ## Do not retarget these searches
 
 | Search | Status | Leave production on |
 |---|---|---|
-| [Type 5 `searchid=519280`](https://items.eqresource.com/itemsearch.php?searchid=519280) | 21 placeholder rows (`//GT1`, `//GT2`, `//GTS`). No Vanquisher item | `TYPE5_CATALOG_URL` = `searchid=481762` in [`type5_augs/build.py`](../src/inventory_parser/type5_augs/build.py) |
-| [Type 7/8 `searchid=519279`](https://items.eqresource.com/itemsearch.php?searchid=519279) | 18 placeholder rows. No saved-search scraper today | unchanged |
+| [Type 5 `searchid=519280`](https://items.eqresource.com/itemsearch.php?searchid=519280) | 21 finished augs at launch | Now `TYPE5_CATALOG_URL` in [`type5_augs/recommend.py`](../src/inventory_parser/type5_augs/recommend.py) |
+| [Type 7/8 `searchid=519279`](https://items.eqresource.com/itemsearch.php?searchid=519279) | 22 finished augs at launch | Read at report time by [`slot2_augs/fof_type7.py`](../src/inventory_parser/slot2_augs/fof_type7.py) |
 
 ## Not scrapes (gather by hand — needed but separate)
 
 These are **in-game / EQ Resource inspection**, not scraper runs. See Phase 1 in the December plan:
 
 - **1.1** Identity — Favors of Fortune / FoF / fof / FOF (official; site map in the December plan)
-- **1.5** Spell rune turn-in names — `{Tier} Arful Strategem` (Minor, Lesser, Median, Greater, Glowing). Confirm spelling on an item. Level band still open. Not in [`spell_rune_inventory.json`](../src/inventory_parser/data/spell_rune_inventory.json) yet
+- **1.5** Spell rune turn-in names — `{Tier} Artful Strategem` (Minor–Glowing; ids `160695`–`160699`). Level band still open. Not in [`spell_rune_inventory.json`](../src/inventory_parser/data/spell_rune_inventory.json) yet
 - **1.6** Gear tier subtitle keywords — 560 armor ids, names, and stats are in the armor draft; do not edit [`gear_tiers.py`](../src/inventory_parser/gear_tiers.py) yet
-- **1.6** Tradeskill exclusion patterns — still TBD (Mirrored Coins and Gilded Thorns carry the matrix Tradeskill tag; vendor skip list is separate)
-- **1.7** Unmade bag mats / containers → [`unmade_gear.py`](../src/inventory_parser/unmade_gear.py)
+- **1.6** Tradeskill exclusion patterns — `Gilded` + suffix list from the vendor draft (separate from matrix Tradeskill tags on Mirrored Coins / Gilded Thorns wearable armor)
+- **1.7** Unmade bag mats / containers — `Forlorn … Armor of Veiled Whispers` + `Gilded` mats / essences in the vendor draft; do not edit [`unmade_gear.py`](../src/inventory_parser/unmade_gear.py) yet
 - **1.8** Achievement section header → [`achievement_parser.py`](../src/inventory_parser/achievement_parser.py)
 - **1.9–1.13** Colors, Vanquisher, EXPAC maps (`fof` observed, code unchanged), Heroic AA (base `3400`), Raid BiS source
 
@@ -174,7 +181,7 @@ These are **in-game / EQ Resource inspection**, not scraper runs. See Phase 1 in
 
 | When | Action |
 |------|--------|
-| **Now (beta prep)** | Armor and beta-spell drafts are saved. Do not scrape. Do not edit production code |
+| **Now (beta prep)** | Armor, beta-spell, and vendor-cost drafts are saved. Do not scrape. Do not edit production code |
 | **Vendor page lists `items.php` links, and spell search is `source=live`** | Diff the two drafts. Fill 1.2 skip rules. Add `fof.jpg` only after a live row shows it. Then scrapes **1** and **3** (add the `PAGES` entry first). Add **2** only if 1.3 is not N/A |
 | **+1–3 days** | Patch skip rules / regex from real bags (re-scrape only if vendor pages change) |
 | **When Raccoo updates** | Convert **4** |

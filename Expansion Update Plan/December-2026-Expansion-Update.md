@@ -2,6 +2,8 @@
 
 Target: **December 2026** EQ expansion — **Favors of Fortune**. Scrape-only checklist: [`Scrapes-Needed.md`](Scrapes-Needed.md). This repo does not scrape at runtime — it uses **bundled JSON** built from EQ Resource pages plus **regex/name rules** for gear, runes, and craft mats. Every new expansion touches the same pipeline Shattering of Ro (SoR) uses today.
 
+**Launch status (2026-12-01):** implemented. See the master checklist at the end of this file. The sections below are the original worksheet and still show the beta-era notes.
+
 **Status (2026-10-12):** Official name **Favors of Fortune** (EQ Resource: 33rd expansion). Codes for this worksheet: display **FoF**, JSON/scraper key **fof**, tier prefix **FOF**. Daybreak announced it in the [September 2026 Producer’s Letter](https://www.everquest.com/news/eq-producers-letter-september-2026); beta and pre-order opened 2026-10-06. Logged-in [fof.eqresource.com](https://fof.eqresource.com/) shows the home page and armor matrices. Vendor, zone, spell-guide, and Creating Armor URLs are still 404. Armor ids, names, and stats, plus the beta spell catalog, are drafted for a launch diff ([`Scrapes-Needed.md`](Scrapes-Needed.md)). **Beta prep is documentation only** — do not change production code, scrapers, tests, or bundled JSON until a later implementation pass. Do not invent rune names or skip rules. Gear phrases below are beta candidates from EQ Resource, not in-game dumps.
 
 How to use this file: fill every **Needed information** blank in order. Each section lists when you can fill it, where to look, and which files consume the values. Cursor prompts under a section are optional. Phase 2–4 stay blocked until those blanks are filled.
@@ -39,7 +41,8 @@ flowchart LR
 |------|--------|
 | **Official name + logged-in beta skeleton (2026-10-09)** | Section 1.1 and the site map filled. Armor tier phrases recorded as candidates in 1.6. Production code unchanged. |
 | **Beta drafts (2026-10-11 / 2026-10-12)** | 560 armor ids, names, and stats. Beta spell rows for 16 classes (`images/fof.jpg`, levels 126–130). Diff targets only; scrapers not run. |
-| **Beta / PTR** | Confirm 1.6 phrases from inventory dumps once placeholder gear names are gone. Confirm the 1.5 rune spelling `Arful Strategem` on an item, then fill the level band and 1.7 (unmade mats). |
+| **Vendor screenshot draft (2026-11-20)** | In-game raid vendor costs + Firefox EQ Resource ids in [FoF-Vendor-Draft.json](FoF-Vendor-Draft.json). Skip / unmade patterns filled below; `raidvendor.php` still 404; production code unchanged. |
+| **Beta / PTR** | Confirm 1.6 phrases from inventory dumps once placeholder gear names are gone. Level band for 1.5 still open. |
 | **Vendor page lists items, and spell search is `source=live`** | Confirm 1.2 vendor URL + skip list. Spell image `fof.jpg` is already known from beta. Diff the drafts, then run scrapers. 1.11 `expacimages` stem `fof` is already observed. |
 | **Launch + 1–3 days** | Patch skip rules, tier regex, unmade mat rules from real bag items. Fill 1.8 / 1.10 / 1.12 from dumps. |
 | **Before your guild's next audit** | Full pytest + HTML/Excel export smoke test |
@@ -131,11 +134,13 @@ Armor matrices are `.armor-matrix` tables, one per tier: 16 classes by Wrist, Ha
 | Which page lists **finished** R1 armor/weapons | Menu “Raid Vendor” is `https://fof.eqresource.com/raidvendor.php` (404 as of 2026-10-09). `raidvendorgood.php` is not in the FoF menu |
 | Confirmed R1 vendor URL | `TBD` — do not scrape until this URL lists `items.php?id=` links. Armor matrices in the site map are the beta keyword source, not the vendor JSON input |
 | Tier code | `FOF-R1` |
-| Skip — tradeskill mat prefix/suffix + 2–3 example names | `TBD` |
-| Skip — spell rune turn-ins + 2–3 example names | Expected phrase `Arful Strategem` (1.5). Examples: `Minor Arful Strategem`, `Glowing Arful Strategem`. Confirm on the vendor page before writing `should_skip()` |
-| Skip — containers / junk + 2–3 example names | `TBD` |
+| Raid currency name | `Duplicitous Mark` |
+| Raid currency item id | `178972` ([items.eqresource.com](https://items.eqresource.com/items.php?id=178972); beta item page 2026-11-19) |
+| Skip — tradeskill mat prefix/suffix + 2–3 example names | Prefix `Gilded` **plus** existing suffix list (`Lining`, `Polishing Cloth`, `Fastener`, `Clasp`, `Buckle`, `Enarmes`, `String Serving`, `Essence of`). Examples: `Gilded Belt Buckle` (`172737`), `Gilded Chest Armor Lining` (`172720`), `Gilded Essence of Power` (`172745`). Do **not** skip `Gilded Claymore of the Covetous` (finished weapon, `178762`). From [FoF-Vendor-Draft.json](FoF-Vendor-Draft.json); not in `should_skip()` yet |
+| Skip — spell rune turn-ins + 2–3 example names | `{Tier} Artful Strategem` (1.5). Examples: `Minor Artful Strategem` (`160695`), `Glowing Artful Strategem` (`160699`). Not in `should_skip()` yet |
+| Skip — containers / junk + 2–3 example names | `Forlorn {Arms\|Chest\|Feet\|Hands\|Head\|Legs\|Wrist} Armor of Veiled Whispers`. Examples: `Forlorn Wrist Armor of Veiled Whispers` (`178991`), `Forlorn Chest Armor of Veiled Whispers` (`178997`). Not in `should_skip()` yet |
 
-Do not scrape until the chosen URL lists real items.
+Currency fallbacks (when FoF is added to Raid BiS): [`eqresource_expansions.py`](../src/inventory_parser/eqresource_expansions.py) `currency_fallback`, [`raid_bis/vendor.py`](../src/inventory_parser/raid_bis/vendor.py) `_CURRENCY_BY_HOST` for `fof.eqresource.com`, and the host fallback in [`raid_bis/html.py`](../src/inventory_parser/raid_bis/html.py). Do not scrape until the chosen URL lists real items.
 
 **Prompt:**
 > Find the EQ Resource raid vendor page for Favors of Fortune. Previous examples:
@@ -204,9 +209,9 @@ https://spells.eqresource.com/spellsearch.php?name=&class=wiz&level=121&range=gr
 
 ### 1.5 Spell rune turn-in items (Missing Runes + Rune Inventory)
 
-**When:** Base name recorded 2026-10-12. Confirm the spelling on an item or bag before any code change. Level band and inert variants are still open.
+**When:** Spelling confirmed 2026-11-20 from the in-game vendor screenshot and EQ Resource item pages (`Artful`, not `Arful`). Level band and inert variants are still open.
 
-**Where to look:** Inventory dump rune stacks; vendor skip list from 1.2; SoR/ToB/LS patterns below.
+**Where to look:** Inventory dump rune stacks; vendor skip list from 1.2; [FoF-Vendor-Draft.json](FoF-Vendor-Draft.json); SoR/ToB/LS patterns below.
 
 **Where it goes:**
 - [`src/inventory_parser/data/spell_rune_inventory.json`](../src/inventory_parser/data/spell_rune_inventory.json) — new `families` entry (`id`: `fof`, `label`: `FoF`)
@@ -217,9 +222,9 @@ https://spells.eqresource.com/spellsearch.php?name=&class=wiz&level=121&range=gr
 
 | Field | Value |
 |-------|--------|
-| Turn-in pattern (`{Tier}` = Minor / Lesser / Median / Greater / Glowing) | `{Tier} Arful Strategem` |
+| Turn-in pattern (`{Tier}` = Minor / Lesser / Median / Greater / Glowing) | `{Tier} Artful Strategem` |
 | Prefix (if any) | none |
-| Suffix | `Arful Strategem` |
+| Suffix | `Artful Strategem` |
 | Family id / label | `fof` / `FoF` |
 | Items to exclude (inert / vendor junk) | `TBD` |
 | Level band (`level_start`–`level_end`) | `TBD` |
@@ -227,15 +232,15 @@ https://spells.eqresource.com/spellsearch.php?name=&class=wiz&level=121&range=gr
 
 The five raid spell runes that grant spells:
 
-| Tier | Item name |
-|---|---|
-| Minor | Minor Arful Strategem |
-| Lesser | Lesser Arful Strategem |
-| Median | Median Arful Strategem |
-| Greater | Greater Arful Strategem |
-| Glowing | Glowing Arful Strategem |
+| Tier | Item name | Item id |
+|---|---|---:|
+| Minor | Minor Artful Strategem | `160695` |
+| Lesser | Lesser Artful Strategem | `160696` |
+| Median | Median Artful Strategem | `160697` |
+| Greater | Greater Artful Strategem | `160698` |
+| Glowing | Glowing Artful Strategem | `160699` |
 
-Spelling is recorded as given. It has not been seen on an EQ Resource item page. Confirm it before editing `spell_rune_inventory.json`. Do not add the family during beta prep.
+Spelling is **Artful** (confirmed on the vendor screenshot and EQ Resource). Vendor coin cost was not on the rune screenshot. Do not add the family to `spell_rune_inventory.json` during beta prep.
 
 Examples of existing patterns:
 - SoR: `{Tier} Mirrorshard of Relic`
@@ -243,7 +248,7 @@ Examples of existing patterns:
 - LS: `{Tier} Emblem of the Forge`
 
 **Prompt:**
-> Favors of Fortune raid spell runes are `{Tier} Arful Strategem` (Minor, Lesser, Median, Greater, Glowing). Confirm that spelling on an item. List any inert or vendor-junk variants we must NOT count, and the level band.
+> Favors of Fortune raid spell runes are `{Tier} Artful Strategem` (Minor, Lesser, Median, Greater, Glowing). List any inert or vendor-junk variants we must NOT count, and the level band.
 
 ---
 
@@ -267,12 +272,12 @@ Class set names (same on group and raid): Warrior Legionnaire, Cleric Illuminato
 | `FOF-G2` | `the Unraveling Mind` | Legionnaire Bracer of the Unraveling Mind (`178201`) | EQR Group Tier 2 |
 | `FOF-G1` | `Sworn Devotion` | Legionnaire Bracer of Sworn Devotion (`178001`) | EQR Group Tier 1 |
 
-Tradeskill exclusions (must NOT match gear tiers):
+Tradeskill exclusions (must NOT match gear tiers) — vendor mats from [FoF-Vendor-Draft.json](FoF-Vendor-Draft.json); still not in `_is_tradeskill_item()`:
 
 | Kind | Pattern | Example names |
 |------|---------|---------------|
-| Prefixes | `TBD` | Placeholder names are not real mats |
-| Suffixes | `TBD` | `TBD` |
+| Prefix + suffix | `Gilded` + `Lining` / `Polishing Cloth` / `Fastener` / `Clasp` / `Buckle` / `Enarmes` / `String Serving` / `Essence of` | `Gilded Belt Buckle`, `Gilded Chest Armor Lining`, `Gilded Essence of Power` |
+| Do not exclude | Finished `Gilded` weapons | `Gilded Claymore of the Covetous` |
 
 **Prompt:**
 > For Favors of Fortune, list the in-game subtitle keywords for each gear tier (raid T1/T2, group G1/G2/G3). Provide exact phrases as they appear in item names, and note ambiguous words.
@@ -291,14 +296,16 @@ Tradeskill exclusions (must NOT match gear tiers):
 
 | Field | Value |
 |-------|--------|
-| T1 container name pattern | `TBD` |
-| T1 examples (name → inferred slot) | 1. `TBD`  2. `TBD`  3. `TBD` |
-| T2 tradeskill mat pattern | `TBD` |
-| T2 examples (name → inferred slot) | 1. `TBD`  2. `TBD`  3. `TBD` |
-| Weapon essence / core names (if any) | `TBD` (SoR: `Fractured Essence of Finesse` / `Power`) |
+| T1 container name pattern | `Forlorn {Arms\|Chest\|Feet\|Hands\|Head\|Legs\|Wrist} Armor of Veiled Whispers` |
+| T1 examples (name → inferred slot) | 1. `Forlorn Wrist Armor of Veiled Whispers` (`178991`) → Wrist-1  2. `Forlorn Chest Armor of Veiled Whispers` (`178997`) → Chest  3. `Forlorn Arms Armor of Veiled Whispers` (`178995`) → Arms |
+| T2 tradeskill mat pattern | `Gilded` + existing tradeskill suffixes (`Lining`, `Polishing Cloth`, `Fastener`, `Clasp`, `Buckle`, `Enarmes`, `String Serving`, `Essence of`) |
+| T2 examples (name → inferred slot) | 1. `Gilded Chest Armor Lining` (`172720`) → Chest  2. `Gilded Wrist Armor Lining` (`172714`) → Wrist-1  3. `Gilded Amice Fastener` (`172733`) → Shoulders |
+| Weapon essence / core names (if any) | `Gilded Essence of Finesse` (`172744`) / `Gilded Essence of Power` (`172745`) → Primary (same idea as SoR Fractured essences) |
+
+Source: [FoF-Vendor-Draft.json](FoF-Vendor-Draft.json). Do not edit [`unmade_gear.py`](../src/inventory_parser/unmade_gear.py) during beta prep.
 
 **Prompt:**
-> For Favors of Fortune, what T1 armor container names appear in bags? What T2 tradeskill mat names indicate unmade raid gear? Give 2–3 real examples per tier with slot inference.
+> For Favors of Fortune, confirm T1 `Forlorn … Armor of Veiled Whispers` and T2 `Gilded …` mats still match bag dumps at launch. Give any extra inert names to ignore.
 
 ---
 
@@ -492,6 +499,9 @@ Commands and scrape counts: [`Scrapes-Needed.md`](Scrapes-Needed.md).
 | [`eqresource_augs.py`](../src/inventory_parser/slot2_augs/eqresource_augs.py) | `fof` → `Favors of Fortune` |
 | [`eqresource_gear_tier.py`](../src/inventory_parser/slot2_augs/eqresource_gear_tier.py) | `fof` → `FOF` |
 | [`raid_bis/catalog.py`](../src/inventory_parser/raid_bis/catalog.py) | raidloot `source=` string |
+| [`eqresource_expansions.py`](../src/inventory_parser/eqresource_expansions.py) | Add FoF host when raid pages list items; `currency_fallback="Duplicitous Mark"` (`178972`) |
+| [`raid_bis/vendor.py`](../src/inventory_parser/raid_bis/vendor.py) | `_CURRENCY_BY_HOST["fof.eqresource.com"] = "Duplicitous Mark"` |
+| [`raid_bis/html.py`](../src/inventory_parser/raid_bis/html.py) | Host fallback label `Duplicitous Mark` when vendor parse is empty |
 | [`enrich_heroic_aa_eqresource_ids.py`](../scripts/enrich_heroic_aa_eqresource_ids.py) | `EXPANSION_BASES` entry if 1.12 is filled |
 
 **Reference pattern** (SoR as template): vendor JSON + regex in `gear_tiers.py`, rune family in `spell_rune_inventory.json`, unmade rules mirroring [`unmade_gear.py`](../src/inventory_parser/unmade_gear.py) SoR/ToB blocks.
@@ -526,24 +536,26 @@ py -3 -m pytest
 
 ## Master checklist (copy for tracking)
 
-- [x] **1.1** Expansion name, abbrev, year, subdomain recorded — *Favors of Fortune / FoF / fof / FOF; official 2026-10-09; 33rd expansion. Production code unchanged*
-- [ ] **1.2** R1 raid vendor URL confirmed with real items; skip rules documented — *menu URL `raidvendor.php` is 404; `raidvendorgood.php` is not in the menu*
-- [ ] **1.3** Anniversary raid URL (or marked N/A)
-- [ ] **1.4** Spell expansion image filename confirmed; level range decided — *beta image `fof.jpg` and levels 126–130 are known (359 rows, 56 Rk. III). Shipping catalog stays unchanged until `source=live`*
-- [ ] **1.5** Rune turn-in item naming pattern confirmed; level band assigned — *pattern `{Tier} Arful Strategem` recorded 2026-10-12; spelling not seen on an item page; level band and exclusions still TBD; not in code*
-- [ ] **1.6** Gear tier keywords for FOF-R1/R2/G1–G3 documented; tradeskill exclusions listed — *560 armor ids, names, and item stats in FoF-Armor-Draft; exclusions still TBD; not in code*
-- [ ] **1.7** Unmade T1 containers + T2 mat examples collected
-- [ ] **1.8** Achievement dump header string verified
-- [ ] **1.9** Color buckets / gear set keys / legend strings decided
-- [ ] **1.10** Vanquisher Type 5 item name, ids recorded — *search `519280` has placeholder rows only*
-- [x] **1.11** EQ Resource `expacimages` stem confirmed — *`fof`; code not updated*
-- [ ] **1.12** Heroic AA xlsx / category base (or deferred) — *base `3400` recorded; beta subcategories `3401`–`3410`; convert not run*
-- [ ] **1.13** raidloot.com source string confirmed
-- [ ] **1.14** Useful-spells xlsx (or skipped)
-- [ ] **2** `build_vendor_json.py` updated; vendor JSON scraped and committed — *blocked until 1.2 content live; do not run during beta prep*
-- [ ] **2** `spell_scrape.py` updated; spell catalog scraped and committed — *`fof.jpg` known on beta; blocked until `source=live`. Do not use `--cache`*
-- [ ] **3** gear/rune/achievement/color/aug/raid-bis configs updated
-- [ ] **4** Tests updated; `pytest` green; sample exports reviewed
+**Launch pass (2026-12-01):** FoF is live on EQ Resource and in the app. Items below are marked from what was run against the live pages. Nothing was published.
+
+- [x] **1.1** Expansion name, abbrev, year, subdomain recorded — *Favors of Fortune / FoF / fof / FOF; 2026*
+- [x] **1.2** R1 raid vendor URL confirmed with real items; skip rules documented — *`https://fof.eqresource.com/raidvendor.php` lists 88 items; `fof_r1_vendor_items.json` has 55 (FOF-R1). `should_skip()` skips `Gilded` + tradeskill suffix, `Artful Strategem`, `Forlorn … Armor of Veiled Whispers`, and `Trunk of Treachery`. Currency Duplicitous Mark (`178972`)*
+- [ ] **1.3** Anniversary raid URL (or marked N/A) — *not checked; ANI27 stays the anniversary set*
+- [x] **1.4** Spell expansion image filename confirmed; level range decided — *`fof.jpg` confirmed on `source=live`; `LEVEL_MAX` stays 130; catalog re-scraped (1072 Rk. III rows, 56 FoF at levels 126–130)*
+- [x] **1.5** Rune turn-in item naming pattern confirmed; level band assigned — *`{Tier} Artful Strategem`; family `fof` added; FoF shares the 126–130 band with SoR. No inert variant seen*
+- [x] **1.6** Gear tier keywords for FOF-R1/R2/G1–G3 documented; tradeskill exclusions listed — *`Gilded Thorns`, `Veiled Whispers`, `Mirrored Coins`, `Unraveling Mind`, `Sworn Devotion`; `Gilded` + suffix is tradeskill*
+- [x] **1.7** Unmade T1 containers + T2 mat examples collected — *`Forlorn … Armor of Veiled Whispers` (T1), `Gilded` mats and essences (T2) in `unmade_gear.py`*
+- [x] **1.8** Achievement dump header string verified — *`Favors of Fortune` in `FoF-Achievements.txt`*
+- [x] **1.9** Color buckets / gear set keys / legend strings decided — *green FOF-R2, yellow FOF-R1, orange SOR-*; gear sets `gilded_thorns`, `veiled_whispers`*
+- [x] **1.10** Vanquisher Type 5 item name, ids recorded — *Lucky Deck, achievement `34010009`. The item id was not found on EQ Resource, so it matches by name only (`item_id` 0). Type 5 catalog is `searchid=519280` with a Recommended column*
+- [x] **1.11** EQ Resource `expacimages` stem confirmed — *`fof` maps to Favors of Fortune and `FOF`*
+- [x] **1.12** Heroic AA xlsx / category base (or deferred) — *eight FoF rows added directly to `heroic_aas.json` (not the xlsx); base `3400` added to the enrich script and ids filled*
+- [x] **1.13** raidloot.com source string confirmed — *not needed: the raidloot Raid BiS fallback was removed; Raid BiS uses EQ Resource only*
+- [ ] **1.14** Useful-spells xlsx (or skipped) — *skipped; no FoF list from Raccoo*
+- [x] **2** `build_vendor_json.py` updated; vendor JSON scraped and committed — *`fof_r1_vendor_items.json` only; other vendor JSON untouched. Files are not committed yet*
+- [x] **2** `spell_scrape.py` updated; spell catalog scraped and committed — *`spell_expansions_121_130.json` re-scraped without `--cache`. Not committed yet*
+- [x] **3** gear/rune/achievement/color/aug/raid-bis configs updated — *plus Type 5 recommendations (`searchid=519280`) and Type 7 (`searchid=519279`) with Lore / Lore Equipped Group rules*
+- [x] **4** Tests updated; `pytest` green; sample exports reviewed — *no new failures against the pre-change baseline. The remaining failures need example inventory files that are not in this checkout. Sample exports were not reviewed*
 
 ---
 

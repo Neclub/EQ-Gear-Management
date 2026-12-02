@@ -203,6 +203,11 @@ def test_parse_eqresource_lore_group_name():
         parse_eqresource_lore_group(encoded)
         == "Intellect or Might of Unraveling Order"
     )
+    apostrophe = (
+        'Lore Group: <a href="itemsearch.php?loregroup=Cloak of Fortune\'s Fool">'
+        "Cloak of Fortune's Fool</a>"
+    )
+    assert parse_eqresource_lore_group(apostrophe) == "Cloak of Fortune's Fool"
     html = """
     <font size="+1"><b><center>Mystic's Gem of Unraveling Order<br><br></center></b></font>
     Slot: Arms, Back, Chest, Ear, Face, Feet, Finger, Hands, Head

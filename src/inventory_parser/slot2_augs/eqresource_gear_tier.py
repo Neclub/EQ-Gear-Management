@@ -22,6 +22,7 @@ _HTTP_WORKERS = 6
 
 # EQ Resource expacimages stem → our T-code prefix.
 EXPAC_CODE_TO_TIER_PREFIX: dict[str, str] = {
+    "fof": "FOF",
     "sor": "SOR",
     "tob": "TOB",
     "ls": "LS",

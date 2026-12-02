@@ -36,6 +36,9 @@ def _rgb_hex(cell) -> str:
 
 
 def test_tier_code_fill_color_rules() -> None:
+    from inventory_parser.excel_theme import set_active_target_expansion
+
+    set_active_target_expansion("Shattering of Ro")
     assert tier_code_fill_color("SOR-R2") == TIER_COLOR_GREEN
     assert tier_code_fill_color("SOR-R1") == TIER_COLOR_YELLOW
     assert tier_code_fill_color("ANI27") == TIER_COLOR_YELLOW
@@ -48,6 +51,9 @@ def test_tier_code_fill_color_rules() -> None:
 
 
 def test_pattern_fill_helpers_return_cached_singletons() -> None:
+    from inventory_parser.excel_theme import set_active_target_expansion
+
+    set_active_target_expansion("Shattering of Ro")
     assert tier_code_fill("SOR-R2") is tier_code_fill("SOR-R2")
     assert tier_code_fill("TOB-R1") is tier_code_fill("TOB-G3")
     assert spell_tier_fill("Minor") is spell_tier_fill("Minor")
@@ -55,6 +61,9 @@ def test_pattern_fill_helpers_return_cached_singletons() -> None:
 
 
 def test_build_tier_code_colors_includes_evolver() -> None:
+    from inventory_parser.excel_theme import set_active_target_expansion
+
+    set_active_target_expansion("Shattering of Ro")
     colors = build_tier_code_colors()
     assert colors["SOR-R2"] == TIER_COLOR_GREEN
     assert colors[EVOLVER_GAP_LABEL] == GEAR_SET_FILLS["evolver"]
@@ -103,7 +112,9 @@ def test_html_theme_tier_codes_match_buckets(tmp_path: Path) -> None:
 
 def test_custom_tier_colors_apply_to_excel_and_html(tmp_path: Path) -> None:
     from inventory_parser.character_column_order import save_tier_color
+    from inventory_parser.excel_theme import set_active_target_expansion
 
+    set_active_target_expansion("Shattering of Ro")
     custom_green = "112233"
     custom_evolver = "AABBCC"
     save_tier_color("green", custom_green)
@@ -125,7 +136,11 @@ def test_custom_tier_colors_apply_to_excel_and_html(tmp_path: Path) -> None:
     assert _rgb_hex(ws.cell(sor_r2_row, _FIRST_CHAR_COL)) == custom_green
 
     bundle = build_export_bundle(
-        paths, include_spells=False, include_achievements=False, include_slot2=False
+        paths,
+        include_spells=False,
+        include_achievements=False,
+        include_slot2=False,
+        target_expansion="Shattering of Ro",
     )
     html = tmp_path / "custom_tiers.html"
     write_team_html(bundle, html)
@@ -135,3 +150,21 @@ def test_custom_tier_colors_apply_to_excel_and_html(tmp_path: Path) -> None:
     legend = {entry["key"]: entry["color"] for entry in payload["gearLegend"]}
     assert legend["green"] == custom_green
     assert legend["evolver"] == custom_evolver
+
+
+def test_fof_target_color_buckets() -> None:
+    from inventory_parser.excel_theme import set_active_target_expansion
+
+    set_active_target_expansion("Favors of Fortune")
+    try:
+        assert tier_code_fill_color("FOF-R2") == TIER_COLOR_GREEN
+        assert tier_code_fill_color("FOF-R1") == TIER_COLOR_YELLOW
+        assert tier_code_fill_color("SOR-R2") == TIER_COLOR_ORANGE
+        assert tier_code_fill_color("SOR-G1") == TIER_COLOR_ORANGE
+        assert tier_code_fill_color("TOB-R2") == TIER_COLOR_RED
+        assert tier_code_fill_color("FOF-G3") == TIER_COLOR_RED
+        colors = build_tier_code_colors()
+        assert colors["FOF-R2"] == TIER_COLOR_GREEN
+        assert colors["FOF-R1"] == TIER_COLOR_YELLOW
+    finally:
+        set_active_target_expansion("Shattering of Ro")

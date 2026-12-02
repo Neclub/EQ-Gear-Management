@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import re
 import shutil
 from pathlib import Path
 
 from inventory_parser.character_column_order import settings_path
 
 # Disk caches rebuilt on the next Generate Report (settings / weight overrides kept).
+# Must stay in sync with EQGM-Web ``cache/`` (prebuilt seed allowlist).
 CACHE_FILENAMES: tuple[str, ...] = (
     "eqresource_aug_cache.json",
     "eqresource_expansion_cache.json",
@@ -21,8 +23,30 @@ CACHE_FILENAMES: tuple[str, ...] = (
     "raid_bis_catalog.json",
     "raid_bis_item_cache.json",
 )
+# SoR uses raid_bis_catalog.json; other expansions use raid_bis_catalog_{slug}.json
+# (same layout EQGM-Web ships under cache/).
+_RAID_BIS_CATALOG_NAME_RE = re.compile(
+    r"^raid_bis_catalog(?:_[a-z0-9]+)?\.json$",
+    re.IGNORECASE,
+)
 ICON_CACHE_DIRNAME = "item_icons"
 ITEM_PAGE_DIRNAME = "item_pages"
+
+
+def is_cache_json_filename(name: str) -> bool:
+    """True for fixed CACHE_FILENAMES or per-expansion raid_bis_catalog_*.json."""
+    if name in CACHE_FILENAMES:
+        return True
+    return bool(_RAID_BIS_CATALOG_NAME_RE.fullmatch(name or ""))
+
+
+def is_raid_bis_catalog_filename(name: str) -> bool:
+    return bool(_RAID_BIS_CATALOG_NAME_RE.fullmatch(name or ""))
+
+
+def list_raid_bis_catalog_files(root: Path | None = None) -> list[Path]:
+    base = root if root is not None else appdata_dir()
+    return sorted(base.glob("raid_bis_catalog*.json"))
 
 
 def appdata_dir() -> Path:
@@ -37,15 +61,17 @@ def clear_disk_caches() -> dict:
     deleted: list[str] = []
     errors: list[str] = []
 
-    for name in CACHE_FILENAMES:
-        path = root / name
+    # Fixed names plus any raid_bis_catalog_{slug}.json expansions.
+    to_delete = {root / name for name in CACHE_FILENAMES}
+    to_delete.update(list_raid_bis_catalog_files(root))
+    for path in sorted(to_delete, key=lambda p: p.name.casefold()):
         if not path.exists():
             continue
         try:
             path.unlink()
-            deleted.append(name)
+            deleted.append(path.name)
         except OSError as exc:
-            errors.append(f"{name}: {exc}")
+            errors.append(f"{path.name}: {exc}")
 
     icons = root / ICON_CACHE_DIRNAME
     if icons.exists():

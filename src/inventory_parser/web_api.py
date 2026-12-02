@@ -18,13 +18,7 @@ from inventory_parser import __version__
 from inventory_parser.achievement_files import collect_achievement_paths
 from inventory_parser.app_updates import check_for_updates as fetch_app_updates
 from inventory_parser.app_updates import download_and_launch_installer
-from inventory_parser.appearance import (
-    save_gui_theme,
-    save_html_theme,
-    saved_gui_theme,
-    saved_html_theme,
-    theme_choices,
-)
+from inventory_parser.appearance import save_gui_theme, saved_gui_theme, theme_choices
 from inventory_parser.character_column_order import (
     ColumnRosterEntry,
     build_column_roster,
@@ -40,9 +34,16 @@ from inventory_parser.character_column_order import (
     saved_output_format,
     tier_colors_are_custom,
 )
+from inventory_parser.target_expansion import (
+    default_target_expansion,
+    dropdown_payload,
+    normalize_target_expansion,
+    save_target_expansion,
+    saved_target_expansion,
+)
 from inventory_parser.eq_servers import server_display_name
 from inventory_parser.excel_export import write_team_workbook
-from inventory_parser.excel_theme import tier_legend_entries
+from inventory_parser.excel_theme import set_active_target_expansion, tier_legend_entries
 from inventory_parser.export_bundle import build_export_bundle, release_export_memory
 from inventory_parser.generate_log import (
     fetch_recording,
@@ -338,8 +339,10 @@ class WebApi:
             "outputFormat": saved_output_format(),
             "lastEqFolder": saved_eq_folder(),
             "guiTheme": saved_gui_theme(),
-            "htmlTheme": saved_html_theme(),
             "themes": theme_choices(),
+            "expansions": dropdown_payload(),
+            "defaultTargetExpansion": default_target_expansion(),
+            "targetExpansion": saved_target_expansion(),
         }
 
     def set_output_format(self, value: str) -> dict:
@@ -348,8 +351,8 @@ class WebApi:
     def set_gui_theme(self, value: str) -> dict:
         return {"guiTheme": save_gui_theme(value)}
 
-    def set_html_theme(self, value: str) -> dict:
-        return {"htmlTheme": save_html_theme(value)}
+    def set_target_expansion(self, value: str) -> dict:
+        return {"targetExpansion": save_target_expansion(value)}
 
     def get_class_weight_defaults(
         self, class_abbr: str | None = None, profile: str | None = None
@@ -468,29 +471,48 @@ class WebApi:
             apply_default_export_filename(current, prefix, default_dir=_downloads_dir())
         )
 
-    def tier_legend(self) -> dict:
-        rows = tier_legend_entries()
+    def tier_legend(self, target_expansion: str | None = None) -> dict:
+        resolved = (
+            normalize_target_expansion(target_expansion)
+            if target_expansion
+            else saved_target_expansion()
+        )
+        set_active_target_expansion(resolved)
+        rows = tier_legend_entries(target_expansion=resolved)
         return {
             "rows": rows,
             "isCustom": tier_colors_are_custom(),
             "visibleSlots": list(VISIBLE_SLOTS),
             "nonVisibleSlots": list(NON_VISIBLE_SLOTS),
+            "targetExpansion": resolved,
         }
 
-    def set_tier_color(self, key: str, value: str) -> dict:
+    def set_tier_color(self, key: str, value: str, target_expansion: str | None = None) -> dict:
+        resolved = (
+            normalize_target_expansion(target_expansion)
+            if target_expansion
+            else saved_target_expansion()
+        )
+        set_active_target_expansion(resolved)
         colors = save_tier_color(key, value)
         return {
             "colors": colors,
             "isCustom": tier_colors_are_custom(colors),
-            "rows": tier_legend_entries(),
+            "rows": tier_legend_entries(target_expansion=resolved),
         }
 
-    def reset_tier_colors(self) -> dict:
+    def reset_tier_colors(self, target_expansion: str | None = None) -> dict:
+        resolved = (
+            normalize_target_expansion(target_expansion)
+            if target_expansion
+            else saved_target_expansion()
+        )
+        set_active_target_expansion(resolved)
         colors = reset_tier_colors()
         return {
             "colors": colors,
             "isCustom": False,
-            "rows": tier_legend_entries(),
+            "rows": tier_legend_entries(target_expansion=resolved),
         }
 
     def _notify_progress(self, payload: dict) -> None:
@@ -573,8 +595,22 @@ class WebApi:
         include_type18 = bool(config.get("includeType18"))
         include_raid_bis = bool(config.get("includeRaidBis"))
         include_anniversary = bool(config.get("includeAnniversary"))
+        target_expansion = normalize_target_expansion(config.get("targetExpansion"))
+        from inventory_parser.target_expansion import shows_aug_options
+
+        if not shows_aug_options(target_expansion):
+            include_anniversary = False
+        try:
+            save_target_expansion(target_expansion)
+        except OSError:
+            pass
         session_weights = None
-        if include_slot2 and config.get("advancedWeights") and config.get("sessionWeights"):
+        if (
+            include_slot2
+            and shows_aug_options(target_expansion)
+            and config.get("advancedWeights")
+            and config.get("sessionWeights")
+        ):
             session_weights = sanitize_weight_map(config.get("sessionWeights") or {})
         if "outputFormat" in config:
             output_format = normalize_output_format(config.get("outputFormat"))
@@ -601,6 +637,7 @@ class WebApi:
                 include_type18=include_type18,
                 include_raid_bis=include_raid_bis,
                 include_anniversary=include_anniversary,
+                target_expansion=target_expansion,
                 session_weights=session_weights,
                 on_progress=on_progress,
                 character_column_order=column_order,
@@ -630,6 +667,7 @@ class WebApi:
                 type5=bundle.type5,
                 type18=bundle.type18,
                 raid_bis=bundle.raid_bis,
+                target_expansion=bundle.target_expansion,
             )
             if write_html:
                 html_saved = write_team_html(bundle, html_path_for_workbook(saved))

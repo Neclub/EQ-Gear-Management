@@ -1,0 +1,717 @@
+{
+  "captured": "2026-11-20",
+  "source": "Examples/FoFitems in-game vendor screenshots + Firefox EQ Resource name lookup",
+  "currency": "Duplicitous Mark",
+  "currency_id": 178972,
+  "note": "Beta draft for later diff. Not loaded by the app. Costs from screenshots; item_ids from logged-in dosearch.php. Finished-gear list may be incomplete (possible gaps between Shadowed Cleaver of Torvonnilous and Shield of Solfege, and after Xenia). Spell rune costs were not on the rune screenshot. Do not copy into src/inventory_parser/data/.",
+  "possibly_incomplete_finished": true,
+  "item_count": 88,
+  "resolved_ids": 88,
+  "missing_ids": 0,
+  "items": [
+    {
+      "name": "A Twist of Fate",
+      "cost": 418,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178722
+    },
+    {
+      "name": "Agape, Greataxe of Clemency",
+      "cost": 408,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178759
+    },
+    {
+      "name": "Ardent Crush of Eros",
+      "cost": 408,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178746
+    },
+    {
+      "name": "Band of Fortune",
+      "cost": 418,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178733
+    },
+    {
+      "name": "Barrier of Reconciliation",
+      "cost": 408,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178742
+    },
+    {
+      "name": "Baton of Mending Fractures",
+      "cost": 432,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178753
+    },
+    {
+      "name": "Chrol's Bo Staff of Retribution",
+      "cost": 408,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178763
+    },
+    {
+      "name": "Cloak of Divine Burden",
+      "cost": 408,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178726
+    },
+    {
+      "name": "Cloak of Scorn's Echo",
+      "cost": 408,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178727
+    },
+    {
+      "name": "Coin of the Miser",
+      "cost": 408,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178739
+    },
+    {
+      "name": "Crippling Grasp of Obsession",
+      "cost": 408,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178735
+    },
+    {
+      "name": "Cudgel of the Unrequited",
+      "cost": 408,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178747
+    },
+    {
+      "name": "Dagger of the False Heartbeat",
+      "cost": 408,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178757
+    },
+    {
+      "name": "Drape of Looming Shadow",
+      "cost": 408,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178728
+    },
+    {
+      "name": "Fate's Temptation",
+      "cost": 408,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178743
+    },
+    {
+      "name": "Fate-Bent Pike Spear",
+      "cost": 408,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178761
+    },
+    {
+      "name": "Favor of the Bold",
+      "cost": 408,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178764
+    },
+    {
+      "name": "Fractured Blossom Warbow",
+      "cost": 408,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178767
+    },
+    {
+      "name": "Gaudy Necklace of Avarice",
+      "cost": 408,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178721
+    },
+    {
+      "name": "Gilded Claymore of the Covetous",
+      "cost": 408,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178762
+    },
+    {
+      "name": "Heart's Gambit",
+      "cost": 418,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178758
+    },
+    {
+      "name": "Heartbreaker, Fury of Scorn",
+      "cost": 408,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178760
+    },
+    {
+      "name": "Heavenly Humming Heartstring",
+      "cost": 408,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178766
+    },
+    {
+      "name": "Lover's Rift Folio",
+      "cost": 418,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178731
+    },
+    {
+      "name": "Lucky Porkchop",
+      "cost": 408,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178729
+    },
+    {
+      "name": "Mace of the Bleeding Heart",
+      "cost": 418,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178756
+    },
+    {
+      "name": "Malevolent Spauders",
+      "cost": 408,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178725
+    },
+    {
+      "name": "Mask of Ironclad Odds",
+      "cost": 418,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178717
+    },
+    {
+      "name": "Mercy of the Warlord",
+      "cost": 418,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178750
+    },
+    {
+      "name": "Mirror of Indulgent Reflection",
+      "cost": 408,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178738
+    },
+    {
+      "name": "Molten Cup of the Blacksmith",
+      "cost": 418,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178730
+    },
+    {
+      "name": "Mother Abbess's Locket",
+      "cost": 408,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178740
+    },
+    {
+      "name": "Patterned Cloth Shawl",
+      "cost": 432,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178723
+    },
+    {
+      "name": "Persuasive Cestus of the Tithe",
+      "cost": 408,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178752
+    },
+    {
+      "name": "Poker of Petals",
+      "cost": 408,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178748
+    },
+    {
+      "name": "Quiet Verdict",
+      "cost": 408,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178754
+    },
+    {
+      "name": "Ring of Divine Burden",
+      "cost": 408,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178732
+    },
+    {
+      "name": "Sacred Affection",
+      "cost": 408,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178755
+    },
+    {
+      "name": "Scornful Broadsword of Marr",
+      "cost": 408,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178751
+    },
+    {
+      "name": "Self-Sealing Steel Belt",
+      "cost": 408,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178736
+    },
+    {
+      "name": "Shadowed Cleaver of Torvonnilous",
+      "cost": 408,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178745
+    },
+    {
+      "name": "Shield of Solfege",
+      "cost": 418,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178741
+    },
+    {
+      "name": "Shoulders of Fortune",
+      "cost": 408,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178724
+    },
+    {
+      "name": "Signet of Unseen Betrayal",
+      "cost": 418,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178734
+    },
+    {
+      "name": "Silent Shadow Cowl",
+      "cost": 408,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178719
+    },
+    {
+      "name": "Snakebitten",
+      "cost": 432,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178716
+    },
+    {
+      "name": "Sorshkah's Watchful Eye",
+      "cost": 408,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178715
+    },
+    {
+      "name": "Spear of the Rightful Heir",
+      "cost": 408,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178749
+    },
+    {
+      "name": "Summoner's Golden Bangle",
+      "cost": 418,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178713
+    },
+    {
+      "name": "Taurlton's Filigreed Pendant",
+      "cost": 408,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178720
+    },
+    {
+      "name": "Trunk of Treachery",
+      "cost": 432,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178799
+    },
+    {
+      "name": "Twice-Forged Earring of the Sly",
+      "cost": 432,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178714
+    },
+    {
+      "name": "Vazaelle's Staff of Datura",
+      "cost": 408,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178765
+    },
+    {
+      "name": "Veil of the Brittle Truce",
+      "cost": 418,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178718
+    },
+    {
+      "name": "Vekziz's Voracious Belt",
+      "cost": 432,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178737
+    },
+    {
+      "name": "Xenia, Scorn's Fire",
+      "cost": 408,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "finished",
+      "item_id": 178744
+    },
+    {
+      "name": "Gilded Amice Fastener",
+      "cost": 684,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "ore",
+      "item_id": 172733
+    },
+    {
+      "name": "Gilded Arm Armor Lining",
+      "cost": 669,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "ore",
+      "item_id": 172718
+    },
+    {
+      "name": "Gilded Belt Buckle",
+      "cost": 669,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "ore",
+      "item_id": 172737
+    },
+    {
+      "name": "Gilded Charm Polishing Cloth",
+      "cost": 684,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "ore",
+      "item_id": 172738
+    },
+    {
+      "name": "Gilded Chest Armor Lining",
+      "cost": 786,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "ore",
+      "item_id": 172720
+    },
+    {
+      "name": "Gilded Cloak Fastener",
+      "cost": 669,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "ore",
+      "item_id": 172734
+    },
+    {
+      "name": "Gilded Earring Clasp",
+      "cost": 669,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "ore",
+      "item_id": 172730
+    },
+    {
+      "name": "Gilded Essence of Finesse",
+      "cost": 669,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "ore",
+      "item_id": 172744
+    },
+    {
+      "name": "Gilded Essence of Power",
+      "cost": 669,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "ore",
+      "item_id": 172745
+    },
+    {
+      "name": "Gilded Feet Armor Lining",
+      "cost": 590,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "ore",
+      "item_id": 172716
+    },
+    {
+      "name": "Gilded Hand Armor Lining",
+      "cost": 590,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "ore",
+      "item_id": 172715
+    },
+    {
+      "name": "Gilded Head Armor Lining",
+      "cost": 669,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "ore",
+      "item_id": 172717
+    },
+    {
+      "name": "Gilded Idol Polishing Cloth",
+      "cost": 669,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "ore",
+      "item_id": 172735
+    },
+    {
+      "name": "Gilded Leg Armor Lining",
+      "cost": 708,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "ore",
+      "item_id": 172719
+    },
+    {
+      "name": "Gilded Mask Fastener",
+      "cost": 669,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "ore",
+      "item_id": 172731
+    },
+    {
+      "name": "Gilded Necklace Clasp",
+      "cost": 669,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "ore",
+      "item_id": 172732
+    },
+    {
+      "name": "Gilded Ring Polishing Cloth",
+      "cost": 684,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "ore",
+      "item_id": 172736
+    },
+    {
+      "name": "Gilded Shield Enarmes",
+      "cost": 669,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "ore",
+      "item_id": 172743
+    },
+    {
+      "name": "Gilded String Serving",
+      "cost": 708,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "ore",
+      "item_id": 172746
+    },
+    {
+      "name": "Gilded Wrist Armor Lining",
+      "cost": 471,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "ore",
+      "item_id": 172714
+    },
+    {
+      "name": "Glowing Artful Strategem",
+      "cost": null,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "spell_rune",
+      "item_id": 160699
+    },
+    {
+      "name": "Greater Artful Strategem",
+      "cost": null,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "spell_rune",
+      "item_id": 160698
+    },
+    {
+      "name": "Lesser Artful Strategem",
+      "cost": null,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "spell_rune",
+      "item_id": 160696
+    },
+    {
+      "name": "Median Artful Strategem",
+      "cost": null,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "spell_rune",
+      "item_id": 160697
+    },
+    {
+      "name": "Minor Artful Strategem",
+      "cost": null,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "spell_rune",
+      "item_id": 160695
+    },
+    {
+      "name": "Forlorn Arms Armor of Veiled Whispers",
+      "cost": 408,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "t1_container",
+      "item_id": 178995
+    },
+    {
+      "name": "Forlorn Chest Armor of Veiled Whispers",
+      "cost": 480,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "t1_container",
+      "item_id": 178997
+    },
+    {
+      "name": "Forlorn Feet Armor of Veiled Whispers",
+      "cost": 360,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "t1_container",
+      "item_id": 178993
+    },
+    {
+      "name": "Forlorn Hands Armor of Veiled Whispers",
+      "cost": 360,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "t1_container",
+      "item_id": 178992
+    },
+    {
+      "name": "Forlorn Head Armor of Veiled Whispers",
+      "cost": 384,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "t1_container",
+      "item_id": 178994
+    },
+    {
+      "name": "Forlorn Legs Armor of Veiled Whispers",
+      "cost": 432,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "t1_container",
+      "item_id": 178996
+    },
+    {
+      "name": "Forlorn Wrist Armor of Veiled Whispers",
+      "cost": 288,
+      "currency": "Duplicitous Mark",
+      "currency_id": 178972,
+      "kind": "t1_container",
+      "item_id": 178991
+    }
+  ]
+}

@@ -1,0 +1,377 @@
+{
+  "version": 1,
+  "slug": "nos",
+  "expansion": "Night of Shadows",
+  "source": "https://spells.eqresource.com/spellsearch.php",
+  "fetched_at": "2026-12-01T23:53:09.578618+00:00",
+  "spells": {
+    "BRD": {
+      "117|dirge of the onokiwan": {
+        "level": 117,
+        "name": "Dirge of the Onokiwan Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65319
+      },
+      "118|nord's disdain": {
+        "level": 118,
+        "name": "Nord's Disdain Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65322
+      },
+      "119|omiyad's demand": {
+        "level": 119,
+        "name": "Omiyad's Demand Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65325
+      },
+      "120|conjunction of sticks and stones": {
+        "level": 120,
+        "name": "Conjunction of Sticks and Stones Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65328
+      }
+    },
+    "BST": {
+      "117|auspice of valia": {
+        "level": 117,
+        "name": "Auspice of Valia Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65482
+      },
+      "118|venomous conjunction": {
+        "level": 118,
+        "name": "Venomous Conjunction Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65574
+      },
+      "120|kejaan's vindication": {
+        "level": 120,
+        "name": "Kejaan's Vindication Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65586
+      }
+    },
+    "BER": {
+      "119|arcshear": {
+        "level": 119,
+        "name": "Arcshear Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65608
+      },
+      "120|conqueror's conjunction": {
+        "level": 120,
+        "name": "Conqueror's Conjunction Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65611
+      }
+    },
+    "CLR": {
+      "117|anticipated interdiction": {
+        "level": 117,
+        "name": "Anticipated Interdiction Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65062
+      },
+      "118|divine contingency": {
+        "level": 118,
+        "name": "Divine Contingency Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65068
+      },
+      "119|aura of the persistent": {
+        "level": 119,
+        "name": "Aura of the Persistent Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65074
+      },
+      "120|axoeviq's retort": {
+        "level": 120,
+        "name": "Axoeviq's Retort Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65080
+      }
+    },
+    "DRU": {
+      "118|shadowy ways": {
+        "level": 118,
+        "name": "Shadowy Ways Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65232
+      },
+      "119|saprophyte assault": {
+        "level": 119,
+        "name": "Saprophyte Assault Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65238
+      },
+      "120|arboreal atonement": {
+        "level": 120,
+        "name": "Arboreal Atonement Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65247
+      }
+    },
+    "ENC": {
+      "117|marvel's auspice": {
+        "level": 117,
+        "name": "Marvel's Auspice Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65546
+      },
+      "118|chromatic conjunction": {
+        "level": 118,
+        "name": "Chromatic Conjunction Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65549
+      },
+      "119|marvel's demand": {
+        "level": 119,
+        "name": "Marvel's Demand Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65555
+      },
+      "120|gravity surge": {
+        "level": 120,
+        "name": "Gravity Surge Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65558
+      }
+    },
+    "MAG": {
+      "117|auspice of valia": {
+        "level": 117,
+        "name": "Auspice of Valia Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65482
+      },
+      "118|luclinite bolt": {
+        "level": 118,
+        "name": "Luclinite Bolt Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65499
+      },
+      "119|grant voidfrost paradox": {
+        "level": 119,
+        "name": "Grant Voidfrost Paradox Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65502
+      },
+      "120|firebound conjunction": {
+        "level": 120,
+        "name": "Firebound Conjunction Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65476
+      },
+      "120|summon cauldron of endless abundance": {
+        "level": 120,
+        "name": "Summon Cauldron of Endless Abundance Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65508
+      }
+    },
+    "MNK": {
+      "117|bloodwalker's conjunction": {
+        "level": 117,
+        "name": "Bloodwalker's Conjunction Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65273
+      },
+      "118|curse of sixteen shadows": {
+        "level": 118,
+        "name": "Curse of Sixteen Shadows Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65291
+      },
+      "119|bloodwalker's precision strike": {
+        "level": 119,
+        "name": "Bloodwalker's Precision Strike Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65300
+      }
+    },
+    "NEC": {
+      "117|malevolent conjunction": {
+        "level": 117,
+        "name": "Malevolent Conjunction Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65421
+      },
+      "118|remote sphere of rot": {
+        "level": 118,
+        "name": "Remote Sphere of Rot Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65427
+      },
+      "119|flesh to toxin": {
+        "level": 119,
+        "name": "Flesh to Toxin Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65433
+      }
+    },
+    "PAL": {
+      "117|fervent penitence": {
+        "level": 117,
+        "name": "Fervent Penitence Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65108
+      },
+      "118|penumbral blessing": {
+        "level": 118,
+        "name": "Penumbral Blessing Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65117
+      },
+      "119|valiant disruption": {
+        "level": 119,
+        "name": "Valiant Disruption Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65126
+      },
+      "120|penitence for the fallen": {
+        "level": 120,
+        "name": "Penitence for the Fallen Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65132
+      }
+    },
+    "RNG": {
+      "117|arrowswarm": {
+        "level": 117,
+        "name": "Arrowswarm Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65145
+      },
+      "118|dusksage stalker's conjunction": {
+        "level": 118,
+        "name": "Dusksage Stalker's Conjunction Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65148
+      },
+      "119|focused tempest of blades": {
+        "level": 119,
+        "name": "Focused Tempest of Blades Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65157
+      }
+    },
+    "ROG": {
+      "117|thief's sight": {
+        "level": 117,
+        "name": "Thief's Sight Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65359
+      },
+      "118|poisonous conjunction": {
+        "level": 118,
+        "name": "Poisonous Conjunction Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65362
+      },
+      "119|disorienting puncture": {
+        "level": 119,
+        "name": "Disorienting Puncture Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65371
+      }
+    },
+    "SHD": {
+      "117|ignominious influence": {
+        "level": 117,
+        "name": "Ignominious Influence Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65179
+      },
+      "118|penumbral disruption": {
+        "level": 118,
+        "name": "Penumbral Disruption Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65191
+      },
+      "119|bloodletting conjunction": {
+        "level": 119,
+        "name": "Bloodletting Conjunction Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65203
+      },
+      "120|impenitent demeanor": {
+        "level": 120,
+        "name": "Impenitent Demeanor Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65209
+      }
+    },
+    "SHM": {
+      "117|watchful spirit": {
+        "level": 117,
+        "name": "Watchful Spirit Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65393
+      },
+      "118|spiritual shower": {
+        "level": 118,
+        "name": "Spiritual Shower Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65399
+      },
+      "120|chaotic toxin": {
+        "level": 120,
+        "name": "Chaotic Toxin Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65403
+      }
+    },
+    "WAR": {
+      "117|penumbral expanse": {
+        "level": 117,
+        "name": "Penumbral Expanse Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65015
+      },
+      "118|penumbral precision": {
+        "level": 118,
+        "name": "Penumbral Precision Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65024
+      },
+      "119|wade into conflict": {
+        "level": 119,
+        "name": "Wade into Conflict Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65036
+      },
+      "120|shield rupture": {
+        "level": 120,
+        "name": "Shield Rupture Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65045
+      }
+    },
+    "WIZ": {
+      "117|frostbound conjunction": {
+        "level": 117,
+        "name": "Frostbound Conjunction Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65451
+      },
+      "118|shadebright vortex": {
+        "level": 118,
+        "name": "Shadebright Vortex Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65457
+      },
+      "119|exfiltrate": {
+        "level": 119,
+        "name": "Exfiltrate Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65461
+      },
+      "120|anodyne gambit": {
+        "level": 120,
+        "name": "Anodyne Gambit Rk. III",
+        "expansion": "Night of Shadows",
+        "spell_id": 65467
+      }
+    }
+  }
+}

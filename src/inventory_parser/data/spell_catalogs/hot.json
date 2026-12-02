@@ -1,0 +1,3215 @@
+{
+  "version": 1,
+  "slug": "hot",
+  "expansion": "House of Thule",
+  "source": "https://spells.eqresource.com/spellsearch.php",
+  "fetched_at": "2026-12-01T23:57:42.625722+00:00",
+  "spells": {
+    "BRD": {
+      "86|aria of amelioration": {
+        "level": 86,
+        "name": "Aria of Amelioration Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25958
+      },
+      "86|aria of the composer": {
+        "level": 86,
+        "name": "Aria of the Composer Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25961
+      },
+      "86|lullaby of the lost": {
+        "level": 86,
+        "name": "Lullaby of the Lost Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25964
+      },
+      "86|pulse of renewal": {
+        "level": 86,
+        "name": "Pulse of Renewal Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25967
+      },
+      "86|rumbling barrier": {
+        "level": 86,
+        "name": "Rumbling Barrier Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25970
+      },
+      "86|shiverback's chant of disease": {
+        "level": 86,
+        "name": "Shiverback's Chant of Disease Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25976
+      },
+      "86|silence of the dreamer": {
+        "level": 86,
+        "name": "Silence of the Dreamer Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25979
+      },
+      "86|song of recalcitrance": {
+        "level": 86,
+        "name": "Song of Recalcitrance Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25982
+      },
+      "87|aura of renewal": {
+        "level": 87,
+        "name": "Aura of Renewal Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25985
+      },
+      "87|dirge of dreams": {
+        "level": 87,
+        "name": "Dirge of Dreams Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25991
+      },
+      "87|echo of renewal": {
+        "level": 87,
+        "name": "Echo of Renewal Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25994
+      },
+      "87|fatesong of fergar": {
+        "level": 87,
+        "name": "Fatesong of Fergar Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26000
+      },
+      "87|fergar's chant of frost": {
+        "level": 87,
+        "name": "Fergar's Chant of Frost Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26003
+      },
+      "87|sionachie's sympathetic psalm": {
+        "level": 87,
+        "name": "Sionachie's Sympathetic Psalm Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26006
+      },
+      "88|alleviating accelerando": {
+        "level": 88,
+        "name": "Alleviating Accelerando Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26012
+      },
+      "88|chorus of renewal": {
+        "level": 88,
+        "name": "Chorus of Renewal Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26015
+      },
+      "88|lyrin's psalm of potency": {
+        "level": 88,
+        "name": "Lyrin's Psalm of Potency Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26018
+      },
+      "88|sionachie's spry sonata": {
+        "level": 88,
+        "name": "Sionachie's Spry Sonata Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26027
+      },
+      "88|sotor's aria": {
+        "level": 88,
+        "name": "Sotor's Aria Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26030
+      },
+      "88|spinechiller's chant of poison": {
+        "level": 88,
+        "name": "Spinechiller's Chant of Poison Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26033
+      },
+      "89|noira's song of suffering": {
+        "level": 89,
+        "name": "Noira's Song of Suffering Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26021
+      },
+      "89|slumber of sionachie": {
+        "level": 89,
+        "name": "Slumber of Sionachie Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26036
+      },
+      "89|voice of sionachie": {
+        "level": 89,
+        "name": "Voice of Sionachie Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26039
+      },
+      "89|war march of dagda": {
+        "level": 89,
+        "name": "War March of Dagda Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26042
+      },
+      "90|arcane chorus": {
+        "level": 90,
+        "name": "Arcane Chorus Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26045
+      },
+      "90|aura of the composer": {
+        "level": 90,
+        "name": "Aura of the Composer Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26054
+      },
+      "90|denon's dirge of disruption": {
+        "level": 90,
+        "name": "Denon's Dirge of Disruption Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26060
+      },
+      "90|echo of the composer": {
+        "level": 90,
+        "name": "Echo of the Composer Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26063
+      },
+      "90|lyrin's insult": {
+        "level": 90,
+        "name": "Lyrin's Insult Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26069
+      },
+      "90|lyrin's spiteful lyric": {
+        "level": 90,
+        "name": "Lyrin's Spiteful Lyric Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26072
+      },
+      "90|lyssa's lively crescendo": {
+        "level": 90,
+        "name": "Lyssa's Lively Crescendo Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26078
+      },
+      "90|sotor's chant of flame": {
+        "level": 90,
+        "name": "Sotor's Chant of Flame Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26084
+      },
+      "90|wave of dreams": {
+        "level": 90,
+        "name": "Wave of Dreams Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26087
+      }
+    },
+    "BST": {
+      "86|bestial vivisection": {
+        "level": 86,
+        "name": "Bestial Vivisection Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27100
+      },
+      "86|focus of emiq": {
+        "level": 86,
+        "name": "Focus of Emiq Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27106
+      },
+      "86|neivr's aggression": {
+        "level": 86,
+        "name": "Neivr's Aggression Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27109
+      },
+      "86|neivr's protection": {
+        "level": 86,
+        "name": "Neivr's Protection Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27112
+      },
+      "86|respite": {
+        "level": 86,
+        "name": "Respite Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25002
+      },
+      "86|salve of sevna": {
+        "level": 86,
+        "name": "Salve of Sevna Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27115
+      },
+      "86|spinechiller blood": {
+        "level": 86,
+        "name": "Spinechiller Blood Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27118
+      },
+      "87|flurry of claws": {
+        "level": 87,
+        "name": "Flurry of Claws Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27121
+      },
+      "87|jorra's mending": {
+        "level": 87,
+        "name": "Jorra's Mending Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27124
+      },
+      "87|sha's reprisal": {
+        "level": 87,
+        "name": "Sha's Reprisal Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27127
+      },
+      "87|shiverback endemic": {
+        "level": 87,
+        "name": "Shiverback Endemic Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27130
+      },
+      "87|spiritual valor": {
+        "level": 87,
+        "name": "Spiritual Valor Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27133
+      },
+      "87|wilap's mending": {
+        "level": 87,
+        "name": "Wilap's Mending Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27136
+      },
+      "88|bolstering warder": {
+        "level": 88,
+        "name": "Bolstering Warder Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27142
+      },
+      "88|incomparable velocity": {
+        "level": 88,
+        "name": "Incomparable Velocity Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27148
+      },
+      "88|nature's fury": {
+        "level": 88,
+        "name": "Nature's Fury Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27154
+      },
+      "88|promised wardmending": {
+        "level": 88,
+        "name": "Promised Wardmending Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26730
+      },
+      "88|sarsez' bite": {
+        "level": 88,
+        "name": "Sarsez' Bite Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27157
+      },
+      "88|spectral rampart": {
+        "level": 88,
+        "name": "Spectral Rampart Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27160
+      },
+      "89|frozen venin": {
+        "level": 89,
+        "name": "Frozen Venin Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27164
+      },
+      "89|glacial lance": {
+        "level": 89,
+        "name": "Glacial Lance Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27173
+      },
+      "89|glacial roar": {
+        "level": 89,
+        "name": "Glacial Roar Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27176
+      },
+      "89|growl of the tiger": {
+        "level": 89,
+        "name": "Growl of the Tiger Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27179
+      },
+      "89|spirit of kron": {
+        "level": 89,
+        "name": "Spirit of Kron Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27185
+      },
+      "89|spiritual enhancement": {
+        "level": 89,
+        "name": "Spiritual Enhancement Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27191
+      },
+      "90|callous ferocity": {
+        "level": 90,
+        "name": "Callous Ferocity Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27194
+      },
+      "90|deadlock jaws": {
+        "level": 90,
+        "name": "Deadlock Jaws Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27197
+      },
+      "90|kron's maelstrom": {
+        "level": 90,
+        "name": "Kron's Maelstrom Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27203
+      },
+      "90|rush": {
+        "level": 90,
+        "name": "Rush Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27221
+      },
+      "90|shout at the moon": {
+        "level": 90,
+        "name": "Shout at the Moon Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27224
+      },
+      "90|spellbreaker's rampart": {
+        "level": 90,
+        "name": "Spellbreaker's Rampart Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27231
+      },
+      "90|tuzil's feralgia": {
+        "level": 90,
+        "name": "Tuzil's Feralgia Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27237
+      }
+    },
+    "BER": {
+      "86|cleaving acrimony discipline": {
+        "level": 86,
+        "name": "Cleaving Acrimony Discipline Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27259
+      },
+      "86|overwhelming frenzy": {
+        "level": 86,
+        "name": "Overwhelming Frenzy Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27262
+      },
+      "86|respite": {
+        "level": 86,
+        "name": "Respite Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25002
+      },
+      "86|tendon lacerate": {
+        "level": 86,
+        "name": "Tendon Lacerate Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27265
+      },
+      "87|distracting scream": {
+        "level": 87,
+        "name": "Distracting Scream Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27268
+      },
+      "87|fifth wind": {
+        "level": 87,
+        "name": "Fifth Wind Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25005
+      },
+      "87|slap in the face": {
+        "level": 87,
+        "name": "Slap in the Face Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27271
+      },
+      "88|blood axe": {
+        "level": 88,
+        "name": "Blood Axe Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27274
+      },
+      "88|energetic axe throw": {
+        "level": 88,
+        "name": "Energetic Axe Throw Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27280
+      },
+      "88|temple chop": {
+        "level": 88,
+        "name": "Temple Chop Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27283
+      },
+      "89|avenging flurry discipline": {
+        "level": 89,
+        "name": "Avenging Flurry Discipline Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27286
+      },
+      "89|jarring slam": {
+        "level": 89,
+        "name": "Jarring Slam Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27292
+      },
+      "89|savage volley": {
+        "level": 89,
+        "name": "Savage Volley Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27289
+      },
+      "90|axe of graster": {
+        "level": 90,
+        "name": "Axe of Graster Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27295
+      },
+      "90|fighting frenzy": {
+        "level": 90,
+        "name": "Fighting Frenzy Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27310
+      },
+      "90|shared brutality": {
+        "level": 90,
+        "name": "Shared Brutality Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27319
+      }
+    },
+    "CLR": {
+      "86|annihilate the undead": {
+        "level": 86,
+        "name": "Annihilate the Undead Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25065
+      },
+      "86|appease": {
+        "level": 86,
+        "name": "Appease Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25103
+      },
+      "86|awecrash": {
+        "level": 86,
+        "name": "Awecrash Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25097
+      },
+      "86|blessing of will": {
+        "level": 86,
+        "name": "Blessing of Will Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25079
+      },
+      "86|earnest remedy": {
+        "level": 86,
+        "name": "Earnest Remedy Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25085
+      },
+      "86|exonerate": {
+        "level": 86,
+        "name": "Exonerate Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25082
+      },
+      "86|symbol of ealdun": {
+        "level": 86,
+        "name": "Symbol of Ealdun Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25091
+      },
+      "86|vow of vanquishing": {
+        "level": 86,
+        "name": "Vow of Vanquishing Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25106
+      },
+      "86|ward of the earnest": {
+        "level": 86,
+        "name": "Ward of the Earnest Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25094
+      },
+      "86|word of awakening": {
+        "level": 86,
+        "name": "Word of Awakening Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25088
+      },
+      "86|yaulp xi": {
+        "level": 86,
+        "name": "Yaulp XI Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25115
+      },
+      "87|divine fortitude": {
+        "level": 87,
+        "name": "Divine Fortitude Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25121
+      },
+      "87|divine intercession": {
+        "level": 87,
+        "name": "Divine Intercession Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25254
+      },
+      "87|earnest elixir": {
+        "level": 87,
+        "name": "Earnest Elixir Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25124
+      },
+      "87|hand of will": {
+        "level": 87,
+        "name": "Hand of Will Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25118
+      },
+      "87|pristine blood": {
+        "level": 87,
+        "name": "Pristine Blood Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25127
+      },
+      "87|rebuke": {
+        "level": 87,
+        "name": "Rebuke Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25133
+      },
+      "87|reliance": {
+        "level": 87,
+        "name": "Reliance Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25130
+      },
+      "87|thirteenth salve": {
+        "level": 87,
+        "name": "Thirteenth Salve Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25136
+      },
+      "87|ward of retaliation": {
+        "level": 87,
+        "name": "Ward of Retaliation Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25139
+      },
+      "88|celestial intervention": {
+        "level": 88,
+        "name": "Celestial Intervention Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25155
+      },
+      "88|earnest light": {
+        "level": 88,
+        "name": "Earnest Light Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25145
+      },
+      "88|promised resurgence": {
+        "level": 88,
+        "name": "Promised Resurgence Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25167
+      },
+      "88|rampart of vie": {
+        "level": 88,
+        "name": "Rampart of Vie Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25161
+      },
+      "88|reject corruption": {
+        "level": 88,
+        "name": "Reject Corruption Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25070
+      },
+      "88|sanctified ground": {
+        "level": 88,
+        "name": "Sanctified Ground Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25148
+      },
+      "88|sermon of censure": {
+        "level": 88,
+        "name": "Sermon of Censure Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25173
+      },
+      "88|sound of fury": {
+        "level": 88,
+        "name": "Sound of Fury Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25176
+      },
+      "89|chromarend": {
+        "level": 89,
+        "name": "Chromarend Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25179
+      },
+      "89|devout hammer of zeal": {
+        "level": 89,
+        "name": "Devout Hammer of Zeal Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25185
+      },
+      "89|dissolve corruption": {
+        "level": 89,
+        "name": "Dissolve Corruption Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25188
+      },
+      "89|glorious censure": {
+        "level": 89,
+        "name": "Glorious Censure Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25191
+      },
+      "89|mark of the devout": {
+        "level": 89,
+        "name": "Mark of the Devout Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25182
+      },
+      "89|purged blood": {
+        "level": 89,
+        "name": "Purged Blood Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25073
+      },
+      "89|shining rampart": {
+        "level": 89,
+        "name": "Shining Rampart Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25197
+      },
+      "89|silent proclamation": {
+        "level": 89,
+        "name": "Silent Proclamation Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25194
+      },
+      "89|tectonic shock": {
+        "level": 89,
+        "name": "Tectonic Shock Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25076
+      },
+      "90|armor of the earnest": {
+        "level": 90,
+        "name": "Armor of the Earnest Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25206
+      },
+      "90|blood of the devout": {
+        "level": 90,
+        "name": "Blood of the Devout Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25209
+      },
+      "90|celestial contravention": {
+        "level": 90,
+        "name": "Celestial Contravention Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25233
+      },
+      "90|ealdun's mark": {
+        "level": 90,
+        "name": "Ealdun's Mark Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25212
+      },
+      "90|elixir of the ardent": {
+        "level": 90,
+        "name": "Elixir of the Ardent Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25242
+      },
+      "90|fintar's retort": {
+        "level": 90,
+        "name": "Fintar's Retort Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25215
+      },
+      "90|frenzied renewal": {
+        "level": 90,
+        "name": "Frenzied Renewal Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25227
+      },
+      "90|hand of reliance": {
+        "level": 90,
+        "name": "Hand of Reliance Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25230
+      },
+      "90|healing splash": {
+        "level": 90,
+        "name": "Healing Splash Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25224
+      },
+      "90|order of the earnest": {
+        "level": 90,
+        "name": "Order of the Earnest Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25245
+      },
+      "90|rallied rampart of vie": {
+        "level": 90,
+        "name": "Rallied Rampart of Vie Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25248
+      },
+      "90|word of resurgence": {
+        "level": 90,
+        "name": "Word of Resurgence Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25251
+      }
+    },
+    "DRU": {
+      "86|beast's beguiling": {
+        "level": 86,
+        "name": "Beast's Beguiling Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25721
+      },
+      "86|cyclonic hail": {
+        "level": 86,
+        "name": "Cyclonic Hail Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25724
+      },
+      "86|grasp of ro": {
+        "level": 86,
+        "name": "Grasp of Ro Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25727
+      },
+      "86|mammoth's force": {
+        "level": 86,
+        "name": "Mammoth's Force Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25733
+      },
+      "86|nature's harmony": {
+        "level": 86,
+        "name": "Nature's Harmony Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25736
+      },
+      "86|scorching sunray": {
+        "level": 86,
+        "name": "Scorching Sunray Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25743
+      },
+      "86|shear of the stormborn": {
+        "level": 86,
+        "name": "Shear of the Stormborn Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25746
+      },
+      "86|spirit of the relentless": {
+        "level": 86,
+        "name": "Spirit of the Relentless Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25703
+      },
+      "86|thornspur": {
+        "level": 86,
+        "name": "Thornspur Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25739
+      },
+      "87|benevida": {
+        "level": 87,
+        "name": "Benevida Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25761
+      },
+      "87|bonebriar bulwark": {
+        "level": 87,
+        "name": "Bonebriar Bulwark Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25755
+      },
+      "87|bracing breath": {
+        "level": 87,
+        "name": "Bracing Breath Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25749
+      },
+      "87|eyes of the winter hawk": {
+        "level": 87,
+        "name": "Eyes of the Winter Hawk Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25770
+      },
+      "87|promised replenishment": {
+        "level": 87,
+        "name": "Promised Replenishment Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25764
+      },
+      "87|timbercore skin": {
+        "level": 87,
+        "name": "Timbercore Skin Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25758
+      },
+      "87|untamed growth": {
+        "level": 87,
+        "name": "Untamed Growth Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25706
+      },
+      "87|wildfire aura": {
+        "level": 87,
+        "name": "Wildfire Aura Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25773
+      },
+      "88|annihilate the divergent": {
+        "level": 88,
+        "name": "Annihilate the Divergent Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25709
+      },
+      "88|bonebriar coat": {
+        "level": 88,
+        "name": "Bonebriar Coat Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25785
+      },
+      "88|daybreak": {
+        "level": 88,
+        "name": "Daybreak Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25788
+      },
+      "88|frostfell aura": {
+        "level": 88,
+        "name": "Frostfell Aura Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25794
+      },
+      "88|horde of scoriae": {
+        "level": 88,
+        "name": "Horde of Scoriae Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25782
+      },
+      "88|reject corruption": {
+        "level": 88,
+        "name": "Reject Corruption Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25070
+      },
+      "88|remote sunflare": {
+        "level": 88,
+        "name": "Remote Sunflare Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25803
+      },
+      "88|skin to leaves": {
+        "level": 88,
+        "name": "Skin to Leaves Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25809
+      },
+      "88|sunflare enervation": {
+        "level": 88,
+        "name": "Sunflare Enervation Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25806
+      },
+      "88|survival of the propitious": {
+        "level": 88,
+        "name": "Survival of the Propitious Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25812
+      },
+      "88|winter's pyre": {
+        "level": 88,
+        "name": "Winter's Pyre Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25815
+      },
+      "89|argent frost": {
+        "level": 89,
+        "name": "Argent Frost Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25824
+      },
+      "89|chant of the tae ew": {
+        "level": 89,
+        "name": "Chant of the Tae Ew Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25712
+      },
+      "89|gelid moonbeam": {
+        "level": 89,
+        "name": "Gelid Moonbeam Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25830
+      },
+      "89|polyporous assault": {
+        "level": 89,
+        "name": "Polyporous Assault Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25833
+      },
+      "89|purged blood": {
+        "level": 89,
+        "name": "Purged Blood Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25073
+      },
+      "89|shell of the reptile": {
+        "level": 89,
+        "name": "Shell of the Reptile Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25839
+      },
+      "89|summer prominence": {
+        "level": 89,
+        "name": "Summer Prominence Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25854
+      },
+      "89|sunbrand": {
+        "level": 89,
+        "name": "Sunbrand Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25851
+      },
+      "89|sunrise blessing": {
+        "level": 89,
+        "name": "Sunrise Blessing Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25848
+      },
+      "89|talisman of the relentless": {
+        "level": 89,
+        "name": "Talisman of the Relentless Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25715
+      },
+      "89|tectonic shock": {
+        "level": 89,
+        "name": "Tectonic Shock Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25076
+      },
+      "90|adrenaline blast": {
+        "level": 90,
+        "name": "Adrenaline Blast Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25876
+      },
+      "90|arboreal absolution": {
+        "level": 90,
+        "name": "Arboreal Absolution Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25857
+      },
+      "90|argent crystals": {
+        "level": 90,
+        "name": "Argent Crystals Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25870
+      },
+      "90|blessing of the timbercore": {
+        "level": 90,
+        "name": "Blessing of the Timbercore Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25867
+      },
+      "90|legacy of bonebriar": {
+        "level": 90,
+        "name": "Legacy of Bonebriar Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25864
+      },
+      "90|lunamelioration": {
+        "level": 90,
+        "name": "Lunamelioration Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25882
+      },
+      "90|mask of the arboreal": {
+        "level": 90,
+        "name": "Mask of the Arboreal Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25873
+      },
+      "90|nature's incinerating wrath": {
+        "level": 90,
+        "name": "Nature's Incinerating Wrath Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25894
+      },
+      "90|rejuvilation": {
+        "level": 90,
+        "name": "Rejuvilation Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25885
+      },
+      "90|surge of bonebriars": {
+        "level": 90,
+        "name": "Surge of Bonebriars Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25888
+      }
+    },
+    "ENC": {
+      "86|baffling flash": {
+        "level": 86,
+        "name": "Baffling Flash Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26891
+      },
+      "86|chromatic jab": {
+        "level": 86,
+        "name": "Chromatic Jab Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26894
+      },
+      "86|novak's animation": {
+        "level": 86,
+        "name": "Novak's Animation Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26898
+      },
+      "86|rune of novak": {
+        "level": 86,
+        "name": "Rune of Novak Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26901
+      },
+      "86|shield of dreams": {
+        "level": 86,
+        "name": "Shield of Dreams Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26335
+      },
+      "86|spectral rune": {
+        "level": 86,
+        "name": "Spectral Rune Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26904
+      },
+      "86|speed of novak": {
+        "level": 86,
+        "name": "Speed of Novak Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26907
+      },
+      "86|splintered consciousness": {
+        "level": 86,
+        "name": "Splintered Consciousness Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26910
+      },
+      "87|baffle": {
+        "level": 87,
+        "name": "Baffle Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26913
+      },
+      "87|baffler's aura": {
+        "level": 87,
+        "name": "Baffler's Aura Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26916
+      },
+      "87|bucolic mind": {
+        "level": 87,
+        "name": "Bucolic Mind Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26922
+      },
+      "87|chromarcana": {
+        "level": 87,
+        "name": "Chromarcana Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26925
+      },
+      "87|clamor of tashan": {
+        "level": 87,
+        "name": "Clamor of Tashan Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26928
+      },
+      "87|deception": {
+        "level": 87,
+        "name": "Deception Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26931
+      },
+      "87|runic gleam aura": {
+        "level": 87,
+        "name": "Runic Gleam Aura Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26940
+      },
+      "87|subjugating aura": {
+        "level": 87,
+        "name": "Subjugating Aura Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26934
+      },
+      "88|aegis of zykean": {
+        "level": 88,
+        "name": "Aegis of Zykean Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26946
+      },
+      "88|bucolic aura": {
+        "level": 88,
+        "name": "Bucolic Aura Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26949
+      },
+      "88|chaotic baffling": {
+        "level": 88,
+        "name": "Chaotic Baffling Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26955
+      },
+      "88|constrict": {
+        "level": 88,
+        "name": "Constrict Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26959
+      },
+      "88|curtailing helix": {
+        "level": 88,
+        "name": "Curtailing Helix Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26962
+      },
+      "88|forethought": {
+        "level": 88,
+        "name": "Forethought Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26965
+      },
+      "88|mana reiteration": {
+        "level": 88,
+        "name": "Mana Reiteration Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26969
+      },
+      "88|serenity": {
+        "level": 88,
+        "name": "Serenity Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26987
+      },
+      "88|spectral assault": {
+        "level": 88,
+        "name": "Spectral Assault Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26993
+      },
+      "89|baffling constriction": {
+        "level": 89,
+        "name": "Baffling Constriction Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26996
+      },
+      "89|brimstone brawn": {
+        "level": 89,
+        "name": "Brimstone Brawn Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26999
+      },
+      "89|color clash": {
+        "level": 89,
+        "name": "Color Clash Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27002
+      },
+      "89|dizzying helix": {
+        "level": 89,
+        "name": "Dizzying Helix Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27005
+      },
+      "89|echo of subjugation": {
+        "level": 89,
+        "name": "Echo of Subjugation Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27008
+      },
+      "89|legion of zykean": {
+        "level": 89,
+        "name": "Legion of Zykean Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27014
+      },
+      "89|manastorm": {
+        "level": 89,
+        "name": "Manastorm Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27017
+      },
+      "89|serene wave": {
+        "level": 89,
+        "name": "Serene Wave Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27023
+      },
+      "89|twilight rune": {
+        "level": 89,
+        "name": "Twilight Rune Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27026
+      },
+      "90|hastening of novak": {
+        "level": 90,
+        "name": "Hastening of Novak Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27032
+      },
+      "90|mana reiteration aura": {
+        "level": 90,
+        "name": "Mana Reiteration Aura Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27036
+      },
+      "90|mind helix": {
+        "level": 90,
+        "name": "Mind Helix Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27042
+      },
+      "90|mindblade": {
+        "level": 90,
+        "name": "Mindblade Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27048
+      },
+      "90|polyspectral rune": {
+        "level": 90,
+        "name": "Polyspectral Rune Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27058
+      },
+      "90|soporific stare": {
+        "level": 90,
+        "name": "Soporific Stare Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27051
+      },
+      "90|spectral unity": {
+        "level": 90,
+        "name": "Spectral Unity Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27064
+      },
+      "90|subjugate": {
+        "level": 90,
+        "name": "Subjugate Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27067
+      },
+      "90|tears of zykean": {
+        "level": 90,
+        "name": "Tears of Zykean Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27076
+      },
+      "90|voice of forethought": {
+        "level": 90,
+        "name": "Voice of Forethought Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27079
+      },
+      "90|ward of bafflement": {
+        "level": 90,
+        "name": "Ward of Bafflement Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 27082
+      }
+    },
+    "MAG": {
+      "86|bolt of rhyolite": {
+        "level": 86,
+        "name": "Bolt of Rhyolite Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26736
+      },
+      "86|burnout ix": {
+        "level": 86,
+        "name": "Burnout IX Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26739
+      },
+      "86|dreamfire coat": {
+        "level": 86,
+        "name": "Dreamfire Coat Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26743
+      },
+      "86|malosene": {
+        "level": 86,
+        "name": "Malosene Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26175
+      },
+      "86|shield of dreams": {
+        "level": 86,
+        "name": "Shield of Dreams Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26335
+      },
+      "86|strike of sand": {
+        "level": 86,
+        "name": "Strike of Sand Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26751
+      },
+      "87|beam of rhyolite": {
+        "level": 87,
+        "name": "Beam of Rhyolite Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26754
+      },
+      "87|clash of many": {
+        "level": 87,
+        "name": "Clash of Many Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26757
+      },
+      "87|cognitive guardian": {
+        "level": 87,
+        "name": "Cognitive Guardian Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26760
+      },
+      "87|rain of rhyolite": {
+        "level": 87,
+        "name": "Rain of Rhyolite Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26765
+      },
+      "87|shock of ethereal steel": {
+        "level": 87,
+        "name": "Shock of Ethereal Steel Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26768
+      },
+      "87|splash of lava": {
+        "level": 87,
+        "name": "Splash of Lava Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26771
+      },
+      "87|wand of spectral transvergence": {
+        "level": 87,
+        "name": "Wand of Spectral Transvergence Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26774
+      },
+      "88|annihilate the divergent": {
+        "level": 88,
+        "name": "Annihilate the Divergent Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25709
+      },
+      "88|beam of daggers": {
+        "level": 88,
+        "name": "Beam of Daggers Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26778
+      },
+      "88|blazing sands": {
+        "level": 88,
+        "name": "Blazing Sands Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26781
+      },
+      "88|blazing skin": {
+        "level": 88,
+        "name": "Blazing Skin Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26784
+      },
+      "88|promised wardmending": {
+        "level": 88,
+        "name": "Promised Wardmending Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26730
+      },
+      "88|renewal of volark": {
+        "level": 88,
+        "name": "Renewal of Volark Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26795
+      },
+      "88|tellurian stance": {
+        "level": 88,
+        "name": "Tellurian Stance Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26798
+      },
+      "89|burning veil": {
+        "level": 89,
+        "name": "Burning Veil Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26802
+      },
+      "89|chaotic blessing": {
+        "level": 89,
+        "name": "Chaotic Blessing Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26808
+      },
+      "89|circle of dreamfire": {
+        "level": 89,
+        "name": "Circle of Dreamfire Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26814
+      },
+      "89|grant glacial paradox": {
+        "level": 89,
+        "name": "Grant Glacial Paradox Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26823
+      },
+      "89|iceflame ward": {
+        "level": 89,
+        "name": "Iceflame Ward Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26817
+      },
+      "89|rain of daggers": {
+        "level": 89,
+        "name": "Rain of Daggers Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26831
+      },
+      "89|scalding winds": {
+        "level": 89,
+        "name": "Scalding Winds Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26834
+      },
+      "90|fickle flare": {
+        "level": 90,
+        "name": "Fickle Flare Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26837
+      },
+      "90|gather potential": {
+        "level": 90,
+        "name": "Gather Potential Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26840
+      },
+      "90|mass spectral transvergence": {
+        "level": 90,
+        "name": "Mass Spectral Transvergence Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26843
+      },
+      "90|ruinous servant": {
+        "level": 90,
+        "name": "Ruinous Servant Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26846
+      },
+      "90|spear of magma": {
+        "level": 90,
+        "name": "Spear of Magma Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26849
+      },
+      "90|spectral symbiosis": {
+        "level": 90,
+        "name": "Spectral Symbiosis Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26852
+      },
+      "90|surge of shadowflares": {
+        "level": 90,
+        "name": "Surge of Shadowflares Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26858
+      },
+      "90|tellurian bodyguard": {
+        "level": 90,
+        "name": "Tellurian Bodyguard Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26861
+      },
+      "90|voracious flames": {
+        "level": 90,
+        "name": "Voracious Flames Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26867
+      }
+    },
+    "MNK": {
+      "86|dreamwalker's synergy": {
+        "level": 86,
+        "name": "Dreamwalker's Synergy Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25909
+      },
+      "86|phantasmal apparition": {
+        "level": 86,
+        "name": "Phantasmal Apparition Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25913
+      },
+      "86|respite": {
+        "level": 86,
+        "name": "Respite Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25002
+      },
+      "87|cloud of fists": {
+        "level": 87,
+        "name": "Cloud of Fists Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25916
+      },
+      "87|fifth wind": {
+        "level": 87,
+        "name": "Fifth Wind Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25005
+      },
+      "88|echo of confusion": {
+        "level": 88,
+        "name": "Echo of Confusion Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25919
+      },
+      "88|ironfist discipline": {
+        "level": 88,
+        "name": "Ironfist Discipline Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25925
+      },
+      "89|jab through": {
+        "level": 89,
+        "name": "Jab Through Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25011
+      },
+      "89|six-step pattern": {
+        "level": 89,
+        "name": "Six-Step Pattern Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25928
+      },
+      "89|void body": {
+        "level": 89,
+        "name": "Void Body Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25931
+      },
+      "90|deny death": {
+        "level": 90,
+        "name": "Deny Death Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25934
+      },
+      "90|five breaths": {
+        "level": 90,
+        "name": "Five Breaths Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25940
+      },
+      "90|heel of kai": {
+        "level": 90,
+        "name": "Heel of Kai Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25943
+      },
+      "90|intercepting fist": {
+        "level": 90,
+        "name": "Intercepting Fist Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25946
+      }
+    },
+    "NEC": {
+      "86|blighted venin": {
+        "level": 86,
+        "name": "Blighted Venin Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26338
+      },
+      "86|burlabis' swift venom": {
+        "level": 86,
+        "name": "Burlabis' Swift Venom Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26352
+      },
+      "86|divert essence": {
+        "level": 86,
+        "name": "Divert Essence Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26341
+      },
+      "86|dunkelnacht orb": {
+        "level": 86,
+        "name": "Dunkelnacht Orb Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26344
+      },
+      "86|folasar's decay": {
+        "level": 86,
+        "name": "Folasar's Decay Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26349
+      },
+      "86|shield of dreams": {
+        "level": 86,
+        "name": "Shield of Dreams Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26335
+      },
+      "87|arachne's grasp": {
+        "level": 87,
+        "name": "Arachne's Grasp Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26355
+      },
+      "87|bonestitch manikin": {
+        "level": 87,
+        "name": "Bonestitch Manikin Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26362
+      },
+      "87|cascading deathshield": {
+        "level": 87,
+        "name": "Cascading Deathshield Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26368
+      },
+      "87|demise": {
+        "level": 87,
+        "name": "Demise Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26383
+      },
+      "87|fetidity": {
+        "level": 87,
+        "name": "Fetidity Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26386
+      },
+      "87|ninavero's swift deconstruction": {
+        "level": 87,
+        "name": "Ninavero's Swift Deconstruction Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26389
+      },
+      "87|scent of doom": {
+        "level": 87,
+        "name": "Scent of Doom Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26392
+      },
+      "87|sigil of the moribund": {
+        "level": 87,
+        "name": "Sigil of the Moribund Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26395
+      },
+      "88|bestow unlife": {
+        "level": 88,
+        "name": "Bestow Unlife Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26398
+      },
+      "88|dismay": {
+        "level": 88,
+        "name": "Dismay Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26404
+      },
+      "88|gelid mending": {
+        "level": 88,
+        "name": "Gelid Mending Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26407
+      },
+      "88|grimskin": {
+        "level": 88,
+        "name": "Grimskin Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26410
+      },
+      "88|pyre of the bereft": {
+        "level": 88,
+        "name": "Pyre of the Bereft Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26419
+      },
+      "88|soulbound manacles": {
+        "level": 88,
+        "name": "Soulbound Manacles Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26413
+      },
+      "88|sphere of blight": {
+        "level": 88,
+        "name": "Sphere of Blight Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26422
+      },
+      "88|tenak's flashblaze": {
+        "level": 88,
+        "name": "Tenak's Flashblaze Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26416
+      },
+      "89|arachne's pallid haze": {
+        "level": 89,
+        "name": "Arachne's Pallid Haze Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26428
+      },
+      "89|darkside": {
+        "level": 89,
+        "name": "Darkside Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26431
+      },
+      "89|necrotic boils": {
+        "level": 89,
+        "name": "Necrotic Boils Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26434
+      },
+      "89|pyre of nos": {
+        "level": 89,
+        "name": "Pyre of Nos Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26440
+      },
+      "89|rilfed's swift sickness": {
+        "level": 89,
+        "name": "Rilfed's Swift Sickness Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26443
+      },
+      "89|scapegoat": {
+        "level": 89,
+        "name": "Scapegoat Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26446
+      },
+      "89|tenuous darkness": {
+        "level": 89,
+        "name": "Tenuous Darkness Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26458
+      },
+      "89|thought flay": {
+        "level": 89,
+        "name": "Thought Flay Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26464
+      },
+      "89|thoughtburn": {
+        "level": 89,
+        "name": "Thoughtburn Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26461
+      },
+      "90|arachne's command": {
+        "level": 90,
+        "name": "Arachne's Command Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26470
+      },
+      "90|argendev's venom": {
+        "level": 90,
+        "name": "Argendev's Venom Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26473
+      },
+      "90|blistering shadow": {
+        "level": 90,
+        "name": "Blistering Shadow Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26476
+      },
+      "90|call ruinous skeleton": {
+        "level": 90,
+        "name": "Call Ruinous Skeleton Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26479
+      },
+      "90|compel for blood": {
+        "level": 90,
+        "name": "Compel for Blood Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26482
+      },
+      "90|energize ally": {
+        "level": 90,
+        "name": "Energize Ally Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26488
+      },
+      "90|ninavero's swift lifedraw": {
+        "level": 90,
+        "name": "Ninavero's Swift Lifedraw Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26494
+      },
+      "90|scorch bones": {
+        "level": 90,
+        "name": "Scorch Bones Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26501
+      },
+      "90|splirt": {
+        "level": 90,
+        "name": "Splirt Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26507
+      }
+    },
+    "PAL": {
+      "86|annihilate the undead": {
+        "level": 86,
+        "name": "Annihilate the Undead Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25065
+      },
+      "86|cleanse": {
+        "level": 86,
+        "name": "Cleanse Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25275
+      },
+      "86|earnest force": {
+        "level": 86,
+        "name": "Earnest Force Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25284
+      },
+      "86|earnest purity": {
+        "level": 86,
+        "name": "Earnest Purity Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25278
+      },
+      "86|earnest touch": {
+        "level": 86,
+        "name": "Earnest Touch Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25281
+      },
+      "86|elegy": {
+        "level": 86,
+        "name": "Elegy Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25287
+      },
+      "86|mark of the pure": {
+        "level": 86,
+        "name": "Mark of the Pure Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25293
+      },
+      "86|propitiate": {
+        "level": 86,
+        "name": "Propitiate Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25296
+      },
+      "86|respite": {
+        "level": 86,
+        "name": "Respite Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25002
+      },
+      "87|confrontation for honor": {
+        "level": 87,
+        "name": "Confrontation for Honor Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25299
+      },
+      "87|crush of marr": {
+        "level": 87,
+        "name": "Crush of Marr Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25305
+      },
+      "87|denouncement": {
+        "level": 87,
+        "name": "Denouncement Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25308
+      },
+      "87|joyous light": {
+        "level": 87,
+        "name": "Joyous Light Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25314
+      },
+      "87|lesson of repentance": {
+        "level": 87,
+        "name": "Lesson of Repentance Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25317
+      },
+      "87|symbol of jyleel": {
+        "level": 87,
+        "name": "Symbol of Jyleel Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25320
+      },
+      "88|armor of courage": {
+        "level": 88,
+        "name": "Armor of Courage Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25323
+      },
+      "88|armor of implacable faith": {
+        "level": 88,
+        "name": "Armor of Implacable Faith Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25332
+      },
+      "88|burst of daybreak": {
+        "level": 88,
+        "name": "Burst of Daybreak Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25335
+      },
+      "88|defy": {
+        "level": 88,
+        "name": "Defy Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25266
+      },
+      "88|earnest cleansing": {
+        "level": 88,
+        "name": "Earnest Cleansing Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25338
+      },
+      "88|exalted mantle": {
+        "level": 88,
+        "name": "Exalted Mantle Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25341
+      },
+      "88|righteous indignation": {
+        "level": 88,
+        "name": "Righteous Indignation Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25347
+      },
+      "89|brell's tellurian rampart": {
+        "level": 89,
+        "name": "Brell's Tellurian Rampart Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25353
+      },
+      "89|mark of the defender": {
+        "level": 89,
+        "name": "Mark of the Defender Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25356
+      },
+      "89|penitence": {
+        "level": 89,
+        "name": "Penitence Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25359
+      },
+      "89|stubborn stance": {
+        "level": 89,
+        "name": "Stubborn Stance Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25272
+      },
+      "89|wave of penitence": {
+        "level": 89,
+        "name": "Wave of Penitence Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25362
+      },
+      "90|aurora of daybreak": {
+        "level": 90,
+        "name": "Aurora of Daybreak Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25365
+      },
+      "90|crush of repentance": {
+        "level": 90,
+        "name": "Crush of Repentance Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25368
+      },
+      "90|earnest fury": {
+        "level": 90,
+        "name": "Earnest Fury Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25371
+      },
+      "90|force of marr": {
+        "level": 90,
+        "name": "Force of Marr Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25377
+      },
+      "90|glorious exoneration": {
+        "level": 90,
+        "name": "Glorious Exoneration Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25380
+      },
+      "90|oathbound keeper": {
+        "level": 90,
+        "name": "Oathbound Keeper Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25383
+      },
+      "90|preservation of marr": {
+        "level": 90,
+        "name": "Preservation of Marr Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25386
+      },
+      "90|protective devotion": {
+        "level": 90,
+        "name": "Protective Devotion Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25392
+      },
+      "90|pureforge discipline": {
+        "level": 90,
+        "name": "Pureforge Discipline Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25401
+      }
+    },
+    "RNG": {
+      "86|called shots": {
+        "level": 86,
+        "name": "Called Shots Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25413
+      },
+      "86|drifting cloud": {
+        "level": 86,
+        "name": "Drifting Cloud Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25419
+      },
+      "86|purefont": {
+        "level": 86,
+        "name": "Purefont Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25422
+      },
+      "86|respite": {
+        "level": 86,
+        "name": "Respite Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25002
+      },
+      "86|scarab swarm": {
+        "level": 86,
+        "name": "Scarab Swarm Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25425
+      },
+      "86|shield of nettlespikes": {
+        "level": 86,
+        "name": "Shield of Nettlespikes Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25428
+      },
+      "87|biting wind": {
+        "level": 87,
+        "name": "Biting Wind Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25446
+      },
+      "87|cloak of quills": {
+        "level": 87,
+        "name": "Cloak of Quills Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25431
+      },
+      "87|jolting edges": {
+        "level": 87,
+        "name": "Jolting Edges Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25437
+      },
+      "87|jolting hook kicks": {
+        "level": 87,
+        "name": "Jolting Hook Kicks Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25434
+      },
+      "87|strength of the thicket stalker": {
+        "level": 87,
+        "name": "Strength of the Thicket Stalker Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25443
+      },
+      "88|burning ash": {
+        "level": 88,
+        "name": "Burning Ash Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25461
+      },
+      "88|heartrend": {
+        "level": 88,
+        "name": "Heartrend Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25464
+      },
+      "88|lingering cloud": {
+        "level": 88,
+        "name": "Lingering Cloud Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25467
+      },
+      "88|lucid balm": {
+        "level": 88,
+        "name": "Lucid Balm Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25458
+      },
+      "88|quillcoat": {
+        "level": 88,
+        "name": "Quillcoat Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25473
+      },
+      "88|roar of the predator": {
+        "level": 88,
+        "name": "Roar of the Predator Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25470
+      },
+      "88|stalker's vigor": {
+        "level": 88,
+        "name": "Stalker's Vigor Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25476
+      },
+      "88|swarm of hornets": {
+        "level": 88,
+        "name": "Swarm of Hornets Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25449
+      },
+      "89|desperate deluge": {
+        "level": 89,
+        "name": "Desperate Deluge Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25479
+      },
+      "89|devastating edges": {
+        "level": 89,
+        "name": "Devastating Edges Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25482
+      },
+      "89|eyes of the wolf": {
+        "level": 89,
+        "name": "Eyes of the Wolf Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25488
+      },
+      "89|fusillade of arrows": {
+        "level": 89,
+        "name": "Fusillade of Arrows Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25491
+      },
+      "89|mottlecoat": {
+        "level": 89,
+        "name": "Mottlecoat Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25494
+      },
+      "89|summer's storm": {
+        "level": 89,
+        "name": "Summer's Storm Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25497
+      },
+      "90|blusterbolt": {
+        "level": 90,
+        "name": "Blusterbolt Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25506
+      },
+      "90|bullseye discipline": {
+        "level": 90,
+        "name": "Bullseye Discipline Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25527
+      },
+      "90|crackling edges": {
+        "level": 90,
+        "name": "Crackling Edges Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25515
+      },
+      "90|focused tempest of arrows": {
+        "level": 90,
+        "name": "Focused Tempest of Arrows Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25542
+      },
+      "90|heartslice": {
+        "level": 90,
+        "name": "Heartslice Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25521
+      },
+      "90|infuriating shot": {
+        "level": 90,
+        "name": "Infuriating Shot Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25530
+      },
+      "90|invigorated by the hunt": {
+        "level": 90,
+        "name": "Invigorated by the Hunt Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25533
+      },
+      "90|protection of the vale": {
+        "level": 90,
+        "name": "Protection of the Vale Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25524
+      },
+      "90|tempest of arrows": {
+        "level": 90,
+        "name": "Tempest of Arrows Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25539
+      }
+    },
+    "ROG": {
+      "86|assail": {
+        "level": 86,
+        "name": "Assail Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26099
+      },
+      "86|blinding glare": {
+        "level": 86,
+        "name": "Blinding Glare Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26102
+      },
+      "86|easy mark": {
+        "level": 86,
+        "name": "Easy Mark Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26105
+      },
+      "86|respite": {
+        "level": 86,
+        "name": "Respite Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25002
+      },
+      "87|fifth wind": {
+        "level": 87,
+        "name": "Fifth Wind Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25005
+      },
+      "87|jugular sever": {
+        "level": 87,
+        "name": "Jugular Sever Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26117
+      },
+      "87|weapon affiliation": {
+        "level": 87,
+        "name": "Weapon Affiliation Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25008
+      },
+      "88|instruction in toxicity": {
+        "level": 88,
+        "name": "Instruction in Toxicity Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26120
+      },
+      "88|vigorous dagger-strike": {
+        "level": 88,
+        "name": "Vigorous Dagger-Strike Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26126
+      },
+      "88|wound": {
+        "level": 88,
+        "name": "Wound Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26129
+      },
+      "89|fleet-footed discipline": {
+        "level": 89,
+        "name": "Fleet-Footed Discipline Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26132
+      },
+      "89|misdirection": {
+        "level": 89,
+        "name": "Misdirection Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26135
+      },
+      "89|pinpoint flaws": {
+        "level": 89,
+        "name": "Pinpoint Flaws Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26141
+      },
+      "90|battery": {
+        "level": 90,
+        "name": "Battery Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26144
+      },
+      "90|daggerswipe": {
+        "level": 90,
+        "name": "Daggerswipe Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26150
+      },
+      "90|reckless escape": {
+        "level": 90,
+        "name": "Reckless Escape Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26153
+      },
+      "90|smokeshroud": {
+        "level": 90,
+        "name": "Smokeshroud Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26160
+      }
+    },
+    "SHD": {
+      "86|amygdalan horror": {
+        "level": 86,
+        "name": "Amygdalan Horror Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25558
+      },
+      "86|banshee skin": {
+        "level": 86,
+        "name": "Banshee Skin Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25567
+      },
+      "86|bond of malthiasiss": {
+        "level": 86,
+        "name": "Bond of Malthiasiss Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25570
+      },
+      "86|malthiasiss's bite": {
+        "level": 86,
+        "name": "Malthiasiss's Bite Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25576
+      },
+      "86|respite": {
+        "level": 86,
+        "name": "Respite Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25002
+      },
+      "86|terror of rerekalen": {
+        "level": 86,
+        "name": "Terror of Rerekalen Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25582
+      },
+      "87|blood of malthiasiss": {
+        "level": 87,
+        "name": "Blood of Malthiasiss Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25585
+      },
+      "87|confrontation for power": {
+        "level": 87,
+        "name": "Confrontation for Power Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25588
+      },
+      "87|despairing darkness": {
+        "level": 87,
+        "name": "Despairing Darkness Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25594
+      },
+      "87|plague of iglum": {
+        "level": 87,
+        "name": "Plague of Iglum Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25597
+      },
+      "87|shroud of the plagueborne": {
+        "level": 87,
+        "name": "Shroud of the Plagueborne Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25600
+      },
+      "88|defy": {
+        "level": 88,
+        "name": "Defy Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25266
+      },
+      "88|gift of dyalgem": {
+        "level": 88,
+        "name": "Gift of Dyalgem Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25606
+      },
+      "88|gixblat's covenant": {
+        "level": 88,
+        "name": "Gixblat's Covenant Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25609
+      },
+      "88|gorgon carapace": {
+        "level": 88,
+        "name": "Gorgon Carapace Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25613
+      },
+      "88|gorgon mantle": {
+        "level": 88,
+        "name": "Gorgon Mantle Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25616
+      },
+      "88|minion of fear": {
+        "level": 88,
+        "name": "Minion of Fear Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25619
+      },
+      "88|repulsive detonation": {
+        "level": 88,
+        "name": "Repulsive Detonation Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25625
+      },
+      "88|repulsive sacrifice": {
+        "level": 88,
+        "name": "Repulsive Sacrifice Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25622
+      },
+      "89|call of dusk": {
+        "level": 89,
+        "name": "Call of Dusk Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25631
+      },
+      "89|drape of fear": {
+        "level": 89,
+        "name": "Drape of Fear Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25637
+      },
+      "89|gorgon spear": {
+        "level": 89,
+        "name": "Gorgon Spear Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25640
+      },
+      "89|insidious blight": {
+        "level": 89,
+        "name": "Insidious Blight Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25661
+      },
+      "89|loathing": {
+        "level": 89,
+        "name": "Loathing Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25643
+      },
+      "89|stubborn stance": {
+        "level": 89,
+        "name": "Stubborn Stance Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25272
+      },
+      "90|curse of enfeeblement": {
+        "level": 90,
+        "name": "Curse of Enfeeblement Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25646
+      },
+      "90|dire accusation": {
+        "level": 90,
+        "name": "Dire Accusation Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25649
+      },
+      "90|dire restriction": {
+        "level": 90,
+        "name": "Dire Restriction Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25652
+      },
+      "90|gorgon skin": {
+        "level": 90,
+        "name": "Gorgon Skin Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25655
+      },
+      "90|last breath": {
+        "level": 90,
+        "name": "Last Breath Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25664
+      },
+      "90|touch of dyalgem": {
+        "level": 90,
+        "name": "Touch of Dyalgem Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25673
+      },
+      "90|touch of iglum": {
+        "level": 90,
+        "name": "Touch of Iglum Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25676
+      }
+    },
+    "SHM": {
+      "86|breath of the shiverback": {
+        "level": 86,
+        "name": "Breath of the Shiverback Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26178
+      },
+      "86|exigent focusing": {
+        "level": 86,
+        "name": "Exigent Focusing Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26196
+      },
+      "86|mammoth's force": {
+        "level": 86,
+        "name": "Mammoth's Force Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25733
+      },
+      "86|preeminent foresight": {
+        "level": 86,
+        "name": "Preeminent Foresight Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26193
+      },
+      "86|spinechiller's spear of venom": {
+        "level": 86,
+        "name": "Spinechiller's Spear of Venom Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26181
+      },
+      "86|spirit of the relentless": {
+        "level": 86,
+        "name": "Spirit of the Relentless Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25703
+      },
+      "86|spirit of valor": {
+        "level": 86,
+        "name": "Spirit of Valor Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26199
+      },
+      "86|talisman of the tiger": {
+        "level": 86,
+        "name": "Talisman of the Tiger Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26184
+      },
+      "86|unity of the soul": {
+        "level": 86,
+        "name": "Unity of the Soul Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26190
+      },
+      "86|untamed growth": {
+        "level": 86,
+        "name": "Untamed Growth Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25706
+      },
+      "87|feralescense": {
+        "level": 87,
+        "name": "Feralescense Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26202
+      },
+      "87|lethargy": {
+        "level": 87,
+        "name": "Lethargy Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26205
+      },
+      "87|malosene": {
+        "level": 87,
+        "name": "Malosene Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26175
+      },
+      "87|nargul's malady": {
+        "level": 87,
+        "name": "Nargul's Malady Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26215
+      },
+      "87|qirik's recourse": {
+        "level": 87,
+        "name": "Qirik's Recourse Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26218
+      },
+      "87|shakare's drowse": {
+        "level": 87,
+        "name": "Shakare's Drowse Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26230
+      },
+      "87|wurt's faithful": {
+        "level": 87,
+        "name": "Wurt's Faithful Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26236
+      },
+      "88|ancestral covenant": {
+        "level": 88,
+        "name": "Ancestral Covenant Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26239
+      },
+      "88|ascendant's intervention": {
+        "level": 88,
+        "name": "Ascendant's Intervention Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26242
+      },
+      "88|bite of the blightwolf": {
+        "level": 88,
+        "name": "Bite of the Blightwolf Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26245
+      },
+      "88|halcyon gust": {
+        "level": 88,
+        "name": "Halcyon Gust Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26248
+      },
+      "88|kralbor's pandemic": {
+        "level": 88,
+        "name": "Kralbor's Pandemic Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26251
+      },
+      "88|mending counterbias": {
+        "level": 88,
+        "name": "Mending Counterbias Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26254
+      },
+      "88|qirik's mending": {
+        "level": 88,
+        "name": "Qirik's Mending Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26263
+      },
+      "89|chant of the tae ew": {
+        "level": 89,
+        "name": "Chant of the Tae Ew Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25712
+      },
+      "89|hex": {
+        "level": 89,
+        "name": "Hex Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26266
+      },
+      "89|ice floe": {
+        "level": 89,
+        "name": "Ice Floe Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26269
+      },
+      "89|nectar of torment": {
+        "level": 89,
+        "name": "Nectar of Torment Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26272
+      },
+      "89|talisman of the relentless": {
+        "level": 89,
+        "name": "Talisman of the Relentless Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25715
+      },
+      "89|undaleen's venom": {
+        "level": 89,
+        "name": "Undaleen's Venom Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26275
+      },
+      "89|wind of malisene": {
+        "level": 89,
+        "name": "Wind of Malisene Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26278
+      },
+      "90|blood of corbeth": {
+        "level": 90,
+        "name": "Blood of Corbeth Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26281
+      },
+      "90|frozen gift": {
+        "level": 90,
+        "name": "Frozen Gift Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26284
+      },
+      "90|pack of wurt": {
+        "level": 90,
+        "name": "Pack of Wurt Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26287
+      },
+      "90|penumbra of renewal": {
+        "level": 90,
+        "name": "Penumbra of Renewal Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26293
+      },
+      "90|reckless mending": {
+        "level": 90,
+        "name": "Reckless Mending Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26296
+      },
+      "90|spinechiller blood": {
+        "level": 90,
+        "name": "Spinechiller Blood Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26302
+      },
+      "90|splash of glyphdust": {
+        "level": 90,
+        "name": "Splash of Glyphdust Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26305
+      },
+      "90|talisman of soul's unity": {
+        "level": 90,
+        "name": "Talisman of Soul's Unity Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26317
+      },
+      "90|ward of recovery": {
+        "level": 90,
+        "name": "Ward of Recovery Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26320
+      }
+    },
+    "WAR": {
+      "86|armor of phantasmic runes": {
+        "level": 86,
+        "name": "Armor of Phantasmic Runes Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25014
+      },
+      "86|bazu roar": {
+        "level": 86,
+        "name": "Bazu Roar Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25020
+      },
+      "86|respite": {
+        "level": 86,
+        "name": "Respite Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25002
+      },
+      "87|fifth wind": {
+        "level": 87,
+        "name": "Fifth Wind Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25005
+      },
+      "87|flash of anger": {
+        "level": 87,
+        "name": "Flash of Anger Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25023
+      },
+      "87|weapon affiliation": {
+        "level": 87,
+        "name": "Weapon Affiliation Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25008
+      },
+      "88|rallying roar": {
+        "level": 88,
+        "name": "Rallying Roar Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25026
+      },
+      "88|strategic strike": {
+        "level": 88,
+        "name": "Strategic Strike Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25029
+      },
+      "89|forceful attraction": {
+        "level": 89,
+        "name": "Forceful Attraction Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25035
+      },
+      "89|jab through": {
+        "level": 89,
+        "name": "Jab Through Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25011
+      },
+      "89|wheeling blades": {
+        "level": 89,
+        "name": "Wheeling Blades Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25032
+      },
+      "90|field outfitter": {
+        "level": 90,
+        "name": "Field Outfitter Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25038
+      },
+      "90|knuckle snap": {
+        "level": 90,
+        "name": "Knuckle Snap Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25044
+      },
+      "90|scoff": {
+        "level": 90,
+        "name": "Scoff Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25047
+      },
+      "90|staunch defense": {
+        "level": 90,
+        "name": "Staunch Defense Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 25053
+      }
+    },
+    "WIZ": {
+      "86|aegis of lithara": {
+        "level": 86,
+        "name": "Aegis of Lithara Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26522
+      },
+      "86|concussive burst": {
+        "level": 86,
+        "name": "Concussive Burst Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26525
+      },
+      "86|corona beam": {
+        "level": 86,
+        "name": "Corona Beam Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26534
+      },
+      "86|fire vortex": {
+        "level": 86,
+        "name": "Fire Vortex Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26539
+      },
+      "86|glacial lure": {
+        "level": 86,
+        "name": "Glacial Lure Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26545
+      },
+      "86|shield of dreams": {
+        "level": 86,
+        "name": "Shield of Dreams Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26335
+      },
+      "86|tears of flame": {
+        "level": 86,
+        "name": "Tears of Flame Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26548
+      },
+      "86|wildmana barrage": {
+        "level": 86,
+        "name": "Wildmana Barrage Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26551
+      },
+      "87|brainfreeze": {
+        "level": 87,
+        "name": "Brainfreeze Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26554
+      },
+      "87|cloudburst storm": {
+        "level": 87,
+        "name": "Cloudburst Storm Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26563
+      },
+      "87|glacial pillar": {
+        "level": 87,
+        "name": "Glacial Pillar Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26568
+      },
+      "87|leap of corposantum": {
+        "level": 87,
+        "name": "Leap of Corposantum Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26571
+      },
+      "87|ring of fire": {
+        "level": 87,
+        "name": "Ring of Fire Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26574
+      },
+      "87|soothing harvest": {
+        "level": 87,
+        "name": "Soothing Harvest Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26577
+      },
+      "88|beam of permafrost": {
+        "level": 88,
+        "name": "Beam of Permafrost Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26580
+      },
+      "88|dermis of the crystalwing": {
+        "level": 88,
+        "name": "Dermis of the Crystalwing Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26585
+      },
+      "88|flamelure": {
+        "level": 88,
+        "name": "Flamelure Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26588
+      },
+      "88|freezing snap": {
+        "level": 88,
+        "name": "Freezing Snap Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26591
+      },
+      "88|lightning helix": {
+        "level": 88,
+        "name": "Lightning Helix Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26600
+      },
+      "88|lightning surge": {
+        "level": 88,
+        "name": "Lightning Surge Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26603
+      },
+      "88|mana vortex": {
+        "level": 88,
+        "name": "Mana Vortex Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26606
+      },
+      "88|murkmist guard": {
+        "level": 88,
+        "name": "Murkmist Guard Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26612
+      },
+      "89|blazing pillar": {
+        "level": 89,
+        "name": "Blazing Pillar Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26618
+      },
+      "89|chaos char": {
+        "level": 89,
+        "name": "Chaos Char Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26621
+      },
+      "89|crystalwing carapace": {
+        "level": 89,
+        "name": "Crystalwing Carapace Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26624
+      },
+      "89|denunciation of havoc": {
+        "level": 89,
+        "name": "Denunciation of Havoc Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26627
+      },
+      "89|ethereal glaciation": {
+        "level": 89,
+        "name": "Ethereal Glaciation Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26646
+      },
+      "89|flashpyre": {
+        "level": 89,
+        "name": "Flashpyre Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26649
+      },
+      "89|glacial cascade": {
+        "level": 89,
+        "name": "Glacial Cascade Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26658
+      },
+      "89|lithara's pyroblade": {
+        "level": 89,
+        "name": "Lithara's Pyroblade Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26661
+      },
+      "89|magmatic downpour": {
+        "level": 89,
+        "name": "Magmatic Downpour Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26664
+      },
+      "90|ethereal inferno": {
+        "level": 90,
+        "name": "Ethereal Inferno Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26667
+      },
+      "90|glacial claw": {
+        "level": 90,
+        "name": "Glacial Claw Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26670
+      },
+      "90|hail torrent": {
+        "level": 90,
+        "name": "Hail Torrent Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26673
+      },
+      "90|ice vortex": {
+        "level": 90,
+        "name": "Ice Vortex Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26676
+      },
+      "90|lithara's fire": {
+        "level": 90,
+        "name": "Lithara's Fire Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26682
+      },
+      "90|maelstrom of mana": {
+        "level": 90,
+        "name": "Maelstrom of Mana Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26685
+      },
+      "90|self-annihilation": {
+        "level": 90,
+        "name": "Self-Annihilation Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26700
+      },
+      "90|splash of rhyolite": {
+        "level": 90,
+        "name": "Splash of Rhyolite Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26706
+      },
+      "90|telakama": {
+        "level": 90,
+        "name": "Telakama Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26709
+      },
+      "90|thricewoven electricity": {
+        "level": 90,
+        "name": "Thricewoven Electricity Rk. III",
+        "expansion": "House of Thule",
+        "spell_id": 26712
+      }
+    }
+  }
+}

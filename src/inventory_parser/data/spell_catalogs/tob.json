@@ -1,0 +1,425 @@
+{
+  "version": 1,
+  "slug": "tob",
+  "expansion": "The Outer Brood",
+  "source": "https://spells.eqresource.com/spellsearch.php",
+  "fetched_at": "2026-12-01T23:09:17.712382+00:00",
+  "spells": {
+    "BRD": {
+      "121|reflexive rebuke": {
+        "level": 121,
+        "name": "Reflexive Rebuke Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70335
+      },
+      "122|dirge of imthak": {
+        "level": 122,
+        "name": "Dirge of Imthak Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70329
+      },
+      "122|swarm of the piper": {
+        "level": 122,
+        "name": "Swarm of the Piper Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70332
+      },
+      "123|yaran's disdain": {
+        "level": 123,
+        "name": "Yaran's Disdain Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70341
+      },
+      "124|yaran's demand": {
+        "level": 124,
+        "name": "Yaran's Demand Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70357
+      },
+      "125|covariance of sticks and stones": {
+        "level": 125,
+        "name": "Covariance of Sticks and Stones Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70360
+      }
+    },
+    "BST": {
+      "122|auspice of usira": {
+        "level": 122,
+        "name": "Auspice of Usira Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70510
+      },
+      "123|venomous covariance": {
+        "level": 123,
+        "name": "Venomous Covariance Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70594
+      },
+      "124|reflexive slashing": {
+        "level": 124,
+        "name": "Reflexive Slashing Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70581
+      },
+      "125|xanathan's vindication": {
+        "level": 125,
+        "name": "Xanathan's Vindication Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70600
+      }
+    },
+    "BER": {
+      "123|draining strikes": {
+        "level": 123,
+        "name": "Draining Strikes Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70625
+      },
+      "124|arcscale": {
+        "level": 124,
+        "name": "Arcscale Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70609
+      },
+      "125|eviscerator's covariance": {
+        "level": 125,
+        "name": "Eviscerator's Covariance Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70631
+      }
+    },
+    "CLR": {
+      "122|avowed covariance": {
+        "level": 122,
+        "name": "Avowed Covariance Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70074
+      },
+      "123|anticipated interstition": {
+        "level": 123,
+        "name": "Anticipated Interstition Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70049
+      },
+      "124|divine rejoinder": {
+        "level": 124,
+        "name": "Divine Rejoinder Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70068
+      },
+      "125|hazuri's retort": {
+        "level": 125,
+        "name": "Hazuri's Retort Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70040
+      }
+    },
+    "DRU": {
+      "122|nature's answer": {
+        "level": 122,
+        "name": "Nature's Answer Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70247
+      },
+      "123|otherworldly ways": {
+        "level": 123,
+        "name": "Otherworldly Ways Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70228
+      },
+      "124|mycelid assault": {
+        "level": 124,
+        "name": "Mycelid Assault Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70219
+      },
+      "125|ferntender's covariance": {
+        "level": 125,
+        "name": "Ferntender's Covariance Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70256
+      }
+    },
+    "ENC": {
+      "122|stupefier's auspice": {
+        "level": 122,
+        "name": "Stupefier's Auspice Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70569
+      },
+      "123|chromatic covariance": {
+        "level": 123,
+        "name": "Chromatic Covariance Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70563
+      },
+      "124|stupefier's demand": {
+        "level": 124,
+        "name": "Stupefier's Demand Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70572
+      },
+      "125|night's eternal terror": {
+        "level": 125,
+        "name": "Night's Eternal Terror Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70557
+      }
+    },
+    "MAG": {
+      "122|auspice of usira": {
+        "level": 122,
+        "name": "Auspice of Usira Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70510
+      },
+      "123|voidstone bolt": {
+        "level": 123,
+        "name": "Voidstone Bolt Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70513
+      },
+      "124|blazing blast": {
+        "level": 124,
+        "name": "Blazing Blast Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70507
+      },
+      "125|firebound covariance": {
+        "level": 125,
+        "name": "Firebound Covariance Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70531
+      }
+    },
+    "MNK": {
+      "122|fatewalker's covariance": {
+        "level": 122,
+        "name": "Fatewalker's Covariance Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70305
+      },
+      "123|curse of seventeen facets": {
+        "level": 123,
+        "name": "Curse of Seventeen Facets Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70296
+      },
+      "124|fatewalker's precision strike": {
+        "level": 124,
+        "name": "Fatewalker's Precision Strike Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70323
+      },
+      "125|phantom afterimage": {
+        "level": 125,
+        "name": "Phantom Afterimage Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70277
+      }
+    },
+    "NEC": {
+      "122|malevolent covariance": {
+        "level": 122,
+        "name": "Malevolent Covariance Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70457
+      },
+      "123|scourge of eternity": {
+        "level": 123,
+        "name": "Scourge of Eternity Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70446
+      },
+      "124|remote sphere of dissolution": {
+        "level": 124,
+        "name": "Remote Sphere of Dissolution Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70440
+      }
+    },
+    "PAL": {
+      "121|reflexive resolution": {
+        "level": 121,
+        "name": "Reflexive Resolution Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70089
+      },
+      "122|avowed penitence": {
+        "level": 122,
+        "name": "Avowed Penitence Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70101
+      },
+      "123|paradoxical blessing": {
+        "level": 123,
+        "name": "Paradoxical Blessing Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70123
+      },
+      "124|valiant defiance": {
+        "level": 124,
+        "name": "Valiant Defiance Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70095
+      },
+      "125|aureate covariance": {
+        "level": 125,
+        "name": "Aureate Covariance Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70132
+      }
+    },
+    "RNG": {
+      "121|reflexive needlespikes": {
+        "level": 121,
+        "name": "Reflexive Needlespikes Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70141
+      },
+      "122|arrowflight": {
+        "level": 122,
+        "name": "Arrowflight Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70138
+      },
+      "123|fernstalker's covariance": {
+        "level": 123,
+        "name": "Fernstalker's Covariance Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70158
+      },
+      "124|focused maelstrom of blades": {
+        "level": 124,
+        "name": "Focused Maelstrom of Blades Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70147
+      },
+      "125|concealed shot": {
+        "level": 125,
+        "name": "Concealed Shot Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70167
+      }
+    },
+    "ROG": {
+      "122|queseris' dagger": {
+        "level": 122,
+        "name": "Queseris' Dagger Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70385
+      },
+      "123|poisonous covariance": {
+        "level": 123,
+        "name": "Poisonous Covariance Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70388
+      },
+      "124|invidious puncture": {
+        "level": 124,
+        "name": "Invidious Puncture Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70397
+      }
+    },
+    "SHD": {
+      "122|incensive influence": {
+        "level": 122,
+        "name": "Incensive Influence Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70182
+      },
+      "123|paradoxical disruption": {
+        "level": 123,
+        "name": "Paradoxical Disruption Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70201
+      },
+      "124|bloodletting covariance": {
+        "level": 124,
+        "name": "Bloodletting Covariance Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70213
+      },
+      "125|reflexive retribution": {
+        "level": 125,
+        "name": "Reflexive Retribution Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70176
+      }
+    },
+    "SHM": {
+      "122|mindful spirit": {
+        "level": 122,
+        "name": "Mindful Spirit Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70414
+      },
+      "123|ancient covariance": {
+        "level": 123,
+        "name": "Ancient Covariance Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70425
+      },
+      "125|chaotic bloodcurse": {
+        "level": 125,
+        "name": "Chaotic Bloodcurse Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70420
+      }
+    },
+    "WAR": {
+      "122|paradoxical expanse": {
+        "level": 122,
+        "name": "Paradoxical Expanse Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70019
+      },
+      "123|paradoxical precision": {
+        "level": 123,
+        "name": "Paradoxical Precision Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70028
+      },
+      "125|shield split": {
+        "level": 125,
+        "name": "Shield Split Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70002
+      }
+    },
+    "WIZ": {
+      "121|glacial ice block": {
+        "level": 121,
+        "name": "Glacial Ice Block Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70473
+      },
+      "122|frostbound covariance": {
+        "level": 122,
+        "name": "Frostbound Covariance Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70492
+      },
+      "123|chromospheric vortex": {
+        "level": 123,
+        "name": "Chromospheric Vortex Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70469
+      },
+      "124|self-ignition": {
+        "level": 124,
+        "name": "Self-Ignition Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70463
+      },
+      "125|contemplative gambit": {
+        "level": 125,
+        "name": "Contemplative Gambit Rk. III",
+        "expansion": "The Outer Brood",
+        "spell_id": 70476
+      }
+    }
+  }
+}

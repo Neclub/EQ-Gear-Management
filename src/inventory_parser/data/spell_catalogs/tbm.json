@@ -1,0 +1,179 @@
+{
+  "version": 1,
+  "slug": "tbm",
+  "expansion": "The Broken Mirror",
+  "source": "https://spells.eqresource.com/spellsearch.php",
+  "fetched_at": "2026-12-01T23:55:48.415702+00:00",
+  "spells": {
+    "BRD": {
+      "103|plague of the piper": {
+        "level": 103,
+        "name": "Plague of the Piper Rk. III",
+        "expansion": "The Broken Mirror",
+        "spell_id": 49163
+      },
+      "104|requiem for the dead": {
+        "level": 104,
+        "name": "Requiem for the Dead Rk. III",
+        "expansion": "The Broken Mirror",
+        "spell_id": 49166
+      }
+    },
+    "BST": {
+      "102|auspice of eternity": {
+        "level": 102,
+        "name": "Auspice of Eternity Rk. III",
+        "expansion": "The Broken Mirror",
+        "spell_id": 49255
+      },
+      "104|savage rancor": {
+        "level": 104,
+        "name": "Savage Rancor Rk. III",
+        "expansion": "The Broken Mirror",
+        "spell_id": 49300
+      }
+    },
+    "BER": {
+      "104|arcslice": {
+        "level": 104,
+        "name": "Arcslice Rk. III",
+        "expansion": "The Broken Mirror",
+        "spell_id": 49322
+      }
+    },
+    "CLR": {
+      "102|anticipated intercession": {
+        "level": 102,
+        "name": "Anticipated Intercession Rk. III",
+        "expansion": "The Broken Mirror",
+        "spell_id": 49031
+      },
+      "105|blood of the vicarum": {
+        "level": 105,
+        "name": "Blood of the Vicarum Rk. III",
+        "expansion": "The Broken Mirror",
+        "spell_id": 49037
+      }
+    },
+    "DRU": {
+      "103|mystical ways": {
+        "level": 103,
+        "name": "Mystical Ways Rk. III",
+        "expansion": "The Broken Mirror",
+        "spell_id": 49116
+      },
+      "104|sporali storm": {
+        "level": 104,
+        "name": "Sporali Storm Rk. III",
+        "expansion": "The Broken Mirror",
+        "spell_id": 49122
+      }
+    },
+    "ENC": {
+      "103|night's endless terror": {
+        "level": 103,
+        "name": "Night's Endless Terror Rk. III",
+        "expansion": "The Broken Mirror",
+        "spell_id": 49280
+      },
+      "104|gravity twist": {
+        "level": 104,
+        "name": "Gravity Twist Rk. III",
+        "expansion": "The Broken Mirror",
+        "spell_id": 49286
+      }
+    },
+    "MAG": {
+      "102|auspice of eternity": {
+        "level": 102,
+        "name": "Auspice of Eternity Rk. III",
+        "expansion": "The Broken Mirror",
+        "spell_id": 49255
+      },
+      "103|meteoric bolt": {
+        "level": 103,
+        "name": "Meteoric Bolt Rk. III",
+        "expansion": "The Broken Mirror",
+        "spell_id": 49261
+      }
+    },
+    "MNK": {
+      "103|curse of the thirteen fingers": {
+        "level": 103,
+        "name": "Curse of the Thirteen Fingers Rk. III",
+        "expansion": "The Broken Mirror",
+        "spell_id": 49141
+      }
+    },
+    "NEC": {
+      "103|echo of dissolution": {
+        "level": 103,
+        "name": "Echo of Dissolution Rk. III",
+        "expansion": "The Broken Mirror",
+        "spell_id": 49215
+      }
+    },
+    "PAL": {
+      "102|devout penitence": {
+        "level": 102,
+        "name": "Devout Penitence Rk. III",
+        "expansion": "The Broken Mirror",
+        "spell_id": 49056
+      }
+    },
+    "RNG": {
+      "105|copsestalker's enrichment": {
+        "level": 105,
+        "name": "Copsestalker's Enrichment Rk. III",
+        "expansion": "The Broken Mirror",
+        "spell_id": 49075
+      }
+    },
+    "ROG": {
+      "102|shrouding speed discipline": {
+        "level": 102,
+        "name": "Shrouding Speed Discipline Rk. III",
+        "expansion": "The Broken Mirror",
+        "spell_id": 49182
+      }
+    },
+    "SHD": {
+      "102|impudent influence": {
+        "level": 102,
+        "name": "Impudent Influence Rk. III",
+        "expansion": "The Broken Mirror",
+        "spell_id": 49088
+      }
+    },
+    "SHM": {
+      "105|spiritual swell": {
+        "level": 105,
+        "name": "Spiritual Swell Rk. III",
+        "expansion": "The Broken Mirror",
+        "spell_id": 49201
+      }
+    },
+    "WAR": {
+      "102|pain doesn't hurt": {
+        "level": 102,
+        "name": "Pain Doesn't Hurt Rk. III",
+        "expansion": "The Broken Mirror",
+        "spell_id": 49009
+      }
+    },
+    "WIZ": {
+      "103|shocking vortex": {
+        "level": 103,
+        "name": "Shocking Vortex Rk. III",
+        "expansion": "The Broken Mirror",
+        "spell_id": 49238
+      },
+      "105|self-combustion": {
+        "level": 105,
+        "name": "Self-Combustion Rk. III",
+        "expansion": "The Broken Mirror",
+        "spell_id": 49232
+      }
+    }
+  }
+}

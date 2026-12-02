@@ -72,6 +72,47 @@ def test_merge_profile_catalog_per_key() -> None:
     assert merged["shield"]["augs"] == [7]
 
 
+def test_apply_zip_merges_expansion_raid_bis_catalog(tmp_path: Path) -> None:
+    (tmp_path / "raid_bis_catalog_nos.json").write_text(
+        json.dumps(
+            {
+                "catalog": {
+                    "fetched_at": "2026-01-01T00:00:00+00:00",
+                    "items": [{"item_id": 1}],
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    zip_bytes = _make_cache_zip(
+        {
+            "raid_bis_catalog_nos.json": json.dumps(
+                {
+                    "catalog": {
+                        "fetched_at": "2026-09-01T00:00:00+00:00",
+                        "items": [{"item_id": 2}],
+                    }
+                }
+            ).encode("utf-8"),
+            "raid_bis_catalog_tob.json": json.dumps(
+                {
+                    "catalog": {
+                        "fetched_at": "2026-09-01T00:00:00+00:00",
+                        "items": [{"item_id": 3}],
+                    }
+                }
+            ).encode("utf-8"),
+        }
+    )
+    result = apply_zip_to_appdata(zip_bytes, dest_root=tmp_path)
+    assert result.ok is True
+    assert "raid_bis_catalog_nos.json" in result.files_written
+    assert "raid_bis_catalog_tob.json" in result.files_written
+    nos = json.loads((tmp_path / "raid_bis_catalog_nos.json").read_text(encoding="utf-8"))
+    assert nos["catalog"]["items"][0]["item_id"] == 2
+    assert (tmp_path / "raid_bis_catalog_tob.json").is_file()
+
+
 def test_apply_zip_merges_json_and_copies_sharded_icon(tmp_path: Path) -> None:
     (tmp_path / "eqresource_aug_cache.json").write_text(
         json.dumps({"1": {"ok": True, "name": "KeepMe"}}),
@@ -181,11 +222,15 @@ def test_clear_cache_deletes_prebuilt_meta(tmp_path: Path, monkeypatch: pytest.M
         lambda: tmp_path,
     )
     (tmp_path / "raid_bis_catalog.json").write_text("{}", encoding="utf-8")
+    (tmp_path / "raid_bis_catalog_nos.json").write_text("{}", encoding="utf-8")
     (tmp_path / META_FILENAME).write_text(json.dumps({"sha": "x"}), encoding="utf-8")
     result = clear_disk_caches()
     assert result["ok"] is True
     assert META_FILENAME in result["deleted"]
+    assert "raid_bis_catalog.json" in result["deleted"]
+    assert "raid_bis_catalog_nos.json" in result["deleted"]
     assert not (tmp_path / META_FILENAME).exists()
+    assert not (tmp_path / "raid_bis_catalog_nos.json").exists()
 
 
 def test_resolve_icon_prefers_sharded(tmp_path: Path) -> None:

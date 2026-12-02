@@ -22,13 +22,13 @@ SHAMLUB_ACH = ACHIEVEMENTS / "Shamlub_xegony-Achievements.txt"
 
 def test_catalog_totals() -> None:
     catalog = load_heroic_aa_catalog()
-    assert len(catalog.achievements) == 138
-    assert catalog.max_fortitude == 114
-    assert catalog.max_resolution == 57
-    assert catalog.max_vitality == 114
-    assert sum(item.fortitude for item in catalog.achievements) == 114
-    assert sum(item.resolution for item in catalog.achievements) == 57
-    assert sum(item.vitality for item in catalog.achievements) == 114
+    assert len(catalog.achievements) == 146
+    assert catalog.max_fortitude == 122
+    assert catalog.max_resolution == 61
+    assert catalog.max_vitality == 122
+    assert sum(item.fortitude for item in catalog.achievements) == 122
+    assert sum(item.resolution for item in catalog.achievements) == 61
+    assert sum(item.vitality for item in catalog.achievements) == 122
     assert catalog.credit_url.startswith("https://everquest.fanra.info/")
     assert any(ability.id == "fortitude" for ability in catalog.abilities)
 
@@ -92,7 +92,7 @@ def test_fixture_dump_counts_completed_west_karana(tmp_path: Path) -> None:
     assert totals[0].fortitude == 1
     assert totals[0].vitality == 1
     assert totals[0].completed == 1
-    assert totals[0].total == 138
+    assert totals[0].total == 146
 
 
 def test_live_dump_matches_known_heroic_names() -> None:
@@ -120,7 +120,7 @@ def test_build_report_includes_heroic_rows() -> None:
     assert ach_report is not None
     assert ach_report.heroic_aas
     assert ach_report.heroic_aa_totals
-    assert ach_report.heroic_aa_totals[0].total == 138
+    assert ach_report.heroic_aa_totals[0].total == 146
     assert {row.status for row in ach_report.heroic_aas} <= {"Completed", "Incomplete"}
 
 
@@ -199,4 +199,43 @@ def test_html_serialize_heroic_aa_links() -> None:
     )
     assert forged[2]["url"].startswith(
         "https://achievements.eqresource.com/achievements.php?id="
+    )
+
+def test_fof_heroic_rows_match_dump_names_and_aliases(tmp_path: Path) -> None:
+    path = tmp_path / "Test_server-Achievements.txt"
+    path.write_text(
+        "Favors of Fortune: Raids\n"
+        "C\tHero of Plane of Love: Queen of Thorns\n"
+        "I\tSavior of Plane of Love: Queen of Thorns\n"
+        "C\tHero of Plane of Greed: Hostile Acquisition\n"
+        "I\tSavior of Averness, Plane of Guile: Affirmation of Zek\n",
+        encoding="utf-8",
+    )
+    parsed = parse_achievements_file(path)
+    rows = _heroic_aa_rows_from_parse("Tester", parsed.top_level, load_heroic_aa_catalog())
+    by_name = {row.achievement: row for row in rows}
+
+    hero = by_name["Hero of Plane of Love: Queen of Thorns"]
+    assert hero.status == "Completed"
+    assert (hero.fortitude, hero.resolution, hero.vitality) == (1, 0, 1)
+    savior = by_name["Savior of Plane of Love: Queen of Thorns"]
+    assert savior.status == "Incomplete"
+    assert (savior.fortitude, savior.resolution, savior.vitality) == (1, 1, 1)
+    assert by_name["Hero of Plane of Greed: Hostile Acquisition"].status == "Completed"
+    assert by_name["Savior of Averness, Plane of Guile: Affirmation of Zek"].status == "Incomplete"
+
+
+def test_fof_heroic_catalog_rows_have_ids_and_aliases() -> None:
+    catalog = load_heroic_aa_catalog()
+    fof = [item for item in catalog.achievements if item.expansion == "Favors of Fortune"]
+    assert len(fof) == 8
+    assert all(item.eqresource_id for item in fof)
+    assert sum(item.resolution for item in fof) == 4
+    greed = next(i for i in fof if i.name == "Savior of Plane of Greed: Hostile Acquisition")
+    assert "Savior of Plane of Greed: The Doorman" in greed.aliases
+    assert greed.eqresource_id == 34050210
+    luck = next(i for i in fof if i.name == "Hero of Plane of Luck: Test of Fate")
+    assert "Hero of Plane of Luck: Xev Tests Fate" in luck.aliases
+    assert heroic_aa_eqresource_url("Hero of Plane of Greed: The Doorman") == (
+        "https://achievements.eqresource.com/achievements.php?id=34050200"
     )

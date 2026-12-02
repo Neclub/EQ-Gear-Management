@@ -1,0 +1,1013 @@
+{
+  "version": 1,
+  "slug": "tss",
+  "expansion": "The Serpent's Spine",
+  "source": "https://spells.eqresource.com/spellsearch.php",
+  "fetched_at": "2026-12-01T23:58:07.655826+00:00",
+  "spells": {
+    "BRD": {
+      "64|minohten's purifying panpipes": {
+        "level": 64,
+        "name": "Minohten's Purifying Panpipes Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10448
+      },
+      "65|staccato rhythms": {
+        "level": 65,
+        "name": "Staccato Rhythms Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10460
+      },
+      "71|erollisi's cantata": {
+        "level": 71,
+        "name": "Erollisi's Cantata Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10421
+      },
+      "72|ervaj's defensive refrain": {
+        "level": 72,
+        "name": "Ervaj's Defensive Refrain Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10427
+      },
+      "72|weshlu's chillsong aria": {
+        "level": 72,
+        "name": "Weshlu's Chillsong Aria Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10433
+      },
+      "73|erollisi's chorus": {
+        "level": 73,
+        "name": "Erollisi's Chorus Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10445
+      },
+      "73|fermata of preservation": {
+        "level": 73,
+        "name": "Fermata of Preservation Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10436
+      },
+      "73|performer's psalm of pyrotechnics": {
+        "level": 73,
+        "name": "Performer's Psalm of Pyrotechnics Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10442
+      },
+      "75|denon's dirge of destruction": {
+        "level": 75,
+        "name": "Denon's Dirge of Destruction Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10469
+      },
+      "75|veshma's lively crescendo": {
+        "level": 75,
+        "name": "Veshma's Lively Crescendo Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10463
+      }
+    },
+    "BST": {
+      "71|focus of amilan": {
+        "level": 71,
+        "name": "Focus of Amilan Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10338
+      },
+      "71|healing of uluanes": {
+        "level": 71,
+        "name": "Healing of Uluanes Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10323
+      },
+      "72|minohten mending": {
+        "level": 72,
+        "name": "Minohten Mending Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10335
+      },
+      "73|promised mending": {
+        "level": 73,
+        "name": "Promised Mending Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10344
+      },
+      "73|unparalleled voracity": {
+        "level": 73,
+        "name": "Unparalleled Voracity Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10351
+      },
+      "74|spiked sleet": {
+        "level": 74,
+        "name": "Spiked Sleet Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10366
+      },
+      "74|spiritual enlightenment": {
+        "level": 74,
+        "name": "Spiritual Enlightenment Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10372
+      },
+      "75|ruthless ferocity": {
+        "level": 75,
+        "name": "Ruthless Ferocity Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10385
+      }
+    },
+    "BER": {
+      "72|unsettling scream": {
+        "level": 72,
+        "name": "Unsettling Scream Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10916
+      },
+      "73|temple blow": {
+        "level": 73,
+        "name": "Temple Blow Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10919
+      },
+      "75|berserking discipline": {
+        "level": 75,
+        "name": "Berserking Discipline Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10925
+      }
+    },
+    "CLR": {
+      "63|resist corruption": {
+        "level": 63,
+        "name": "Resist Corruption Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9723
+      },
+      "64|expunge corruption": {
+        "level": 64,
+        "name": "Expunge Corruption Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9796
+      },
+      "64|shared purity": {
+        "level": 64,
+        "name": "Shared Purity Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9793
+      },
+      "71|awestruck": {
+        "level": 71,
+        "name": "Awestruck Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9717
+      },
+      "71|blessing of purpose": {
+        "level": 71,
+        "name": "Blessing of Purpose Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9705
+      },
+      "71|dulcify": {
+        "level": 71,
+        "name": "Dulcify Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9799
+      },
+      "71|sacred remedy": {
+        "level": 71,
+        "name": "Sacred Remedy Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9708
+      },
+      "71|symbol of elushar": {
+        "level": 71,
+        "name": "Symbol of Elushar Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9711
+      },
+      "71|vow of valor": {
+        "level": 71,
+        "name": "Vow of Valor Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9766
+      },
+      "71|ward of the dauntless": {
+        "level": 71,
+        "name": "Ward of the Dauntless Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9714
+      },
+      "72|aura of purpose": {
+        "level": 72,
+        "name": "Aura of Purpose Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9781
+      },
+      "72|reproval": {
+        "level": 72,
+        "name": "Reproval Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9741
+      },
+      "72|sacred elixir": {
+        "level": 72,
+        "name": "Sacred Elixir Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9738
+      },
+      "72|tenacity": {
+        "level": 72,
+        "name": "Tenacity Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9732
+      },
+      "72|ward of reprisal": {
+        "level": 72,
+        "name": "Ward of Reprisal Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9787
+      },
+      "73|aegis of vie": {
+        "level": 73,
+        "name": "Aegis of Vie Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9744
+      },
+      "73|promised renewal": {
+        "level": 73,
+        "name": "Promised Renewal Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9757
+      },
+      "73|sacred light": {
+        "level": 73,
+        "name": "Sacred Light Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9748
+      },
+      "73|sound of zeal": {
+        "level": 73,
+        "name": "Sound of Zeal Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9751
+      },
+      "74|mark of the martyr": {
+        "level": 74,
+        "name": "Mark of the Martyr Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9775
+      },
+      "74|silent decree": {
+        "level": 74,
+        "name": "Silent Decree Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9802
+      },
+      "74|tectonic quake": {
+        "level": 74,
+        "name": "Tectonic Quake Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9778
+      },
+      "75|armor of the sacred": {
+        "level": 75,
+        "name": "Armor of the Sacred Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9805
+      },
+      "75|elixir of redemption": {
+        "level": 75,
+        "name": "Elixir of Redemption Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9814
+      },
+      "75|elushar's mark": {
+        "level": 75,
+        "name": "Elushar's Mark Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9808
+      },
+      "75|hand of tenacity": {
+        "level": 75,
+        "name": "Hand of Tenacity Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9811
+      },
+      "75|rallied aegis of vie": {
+        "level": 75,
+        "name": "Rallied Aegis of Vie Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9820
+      }
+    },
+    "DRU": {
+      "61|cure corruption": {
+        "level": 61,
+        "name": "Cure Corruption Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9702
+      },
+      "63|resist corruption": {
+        "level": 63,
+        "name": "Resist Corruption Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9723
+      },
+      "64|chant of the napaea": {
+        "level": 64,
+        "name": "Chant of the Napaea Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9922
+      },
+      "71|cloudburst hail": {
+        "level": 71,
+        "name": "Cloudburst Hail Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9835
+      },
+      "71|mammoth's strength": {
+        "level": 71,
+        "name": "Mammoth's Strength Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9859
+      },
+      "72|pure life": {
+        "level": 72,
+        "name": "Pure Life Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9877
+      },
+      "72|vinelash cascade": {
+        "level": 72,
+        "name": "Vinelash Cascade Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9919
+      },
+      "73|swarm of fireants": {
+        "level": 73,
+        "name": "Swarm of Fireants Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9880
+      },
+      "73|winter's flame": {
+        "level": 73,
+        "name": "Winter's Flame Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9889
+      },
+      "74|equinox burn": {
+        "level": 74,
+        "name": "Equinox Burn Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9913
+      },
+      "74|tectonic quake": {
+        "level": 74,
+        "name": "Tectonic Quake Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9778
+      },
+      "75|adrenaline surge": {
+        "level": 75,
+        "name": "Adrenaline Surge Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9943
+      },
+      "75|blessing of the direwild": {
+        "level": 75,
+        "name": "Blessing of the Direwild Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9931
+      },
+      "75|rime crystals": {
+        "level": 75,
+        "name": "Rime Crystals Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9934
+      }
+    },
+    "ENC": {
+      "71|draconic rune": {
+        "level": 71,
+        "name": "Draconic Rune Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10582
+      },
+      "71|rune of ellowind": {
+        "level": 71,
+        "name": "Rune of Ellowind Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10598
+      },
+      "72|bewilderment": {
+        "level": 72,
+        "name": "Bewilderment Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10649
+      },
+      "72|speed of ellowind": {
+        "level": 72,
+        "name": "Speed of Ellowind Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10604
+      },
+      "73|aegis of alendar": {
+        "level": 73,
+        "name": "Aegis of Alendar Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10622
+      },
+      "73|polychromatic assault": {
+        "level": 73,
+        "name": "Polychromatic Assault Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10625
+      },
+      "73|seer's intuition": {
+        "level": 73,
+        "name": "Seer's Intuition Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10619
+      },
+      "73|thin air": {
+        "level": 73,
+        "name": "Thin Air Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10637
+      },
+      "74|color collapse": {
+        "level": 74,
+        "name": "Color Collapse Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10646
+      },
+      "74|legion of alendar": {
+        "level": 74,
+        "name": "Legion of Alendar Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10655
+      },
+      "75|hastening of ellowind": {
+        "level": 75,
+        "name": "Hastening of Ellowind Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10661
+      },
+      "75|polychromatic rune": {
+        "level": 75,
+        "name": "Polychromatic Rune Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10676
+      },
+      "75|voice of intuition": {
+        "level": 75,
+        "name": "Voice of Intuition Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10664
+      }
+    },
+    "MAG": {
+      "71|bolt of molten slag": {
+        "level": 71,
+        "name": "Bolt of Molten Slag Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10698
+      },
+      "71|magmaskin": {
+        "level": 71,
+        "name": "Magmaskin Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10686
+      },
+      "71|malosinise": {
+        "level": 71,
+        "name": "Malosinise Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9982
+      },
+      "72|shock of silvered steel": {
+        "level": 72,
+        "name": "Shock of Silvered Steel Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10718
+      },
+      "73|granite stance": {
+        "level": 73,
+        "name": "Granite Stance Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10728
+      },
+      "73|renewal of aenda": {
+        "level": 73,
+        "name": "Renewal of Aenda Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10740
+      },
+      "73|scalding sands": {
+        "level": 73,
+        "name": "Scalding Sands Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10734
+      },
+      "73|scorching skin": {
+        "level": 73,
+        "name": "Scorching Skin Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10722
+      },
+      "74|aegis of calliav": {
+        "level": 74,
+        "name": "Aegis of Calliav Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10743
+      },
+      "74|circle of magmaskin": {
+        "level": 74,
+        "name": "Circle of Magmaskin Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10749
+      },
+      "74|summon wintry paradox": {
+        "level": 74,
+        "name": "Summon Wintry Paradox Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10690
+      },
+      "75|elemental symbiosis": {
+        "level": 75,
+        "name": "Elemental Symbiosis Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10759
+      },
+      "75|fickle inferno": {
+        "level": 75,
+        "name": "Fickle Inferno Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10756
+      }
+    },
+    "MNK": {
+      "71|phantom silhouette": {
+        "level": 71,
+        "name": "Phantom Silhouette Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10949
+      },
+      "74|clawstriker's flurry": {
+        "level": 74,
+        "name": "Clawstriker's Flurry Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10946
+      },
+      "75|moment of calm": {
+        "level": 75,
+        "name": "Moment of Calm Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10952
+      }
+    },
+    "NEC": {
+      "71|drain life": {
+        "level": 71,
+        "name": "Drain Life Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10496
+      },
+      "71|drink of vitae": {
+        "level": 71,
+        "name": "Drink of Vitae Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10490
+      },
+      "72|curse of mortality": {
+        "level": 72,
+        "name": "Curse of Mortality Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10509
+      },
+      "72|dyn`leth's grasp": {
+        "level": 72,
+        "name": "Dyn`leth's Grasp Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10512
+      },
+      "72|scent of twilight": {
+        "level": 72,
+        "name": "Scent of Twilight Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10518
+      },
+      "73|bloodcurdling shriek": {
+        "level": 73,
+        "name": "Bloodcurdling Shriek Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10524
+      },
+      "73|chilling renewal": {
+        "level": 73,
+        "name": "Chilling Renewal Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10539
+      },
+      "73|wraithskin": {
+        "level": 73,
+        "name": "Wraithskin Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10533
+      },
+      "74|aegis of calliav": {
+        "level": 74,
+        "name": "Aegis of Calliav Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10743
+      },
+      "74|ashengate pyre": {
+        "level": 74,
+        "name": "Ashengate Pyre Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10545
+      },
+      "74|otherside": {
+        "level": 74,
+        "name": "Otherside Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10560
+      },
+      "74|vakk`dra's sickly mists": {
+        "level": 74,
+        "name": "Vakk`dra's Sickly Mists Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10557
+      },
+      "75|demand for blood": {
+        "level": 75,
+        "name": "Demand for Blood Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10484
+      }
+    },
+    "PAL": {
+      "61|absolve": {
+        "level": 61,
+        "name": "Absolve Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10172
+      },
+      "65|cure corruption": {
+        "level": 65,
+        "name": "Cure Corruption Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9702
+      },
+      "71|sacred touch": {
+        "level": 71,
+        "name": "Sacred Touch Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10157
+      },
+      "72|challenge for honor": {
+        "level": 72,
+        "name": "Challenge for Honor Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10175
+      },
+      "72|gleaming light": {
+        "level": 72,
+        "name": "Gleaming Light Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10187
+      },
+      "73|sacred cleansing": {
+        "level": 73,
+        "name": "Sacred Cleansing Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10202
+      },
+      "74|brell's stony guard": {
+        "level": 74,
+        "name": "Brell's Stony Guard Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10211
+      },
+      "74|fenegar's mark": {
+        "level": 74,
+        "name": "Fenegar's Mark Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10196
+      },
+      "74|wave of forgiveness": {
+        "level": 74,
+        "name": "Wave of Forgiveness Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10208
+      }
+    },
+    "RNG": {
+      "71|sunderock springwater": {
+        "level": 71,
+        "name": "Sunderock Springwater Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10094
+      },
+      "72|icefall chill": {
+        "level": 72,
+        "name": "Icefall Chill Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10106
+      },
+      "73|vinelash cascade": {
+        "level": 73,
+        "name": "Vinelash Cascade Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9919
+      },
+      "73|volcanic ash": {
+        "level": 73,
+        "name": "Volcanic Ash Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10118
+      },
+      "74|eyes of the owl": {
+        "level": 74,
+        "name": "Eyes of the Owl Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10142
+      },
+      "74|obsidian skin": {
+        "level": 74,
+        "name": "Obsidian Skin Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10130
+      },
+      "74|summer's dew": {
+        "level": 74,
+        "name": "Summer's Dew Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10124
+      },
+      "75|protection of the minohten": {
+        "level": 75,
+        "name": "Protection of the Minohten Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10133
+      }
+    },
+    "ROG": {
+      "71|blinding flash": {
+        "level": 71,
+        "name": "Blinding Flash Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10885
+      },
+      "73|guide of toxicity": {
+        "level": 73,
+        "name": "Guide of Toxicity Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10894
+      },
+      "75|assassin discipline": {
+        "level": 75,
+        "name": "Assassin Discipline Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10900
+      }
+    },
+    "SHD": {
+      "71|blacktalon bite": {
+        "level": 71,
+        "name": "Blacktalon Bite Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10247
+      },
+      "71|bond of the blacktalon": {
+        "level": 71,
+        "name": "Bond of the Blacktalon Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10235
+      },
+      "71|terror of vergalid": {
+        "level": 71,
+        "name": "Terror of Vergalid Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10259
+      },
+      "72|challenge for power": {
+        "level": 72,
+        "name": "Challenge for Power Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10262
+      },
+      "73|amplify death": {
+        "level": 73,
+        "name": "Amplify Death Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10284
+      },
+      "74|rotroot spear": {
+        "level": 74,
+        "name": "Rotroot Spear Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10290
+      },
+      "74|vilify": {
+        "level": 74,
+        "name": "Vilify Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10293
+      },
+      "75|touch of severan": {
+        "level": 75,
+        "name": "Touch of Severan Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10329
+      }
+    },
+    "SHM": {
+      "62|cure corruption": {
+        "level": 62,
+        "name": "Cure Corruption Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9702
+      },
+      "64|chant of the napaea": {
+        "level": 64,
+        "name": "Chant of the Napaea Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9922
+      },
+      "65|wishka's favor": {
+        "level": 65,
+        "name": "Wishka's Favor Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10046
+      },
+      "71|ahnkaul's spear of venom": {
+        "level": 71,
+        "name": "Ahnkaul's Spear of Venom Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9964
+      },
+      "72|malosinise": {
+        "level": 72,
+        "name": "Malosinise Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 9982
+      },
+      "73|ahnkaul's mending": {
+        "level": 73,
+        "name": "Ahnkaul's Mending Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10004
+      },
+      "73|ancestral bargain": {
+        "level": 73,
+        "name": "Ancestral Bargain Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10016
+      },
+      "73|halcyon breeze": {
+        "level": 73,
+        "name": "Halcyon Breeze Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10061
+      },
+      "73|sting of the queen": {
+        "level": 73,
+        "name": "Sting of the Queen Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10019
+      },
+      "74|glacial avalanche": {
+        "level": 74,
+        "name": "Glacial Avalanche Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10034
+      },
+      "74|talisman of foresight": {
+        "level": 74,
+        "name": "Talisman of Foresight Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10013
+      },
+      "74|talisman of the stoic one": {
+        "level": 74,
+        "name": "Talisman of the Stoic One Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10031
+      },
+      "75|talisman of the dire": {
+        "level": 75,
+        "name": "Talisman of the Dire Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10058
+      },
+      "75|vengeance of ahnkaul": {
+        "level": 75,
+        "name": "Vengeance of Ahnkaul Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10055
+      }
+    },
+    "WAR": {
+      "71|aura of draconic runes": {
+        "level": 71,
+        "name": "Aura of Draconic Runes Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10961
+      },
+      "74|vortex blade": {
+        "level": 74,
+        "name": "Vortex Blade Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10973
+      },
+      "75|scowl": {
+        "level": 75,
+        "name": "Scowl Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10976
+      }
+    },
+    "WIZ": {
+      "71|concussive blast": {
+        "level": 71,
+        "name": "Concussive Blast Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10784
+      },
+      "71|rimelure": {
+        "level": 71,
+        "name": "Rimelure Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10772
+      },
+      "71|shield of the crystalwing": {
+        "level": 71,
+        "name": "Shield of the Crystalwing Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10775
+      },
+      "72|magmaraug's presence": {
+        "level": 72,
+        "name": "Magmaraug's Presence Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10790
+      },
+      "72|patient harvest": {
+        "level": 72,
+        "name": "Patient Harvest Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10794
+      },
+      "73|ball lightning": {
+        "level": 73,
+        "name": "Ball Lightning Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10818
+      },
+      "73|lavalure": {
+        "level": 73,
+        "name": "Lavalure Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10809
+      },
+      "73|scales of the crystalwing": {
+        "level": 73,
+        "name": "Scales of the Crystalwing Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10812
+      },
+      "74|flashfires": {
+        "level": 74,
+        "name": "Flashfires Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10843
+      },
+      "74|icefall avalanche": {
+        "level": 74,
+        "name": "Icefall Avalanche Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10839
+      },
+      "75|claw of selay": {
+        "level": 75,
+        "name": "Claw of Selay Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10849
+      },
+      "75|ethereal conflagration": {
+        "level": 75,
+        "name": "Ethereal Conflagration Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10542
+      },
+      "75|sothgar's flame": {
+        "level": 75,
+        "name": "Sothgar's Flame Rk. III",
+        "expansion": "The Serpent's Spine",
+        "spell_id": 10861
+      }
+    }
+  }
+}

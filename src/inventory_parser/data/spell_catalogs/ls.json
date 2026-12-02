@@ -1,0 +1,2999 @@
+{
+  "version": 1,
+  "slug": "ls",
+  "expansion": "Laurion's Song",
+  "source": "https://spells.eqresource.com/spellsearch.php",
+  "fetched_at": "2026-12-01T23:52:42.554125+00:00",
+  "spells": {
+    "BRD": {
+      "121|aria of tenisbre": {
+        "level": 121,
+        "name": "Aria of Tenisbre Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66950
+      },
+      "121|goremand's chant of disease": {
+        "level": 121,
+        "name": "Goremand's Chant of Disease Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66953
+      },
+      "121|lullaby of the forgotten": {
+        "level": 121,
+        "name": "Lullaby of the Forgotten Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66920
+      },
+      "121|pulse of august": {
+        "level": 121,
+        "name": "Pulse of August Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66965
+      },
+      "121|resonating barrier": {
+        "level": 121,
+        "name": "Resonating Barrier Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66992
+      },
+      "121|silence of the forgotten": {
+        "level": 121,
+        "name": "Silence of the Forgotten Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66917
+      },
+      "122|aura of shalowain": {
+        "level": 122,
+        "name": "Aura of Shalowain Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66986
+      },
+      "122|echo of shalowain": {
+        "level": 122,
+        "name": "Echo of Shalowain Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67019
+      },
+      "122|eoreg's insult": {
+        "level": 122,
+        "name": "Eoreg's Insult Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67001
+      },
+      "122|fatesong of zoraxmen": {
+        "level": 122,
+        "name": "Fatesong of Zoraxmen Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66923
+      },
+      "122|flariton's aria": {
+        "level": 122,
+        "name": "Flariton's Aria Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66926
+      },
+      "122|swarn's chant of frost": {
+        "level": 122,
+        "name": "Swarn's Chant of Frost Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66956
+      },
+      "123|appeasing accelerando": {
+        "level": 123,
+        "name": "Appeasing Accelerando Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67004
+      },
+      "123|chorus of shalowain": {
+        "level": 123,
+        "name": "Chorus of Shalowain Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66929
+      },
+      "123|dhakka's spry sonata": {
+        "level": 123,
+        "name": "Dhakka's Spry Sonata Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66944
+      },
+      "123|grayleaf's reckless renewal": {
+        "level": 123,
+        "name": "Grayleaf's Reckless Renewal Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67031
+      },
+      "123|marsin's chant of poison": {
+        "level": 123,
+        "name": "Marsin's Chant of Poison Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66959
+      },
+      "123|psalm of the nomad": {
+        "level": 123,
+        "name": "Psalm of the Nomad Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67037
+      },
+      "123|tatalros' psalm of potency": {
+        "level": 123,
+        "name": "Tatalros' Psalm of Potency Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66947
+      },
+      "124|arcane rhythm": {
+        "level": 124,
+        "name": "Arcane Rhythm Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66971
+      },
+      "124|kanghammer's song of suffering": {
+        "level": 124,
+        "name": "Kanghammer's Song of Suffering Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67007
+      },
+      "124|regar's lively crescendo": {
+        "level": 124,
+        "name": "Regar's Lively Crescendo Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66938
+      },
+      "124|rimeclaw's assonant binding": {
+        "level": 124,
+        "name": "Rimeclaw's Assonant Binding Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67043
+      },
+      "124|slumber of suja": {
+        "level": 124,
+        "name": "Slumber of Suja Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66935
+      },
+      "124|voice of suja": {
+        "level": 124,
+        "name": "Voice of Suja Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66932
+      },
+      "124|war march of nokk": {
+        "level": 124,
+        "name": "War March of Nokk Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66968
+      },
+      "124|zinnia's melodic binding": {
+        "level": 124,
+        "name": "Zinnia's Melodic Binding Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67034
+      },
+      "125|aura of tenisbre": {
+        "level": 125,
+        "name": "Aura of Tenisbre Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66980
+      },
+      "125|echo of tenisbre": {
+        "level": 125,
+        "name": "Echo of Tenisbre Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67025
+      },
+      "125|firethorn's burning call": {
+        "level": 125,
+        "name": "Firethorn's Burning Call Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67040
+      },
+      "125|kindleheart's chant of flame": {
+        "level": 125,
+        "name": "Kindleheart's Chant of Flame Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66962
+      },
+      "125|tatalros' spiteful lyric": {
+        "level": 125,
+        "name": "Tatalros' Spiteful Lyric Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67013
+      },
+      "125|wave of stupor": {
+        "level": 125,
+        "name": "Wave of Stupor Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66998
+      }
+    },
+    "BST": {
+      "121|convalesce": {
+        "level": 121,
+        "name": "Convalesce Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66002
+      },
+      "121|forgebound blood": {
+        "level": 121,
+        "name": "Forgebound Blood Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 68007
+      },
+      "121|magna's aggression": {
+        "level": 121,
+        "name": "Magna's Aggression Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 68090
+      },
+      "121|magna's protection": {
+        "level": 121,
+        "name": "Magna's Protection Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 68093
+      },
+      "121|salve of homer": {
+        "level": 121,
+        "name": "Salve of Homer Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 68004
+      },
+      "121|warder's alliance": {
+        "level": 121,
+        "name": "Warder's Alliance Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 68117
+      },
+      "122|ankexfen lance": {
+        "level": 122,
+        "name": "Ankexfen Lance Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 68030
+      },
+      "122|barrage of claws": {
+        "level": 122,
+        "name": "Barrage of Claws Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 68096
+      },
+      "122|fevered endemic": {
+        "level": 122,
+        "name": "Fevered Endemic Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 68034
+      },
+      "122|kindleheart's melioration": {
+        "level": 122,
+        "name": "Kindleheart's Melioration Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 68060
+      },
+      "122|kindleheart's miracle": {
+        "level": 122,
+        "name": "Kindleheart's Miracle Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 68063
+      },
+      "122|thornhost's mending": {
+        "level": 122,
+        "name": "Thornhost's Mending Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 68010
+      },
+      "123|frozen creep": {
+        "level": 123,
+        "name": "Frozen Creep Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 68066
+      },
+      "123|insatiable voracity": {
+        "level": 123,
+        "name": "Insatiable Voracity Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 68021
+      },
+      "123|mortimus' bite": {
+        "level": 123,
+        "name": "Mortimus' Bite Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 68037
+      },
+      "123|promised reconstitution": {
+        "level": 123,
+        "name": "Promised Reconstitution Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 68015
+      },
+      "123|sapping bite": {
+        "level": 123,
+        "name": "Sapping Bite Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 68133
+      },
+      "123|vitalizing warder": {
+        "level": 123,
+        "name": "Vitalizing Warder Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 68075
+      },
+      "124|aegis of valorforged": {
+        "level": 124,
+        "name": "Aegis of Valorforged Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67330
+      },
+      "124|growl of yasil": {
+        "level": 124,
+        "name": "Growl of Yasil Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 68054
+      },
+      "124|hoarfrost roar": {
+        "level": 124,
+        "name": "Hoarfrost Roar Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 68099
+      },
+      "124|lazam's chill": {
+        "level": 124,
+        "name": "Lazam's Chill Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 68126
+      },
+      "124|spirit of shoru": {
+        "level": 124,
+        "name": "Spirit of Shoru Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 68024
+      },
+      "124|wallop": {
+        "level": 124,
+        "name": "Wallop Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 68051
+      },
+      "125|monkey's guile discipline": {
+        "level": 125,
+        "name": "Monkey's Guile Discipline Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 68129
+      },
+      "125|rimeclaw's maelstrom": {
+        "level": 125,
+        "name": "Rimeclaw's Maelstrom Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 68102
+      },
+      "125|shriek at the moon": {
+        "level": 125,
+        "name": "Shriek at the Moon Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 68046
+      },
+      "125|singlemalt's feralgia": {
+        "level": 125,
+        "name": "SingleMalt's Feralgia Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 68081
+      },
+      "125|spellbreaker's synergy": {
+        "level": 125,
+        "name": "Spellbreaker's Synergy Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 68040
+      }
+    },
+    "BER": {
+      "121|convalesce": {
+        "level": 121,
+        "name": "Convalesce Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66002
+      },
+      "121|eviscerating frenzy": {
+        "level": 121,
+        "name": "Eviscerating Frenzy Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 68180
+      },
+      "121|preemptive retaliation": {
+        "level": 121,
+        "name": "Preemptive Retaliation Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 68174
+      },
+      "121|tendon slice": {
+        "level": 121,
+        "name": "Tendon Slice Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 68144
+      },
+      "122|punch to the gut": {
+        "level": 122,
+        "name": "Punch to the Gut Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 68171
+      },
+      "122|roiling rage": {
+        "level": 122,
+        "name": "Roiling Rage Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 68192
+      },
+      "122|vicious vortex": {
+        "level": 122,
+        "name": "Vicious Vortex Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 68183
+      },
+      "123|rending axe throw": {
+        "level": 123,
+        "name": "Rending Axe Throw Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 68162
+      },
+      "123|skull strike": {
+        "level": 123,
+        "name": "Skull Strike Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 68147
+      },
+      "123|unthinking retaliation": {
+        "level": 123,
+        "name": "Unthinking Retaliation Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 68201
+      },
+      "124|eviscerating volley": {
+        "level": 124,
+        "name": "Eviscerating Volley Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 68153
+      },
+      "124|heightened frenzy": {
+        "level": 124,
+        "name": "Heightened Frenzy Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 68186
+      },
+      "124|jarring crash": {
+        "level": 124,
+        "name": "Jarring Crash Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 68150
+      },
+      "125|axe of orrak": {
+        "level": 125,
+        "name": "Axe of Orrak Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 68210
+      },
+      "125|desperate frenzy": {
+        "level": 125,
+        "name": "Desperate Frenzy Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 68156
+      },
+      "125|shared barbarism": {
+        "level": 125,
+        "name": "Shared Barbarism Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 68165
+      }
+    },
+    "CLR": {
+      "121|avowed remedy": {
+        "level": 121,
+        "name": "Avowed Remedy Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66066
+      },
+      "121|awebolt": {
+        "level": 121,
+        "name": "Awebolt Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66071
+      },
+      "121|banish the undead": {
+        "level": 121,
+        "name": "Banish the Undead Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66190
+      },
+      "121|congenial glow": {
+        "level": 121,
+        "name": "Congenial Glow Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66127
+      },
+      "121|sermon of the decree": {
+        "level": 121,
+        "name": "Sermon of the Decree Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66163
+      },
+      "121|vow of virtuosity": {
+        "level": 121,
+        "name": "Vow of Virtuosity Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66102
+      },
+      "121|word of acceptance": {
+        "level": 121,
+        "name": "Word of Acceptance Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66194
+      },
+      "121|yaulp xviii": {
+        "level": 121,
+        "name": "Yaulp XVIII Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66118
+      },
+      "122|avowed elixir": {
+        "level": 122,
+        "name": "Avowed Elixir Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66075
+      },
+      "122|decree": {
+        "level": 122,
+        "name": "Decree Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66078
+      },
+      "122|divine interference": {
+        "level": 122,
+        "name": "Divine Interference Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66209
+      },
+      "122|divine liturgy": {
+        "level": 122,
+        "name": "Divine Liturgy Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66147
+      },
+      "122|hammer of the remembered": {
+        "level": 122,
+        "name": "Hammer of the Remembered Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66247
+      },
+      "122|nineteenth commandment": {
+        "level": 122,
+        "name": "Nineteenth Commandment Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66157
+      },
+      "122|ward of commitment": {
+        "level": 122,
+        "name": "Ward of Commitment Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66235
+      },
+      "122|ward of repudiation": {
+        "level": 122,
+        "name": "Ward of Repudiation Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66121
+      },
+      "123|avowed intervention": {
+        "level": 123,
+        "name": "Avowed Intervention Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66172
+      },
+      "123|avowed light": {
+        "level": 123,
+        "name": "Avowed Light Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66087
+      },
+      "123|greater aegis of vie": {
+        "level": 123,
+        "name": "Greater Aegis of Vie Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66081
+      },
+      "123|issuance of heroism": {
+        "level": 123,
+        "name": "Issuance of Heroism Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66215
+      },
+      "123|promised remediation": {
+        "level": 123,
+        "name": "Promised Remediation Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66096
+      },
+      "123|sound of heroism": {
+        "level": 123,
+        "name": "Sound of Heroism Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66090
+      },
+      "123|syllable of acceptance": {
+        "level": 123,
+        "name": "Syllable of Acceptance Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66241
+      },
+      "123|vow of retribution": {
+        "level": 123,
+        "name": "Vow of Retribution Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66221
+      },
+      "124|avowed acquittal": {
+        "level": 124,
+        "name": "Avowed Acquittal Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66244
+      },
+      "124|chromaruption": {
+        "level": 124,
+        "name": "Chromaruption Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66160
+      },
+      "124|hand of avowed infusion": {
+        "level": 124,
+        "name": "Hand of Avowed Infusion Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66230
+      },
+      "124|mark of thormir": {
+        "level": 124,
+        "name": "Mark of Thormir Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66111
+      },
+      "124|shining steel": {
+        "level": 124,
+        "name": "Shining Steel Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66197
+      },
+      "124|silent doctrine": {
+        "level": 124,
+        "name": "Silent Doctrine Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66130
+      },
+      "124|unrelenting hammer of zeal": {
+        "level": 124,
+        "name": "Unrelenting Hammer of Zeal Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66144
+      },
+      "124|unyielding admonition": {
+        "level": 124,
+        "name": "Unyielding Admonition Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66178
+      },
+      "124|word of greater vivification": {
+        "level": 124,
+        "name": "Word of Greater Vivification Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66169
+      },
+      "125|acceptance splash": {
+        "level": 125,
+        "name": "Acceptance Splash Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66206
+      },
+      "125|armor of the avowed": {
+        "level": 125,
+        "name": "Armor of the Avowed Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66133
+      },
+      "125|avowed contravention": {
+        "level": 125,
+        "name": "Avowed Contravention Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66181
+      },
+      "125|elixir of realization": {
+        "level": 125,
+        "name": "Elixir of Realization Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66138
+      },
+      "125|heroic renewal": {
+        "level": 125,
+        "name": "Heroic Renewal Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66166
+      },
+      "125|mercenary's hand of commitment": {
+        "level": 125,
+        "name": "Mercenary's Hand of Commitment Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66256
+      },
+      "125|rallied citadel of vie": {
+        "level": 125,
+        "name": "Rallied Citadel of Vie Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66141
+      },
+      "125|rallied greater aegis of vie": {
+        "level": 125,
+        "name": "Rallied Greater Aegis of Vie Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66093
+      },
+      "125|resplendent ground": {
+        "level": 125,
+        "name": "Resplendent Ground Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66150
+      },
+      "125|tectonic bedlam": {
+        "level": 125,
+        "name": "Tectonic Bedlam Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66114
+      }
+    },
+    "DRU": {
+      "121|beast's bestowing": {
+        "level": 121,
+        "name": "Beast's Bestowing Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66753
+      },
+      "121|clench of ro": {
+        "level": 121,
+        "name": "Clench of Ro Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66814
+      },
+      "121|emboldened growth": {
+        "level": 121,
+        "name": "Emboldened Growth Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66861
+      },
+      "121|frondbarb": {
+        "level": 121,
+        "name": "Frondbarb Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66774
+      },
+      "121|nature's empathy": {
+        "level": 121,
+        "name": "Nature's Empathy Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66718
+      },
+      "121|revelry of the stormborn": {
+        "level": 121,
+        "name": "Revelry of the Stormborn Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66703
+      },
+      "121|searing sunray": {
+        "level": 121,
+        "name": "Searing Sunray Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66700
+      },
+      "121|unrelenting hail": {
+        "level": 121,
+        "name": "Unrelenting Hail Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66709
+      },
+      "122|algid breath": {
+        "level": 122,
+        "name": "Algid Breath Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66721
+      },
+      "122|dismantle the unnatural": {
+        "level": 122,
+        "name": "Dismantle the Unnatural Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66770
+      },
+      "122|forlorn chill": {
+        "level": 122,
+        "name": "Forlorn Chill Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66838
+      },
+      "122|heliacal immolation": {
+        "level": 122,
+        "name": "Heliacal Immolation Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66835
+      },
+      "122|overwhelming growth": {
+        "level": 122,
+        "name": "Overwhelming Growth Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66799
+      },
+      "122|promised regrowth": {
+        "level": 122,
+        "name": "Promised Regrowth Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66793
+      },
+      "122|visage of ro": {
+        "level": 122,
+        "name": "Visage of Ro Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66852
+      },
+      "122|vivavida": {
+        "level": 122,
+        "name": "Vivavida Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66729
+      },
+      "123|bramblespike coat": {
+        "level": 123,
+        "name": "Bramblespike Coat Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66735
+      },
+      "123|coldburst aura": {
+        "level": 123,
+        "name": "Coldburst Aura Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66820
+      },
+      "123|horde of hotaria": {
+        "level": 123,
+        "name": "Horde of Hotaria Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66732
+      },
+      "123|remote sunscorch": {
+        "level": 123,
+        "name": "Remote Sunscorch Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66808
+      },
+      "123|sunbliss blessing": {
+        "level": 123,
+        "name": "Sunbliss Blessing Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66802
+      },
+      "123|survival of the heroic": {
+        "level": 123,
+        "name": "Survival of the Heroic Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66790
+      },
+      "123|tempest roar": {
+        "level": 123,
+        "name": "Tempest Roar Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66841
+      },
+      "123|winter's wildgale": {
+        "level": 123,
+        "name": "Winter's Wildgale Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66738
+      },
+      "124|adrenaline fury": {
+        "level": 124,
+        "name": "Adrenaline Fury Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66764
+      },
+      "124|chitin of the reptile": {
+        "level": 124,
+        "name": "Chitin of the Reptile Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66781
+      },
+      "124|mythic frost": {
+        "level": 124,
+        "name": "Mythic Frost Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66712
+      },
+      "124|mythical moonbeam": {
+        "level": 124,
+        "name": "Mythical Moonbeam Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66829
+      },
+      "124|remote moonshiver": {
+        "level": 124,
+        "name": "Remote Moonshiver Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66855
+      },
+      "124|summer sunscald": {
+        "level": 124,
+        "name": "Summer Sunscald Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66750
+      },
+      "124|sunscald": {
+        "level": 124,
+        "name": "Sunscald Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66747
+      },
+      "125|chill of the ferntender": {
+        "level": 125,
+        "name": "Chill of the Ferntender Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66844
+      },
+      "125|coldbite crystals": {
+        "level": 125,
+        "name": "Coldbite Crystals Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66758
+      },
+      "125|lunacea": {
+        "level": 125,
+        "name": "Lunacea Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66778
+      },
+      "125|mask of the ferntender": {
+        "level": 125,
+        "name": "Mask of the Ferntender Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66761
+      },
+      "125|nature's boiling wrath": {
+        "level": 125,
+        "name": "Nature's Boiling Wrath Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66706
+      },
+      "125|resuscitation": {
+        "level": 125,
+        "name": "Resuscitation Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66832
+      },
+      "125|tectonic bedlam": {
+        "level": 125,
+        "name": "Tectonic Bedlam Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66114
+      }
+    },
+    "ENC": {
+      "121|aegis of dhakka": {
+        "level": 121,
+        "name": "Aegis of Dhakka Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67981
+      },
+      "121|chromatic spike": {
+        "level": 121,
+        "name": "Chromatic Spike Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67918
+      },
+      "121|cognitive appropriation": {
+        "level": 121,
+        "name": "Cognitive Appropriation Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67975
+      },
+      "121|esoteric rune": {
+        "level": 121,
+        "name": "Esoteric Rune Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67785
+      },
+      "121|flariton's animation": {
+        "level": 121,
+        "name": "Flariton's Animation Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67791
+      },
+      "121|flummox": {
+        "level": 121,
+        "name": "Flummox Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67829
+      },
+      "121|legion of dhakka": {
+        "level": 121,
+        "name": "Legion of Dhakka Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67984
+      },
+      "121|rune of zoraxmen": {
+        "level": 121,
+        "name": "Rune of Zoraxmen Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67794
+      },
+      "121|shield of memories": {
+        "level": 121,
+        "name": "Shield of Memories Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67788
+      },
+      "121|tears of kasha": {
+        "level": 121,
+        "name": "Tears of Kasha Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67859
+      },
+      "122|chromaclap": {
+        "level": 122,
+        "name": "Chromaclap Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67924
+      },
+      "122|compulsion": {
+        "level": 122,
+        "name": "Compulsion Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67804
+      },
+      "122|docile mind": {
+        "level": 122,
+        "name": "Docile Mind Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67797
+      },
+      "122|esoteric aura": {
+        "level": 122,
+        "name": "Esoteric Aura Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67868
+      },
+      "122|esoteric echo": {
+        "level": 122,
+        "name": "Esoteric Echo Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67953
+      },
+      "122|flummoxing flash": {
+        "level": 122,
+        "name": "Flummoxing Flash Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67895
+      },
+      "122|remote color calibration": {
+        "level": 122,
+        "name": "Remote Color Calibration Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67943
+      },
+      "122|roar of tashan": {
+        "level": 122,
+        "name": "Roar of Tashan Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67801
+      },
+      "122|runic scintillation aura": {
+        "level": 122,
+        "name": "Runic Scintillation Aura Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67904
+      },
+      "122|shield of inescapability": {
+        "level": 122,
+        "name": "Shield of Inescapability Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67420
+      },
+      "123|aegis of elmara": {
+        "level": 123,
+        "name": "Aegis of Elmara Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67808
+      },
+      "123|asphyxiating grasp": {
+        "level": 123,
+        "name": "Asphyxiating Grasp Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67817
+      },
+      "123|chaotic conundrum": {
+        "level": 123,
+        "name": "Chaotic Conundrum Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67914
+      },
+      "123|consoling issuance": {
+        "level": 123,
+        "name": "Consoling Issuance Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67927
+      },
+      "123|disquieting rune": {
+        "level": 123,
+        "name": "Disquieting Rune Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67946
+      },
+      "123|inhibiting helix": {
+        "level": 123,
+        "name": "Inhibiting Helix Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67933
+      },
+      "123|intensifying aura": {
+        "level": 123,
+        "name": "Intensifying Aura Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67959
+      },
+      "123|mana reproduction": {
+        "level": 123,
+        "name": "Mana Reproduction Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67877
+      },
+      "123|polyradiant assault": {
+        "level": 123,
+        "name": "Polyradiant Assault Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67811
+      },
+      "123|wonderment": {
+        "level": 123,
+        "name": "Wonderment Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67814
+      },
+      "124|brimstone stability": {
+        "level": 124,
+        "name": "Brimstone Stability Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67823
+      },
+      "124|color calibration": {
+        "level": 124,
+        "name": "Color Calibration Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67826
+      },
+      "124|dismaying constriction": {
+        "level": 124,
+        "name": "Dismaying Constriction Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67936
+      },
+      "124|dizzying spindle": {
+        "level": 124,
+        "name": "Dizzying Spindle Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67832
+      },
+      "124|gloaming auspice": {
+        "level": 124,
+        "name": "Gloaming Auspice Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67965
+      },
+      "124|gloaming rune": {
+        "level": 124,
+        "name": "Gloaming Rune Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67862
+      },
+      "124|legion of ogna": {
+        "level": 124,
+        "name": "Legion of Ogna Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67835
+      },
+      "124|stupefying wave": {
+        "level": 124,
+        "name": "Stupefying Wave Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67820
+      },
+      "124|vexing glance": {
+        "level": 124,
+        "name": "Vexing Glance Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67987
+      },
+      "125|entrancing stare": {
+        "level": 125,
+        "name": "Entrancing Stare Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67910
+      },
+      "125|esoteric command": {
+        "level": 125,
+        "name": "Esoteric Command Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67838
+      },
+      "125|issuance of mana ripple": {
+        "level": 125,
+        "name": "Issuance of Mana Ripple Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67950
+      },
+      "125|mana ripple aura": {
+        "level": 125,
+        "name": "Mana Ripple Aura Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67898
+      },
+      "125|mind whirl": {
+        "level": 125,
+        "name": "Mind Whirl Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67874
+      },
+      "125|mindrend": {
+        "level": 125,
+        "name": "Mindrend Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67939
+      },
+      "125|perilous confounding": {
+        "level": 125,
+        "name": "Perilous Confounding Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67968
+      },
+      "125|polyradiant rune": {
+        "level": 125,
+        "name": "Polyradiant Rune Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67853
+      },
+      "125|ward of the stupefier": {
+        "level": 125,
+        "name": "Ward of the Stupefier Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67847
+      }
+    },
+    "MAG": {
+      "121|bolt of molten dacite": {
+        "level": 121,
+        "name": "Bolt of Molten Dacite Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67635
+      },
+      "121|burnout xvi": {
+        "level": 121,
+        "name": "Burnout XVI Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67657
+      },
+      "121|malosinera": {
+        "level": 121,
+        "name": "Malosinera Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67631
+      },
+      "121|ruination of sand": {
+        "level": 121,
+        "name": "Ruination of Sand Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67709
+      },
+      "121|shield of memories": {
+        "level": 121,
+        "name": "Shield of Memories Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67788
+      },
+      "121|valorforged bodyguard": {
+        "level": 121,
+        "name": "Valorforged Bodyguard Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67700
+      },
+      "122|beam of molten dacite": {
+        "level": 122,
+        "name": "Beam of Molten Dacite Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67676
+      },
+      "122|courageous guardian": {
+        "level": 122,
+        "name": "Courageous Guardian Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67645
+      },
+      "122|fusillade of many": {
+        "level": 122,
+        "name": "Fusillade of Many Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67691
+      },
+      "122|shield of inescapability": {
+        "level": 122,
+        "name": "Shield of Inescapability Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67420
+      },
+      "122|shock of memorial steel": {
+        "level": 122,
+        "name": "Shock of Memorial Steel Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67648
+      },
+      "122|valiant symbiosis": {
+        "level": 122,
+        "name": "Valiant Symbiosis Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67670
+      },
+      "123|beam of kukris": {
+        "level": 123,
+        "name": "Beam of Kukris Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67721
+      },
+      "123|boiling skin": {
+        "level": 123,
+        "name": "Boiling Skin Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67651
+      },
+      "123|omphacite stance": {
+        "level": 123,
+        "name": "Omphacite Stance Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67654
+      },
+      "123|promised reconstitution": {
+        "level": 123,
+        "name": "Promised Reconstitution Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 68015
+      },
+      "123|rain of molten dacite": {
+        "level": 123,
+        "name": "Rain of Molten Dacite Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67642
+      },
+      "123|renewal of shoru": {
+        "level": 123,
+        "name": "Renewal of Shoru Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67663
+      },
+      "123|summon valorous servant": {
+        "level": 123,
+        "name": "Summon Valorous Servant Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67724
+      },
+      "124|aegis of valorforged": {
+        "level": 124,
+        "name": "Aegis of Valorforged Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67330
+      },
+      "124|chaotic magnanimity": {
+        "level": 124,
+        "name": "Chaotic Magnanimity Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67703
+      },
+      "124|cremating sands": {
+        "level": 124,
+        "name": "Cremating Sands Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67660
+      },
+      "124|dismantle the unnatural": {
+        "level": 124,
+        "name": "Dismantle the Unnatural Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66770
+      },
+      "124|iceflame palisade": {
+        "level": 124,
+        "name": "Iceflame Palisade Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67679
+      },
+      "124|igneous veil": {
+        "level": 124,
+        "name": "Igneous Veil Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67694
+      },
+      "124|rain of kukris": {
+        "level": 124,
+        "name": "Rain of Kukris Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67667
+      },
+      "125|chaotic magma": {
+        "level": 125,
+        "name": "Chaotic Magma Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67749
+      },
+      "125|gather zeal": {
+        "level": 125,
+        "name": "Gather Zeal Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67712
+      },
+      "125|ravening servant": {
+        "level": 125,
+        "name": "Ravening Servant Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67688
+      },
+      "125|remote ravening servant": {
+        "level": 125,
+        "name": "Remote Ravening Servant Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67685
+      },
+      "125|spear of molten dacite": {
+        "level": 125,
+        "name": "Spear of Molten Dacite Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67715
+      },
+      "125|summon valorous minion": {
+        "level": 125,
+        "name": "Summon Valorous Minion Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67736
+      }
+    },
+    "MNK": {
+      "121|convalesce": {
+        "level": 121,
+        "name": "Convalesce Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66002
+      },
+      "121|fatewalker's synergy": {
+        "level": 121,
+        "name": "Fatewalker's Synergy Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66886
+      },
+      "121|phantom whisper": {
+        "level": 121,
+        "name": "Phantom Whisper Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66893
+      },
+      "122|storied reflexes": {
+        "level": 122,
+        "name": "Storied Reflexes Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66908
+      },
+      "122|tiger's symmetry": {
+        "level": 122,
+        "name": "Tiger's Symmetry Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66902
+      },
+      "123|echo of diversion": {
+        "level": 123,
+        "name": "Echo of Diversion Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66882
+      },
+      "123|moment of stillness": {
+        "level": 123,
+        "name": "Moment of Stillness Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66896
+      },
+      "124|uncia's fang": {
+        "level": 124,
+        "name": "Uncia's Fang Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66914
+      },
+      "125|defy death": {
+        "level": 125,
+        "name": "Defy Death Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66899
+      },
+      "125|flurry of fists": {
+        "level": 125,
+        "name": "Flurry of Fists Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66890
+      }
+    },
+    "NEC": {
+      "121|dotal's swift venom": {
+        "level": 121,
+        "name": "Dotal's Swift Venom Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67369
+      },
+      "121|extort essence": {
+        "level": 121,
+        "name": "Extort Essence Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67288
+      },
+      "121|ghastly leech": {
+        "level": 121,
+        "name": "Ghastly Leech Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67426
+      },
+      "121|goremand's decay": {
+        "level": 121,
+        "name": "Goremand's Decay Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67281
+      },
+      "121|grip of terrastride": {
+        "level": 121,
+        "name": "Grip of Terrastride Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67402
+      },
+      "121|horrifying shriek": {
+        "level": 121,
+        "name": "Horrifying Shriek Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67306
+      },
+      "121|necrotizing venin": {
+        "level": 121,
+        "name": "Necrotizing Venin Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67278
+      },
+      "121|shield of memories": {
+        "level": 121,
+        "name": "Shield of Memories Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67788
+      },
+      "122|blevak's swift deconstruction": {
+        "level": 122,
+        "name": "Blevak's Swift Deconstruction Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67387
+      },
+      "122|cascading runeshield": {
+        "level": 122,
+        "name": "Cascading Runeshield Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67372
+      },
+      "122|deterioration": {
+        "level": 122,
+        "name": "Deterioration Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67345
+      },
+      "122|extermination": {
+        "level": 122,
+        "name": "Extermination Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67294
+      },
+      "122|helmsbane's grasp": {
+        "level": 122,
+        "name": "Helmsbane's Grasp Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67297
+      },
+      "122|scent of the realm": {
+        "level": 122,
+        "name": "Scent of The Realm Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67300
+      },
+      "122|shield of inescapability": {
+        "level": 122,
+        "name": "Shield of Inescapability Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67420
+      },
+      "122|sigil of putrefaction": {
+        "level": 122,
+        "name": "Sigil of Putrefaction Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67291
+      },
+      "123|arcanaforged's flashblaze": {
+        "level": 123,
+        "name": "Arcanaforged's Flashblaze Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67390
+      },
+      "123|bestow ruin": {
+        "level": 123,
+        "name": "Bestow Ruin Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67360
+      },
+      "123|bracing revival": {
+        "level": 123,
+        "name": "Bracing Revival Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67315
+      },
+      "123|chaotic fetor": {
+        "level": 123,
+        "name": "Chaotic Fetor Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67405
+      },
+      "123|golemskin": {
+        "level": 123,
+        "name": "Golemskin Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67309
+      },
+      "123|pyre of the abandoned": {
+        "level": 123,
+        "name": "Pyre of the Abandoned Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67318
+      },
+      "123|reminiscence manacles": {
+        "level": 123,
+        "name": "Reminiscence Manacles Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67312
+      },
+      "123|soullash": {
+        "level": 123,
+        "name": "Soullash Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67423
+      },
+      "124|aegis of valorforged": {
+        "level": 124,
+        "name": "Aegis of Valorforged Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67330
+      },
+      "124|afflicted darkness": {
+        "level": 124,
+        "name": "Afflicted Darkness Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67303
+      },
+      "124|ignite remembrance": {
+        "level": 124,
+        "name": "Ignite Remembrance Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67351
+      },
+      "124|mind disintegrate": {
+        "level": 124,
+        "name": "Mind Disintegrate Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67336
+      },
+      "124|ogna's swift sickness": {
+        "level": 124,
+        "name": "Ogna's Swift Sickness Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67393
+      },
+      "124|pyre of illandrin": {
+        "level": 124,
+        "name": "Pyre of Illandrin Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67342
+      },
+      "124|realmside": {
+        "level": 124,
+        "name": "Realmside Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67324
+      },
+      "124|uncia's pallid haze": {
+        "level": 124,
+        "name": "Uncia's Pallid Haze Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67321
+      },
+      "124|zoraxmen's command": {
+        "level": 124,
+        "name": "Zoraxmen's Command Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67327
+      },
+      "125|call ravening skeleton": {
+        "level": 125,
+        "name": "Call Ravening Skeleton Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67366
+      },
+      "125|decree for blood": {
+        "level": 125,
+        "name": "Decree for Blood Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67284
+      },
+      "125|immolate bones": {
+        "level": 125,
+        "name": "Immolate Bones Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67399
+      },
+      "125|instill ally": {
+        "level": 125,
+        "name": "Instill Ally Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67354
+      },
+      "125|luggald venom": {
+        "level": 125,
+        "name": "Luggald Venom Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67333
+      },
+      "125|putrefying wounds": {
+        "level": 125,
+        "name": "Putrefying Wounds Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67414
+      },
+      "125|raging shadow": {
+        "level": 125,
+        "name": "Raging Shadow Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67348
+      },
+      "125|trablic's swift lifedraw": {
+        "level": 125,
+        "name": "Trablic's Swift Lifedraw Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67396
+      }
+    },
+    "PAL": {
+      "121|assuring words": {
+        "level": 121,
+        "name": "Assuring Words Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66373
+      },
+      "121|avowed force": {
+        "level": 121,
+        "name": "Avowed Force Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66274
+      },
+      "121|avowed touch": {
+        "level": 121,
+        "name": "Avowed Touch Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66271
+      },
+      "121|convalesce": {
+        "level": 121,
+        "name": "Convalesce Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66002
+      },
+      "121|doctrine of repudiation": {
+        "level": 121,
+        "name": "Doctrine of Repudiation Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66416
+      },
+      "121|mark of helmsbane": {
+        "level": 121,
+        "name": "Mark of Helmsbane Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66352
+      },
+      "121|revelation": {
+        "level": 121,
+        "name": "Revelation Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66316
+      },
+      "121|righteous disdain": {
+        "level": 121,
+        "name": "Righteous Disdain Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66382
+      },
+      "122|avowed light": {
+        "level": 122,
+        "name": "Avowed Light Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66287
+      },
+      "122|chastise": {
+        "level": 122,
+        "name": "Chastise Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66376
+      },
+      "122|crush of the wayunder": {
+        "level": 122,
+        "name": "Crush of the Wayunder Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66346
+      },
+      "122|fanatical audacity": {
+        "level": 122,
+        "name": "Fanatical Audacity Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66391
+      },
+      "122|lesson of remembrance": {
+        "level": 122,
+        "name": "Lesson of Remembrance Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66290
+      },
+      "122|mark of the forgotten hero": {
+        "level": 122,
+        "name": "Mark of the Forgotten Hero Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66328
+      },
+      "122|petition for honor": {
+        "level": 122,
+        "name": "Petition for Honor Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66281
+      },
+      "123|armor of avowal": {
+        "level": 123,
+        "name": "Armor of Avowal Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66307
+      },
+      "123|armor of heroic faith": {
+        "level": 123,
+        "name": "Armor of Heroic Faith Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66293
+      },
+      "123|avowed cleansing": {
+        "level": 123,
+        "name": "Avowed Cleansing Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66296
+      },
+      "123|burst of sunspring": {
+        "level": 123,
+        "name": "Burst of Sunspring Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66277
+      },
+      "123|gird": {
+        "level": 123,
+        "name": "Gird Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66340
+      },
+      "123|mantle of the remembered": {
+        "level": 123,
+        "name": "Mantle of the Remembered Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66358
+      },
+      "123|splash of heroism": {
+        "level": 123,
+        "name": "Splash of Heroism Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66364
+      },
+      "124|angst": {
+        "level": 124,
+        "name": "Angst Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66388
+      },
+      "124|crush of the heroic": {
+        "level": 124,
+        "name": "Crush of the Heroic Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66349
+      },
+      "124|force of the avowed": {
+        "level": 124,
+        "name": "Force of the Avowed Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66410
+      },
+      "124|restoring steel": {
+        "level": 124,
+        "name": "Restoring Steel Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66404
+      },
+      "124|unconditional affirmation": {
+        "level": 124,
+        "name": "Unconditional Affirmation Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66394
+      },
+      "124|unwavering stance": {
+        "level": 124,
+        "name": "Unwavering Stance Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66343
+      },
+      "124|wave of regret": {
+        "level": 124,
+        "name": "Wave of Regret Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66299
+      },
+      "125|aurora of realizing": {
+        "level": 125,
+        "name": "Aurora of Realizing Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66331
+      },
+      "125|avowed fury": {
+        "level": 125,
+        "name": "Avowed Fury Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66334
+      },
+      "125|brilliant denouncement": {
+        "level": 125,
+        "name": "Brilliant Denouncement Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66355
+      },
+      "125|force of the forge": {
+        "level": 125,
+        "name": "Force of the Forge Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66419
+      },
+      "125|force of the wayunder": {
+        "level": 125,
+        "name": "Force of the Wayunder Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66304
+      },
+      "125|preservation of the fern effect": {
+        "level": 125,
+        "name": "Preservation of the Fern Effect RK. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66325
+      },
+      "125|preservation of the fern": {
+        "level": 125,
+        "name": "Preservation of the Fern Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66322
+      },
+      "125|protective acceptance": {
+        "level": 125,
+        "name": "Protective Acceptance Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66367
+      }
+    },
+    "RNG": {
+      "121|convalesce": {
+        "level": 121,
+        "name": "Convalesce Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66002
+      },
+      "121|drifting obscurity": {
+        "level": 121,
+        "name": "Drifting Obscurity Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66429
+      },
+      "121|elizerain spring": {
+        "level": 121,
+        "name": "Elizerain Spring Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66426
+      },
+      "121|hotaria swarm": {
+        "level": 121,
+        "name": "Hotaria Swarm Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66423
+      },
+      "121|inevitable shots": {
+        "level": 121,
+        "name": "Inevitable Shots Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66438
+      },
+      "121|maelstrom of blades": {
+        "level": 121,
+        "name": "Maelstrom of Blades Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66441
+      },
+      "122|enraging drop kicks": {
+        "level": 122,
+        "name": "Enraging Drop Kicks Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66451
+      },
+      "122|frostsquall boon": {
+        "level": 122,
+        "name": "Frostsquall Boon Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66454
+      },
+      "122|gelid wind": {
+        "level": 122,
+        "name": "Gelid Wind Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66445
+      },
+      "122|jolting drop kicks": {
+        "level": 122,
+        "name": "Jolting Drop Kicks Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66448
+      },
+      "122|jolting emberquartz": {
+        "level": 122,
+        "name": "Jolting Emberquartz Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66460
+      },
+      "122|lingering obscurity": {
+        "level": 122,
+        "name": "Lingering Obscurity Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66466
+      },
+      "123|fernflash boon": {
+        "level": 123,
+        "name": "Fernflash Boon Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66494
+      },
+      "123|laurion ash": {
+        "level": 123,
+        "name": "Laurion Ash Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66479
+      },
+      "123|needlespike coat": {
+        "level": 123,
+        "name": "Needlespike Coat Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66482
+      },
+      "123|shalowain's crucible cloak": {
+        "level": 123,
+        "name": "Shalowain's Crucible Cloak Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66469
+      },
+      "123|swarm of fernflies": {
+        "level": 123,
+        "name": "Swarm of Fernflies Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66485
+      },
+      "123|therapeutic balm": {
+        "level": 123,
+        "name": "Therapeutic Balm Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66476
+      },
+      "124|desperate quenching": {
+        "level": 124,
+        "name": "Desperate Quenching Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66520
+      },
+      "124|devastating spate": {
+        "level": 124,
+        "name": "Devastating Spate Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66514
+      },
+      "124|eyes of the phoenix": {
+        "level": 124,
+        "name": "Eyes of the Phoenix Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66508
+      },
+      "124|frenzy of arrows": {
+        "level": 124,
+        "name": "Frenzy of Arrows Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66511
+      },
+      "124|summer's deluge": {
+        "level": 124,
+        "name": "Summer's Deluge Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66498
+      },
+      "125|arcing blades": {
+        "level": 125,
+        "name": "Arcing Blades Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66528
+      },
+      "125|engulfed by the hunt": {
+        "level": 125,
+        "name": "Engulfed by the Hunt Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66537
+      },
+      "125|fernstalker's discipline": {
+        "level": 125,
+        "name": "Fernstalker's Discipline Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66543
+      },
+      "125|focused frenzy of arrows": {
+        "level": 125,
+        "name": "Focused Frenzy of Arrows Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66534
+      },
+      "125|heartbreak": {
+        "level": 125,
+        "name": "Heartbreak Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66525
+      },
+      "125|shadowveil": {
+        "level": 125,
+        "name": "Shadowveil Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66432
+      }
+    },
+    "ROG": {
+      "121|bamboozle": {
+        "level": 121,
+        "name": "Bamboozle Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67067
+      },
+      "121|convalesce": {
+        "level": 121,
+        "name": "Convalesce Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66002
+      },
+      "121|reckless edge discipline": {
+        "level": 121,
+        "name": "Reckless Edge Discipline Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67103
+      },
+      "121|unsuspecting mark": {
+        "level": 121,
+        "name": "Unsuspecting Mark Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67093
+      },
+      "122|blinding glister": {
+        "level": 122,
+        "name": "Blinding Glister Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67058
+      },
+      "122|jugular hew": {
+        "level": 122,
+        "name": "Jugular Hew Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67070
+      },
+      "122|shadowed speed discipline": {
+        "level": 122,
+        "name": "Shadowed Speed Discipline Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67121
+      },
+      "123|carve": {
+        "level": 123,
+        "name": "Carve Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67061
+      },
+      "123|tenacious dagger-throw": {
+        "level": 123,
+        "name": "Tenacious Dagger-Throw Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67084
+      },
+      "123|venomous blade": {
+        "level": 123,
+        "name": "Venomous Blade Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67106
+      },
+      "124|crinotoxin discipline": {
+        "level": 124,
+        "name": "Crinotoxin Discipline Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67112
+      },
+      "124|pinpoint fault": {
+        "level": 124,
+        "name": "Pinpoint Fault Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67064
+      },
+      "124|trickery": {
+        "level": 124,
+        "name": "Trickery Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67099
+      },
+      "124|veiled blade": {
+        "level": 124,
+        "name": "Veiled Blade Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67115
+      },
+      "125|enthralling smoke": {
+        "level": 125,
+        "name": "Enthralling Smoke Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67073
+      },
+      "125|mayhem": {
+        "level": 125,
+        "name": "Mayhem Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67087
+      },
+      "125|storied escape": {
+        "level": 125,
+        "name": "Storied Escape Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67079
+      }
+    },
+    "SHD": {
+      "121|bond of tatalros": {
+        "level": 121,
+        "name": "Bond of Tatalros Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66564
+      },
+      "121|charka's bite": {
+        "level": 121,
+        "name": "Charka's Bite Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66567
+      },
+      "121|convalesce": {
+        "level": 121,
+        "name": "Convalesce Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66002
+      },
+      "121|goblin skin": {
+        "level": 121,
+        "name": "Goblin Skin Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66648
+      },
+      "121|mental wretchedness": {
+        "level": 121,
+        "name": "Mental Wretchedness Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66685
+      },
+      "121|mortimus' horror": {
+        "level": 121,
+        "name": "Mortimus' Horror Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66612
+      },
+      "121|terror of tarantis": {
+        "level": 121,
+        "name": "Terror of Tarantis Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66579
+      },
+      "122|blood of shoru": {
+        "level": 122,
+        "name": "Blood of Shoru Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66588
+      },
+      "122|incapacitating blade": {
+        "level": 122,
+        "name": "Incapacitating Blade Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66663
+      },
+      "122|oppressor's audacity": {
+        "level": 122,
+        "name": "Oppressor's Audacity Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66660
+      },
+      "122|petition for power": {
+        "level": 122,
+        "name": "Petition for Power Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66582
+      },
+      "122|plague of the fleawalker": {
+        "level": 122,
+        "name": "Plague of the Fleawalker Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66633
+      },
+      "122|shroud of rimeclaw": {
+        "level": 122,
+        "name": "Shroud of Rimeclaw Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66573
+      },
+      "122|vitriolic darkness": {
+        "level": 122,
+        "name": "Vitriolic Darkness Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66651
+      },
+      "123|geomimus mantle": {
+        "level": 123,
+        "name": "Geomimus Mantle Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66636
+      },
+      "123|gift of fandrel": {
+        "level": 123,
+        "name": "Gift of Fandrel Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66594
+      },
+      "123|gird": {
+        "level": 123,
+        "name": "Gird Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66340
+      },
+      "123|insidious repudiation": {
+        "level": 123,
+        "name": "Insidious Repudiation Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66691
+      },
+      "123|kanghammer's carapace": {
+        "level": 123,
+        "name": "Kanghammer's Carapace Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66621
+      },
+      "123|kar's covenant": {
+        "level": 123,
+        "name": "Kar's Covenant Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66597
+      },
+      "123|minion of fandrel": {
+        "level": 123,
+        "name": "Minion of Fandrel Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66591
+      },
+      "124|animus": {
+        "level": 124,
+        "name": "Animus Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66603
+      },
+      "124|call of blight": {
+        "level": 124,
+        "name": "Call of Blight Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66654
+      },
+      "124|drape of the ankexfen": {
+        "level": 124,
+        "name": "Drape of the Ankexfen Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66606
+      },
+      "124|odious bargain": {
+        "level": 124,
+        "name": "Odious Bargain Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66681
+      },
+      "124|spear of lazam": {
+        "level": 124,
+        "name": "Spear of Lazam Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66600
+      },
+      "124|unconditional acrimony": {
+        "level": 124,
+        "name": "Unconditional Acrimony Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66666
+      },
+      "124|unwavering stance": {
+        "level": 124,
+        "name": "Unwavering Stance Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66343
+      },
+      "124|vitriolic blight": {
+        "level": 124,
+        "name": "Vitriolic Blight Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66657
+      },
+      "125|dire rebuke": {
+        "level": 125,
+        "name": "Dire Rebuke Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66642
+      },
+      "125|dire squelch": {
+        "level": 125,
+        "name": "Dire Squelch Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66645
+      },
+      "125|incarnadine blade": {
+        "level": 125,
+        "name": "Incarnadine Blade Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66675
+      },
+      "125|krizad's skin": {
+        "level": 125,
+        "name": "Krizad's Skin Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66627
+      },
+      "125|torrent of desolation": {
+        "level": 125,
+        "name": "Torrent of Desolation Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66694
+      },
+      "125|touch of flariton": {
+        "level": 125,
+        "name": "Touch of Flariton Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66609
+      },
+      "125|touch of mortimus": {
+        "level": 125,
+        "name": "Touch of Mortimus Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66558
+      }
+    },
+    "SHM": {
+      "121|breath of the hotariton": {
+        "level": 121,
+        "name": "Breath of the Hotariton Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67140
+      },
+      "121|malevolent decay": {
+        "level": 121,
+        "name": "Malevolent Decay Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67259
+      },
+      "121|overwhelming growth": {
+        "level": 121,
+        "name": "Overwhelming Growth Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66799
+      },
+      "121|red eye's spear of venom": {
+        "level": 121,
+        "name": "Red Eye's Spear of Venom Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67127
+      },
+      "121|rimeclaw's drowse": {
+        "level": 121,
+        "name": "Rimeclaw's Drowse Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67161
+      },
+      "121|talisman of the manul": {
+        "level": 121,
+        "name": "Talisman of the Manul Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67131
+      },
+      "122|grayleaf's recourse": {
+        "level": 122,
+        "name": "Grayleaf's Recourse Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67222
+      },
+      "122|krizad's affliction": {
+        "level": 122,
+        "name": "Krizad's Affliction Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67249
+      },
+      "122|malosinera": {
+        "level": 122,
+        "name": "Malosinera Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67631
+      },
+      "122|moroseness": {
+        "level": 122,
+        "name": "Moroseness Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67184
+      },
+      "122|suja's faithful": {
+        "level": 122,
+        "name": "Suja's Faithful Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67137
+      },
+      "122|uncia's malady": {
+        "level": 122,
+        "name": "Uncia's Malady Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67219
+      },
+      "123|halcyon gale": {
+        "level": 123,
+        "name": "Halcyon Gale Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67170
+      },
+      "123|hotarata breath": {
+        "level": 123,
+        "name": "Hotarata Breath Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67262
+      },
+      "123|immortal intervention": {
+        "level": 123,
+        "name": "Immortal Intervention Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67200
+      },
+      "123|matlock's mending": {
+        "level": 123,
+        "name": "Matlock's Mending Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67143
+      },
+      "123|oka's bite": {
+        "level": 123,
+        "name": "Oka's Bite Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67151
+      },
+      "123|reminiscent counterbias": {
+        "level": 123,
+        "name": "Reminiscent Counterbias Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67209
+      },
+      "123|skraiw's pandemic": {
+        "level": 123,
+        "name": "Skraiw's Pandemic Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67237
+      },
+      "124|caustic blood": {
+        "level": 124,
+        "name": "Caustic Blood Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67167
+      },
+      "124|ice barrage": {
+        "level": 124,
+        "name": "Ice Barrage Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67155
+      },
+      "124|korsh's venom": {
+        "level": 124,
+        "name": "Korsh's Venom Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67240
+      },
+      "124|malediction": {
+        "level": 124,
+        "name": "Malediction Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67158
+      },
+      "124|nectar of obscurity": {
+        "level": 124,
+        "name": "Nectar of Obscurity Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67175
+      },
+      "124|traumatic exchange": {
+        "level": 124,
+        "name": "Traumatic Exchange Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67148
+      },
+      "125|fandrel's curse": {
+        "level": 125,
+        "name": "Fandrel's Curse Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67256
+      },
+      "125|gelid gift": {
+        "level": 125,
+        "name": "Gelid Gift Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67216
+      },
+      "125|pack of ancestral beasts": {
+        "level": 125,
+        "name": "Pack of Ancestral Beasts Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67203
+      },
+      "125|reckless reinvigoration": {
+        "level": 125,
+        "name": "Reckless Reinvigoration Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67243
+      },
+      "125|reverie of renewal": {
+        "level": 125,
+        "name": "Reverie of Renewal Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67181
+      },
+      "125|ward of heroic deeds": {
+        "level": 125,
+        "name": "Ward of Heroic Deeds Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67194
+      }
+    },
+    "WAR": {
+      "121|armor of rallosian runes": {
+        "level": 121,
+        "name": "Armor of Rallosian Runes Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66005
+      },
+      "121|convalesce": {
+        "level": 121,
+        "name": "Convalesce Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66002
+      },
+      "121|mortimus' roar": {
+        "level": 121,
+        "name": "Mortimus' Roar Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66026
+      },
+      "122|end of the line": {
+        "level": 122,
+        "name": "End of the Line Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66062
+      },
+      "122|razor tongue discipline": {
+        "level": 122,
+        "name": "Razor Tongue Discipline Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66047
+      },
+      "122|unconditional attention": {
+        "level": 122,
+        "name": "Unconditional Attention Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66038
+      },
+      "123|climactic stand": {
+        "level": 123,
+        "name": "Climactic Stand Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66011
+      },
+      "123|distressing shout": {
+        "level": 123,
+        "name": "Distressing Shout Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66053
+      },
+      "123|infuriate": {
+        "level": 123,
+        "name": "Infuriate Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66020
+      },
+      "124|decisive strike": {
+        "level": 124,
+        "name": "Decisive Strike Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66029
+      },
+      "124|spiraling blades": {
+        "level": 124,
+        "name": "Spiraling Blades Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66017
+      },
+      "124|warrior's resolve": {
+        "level": 124,
+        "name": "Warrior's Resolve Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66059
+      },
+      "125|field bulwark": {
+        "level": 125,
+        "name": "Field Bulwark Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66032
+      },
+      "125|vigorous defense": {
+        "level": 125,
+        "name": "Vigorous Defense Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 66035
+      }
+    },
+    "WIZ": {
+      "121|aegis of remembrance": {
+        "level": 121,
+        "name": "Aegis of Remembrance Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67519
+      },
+      "121|claw of the battleforged": {
+        "level": 121,
+        "name": "Claw of the Battleforged Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67581
+      },
+      "121|concussive blast": {
+        "level": 121,
+        "name": "Concussive Blast Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67445
+      },
+      "121|cremating beam": {
+        "level": 121,
+        "name": "Cremating Beam Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67540
+      },
+      "121|katelamaka": {
+        "level": 121,
+        "name": "Katelamaka Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67575
+      },
+      "121|lure of winter memories": {
+        "level": 121,
+        "name": "Lure of Winter Memories Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67439
+      },
+      "121|shield of memories": {
+        "level": 121,
+        "name": "Shield of Memories Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67788
+      },
+      "121|wildspell strike": {
+        "level": 121,
+        "name": "Wildspell Strike Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67545
+      },
+      "122|cloudburst lightningstrike": {
+        "level": 122,
+        "name": "Cloudburst Lightningstrike Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67460
+      },
+      "122|contemplative harvest": {
+        "level": 122,
+        "name": "Contemplative Harvest Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67457
+      },
+      "122|ethereal blitz": {
+        "level": 122,
+        "name": "Ethereal Blitz Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67578
+      },
+      "122|gyre of flame": {
+        "level": 122,
+        "name": "Gyre of Flame Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67454
+      },
+      "122|leap of static arcs": {
+        "level": 122,
+        "name": "Leap of Static Arcs Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67477
+      },
+      "122|rime pillar": {
+        "level": 122,
+        "name": "Rime Pillar Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67565
+      },
+      "122|shield of inescapability": {
+        "level": 122,
+        "name": "Shield of Inescapability Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67420
+      },
+      "122|spinalfreeze": {
+        "level": 122,
+        "name": "Spinalfreeze Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67571
+      },
+      "123|chaos flare": {
+        "level": 123,
+        "name": "Chaos Flare Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67537
+      },
+      "123|claw of ingot": {
+        "level": 123,
+        "name": "Claw of Ingot Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67607
+      },
+      "123|coolmist guard": {
+        "level": 123,
+        "name": "Coolmist Guard Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67528
+      },
+      "123|frostblast": {
+        "level": 123,
+        "name": "Frostblast Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67480
+      },
+      "123|funnel of uncia": {
+        "level": 123,
+        "name": "Funnel of Uncia Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67557
+      },
+      "123|lightning cyclone": {
+        "level": 123,
+        "name": "Lightning Cyclone Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67474
+      },
+      "123|lure of the arcanaforged": {
+        "level": 123,
+        "name": "Lure of the Arcanaforged Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67465
+      },
+      "123|mail of the crystalwing": {
+        "level": 123,
+        "name": "Mail of the Crystalwing Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67468
+      },
+      "124|bifurcated lightning": {
+        "level": 124,
+        "name": "Bifurcated Lightning Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67471
+      },
+      "124|ethereal freeze": {
+        "level": 124,
+        "name": "Ethereal Freeze Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67562
+      },
+      "124|flashroast": {
+        "level": 124,
+        "name": "Flashroast Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67501
+      },
+      "124|glacial ice cascade": {
+        "level": 124,
+        "name": "Glacial Ice Cascade Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67495
+      },
+      "124|kindleheart's pyroblade": {
+        "level": 124,
+        "name": "Kindleheart's Pyroblade Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67498
+      },
+      "124|planarflame pillar": {
+        "level": 124,
+        "name": "Planarflame Pillar Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67568
+      },
+      "124|planescale husk": {
+        "level": 124,
+        "name": "Planescale Husk Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67489
+      },
+      "124|volcanic burst": {
+        "level": 124,
+        "name": "Volcanic Burst Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67492
+      },
+      "125|claw of ankexfen": {
+        "level": 125,
+        "name": "Claw of Ankexfen Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67510
+      },
+      "125|ethereal immolation": {
+        "level": 125,
+        "name": "Ethereal Immolation Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67436
+      },
+      "125|kindleheart's fire": {
+        "level": 125,
+        "name": "Kindleheart's Fire Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67525
+      },
+      "125|rimeclaw torrent": {
+        "level": 125,
+        "name": "Rimeclaw Torrent Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67522
+      },
+      "125|tears of the rescued": {
+        "level": 125,
+        "name": "Tears of the Rescued Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67442
+      },
+      "125|teladaka": {
+        "level": 125,
+        "name": "Teladaka Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67516
+      },
+      "125|thricewoven effulgence": {
+        "level": 125,
+        "name": "Thricewoven Effulgence Rk. III",
+        "expansion": "Laurion's Song",
+        "spell_id": 67531
+      }
+    }
+  }
+}

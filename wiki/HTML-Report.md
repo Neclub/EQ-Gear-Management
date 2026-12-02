@@ -8,7 +8,7 @@ HTML reports show the EQGM version on the title graphic next to the generated da
 
 ## Layout
 
-- **Left sidebar** — EQGM crest, **Theme** menu, collapsible section groups (**Gear**, **Spells**, **Augs**, **Quests & Achievements**), gold-rail section buttons, Lucide-style icons, then **Character filter** chips (directly under the nav, not at the bottom of the window). Each open starts with **Gear** expanded on **Team Gear**; the other groups start collapsed. Click a group heading to expand or collapse its tabs. **Theme** changes the report colors immediately. The choice is remembered in that browser; a new report still opens in the theme selected as **Report** on the setup screen until you pick another one here.
+- **Left sidebar** — EQGM crest, **Theme** menu, collapsible section groups (**Gear**, **Spells**, **Augs**, **Quests & Achievements**), gold-rail section buttons, Lucide-style icons, then **Character filter** chips (directly under the nav, not at the bottom of the window). Each open starts with **Gear** expanded on **Team Gear**; the other groups start collapsed. Click a group heading to expand or collapse its tabs. **Theme** changes the report colors immediately. The choice is remembered in that browser.
 - **Main area** — rounded title nameplate (e.g. `Bristlebane Team Inventory`, character count, generation date, and EQGM version), toolbar, and the active section’s table
 - **Footer** — gear-tier color legend when viewing **Team Gear**
 
@@ -20,7 +20,7 @@ Same sections as Excel (omitted when empty, same rules as the workbook), grouped
 
 - **Gear** — Team Gear, Gear T-Level, Raid BiS, Missing Ores, Unmade Gear → [[Gear]]
 - **Spells** — Missing Spells, Missing Useful Spells, Missing Runes, Rune Inventory → [[Spells]]
-- **Augs** — Type 7/8 Augs, Type 5 Augs, Type 18/19 Augs (each when that chip is on) → [[Augs]]
+- **Augs** — Type 7/8 Augs, Type 5 Augs, Type 18/19 Augs (included when inventories are loaded) → [[Augs]]
 - **Quests & Achievements** — Missing Collections, Quests, Raid Achievements, Hunters, Slayer, Tradeskills, Heroic AA, Achievement Summary → [[Quests and Achievements]]
 
 ---
@@ -34,7 +34,7 @@ Same sections as Excel (omitted when empty, same rules as the workbook), grouped
 | **Visible slots** | Toolbar (gear tabs) | All / Visible / Non-visible — replaces the old Visibility column in HTML |
 | **Character** dropdown | Toolbar (table tabs, Type 7/8 Augs, Type 5 Augs, and Raid BiS) | Filter Missing Spells, Missing Useful Spells, Raid Achievements, Hunters, Slayer, Tradeskills, Missing Collections, Quests, etc. to one character; on **Type 5 Augs** / **Type 7/8 Augs** / **Raid BiS**, filter to one persona |
 | **Rune type** | Toolbar (Missing Spells) | All / Minor / Lesser / Median / Greater / Glowing |
-| **Expansion** dropdown | Toolbar (table tabs) | Filter **Missing Spells**, **Missing Useful Spells**, and achievement tables by expansion (full name plus year; defaults to the **current expansion** on first open for achievements); on **Missing Runes** and **Rune Inventory**, filter to one expansion / rune family |
+| **Expansion** dropdown | Toolbar (table tabs) | Filter **Missing Spells**, **Missing Useful Spells**, and achievement tables by expansion (full name plus year; defaults to the **Gear up to** expansion on first open for achievements); on **Missing Runes** and **Rune Inventory**, filter to one expansion / rune family |
 | **Zone** | Toolbar (Quests, Hunters) | Filter Mercenary/Partisan rows or hunter cards to one zone (options follow the current Expansion filter) |
 | **Event** | Toolbar (Raid Achievements) | Filter raid cards to one event (e.g. Echo of Hate). Options follow the current Expansion filter |
 | **Achievements** | Toolbar (Heroic AA) | All / Completed / Incomplete |

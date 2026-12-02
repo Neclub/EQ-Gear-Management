@@ -1,0 +1,3137 @@
+{
+  "version": 1,
+  "slug": "tol",
+  "expansion": "Terror of Luclin",
+  "source": "https://spells.eqresource.com/spellsearch.php",
+  "fetched_at": "2026-12-01T23:53:32.543906+00:00",
+  "spells": {
+    "BRD": {
+      "116|aria of pli xin liako": {
+        "level": 116,
+        "name": "Aria of Pli Xin Liako Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62975
+      },
+      "116|coagulus' chant of disease": {
+        "level": 116,
+        "name": "Coagulus' Chant of Disease Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62978
+      },
+      "116|lullaby of nightfall": {
+        "level": 116,
+        "name": "Lullaby of Nightfall Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62972
+      },
+      "116|pulse of nikolas": {
+        "level": 116,
+        "name": "Pulse of Nikolas Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62981
+      },
+      "116|silence of quietus": {
+        "level": 116,
+        "name": "Silence of Quietus Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62969
+      },
+      "116|vibrato barrier": {
+        "level": 116,
+        "name": "Vibrato Barrier Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62984
+      },
+      "117|aura of shei vinitras": {
+        "level": 117,
+        "name": "Aura of Shei Vinitras Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62996
+      },
+      "117|echo of shei vinitras": {
+        "level": 117,
+        "name": "Echo of Shei Vinitras Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63005
+      },
+      "117|fatesong of lucca": {
+        "level": 117,
+        "name": "Fatesong of Lucca Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62993
+      },
+      "117|sogran's insult": {
+        "level": 117,
+        "name": "Sogran's Insult Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63002
+      },
+      "117|sylra fris' chant of frost": {
+        "level": 117,
+        "name": "Sylra Fris' Chant of Frost Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62990
+      },
+      "118|chorus of shei vinitras": {
+        "level": 118,
+        "name": "Chorus of Shei Vinitras Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63014
+      },
+      "118|constance's aria": {
+        "level": 118,
+        "name": "Constance's Aria Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63011
+      },
+      "118|cruor's chant of poison": {
+        "level": 118,
+        "name": "Cruor's Chant of Poison Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63023
+      },
+      "118|fyrthek fior's psalm of potency": {
+        "level": 118,
+        "name": "Fyrthek Fior's Psalm of Potency Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63020
+      },
+      "118|kai's reckless renewal": {
+        "level": 118,
+        "name": "Kai's Reckless Renewal Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63029
+      },
+      "118|psalm of the pious": {
+        "level": 118,
+        "name": "Psalm of the Pious Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63032
+      },
+      "118|satisfying accelerando": {
+        "level": 118,
+        "name": "Satisfying Accelerando Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63026
+      },
+      "118|xetheg's spry sonata": {
+        "level": 118,
+        "name": "Xetheg's Spry Sonata Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63017
+      },
+      "119|namdrows' assonant binding": {
+        "level": 119,
+        "name": "Namdrows' Assonant Binding Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63053
+      },
+      "119|shojralen's song of suffering": {
+        "level": 119,
+        "name": "Shojralen's Song of Suffering Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63035
+      },
+      "119|slumber of the diabo": {
+        "level": 119,
+        "name": "Slumber of the Diabo Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63044
+      },
+      "119|voice of the diabo": {
+        "level": 119,
+        "name": "Voice of the Diabo Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63041
+      },
+      "119|war march of centien xi va xakra": {
+        "level": 119,
+        "name": "War March of Centien Xi Va Xakra Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63056
+      },
+      "119|zelinstein's lively crescendo": {
+        "level": 119,
+        "name": "Zelinstein's Lively Crescendo Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63047
+      },
+      "120|arcane harmony": {
+        "level": 120,
+        "name": "Arcane Harmony Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63065
+      },
+      "120|aura of pli xin liako": {
+        "level": 120,
+        "name": "Aura of Pli Xin Liako Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63074
+      },
+      "120|echo of pli xin liako": {
+        "level": 120,
+        "name": "Echo of Pli Xin Liako Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63089
+      },
+      "120|luclin's burning call": {
+        "level": 120,
+        "name": "Luclin's Burning Call Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63095
+      },
+      "120|shak dathor's chant of flame": {
+        "level": 120,
+        "name": "Shak Dathor's Chant of Flame Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63062
+      },
+      "120|von deek's spiteful lyric": {
+        "level": 120,
+        "name": "Von Deek's Spiteful Lyric Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63083
+      },
+      "120|war chorus of the bloodbeast": {
+        "level": 120,
+        "name": "War Chorus of the Bloodbeast Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63059
+      },
+      "120|wave of nocturn": {
+        "level": 120,
+        "name": "Wave of Nocturn Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63080
+      }
+    },
+    "BST": {
+      "116|akhevan blood": {
+        "level": 116,
+        "name": "Akhevan Blood Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64066
+      },
+      "116|bestial fierceness": {
+        "level": 116,
+        "name": "Bestial Fierceness Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64070
+      },
+      "116|night's calming": {
+        "level": 116,
+        "name": "Night's Calming Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62002
+      },
+      "116|panthea's aggression": {
+        "level": 116,
+        "name": "Panthea's Aggression Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64085
+      },
+      "116|panthea's protection": {
+        "level": 116,
+        "name": "Panthea's Protection Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64088
+      },
+      "116|salve of jaegir": {
+        "level": 116,
+        "name": "Salve of Jaegir Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64063
+      },
+      "116|symbiotic alliance": {
+        "level": 116,
+        "name": "Symbiotic Alliance Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64076
+      },
+      "117|cissela's melioration": {
+        "level": 117,
+        "name": "Cissela's Melioration Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64101
+      },
+      "117|cissela's miracle": {
+        "level": 117,
+        "name": "Cissela's Miracle Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64104
+      },
+      "117|crystalline lance": {
+        "level": 117,
+        "name": "Crystalline Lance Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64095
+      },
+      "117|dire bite": {
+        "level": 117,
+        "name": "Dire Bite Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64107
+      },
+      "117|eruption of claws": {
+        "level": 117,
+        "name": "Eruption of Claws Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64113
+      },
+      "117|korah's mending": {
+        "level": 117,
+        "name": "Korah's Mending Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64091
+      },
+      "117|vampyric endemic": {
+        "level": 117,
+        "name": "Vampyric Endemic Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64098
+      },
+      "117|wearying bite": {
+        "level": 117,
+        "name": "Wearying Bite Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64116
+      },
+      "118|frozen blight": {
+        "level": 118,
+        "name": "Frozen Blight Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64132
+      },
+      "118|promised relief": {
+        "level": 118,
+        "name": "Promised Relief Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64057
+      },
+      "118|protective warder": {
+        "level": 118,
+        "name": "Protective Warder Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64141
+      },
+      "118|unsurpassed velocity": {
+        "level": 118,
+        "name": "Unsurpassed Velocity Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64125
+      },
+      "118|zelniak's bite": {
+        "level": 118,
+        "name": "Zelniak's Bite Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64129
+      },
+      "119|aegis of rumblecrush": {
+        "level": 119,
+        "name": "Aegis of Rumblecrush Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63336
+      },
+      "119|clobber": {
+        "level": 119,
+        "name": "Clobber Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64153
+      },
+      "119|growl of the clouded leopard": {
+        "level": 119,
+        "name": "Growl of the Clouded Leopard Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64156
+      },
+      "119|polar roar": {
+        "level": 119,
+        "name": "Polar Roar Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64162
+      },
+      "119|spirit of siver": {
+        "level": 119,
+        "name": "Spirit of Siver Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64147
+      },
+      "119|sylra fris' chill": {
+        "level": 119,
+        "name": "Sylra Fris' Chill Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64165
+      },
+      "120|ander's feralgia": {
+        "level": 120,
+        "name": "Ander's Feralgia Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64180
+      },
+      "120|bellow at the moon": {
+        "level": 120,
+        "name": "Bellow at the Moon Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64175
+      },
+      "120|spellbreaker's fortress": {
+        "level": 120,
+        "name": "Spellbreaker's Fortress Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64169
+      },
+      "120|va xakra's maelstrom": {
+        "level": 120,
+        "name": "Va Xakra's Maelstrom Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64189
+      }
+    },
+    "BER": {
+      "116|night's calming": {
+        "level": 116,
+        "name": "Night's Calming Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62002
+      },
+      "116|oppressing frenzy": {
+        "level": 116,
+        "name": "Oppressing Frenzy Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64216
+      },
+      "116|primed retaliation": {
+        "level": 116,
+        "name": "Primed Retaliation Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64210
+      },
+      "116|tendon shred": {
+        "level": 116,
+        "name": "Tendon Shred Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64207
+      },
+      "117|frothing rage": {
+        "level": 117,
+        "name": "Frothing Rage Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64228
+      },
+      "117|swift punch": {
+        "level": 117,
+        "name": "Swift Punch Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64222
+      },
+      "117|vicious whirl": {
+        "level": 117,
+        "name": "Vicious Whirl Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64225
+      },
+      "118|instinctive retaliation": {
+        "level": 118,
+        "name": "Instinctive Retaliation Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64237
+      },
+      "118|maiming axe throw": {
+        "level": 118,
+        "name": "Maiming Axe Throw Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64249
+      },
+      "118|temple shatter": {
+        "level": 118,
+        "name": "Temple Shatter Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64246
+      },
+      "119|buttressed frenzy": {
+        "level": 119,
+        "name": "Buttressed Frenzy Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64258
+      },
+      "119|jarring impact": {
+        "level": 119,
+        "name": "Jarring Impact Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64252
+      },
+      "119|pulverizing volley": {
+        "level": 119,
+        "name": "Pulverizing Volley Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64255
+      },
+      "120|axe of xin diabo": {
+        "level": 120,
+        "name": "Axe of Xin Diabo Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64276
+      },
+      "120|blinding frenzy": {
+        "level": 120,
+        "name": "Blinding Frenzy Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64264
+      },
+      "120|shared violence": {
+        "level": 120,
+        "name": "Shared Violence Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64270
+      }
+    },
+    "CLR": {
+      "116|aweblast": {
+        "level": 116,
+        "name": "Aweblast Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62094
+      },
+      "116|contenting glow": {
+        "level": 116,
+        "name": "Contenting Glow Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62097
+      },
+      "116|extirpate the undead": {
+        "level": 116,
+        "name": "Extirpate the Undead Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62080
+      },
+      "116|guileless remedy": {
+        "level": 116,
+        "name": "Guileless Remedy Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62086
+      },
+      "116|vindication": {
+        "level": 116,
+        "name": "Vindication Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62112
+      },
+      "116|vow of tenacity": {
+        "level": 116,
+        "name": "Vow of Tenacity Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62100
+      },
+      "116|word of redress": {
+        "level": 116,
+        "name": "Word of Redress Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62115
+      },
+      "116|yaulp xvii": {
+        "level": 116,
+        "name": "Yaulp XVII Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62091
+      },
+      "117|divine bulwark": {
+        "level": 117,
+        "name": "Divine Bulwark Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62132
+      },
+      "117|divine mediation": {
+        "level": 117,
+        "name": "Divine Mediation Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62138
+      },
+      "117|divine writ": {
+        "level": 117,
+        "name": "Divine Writ Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62122
+      },
+      "117|eighteenth rejuvenation": {
+        "level": 117,
+        "name": "Eighteenth Rejuvenation Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62135
+      },
+      "117|hallowed elixir": {
+        "level": 117,
+        "name": "Hallowed Elixir Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62119
+      },
+      "117|hammer of penance": {
+        "level": 117,
+        "name": "Hammer of Penance Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62151
+      },
+      "117|ward of persistence": {
+        "level": 117,
+        "name": "Ward of Persistence Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62145
+      },
+      "117|ward of prohibition": {
+        "level": 117,
+        "name": "Ward of Prohibition Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62126
+      },
+      "118|atoned intervention": {
+        "level": 118,
+        "name": "Atoned Intervention Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62200
+      },
+      "118|deny corruption": {
+        "level": 118,
+        "name": "Deny Corruption Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62071
+      },
+      "118|fervent light": {
+        "level": 118,
+        "name": "Fervent Light Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62188
+      },
+      "118|greater bulwark of vie": {
+        "level": 118,
+        "name": "Greater Bulwark of Vie Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62182
+      },
+      "118|issuance of conviction": {
+        "level": 118,
+        "name": "Issuance of Conviction Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62160
+      },
+      "118|promised reclamation": {
+        "level": 118,
+        "name": "Promised Reclamation Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62194
+      },
+      "118|sermon of repentance": {
+        "level": 118,
+        "name": "Sermon of Repentance Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62206
+      },
+      "118|sound of providence": {
+        "level": 118,
+        "name": "Sound of Providence Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62191
+      },
+      "118|syllable of invigoration": {
+        "level": 118,
+        "name": "Syllable of Invigoration Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62157
+      },
+      "118|venerated ground": {
+        "level": 118,
+        "name": "Venerated Ground Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62175
+      },
+      "118|vow of perniciousness": {
+        "level": 118,
+        "name": "Vow of Perniciousness Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62166
+      },
+      "119|chromablast": {
+        "level": 119,
+        "name": "Chromablast Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62224
+      },
+      "119|devout acquittal": {
+        "level": 119,
+        "name": "Devout Acquittal Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62239
+      },
+      "119|hand of unyielding infusion": {
+        "level": 119,
+        "name": "Hand of Unyielding Infusion Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62236
+      },
+      "119|incorruptible hammer of obliteration": {
+        "level": 119,
+        "name": "Incorruptible Hammer of Obliteration Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62221
+      },
+      "119|mark of ezra": {
+        "level": 119,
+        "name": "Mark of Ezra Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62212
+      },
+      "119|purge corruption": {
+        "level": 119,
+        "name": "Purge Corruption Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62215
+      },
+      "119|sanctified blood": {
+        "level": 119,
+        "name": "Sanctified Blood Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62077
+      },
+      "119|shining fortitude": {
+        "level": 119,
+        "name": "Shining Fortitude Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62227
+      },
+      "119|silent seal": {
+        "level": 119,
+        "name": "Silent Seal Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62218
+      },
+      "119|tectonic shadowvent": {
+        "level": 119,
+        "name": "Tectonic Shadowvent Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62074
+      },
+      "119|unyielding rebuke": {
+        "level": 119,
+        "name": "Unyielding Rebuke Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62209
+      },
+      "120|armor of penance": {
+        "level": 120,
+        "name": "Armor of Penance Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62242
+      },
+      "120|bastion of divinity": {
+        "level": 120,
+        "name": "Bastion of Divinity Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62253
+      },
+      "120|determined renewal": {
+        "level": 120,
+        "name": "Determined Renewal Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62262
+      },
+      "120|divine contravention": {
+        "level": 120,
+        "name": "Divine Contravention Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62268
+      },
+      "120|elixir of benevolence": {
+        "level": 120,
+        "name": "Elixir of Benevolence Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62247
+      },
+      "120|mercenary's hand of persistence": {
+        "level": 120,
+        "name": "Mercenary's Hand of Persistence Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62280
+      },
+      "120|rallied greater blessing of vie": {
+        "level": 120,
+        "name": "Rallied Greater Blessing of Vie Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62259
+      },
+      "120|rallied sanctuary of vie": {
+        "level": 120,
+        "name": "Rallied Sanctuary of Vie Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62250
+      },
+      "120|refreshing splash": {
+        "level": 120,
+        "name": "Refreshing Splash Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62277
+      },
+      "120|word of greater rejuvenation": {
+        "level": 120,
+        "name": "Word of Greater Rejuvenation Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62265
+      }
+    },
+    "DRU": {
+      "116|beast's bellowing": {
+        "level": 116,
+        "name": "Beast's Bellowing Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62768
+      },
+      "116|bedlam of the stormborn": {
+        "level": 116,
+        "name": "Bedlam of the Stormborn Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62761
+      },
+      "116|bolstered growth": {
+        "level": 116,
+        "name": "Bolstered Growth Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62752
+      },
+      "116|cinch of ro": {
+        "level": 116,
+        "name": "Cinch of Ro Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62771
+      },
+      "116|duskthorn": {
+        "level": 116,
+        "name": "Duskthorn Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62764
+      },
+      "116|heliacal conflagration": {
+        "level": 116,
+        "name": "Heliacal Conflagration Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62777
+      },
+      "116|howling hail": {
+        "level": 116,
+        "name": "Howling Hail Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62915
+      },
+      "116|nature's succor": {
+        "level": 116,
+        "name": "Nature's Succor Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62749
+      },
+      "116|nightwhisper's breeze": {
+        "level": 116,
+        "name": "Nightwhisper's Breeze Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62780
+      },
+      "116|tenebrous sunray": {
+        "level": 116,
+        "name": "Tenebrous Sunray Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62758
+      },
+      "117|chant of the zelniak": {
+        "level": 117,
+        "name": "Chant of the Zelniak Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62739
+      },
+      "117|clotavida": {
+        "level": 117,
+        "name": "Clotavida Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62794
+      },
+      "117|fervent growth": {
+        "level": 117,
+        "name": "Fervent Growth Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62742
+      },
+      "117|promised revivification": {
+        "level": 117,
+        "name": "Promised Revivification Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62797
+      },
+      "117|scrutiny of ro": {
+        "level": 117,
+        "name": "Scrutiny of Ro Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62803
+      },
+      "117|twilight breath": {
+        "level": 117,
+        "name": "Twilight Breath Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62786
+      },
+      "117|twilight chill": {
+        "level": 117,
+        "name": "Twilight Chill Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62783
+      },
+      "118|bloody roar": {
+        "level": 118,
+        "name": "Bloody Roar Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62842
+      },
+      "118|deny corruption": {
+        "level": 118,
+        "name": "Deny Corruption Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62071
+      },
+      "118|horde of duskwigs": {
+        "level": 118,
+        "name": "Horde of Duskwigs Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62809
+      },
+      "118|nightchill aura": {
+        "level": 118,
+        "name": "Nightchill Aura Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62833
+      },
+      "118|remote sunbolt": {
+        "level": 118,
+        "name": "Remote Sunbolt Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62827
+      },
+      "118|sanctified blood": {
+        "level": 118,
+        "name": "Sanctified Blood Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62077
+      },
+      "118|shadespine coat": {
+        "level": 118,
+        "name": "Shadespine Coat Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62812
+      },
+      "118|skin to lichen": {
+        "level": 118,
+        "name": "Skin to Lichen Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62806
+      },
+      "118|survival of the unrelenting": {
+        "level": 118,
+        "name": "Survival of the Unrelenting Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62824
+      },
+      "118|unmend the unnatural": {
+        "level": 118,
+        "name": "Unmend the Unnatural Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62745
+      },
+      "118|winter's wildbrume": {
+        "level": 118,
+        "name": "Winter's Wildbrume Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62815
+      },
+      "119|adrenaline spate": {
+        "level": 119,
+        "name": "Adrenaline Spate Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62854
+      },
+      "119|bulwark of the reptile": {
+        "level": 119,
+        "name": "Bulwark of the Reptile Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62860
+      },
+      "119|onyx moonbeam": {
+        "level": 119,
+        "name": "Onyx Moonbeam Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62845
+      },
+      "119|primal frost": {
+        "level": 119,
+        "name": "Primal Frost Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62869
+      },
+      "119|remote moonchill": {
+        "level": 119,
+        "name": "Remote Moonchill Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62882
+      },
+      "119|summer sunpyre": {
+        "level": 119,
+        "name": "Summer Sunpyre Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62851
+      },
+      "119|sunpyre": {
+        "level": 119,
+        "name": "Sunpyre Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62848
+      },
+      "119|sunwarmth blessing": {
+        "level": 119,
+        "name": "Sunwarmth Blessing Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62875
+      },
+      "120|chill of the dusksage tender": {
+        "level": 120,
+        "name": "Chill of the Dusksage Tender Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62903
+      },
+      "120|lunarush": {
+        "level": 120,
+        "name": "Lunarush Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62894
+      },
+      "120|mask of the dusksage tender": {
+        "level": 120,
+        "name": "Mask of the Dusksage Tender Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62891
+      },
+      "120|moonwhisper crystals": {
+        "level": 120,
+        "name": "Moonwhisper Crystals Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62912
+      },
+      "120|nature's sweltering wrath": {
+        "level": 120,
+        "name": "Nature's Sweltering Wrath Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62900
+      },
+      "120|sootheseance": {
+        "level": 120,
+        "name": "Sootheseance Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62897
+      },
+      "120|tectonic shadowvent": {
+        "level": 120,
+        "name": "Tectonic Shadowvent Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62074
+      }
+    },
+    "ENC": {
+      "116|addle": {
+        "level": 116,
+        "name": "Addle Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63847
+      },
+      "116|aegis of xetheg": {
+        "level": 116,
+        "name": "Aegis of Xetheg Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63866
+      },
+      "116|chromatic flare": {
+        "level": 116,
+        "name": "Chromatic Flare Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63854
+      },
+      "116|constance's animation": {
+        "level": 116,
+        "name": "Constance's Animation Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63841
+      },
+      "116|marvel's rune": {
+        "level": 116,
+        "name": "Marvel's Rune Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63838
+      },
+      "116|psychological appropriation": {
+        "level": 116,
+        "name": "Psychological Appropriation Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63860
+      },
+      "116|rune of tearc": {
+        "level": 116,
+        "name": "Rune of Tearc Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63844
+      },
+      "116|shield of shadow": {
+        "level": 116,
+        "name": "Shield of Shadow Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63835
+      },
+      "116|tears of xenacious": {
+        "level": 116,
+        "name": "Tears of Xenacious Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63850
+      },
+      "117|addling flash": {
+        "level": 117,
+        "name": "Addling Flash Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63878
+      },
+      "117|chromashear": {
+        "level": 117,
+        "name": "Chromashear Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63893
+      },
+      "117|edict of tashan": {
+        "level": 117,
+        "name": "Edict of Tashan Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63872
+      },
+      "117|inveigle": {
+        "level": 117,
+        "name": "Inveigle Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63875
+      },
+      "117|invigorated minion": {
+        "level": 117,
+        "name": "Invigorated Minion Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63908
+      },
+      "117|legion of xetheg": {
+        "level": 117,
+        "name": "Legion of Xetheg Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63905
+      },
+      "117|marvel's aura": {
+        "level": 117,
+        "name": "Marvel's Aura Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63881
+      },
+      "117|marvel's echo": {
+        "level": 117,
+        "name": "Marvel's Echo Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63899
+      },
+      "117|remote color conflagration": {
+        "level": 117,
+        "name": "Remote Color Conflagration Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63896
+      },
+      "117|runic incandescence aura": {
+        "level": 117,
+        "name": "Runic Incandescence Aura Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63887
+      },
+      "117|shield of inevitability": {
+        "level": 117,
+        "name": "Shield of Inevitability Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63333
+      },
+      "117|still mind": {
+        "level": 117,
+        "name": "Still Mind Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63869
+      },
+      "118|aegis of sefra": {
+        "level": 118,
+        "name": "Aegis of Sefra Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63912
+      },
+      "118|bewilderment": {
+        "level": 118,
+        "name": "Bewilderment Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63918
+      },
+      "118|chaotic puzzlement": {
+        "level": 118,
+        "name": "Chaotic Puzzlement Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63942
+      },
+      "118|enhancing aura": {
+        "level": 118,
+        "name": "Enhancing Aura Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63956
+      },
+      "118|ghastly rune": {
+        "level": 118,
+        "name": "Ghastly Rune Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63952
+      },
+      "118|mana rebirth": {
+        "level": 118,
+        "name": "Mana Rebirth Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63924
+      },
+      "118|polyluminous assault": {
+        "level": 118,
+        "name": "Polyluminous Assault Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63915
+      },
+      "118|throttling grip": {
+        "level": 118,
+        "name": "Throttling Grip Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63921
+      },
+      "118|tranquil issuance": {
+        "level": 118,
+        "name": "Tranquil Issuance Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63946
+      },
+      "119|bewildering wave": {
+        "level": 119,
+        "name": "Bewildering Wave Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63965
+      },
+      "119|brimstone endurance": {
+        "level": 119,
+        "name": "Brimstone Endurance Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63968
+      },
+      "119|color conflagration": {
+        "level": 119,
+        "name": "Color Conflagration Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63971
+      },
+      "119|confounding glance": {
+        "level": 119,
+        "name": "Confounding Glance Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63996
+      },
+      "119|dizzying vortex": {
+        "level": 119,
+        "name": "Dizzying Vortex Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63974
+      },
+      "119|eclipsed auspice": {
+        "level": 119,
+        "name": "Eclipsed Auspice Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63962
+      },
+      "119|eclipsed rune": {
+        "level": 119,
+        "name": "Eclipsed Rune Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63981
+      },
+      "119|issuance of amelioration": {
+        "level": 119,
+        "name": "Issuance of Amelioration Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63990
+      },
+      "119|legion of liako": {
+        "level": 119,
+        "name": "Legion of Liako Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63977
+      },
+      "119|perplexing constriction": {
+        "level": 119,
+        "name": "Perplexing Constriction Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63987
+      },
+      "120|issuance of mana radix": {
+        "level": 120,
+        "name": "Issuance of Mana Radix Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64033
+      },
+      "120|mana radix aura": {
+        "level": 120,
+        "name": "Mana Radix Aura Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64019
+      },
+      "120|marvel's command": {
+        "level": 120,
+        "name": "Marvel's Command Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63999
+      },
+      "120|mesmeric stare": {
+        "level": 120,
+        "name": "Mesmeric Stare Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64025
+      },
+      "120|mind vortex": {
+        "level": 120,
+        "name": "Mind Vortex Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64016
+      },
+      "120|mindreap": {
+        "level": 120,
+        "name": "Mindreap Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64029
+      },
+      "120|perilous bewilderment": {
+        "level": 120,
+        "name": "Perilous Bewilderment Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64036
+      },
+      "120|polyluminous rune": {
+        "level": 120,
+        "name": "Polyluminous Rune Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64010
+      },
+      "120|ward of the beguiler": {
+        "level": 120,
+        "name": "Ward of the Beguiler Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64007
+      }
+    },
+    "MAG": {
+      "116|bolt of molten olivine": {
+        "level": 116,
+        "name": "Bolt of Molten Olivine Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63683
+      },
+      "116|burnout xv": {
+        "level": 116,
+        "name": "Burnout XV Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63689
+      },
+      "116|destruction of sand": {
+        "level": 116,
+        "name": "Destruction of Sand Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63686
+      },
+      "116|malosinetra": {
+        "level": 116,
+        "name": "Malosinetra Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63178
+      },
+      "116|ophiolite bodyguard": {
+        "level": 116,
+        "name": "Ophiolite Bodyguard Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63692
+      },
+      "116|shield of shadow": {
+        "level": 116,
+        "name": "Shield of Shadow Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63835
+      },
+      "117|barrage of many": {
+        "level": 117,
+        "name": "Barrage of Many Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63708
+      },
+      "117|beam of molten olivine": {
+        "level": 117,
+        "name": "Beam of Molten Olivine Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63705
+      },
+      "117|relentless guardian": {
+        "level": 117,
+        "name": "Relentless Guardian Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63699
+      },
+      "117|relentless symbiosis": {
+        "level": 117,
+        "name": "Relentless Symbiosis Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63711
+      },
+      "117|shield of inevitability": {
+        "level": 117,
+        "name": "Shield of Inevitability Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63333
+      },
+      "117|shock of carbide steel": {
+        "level": 117,
+        "name": "Shock of Carbide Steel Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63702
+      },
+      "117|sickle of umbral modulation": {
+        "level": 117,
+        "name": "Sickle of Umbral Modulation Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63695
+      },
+      "118|beam of falchions": {
+        "level": 118,
+        "name": "Beam of Falchions Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63732
+      },
+      "118|kanoite stance": {
+        "level": 118,
+        "name": "Kanoite Stance Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63720
+      },
+      "118|promised relief": {
+        "level": 118,
+        "name": "Promised Relief Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 64057
+      },
+      "118|rain of molten olivine": {
+        "level": 118,
+        "name": "Rain of Molten Olivine Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63729
+      },
+      "118|ravaging sands": {
+        "level": 118,
+        "name": "Ravaging Sands Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63723
+      },
+      "118|renewal of iilivina": {
+        "level": 118,
+        "name": "Renewal of Iilivina Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63726
+      },
+      "118|scorching skin": {
+        "level": 118,
+        "name": "Scorching Skin Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63717
+      },
+      "118|summon forbearing servant": {
+        "level": 118,
+        "name": "Summon Forbearing Servant Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63735
+      },
+      "118|unmend the unnatural": {
+        "level": 118,
+        "name": "Unmend the Unnatural Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62745
+      },
+      "119|aegis of rumblecrush": {
+        "level": 119,
+        "name": "Aegis of Rumblecrush Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63336
+      },
+      "119|chaotic largesse": {
+        "level": 119,
+        "name": "Chaotic Largesse Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63759
+      },
+      "119|fiery blast": {
+        "level": 119,
+        "name": "Fiery Blast Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63765
+      },
+      "119|iceflame barricade": {
+        "level": 119,
+        "name": "Iceflame Barricade Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63747
+      },
+      "119|rain of falchions": {
+        "level": 119,
+        "name": "Rain of Falchions Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63769
+      },
+      "119|volcanic veil": {
+        "level": 119,
+        "name": "Volcanic Veil Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63753
+      },
+      "120|chaotic calamity": {
+        "level": 120,
+        "name": "Chaotic Calamity Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63800
+      },
+      "120|gather vigor": {
+        "level": 120,
+        "name": "Gather Vigor Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63773
+      },
+      "120|remote roiling servant": {
+        "level": 120,
+        "name": "Remote Roiling Servant Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63797
+      },
+      "120|roiling servant": {
+        "level": 120,
+        "name": "Roiling Servant Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63794
+      },
+      "120|spear of molten luclinite": {
+        "level": 120,
+        "name": "Spear of Molten Luclinite Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63776
+      },
+      "120|summon forbearing minion": {
+        "level": 120,
+        "name": "Summon Forbearing Minion Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63782
+      }
+    },
+    "MNK": {
+      "116|bloodwalker's synergy": {
+        "level": 116,
+        "name": "Bloodwalker's Synergy Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62922
+      },
+      "116|dreamwhisper apparition": {
+        "level": 116,
+        "name": "Dreamwhisper Apparition Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62926
+      },
+      "116|night's calming": {
+        "level": 116,
+        "name": "Night's Calming Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62002
+      },
+      "116|sting of the netherbian": {
+        "level": 116,
+        "name": "Sting of the Netherbian Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62929
+      },
+      "117|disciplined reflexes": {
+        "level": 117,
+        "name": "Disciplined Reflexes Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62938
+      },
+      "117|dragon's poise": {
+        "level": 117,
+        "name": "Dragon's Poise Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62932
+      },
+      "118|breath of stillness": {
+        "level": 118,
+        "name": "Breath of Stillness Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62944
+      },
+      "118|echo of flinching": {
+        "level": 118,
+        "name": "Echo of Flinching Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62947
+      },
+      "119|counterblow discipline": {
+        "level": 119,
+        "name": "Counterblow Discipline Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62951
+      },
+      "119|perforate": {
+        "level": 119,
+        "name": "Perforate Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62005
+      },
+      "119|technique of the lunar fist": {
+        "level": 119,
+        "name": "Technique of the Lunar Fist Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62957
+      },
+      "120|buffeting of fists": {
+        "level": 120,
+        "name": "Buffeting of Fists Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62966
+      },
+      "120|repeal death": {
+        "level": 120,
+        "name": "Repeal Death Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62963
+      }
+    },
+    "NEC": {
+      "116|embalming venin": {
+        "level": 116,
+        "name": "Embalming Venin Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63339
+      },
+      "116|fleshrot's decay": {
+        "level": 116,
+        "name": "Fleshrot's Decay Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63342
+      },
+      "116|grip of quietus": {
+        "level": 116,
+        "name": "Grip of Quietus Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63351
+      },
+      "116|maraud essence": {
+        "level": 116,
+        "name": "Maraud Essence Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63345
+      },
+      "116|shield of shadow": {
+        "level": 116,
+        "name": "Shield of Shadow Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63835
+      },
+      "116|xenacious' swift venom": {
+        "level": 116,
+        "name": "Xenacious' Swift Venom Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63348
+      },
+      "117|cascading shadeshield": {
+        "level": 117,
+        "name": "Cascading Shadeshield Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63356
+      },
+      "117|decomposition": {
+        "level": 117,
+        "name": "Decomposition Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63386
+      },
+      "117|extinction": {
+        "level": 117,
+        "name": "Extinction Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63377
+      },
+      "117|scent of the grave": {
+        "level": 117,
+        "name": "Scent of The Grave Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63383
+      },
+      "117|shield of inevitability": {
+        "level": 117,
+        "name": "Shield of Inevitability Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63333
+      },
+      "117|sigil of undeath": {
+        "level": 117,
+        "name": "Sigil of Undeath Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63374
+      },
+      "117|the protector's grasp": {
+        "level": 117,
+        "name": "The Protector's Grasp Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63380
+      },
+      "117|xetheg's swift deconstruction": {
+        "level": 117,
+        "name": "Xetheg's Swift Deconstruction Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63371
+      },
+      "118|bestow rot": {
+        "level": 118,
+        "name": "Bestow Rot Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63413
+      },
+      "118|carrion skin": {
+        "level": 118,
+        "name": "Carrion Skin Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63392
+      },
+      "118|chaotic acridness": {
+        "level": 118,
+        "name": "Chaotic Acridness Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63404
+      },
+      "118|frigid salubrity": {
+        "level": 118,
+        "name": "Frigid Salubrity Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63398
+      },
+      "118|lunatic shriek": {
+        "level": 118,
+        "name": "Lunatic Shriek Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63389
+      },
+      "118|penumbra manacles": {
+        "level": 118,
+        "name": "Penumbra Manacles Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63395
+      },
+      "118|pyre of the neglected": {
+        "level": 118,
+        "name": "Pyre of the Neglected Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63401
+      },
+      "118|soulflay": {
+        "level": 118,
+        "name": "Soulflay Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63422
+      },
+      "118|thall va kelun's flashblaze": {
+        "level": 118,
+        "name": "Thall Va Kelun's Flashblaze Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63419
+      },
+      "119|aegis of rumblecrush": {
+        "level": 119,
+        "name": "Aegis of Rumblecrush Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63336
+      },
+      "119|diabo tatrua's swift sickness": {
+        "level": 119,
+        "name": "Diabo Tatrua's Swift Sickness Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63425
+      },
+      "119|harrowing darkness": {
+        "level": 119,
+        "name": "Harrowing Darkness Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63443
+      },
+      "119|ignite cognition": {
+        "level": 119,
+        "name": "Ignite Cognition Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63446
+      },
+      "119|lunaside": {
+        "level": 119,
+        "name": "Lunaside Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63431
+      },
+      "119|mind atrophy": {
+        "level": 119,
+        "name": "Mind Atrophy Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63434
+      },
+      "119|pyre of va xakra": {
+        "level": 119,
+        "name": "Pyre of Va Xakra Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63440
+      },
+      "119|zelnithak's pallid haze": {
+        "level": 119,
+        "name": "Zelnithak's Pallid Haze Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63428
+      },
+      "120|call roiling skeleton": {
+        "level": 120,
+        "name": "Call Roiling Skeleton Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63465
+      },
+      "120|cremate bones": {
+        "level": 120,
+        "name": "Cremate Bones Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63471
+      },
+      "120|hemorrhagic venom": {
+        "level": 120,
+        "name": "Hemorrhagic Venom Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63453
+      },
+      "120|infected wounds": {
+        "level": 120,
+        "name": "Infected Wounds Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63478
+      },
+      "120|inspire ally": {
+        "level": 120,
+        "name": "Inspire Ally Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63459
+      },
+      "120|mistmoore's command": {
+        "level": 120,
+        "name": "Mistmoore's Command Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63450
+      },
+      "120|proclamation for blood": {
+        "level": 120,
+        "name": "Proclamation for Blood Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63474
+      },
+      "120|scalding shadow": {
+        "level": 120,
+        "name": "Scalding Shadow Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63456
+      },
+      "120|twilight leech": {
+        "level": 120,
+        "name": "Twilight Leech Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63484
+      },
+      "120|xenacious' swift lifedraw": {
+        "level": 120,
+        "name": "Xenacious' Swift Lifedraw Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63468
+      }
+    },
+    "PAL": {
+      "116|balanced purity": {
+        "level": 116,
+        "name": "Balanced Purity Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62313
+      },
+      "116|consecrate": {
+        "level": 116,
+        "name": "Consecrate Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62304
+      },
+      "116|doctrine of annulment": {
+        "level": 116,
+        "name": "Doctrine of Annulment Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62322
+      },
+      "116|hymnal": {
+        "level": 116,
+        "name": "Hymnal Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62307
+      },
+      "116|mark of the protector": {
+        "level": 116,
+        "name": "Mark of the Protector Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62316
+      },
+      "116|night's calming": {
+        "level": 116,
+        "name": "Night's Calming Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62002
+      },
+      "116|pious force": {
+        "level": 116,
+        "name": "Pious Force Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62301
+      },
+      "116|soothing touch": {
+        "level": 116,
+        "name": "Soothing Touch Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62298
+      },
+      "116|tranquil words": {
+        "level": 116,
+        "name": "Tranquil Words Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62319
+      },
+      "117|ardent audacity": {
+        "level": 117,
+        "name": "Ardent Audacity Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62357
+      },
+      "117|crush of the twilight sea": {
+        "level": 117,
+        "name": "Crush of the Twilight Sea Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62348
+      },
+      "117|lesson of guilt": {
+        "level": 117,
+        "name": "Lesson of Guilt Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62336
+      },
+      "117|parlay for honor": {
+        "level": 117,
+        "name": "Parlay for Honor Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62327
+      },
+      "117|raptured light": {
+        "level": 117,
+        "name": "Raptured Light Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62333
+      },
+      "117|revered guardian discipline": {
+        "level": 117,
+        "name": "Revered Guardian Discipline Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62339
+      },
+      "117|upbraid": {
+        "level": 117,
+        "name": "Upbraid Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62351
+      },
+      "118|armor of the forthright": {
+        "level": 118,
+        "name": "Armor of the Forthright Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62375
+      },
+      "118|armor of unyielding grace": {
+        "level": 118,
+        "name": "Armor of Unyielding Grace Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62369
+      },
+      "118|burst of dawnbreak": {
+        "level": 118,
+        "name": "Burst of Dawnbreak Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62366
+      },
+      "118|forthright cleansing": {
+        "level": 118,
+        "name": "Forthright Cleansing Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62372
+      },
+      "118|repudiate": {
+        "level": 118,
+        "name": "Repudiate Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62292
+      },
+      "118|righteous censure": {
+        "level": 118,
+        "name": "Righteous Censure Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62360
+      },
+      "118|splash of repentance": {
+        "level": 118,
+        "name": "Splash of Repentance Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62390
+      },
+      "118|supernal mantle": {
+        "level": 118,
+        "name": "Supernal Mantle Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62384
+      },
+      "119|adamant stance": {
+        "level": 119,
+        "name": "Adamant Stance Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62295
+      },
+      "119|culpability": {
+        "level": 119,
+        "name": "Culpability Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62400
+      },
+      "119|force of generosity": {
+        "level": 119,
+        "name": "Force of Generosity Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62418
+      },
+      "119|mark of the eclipsed cohort": {
+        "level": 119,
+        "name": "Mark of the Eclipsed Cohort Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62393
+      },
+      "119|regenerating steel": {
+        "level": 119,
+        "name": "Regenerating Steel Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62412
+      },
+      "119|unrelenting affirmation": {
+        "level": 119,
+        "name": "Unrelenting Affirmation Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62403
+      },
+      "119|wave of bereavement": {
+        "level": 119,
+        "name": "Wave of Bereavement Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62396
+      },
+      "120|aurora of dawning": {
+        "level": 120,
+        "name": "Aurora of Dawning Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62424
+      },
+      "120|brilliant acquittal": {
+        "level": 120,
+        "name": "Brilliant Acquittal Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62442
+      },
+      "120|crush of the umbra": {
+        "level": 120,
+        "name": "Crush of the Umbra Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62439
+      },
+      "120|force of the maiden": {
+        "level": 120,
+        "name": "Force of the Maiden Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62455
+      },
+      "120|force of the umbra": {
+        "level": 120,
+        "name": "Force of the Umbra Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62452
+      },
+      "120|preservation of the basilica": {
+        "level": 120,
+        "name": "Preservation of the Basilica Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62433
+      },
+      "120|protective revelation": {
+        "level": 120,
+        "name": "Protective Revelation Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62445
+      },
+      "120|wrathful fury": {
+        "level": 120,
+        "name": "Wrathful Fury Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62427
+      }
+    },
+    "RNG": {
+      "116|bloodbeetle swarm": {
+        "level": 116,
+        "name": "Bloodbeetle Swarm Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62459
+      },
+      "116|claimed shots": {
+        "level": 116,
+        "name": "Claimed Shots Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62474
+      },
+      "116|darkflow spring": {
+        "level": 116,
+        "name": "Darkflow Spring Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62462
+      },
+      "116|drifting dreamshade": {
+        "level": 116,
+        "name": "Drifting Dreamshade Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62465
+      },
+      "116|duskveil": {
+        "level": 116,
+        "name": "Duskveil Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62468
+      },
+      "116|night's calming": {
+        "level": 116,
+        "name": "Night's Calming Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62002
+      },
+      "116|tempest of blades": {
+        "level": 116,
+        "name": "Tempest of Blades Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62477
+      },
+      "117|coagulated wind": {
+        "level": 117,
+        "name": "Coagulated Wind Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62481
+      },
+      "117|enraging roundhouse kicks": {
+        "level": 117,
+        "name": "Enraging Roundhouse Kicks Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62487
+      },
+      "117|jolting luclinite": {
+        "level": 117,
+        "name": "Jolting Luclinite Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62496
+      },
+      "117|jolting roundhouse kicks": {
+        "level": 117,
+        "name": "Jolting Roundhouse Kicks Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62484
+      },
+      "117|lingering quietus": {
+        "level": 117,
+        "name": "Lingering Quietus Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62502
+      },
+      "117|luclin's darkfire cloak": {
+        "level": 117,
+        "name": "Luclin's Darkfire Cloak Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62505
+      },
+      "117|nocturnal boon": {
+        "level": 117,
+        "name": "Nocturnal Boon Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62490
+      },
+      "118|lunar balm": {
+        "level": 118,
+        "name": "Lunar Balm Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62512
+      },
+      "118|lunarflare ash": {
+        "level": 118,
+        "name": "Lunarflare Ash Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62515
+      },
+      "118|lunarflare boon": {
+        "level": 118,
+        "name": "Lunarflare Boon Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62530
+      },
+      "118|moonthorn coat": {
+        "level": 118,
+        "name": "Moonthorn Coat Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62518
+      },
+      "118|swarm of bloodflies": {
+        "level": 118,
+        "name": "Swarm of Bloodflies Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62521
+      },
+      "119|desperate geyser": {
+        "level": 119,
+        "name": "Desperate Geyser Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62556
+      },
+      "119|devastating barrage": {
+        "level": 119,
+        "name": "Devastating Barrage Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62550
+      },
+      "119|eyes of the senshali": {
+        "level": 119,
+        "name": "Eyes of the Senshali Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62544
+      },
+      "119|summer's torrent": {
+        "level": 119,
+        "name": "Summer's Torrent Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62534
+      },
+      "119|whirlwind of arrows": {
+        "level": 119,
+        "name": "Whirlwind of Arrows Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62547
+      },
+      "120|dusksage stalker's discipline": {
+        "level": 120,
+        "name": "Dusksage Stalker's Discipline Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62579
+      },
+      "120|focused whirlwind of arrows": {
+        "level": 120,
+        "name": "Focused Whirlwind of Arrows Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62570
+      },
+      "120|heartruin": {
+        "level": 120,
+        "name": "Heartruin Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62561
+      },
+      "120|steeled by the hunt": {
+        "level": 120,
+        "name": "Steeled by the Hunt Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62573
+      },
+      "120|vociferous blades": {
+        "level": 120,
+        "name": "Vociferous Blades Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62564
+      }
+    },
+    "ROG": {
+      "116|ambuscade": {
+        "level": 116,
+        "name": "Ambuscade Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63107
+      },
+      "116|baleful aim discipline": {
+        "level": 116,
+        "name": "Baleful Aim Discipline Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63116
+      },
+      "116|foolish mark": {
+        "level": 116,
+        "name": "Foolish Mark Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63110
+      },
+      "116|night's calming": {
+        "level": 116,
+        "name": "Night's Calming Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62002
+      },
+      "117|blinding candescence": {
+        "level": 117,
+        "name": "Blinding Candescence Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63125
+      },
+      "117|jugular rend": {
+        "level": 117,
+        "name": "Jugular Rend Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63122
+      },
+      "117|unseeable discipline": {
+        "level": 117,
+        "name": "Unseeable Discipline Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63128
+      },
+      "118|lance": {
+        "level": 118,
+        "name": "Lance Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63134
+      },
+      "118|netherbian blade": {
+        "level": 118,
+        "name": "Netherbian Blade Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63140
+      },
+      "118|precise dagger-throw": {
+        "level": 118,
+        "name": "Precise Dagger-Throw Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63137
+      },
+      "119|beguile": {
+        "level": 119,
+        "name": "Beguile Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63146
+      },
+      "119|exotoxin discipline": {
+        "level": 119,
+        "name": "Exotoxin Discipline Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63152
+      },
+      "119|obfuscated blade": {
+        "level": 119,
+        "name": "Obfuscated Blade Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63155
+      },
+      "120|agitating smoke": {
+        "level": 120,
+        "name": "Agitating Smoke Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63161
+      },
+      "120|gutsy escape": {
+        "level": 120,
+        "name": "Gutsy Escape Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63167
+      },
+      "120|shadowstrike": {
+        "level": 120,
+        "name": "Shadowstrike Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63172
+      }
+    },
+    "SHD": {
+      "116|bond of bynn": {
+        "level": 116,
+        "name": "Bond of Bynn Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62591
+      },
+      "116|brightfeld's horror": {
+        "level": 116,
+        "name": "Brightfeld's Horror Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62609
+      },
+      "116|cruor's bite": {
+        "level": 116,
+        "name": "Cruor's Bite Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62603
+      },
+      "116|mental anguish": {
+        "level": 116,
+        "name": "Mental Anguish Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62597
+      },
+      "116|night's calming": {
+        "level": 116,
+        "name": "Night's Calming Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62002
+      },
+      "116|tekuel skin": {
+        "level": 116,
+        "name": "Tekuel Skin Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62618
+      },
+      "116|terror of ander": {
+        "level": 116,
+        "name": "Terror of Ander Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62594
+      },
+      "117|blood of tearc": {
+        "level": 117,
+        "name": "Blood of Tearc Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62642
+      },
+      "117|corrupted guardian discipline": {
+        "level": 117,
+        "name": "Corrupted Guardian Discipline Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62648
+      },
+      "117|grisly blade": {
+        "level": 117,
+        "name": "Grisly Blade Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62627
+      },
+      "117|parlay for power": {
+        "level": 117,
+        "name": "Parlay for Power Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62636
+      },
+      "117|plague of fleshrot": {
+        "level": 117,
+        "name": "Plague of Fleshrot Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62645
+      },
+      "117|shroud of zelinstein": {
+        "level": 117,
+        "name": "Shroud of Zelinstein Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62630
+      },
+      "117|usurper's audacity": {
+        "level": 117,
+        "name": "Usurper's Audacity Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62624
+      },
+      "117|virulent darkness": {
+        "level": 117,
+        "name": "Virulent Darkness Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62621
+      },
+      "118|aten ha ra's covenant": {
+        "level": 118,
+        "name": "Aten Ha Ra's Covenant Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62663
+      },
+      "118|fyrthek mantle": {
+        "level": 118,
+        "name": "Fyrthek Mantle Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62672
+      },
+      "118|gift of itzal": {
+        "level": 118,
+        "name": "Gift of Itzal Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62660
+      },
+      "118|insidious renunciation": {
+        "level": 118,
+        "name": "Insidious Renunciation Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62678
+      },
+      "118|minion of itzal": {
+        "level": 118,
+        "name": "Minion of Itzal Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62657
+      },
+      "118|repudiate": {
+        "level": 118,
+        "name": "Repudiate Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62292
+      },
+      "118|xetheg's carapace": {
+        "level": 118,
+        "name": "Xetheg's Carapace Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62666
+      },
+      "119|adamant stance": {
+        "level": 119,
+        "name": "Adamant Stance Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62295
+      },
+      "119|antipathy": {
+        "level": 119,
+        "name": "Antipathy Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62684
+      },
+      "119|despicable bargain": {
+        "level": 119,
+        "name": "Despicable Bargain Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62705
+      },
+      "119|drape of the akheva": {
+        "level": 119,
+        "name": "Drape of the Akheva Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62687
+      },
+      "119|penumbral call": {
+        "level": 119,
+        "name": "Penumbral Call Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62690
+      },
+      "119|spear of bloodwretch": {
+        "level": 119,
+        "name": "Spear of Bloodwretch Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62681
+      },
+      "119|unrelenting acrimony": {
+        "level": 119,
+        "name": "Unrelenting Acrimony Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62696
+      },
+      "119|unscrupulous blight": {
+        "level": 119,
+        "name": "Unscrupulous Blight Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62693
+      },
+      "120|dire censure": {
+        "level": 120,
+        "name": "Dire Censure Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62721
+      },
+      "120|dire seizure": {
+        "level": 120,
+        "name": "Dire Seizure Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62724
+      },
+      "120|sanguine blade": {
+        "level": 120,
+        "name": "Sanguine Blade Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62727
+      },
+      "120|torrent of melancholy": {
+        "level": 120,
+        "name": "Torrent of Melancholy Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62733
+      },
+      "120|touch of namdrows": {
+        "level": 120,
+        "name": "Touch of Namdrows Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62588
+      },
+      "120|touch of txiki": {
+        "level": 120,
+        "name": "Touch of Txiki Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62709
+      },
+      "120|xenacious' skin": {
+        "level": 120,
+        "name": "Xenacious' Skin Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62715
+      }
+    },
+    "SHM": {
+      "116|breath of the tegi": {
+        "level": 116,
+        "name": "Breath of the Tegi Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63195
+      },
+      "116|fervent growth": {
+        "level": 116,
+        "name": "Fervent Growth Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62742
+      },
+      "116|fleshrot's spear of venom": {
+        "level": 116,
+        "name": "Fleshrot's Spear of Venom Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63186
+      },
+      "116|talisman of the kerran": {
+        "level": 116,
+        "name": "Talisman of the Kerran Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63189
+      },
+      "116|virulent decay": {
+        "level": 116,
+        "name": "Virulent Decay Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63198
+      },
+      "117|aten ha ra's drowse": {
+        "level": 117,
+        "name": "Aten Ha Ra's Drowse Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63204
+      },
+      "117|brightfeld's affliction": {
+        "level": 117,
+        "name": "Brightfeld's Affliction Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63235
+      },
+      "117|cruor's malady": {
+        "level": 117,
+        "name": "Cruor's Malady Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63323
+      },
+      "117|diabo sivuela's faithful": {
+        "level": 117,
+        "name": "Diabo Sivuela's Faithful Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63201
+      },
+      "117|malosinetra": {
+        "level": 117,
+        "name": "Malosinetra Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63178
+      },
+      "117|melancholy": {
+        "level": 117,
+        "name": "Melancholy Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63210
+      },
+      "117|rowain's recourse": {
+        "level": 117,
+        "name": "Rowain's Recourse Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63220
+      },
+      "118|ander's bite": {
+        "level": 118,
+        "name": "Ander's Bite Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63248
+      },
+      "118|antediluvian intervention": {
+        "level": 118,
+        "name": "Antediluvian Intervention Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63251
+      },
+      "118|doomshade's pandemic": {
+        "level": 118,
+        "name": "Doomshade's Pandemic Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63264
+      },
+      "118|effervescent counterbias": {
+        "level": 118,
+        "name": "Effervescent Counterbias Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63254
+      },
+      "118|halcyon squall": {
+        "level": 118,
+        "name": "Halcyon Squall Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63261
+      },
+      "118|hoary agreement": {
+        "level": 118,
+        "name": "Hoary Agreement Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63245
+      },
+      "118|korah's mending": {
+        "level": 118,
+        "name": "Korah's Mending Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63242
+      },
+      "118|tekuel breath": {
+        "level": 118,
+        "name": "Tekuel Breath Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63267
+      },
+      "119|chant of the zelniak": {
+        "level": 119,
+        "name": "Chant of the Zelniak Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62739
+      },
+      "119|heavy sleet": {
+        "level": 119,
+        "name": "Heavy Sleet Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63270
+      },
+      "119|namdrows' venom": {
+        "level": 119,
+        "name": "Namdrows' Venom Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63282
+      },
+      "119|nectar of destitution": {
+        "level": 119,
+        "name": "Nectar of Destitution Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63276
+      },
+      "119|obeah": {
+        "level": 119,
+        "name": "Obeah Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63273
+      },
+      "119|va xakra's rain of venom": {
+        "level": 119,
+        "name": "Va Xakra's Rain of Venom Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63285
+      },
+      "120|blood of mayong": {
+        "level": 120,
+        "name": "Blood of Mayong Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63308
+      },
+      "120|desperate vampyre blood": {
+        "level": 120,
+        "name": "Desperate Vampyre Blood Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63289
+      },
+      "120|lenrel's curse": {
+        "level": 120,
+        "name": "Lenrel's Curse Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63320
+      },
+      "120|pack of lunar wolves": {
+        "level": 120,
+        "name": "Pack of Lunar Wolves Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63302
+      },
+      "120|polar gift": {
+        "level": 120,
+        "name": "Polar Gift Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63311
+      },
+      "120|reckless resurgence": {
+        "level": 120,
+        "name": "Reckless Resurgence Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63314
+      },
+      "120|spirit of renewal": {
+        "level": 120,
+        "name": "Spirit of Renewal Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63293
+      },
+      "120|ward of rebirth": {
+        "level": 120,
+        "name": "Ward of Rebirth Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63296
+      }
+    },
+    "WAR": {
+      "116|armor of akhevan runes": {
+        "level": 116,
+        "name": "Armor of Akhevan Runes Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62008
+      },
+      "116|namdrows' roar": {
+        "level": 116,
+        "name": "Namdrows' Roar Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62014
+      },
+      "116|night's calming": {
+        "level": 116,
+        "name": "Night's Calming Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62002
+      },
+      "117|brightfeld's onslaught discipline": {
+        "level": 117,
+        "name": "Brightfeld's Onslaught Discipline Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62026
+      },
+      "117|unrelenting attention": {
+        "level": 117,
+        "name": "Unrelenting Attention Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62017
+      },
+      "118|bristle": {
+        "level": 118,
+        "name": "Bristle Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62038
+      },
+      "118|resolute stand": {
+        "level": 118,
+        "name": "Resolute Stand Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62032
+      },
+      "118|twilight shout": {
+        "level": 118,
+        "name": "Twilight Shout Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62044
+      },
+      "119|exploitive strike": {
+        "level": 119,
+        "name": "Exploitive Strike Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62053
+      },
+      "119|hurricane blades": {
+        "level": 119,
+        "name": "Hurricane Blades Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62050
+      },
+      "119|warrior's aegis": {
+        "level": 119,
+        "name": "Warrior's Aegis Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62056
+      },
+      "120|full moon's champion": {
+        "level": 120,
+        "name": "Full Moon's Champion Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62059
+      },
+      "120|levincrash defense discipline": {
+        "level": 120,
+        "name": "Levincrash Defense Discipline Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62065
+      },
+      "120|perforate": {
+        "level": 120,
+        "name": "Perforate Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62005
+      },
+      "120|primal defense": {
+        "level": 120,
+        "name": "Primal Defense Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 62062
+      }
+    },
+    "WIZ": {
+      "116|aegis of the umbra": {
+        "level": 116,
+        "name": "Aegis of the Umbra Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63505
+      },
+      "116|claw of itzal": {
+        "level": 116,
+        "name": "Claw of Itzal Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63522
+      },
+      "116|concussive fusillade": {
+        "level": 116,
+        "name": "Concussive Fusillade Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63496
+      },
+      "116|katelamara": {
+        "level": 116,
+        "name": "Katelamara Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63548
+      },
+      "116|lure of the cold moon": {
+        "level": 116,
+        "name": "Lure of the Cold Moon Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63490
+      },
+      "116|shield of shadow": {
+        "level": 116,
+        "name": "Shield of Shadow Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63835
+      },
+      "116|tears of night fire": {
+        "level": 116,
+        "name": "Tears of Night Fire Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63493
+      },
+      "116|vaporizing beam": {
+        "level": 116,
+        "name": "Vaporizing Beam Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63508
+      },
+      "116|wildflame strike": {
+        "level": 116,
+        "name": "Wildflame Strike Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63513
+      },
+      "117|cerebrumfreeze": {
+        "level": 117,
+        "name": "Cerebrumfreeze Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63571
+      },
+      "117|cloudburst joltstrike": {
+        "level": 117,
+        "name": "Cloudburst Joltstrike Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63557
+      },
+      "117|coil of flame": {
+        "level": 117,
+        "name": "Coil of Flame Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63551
+      },
+      "117|darkice pillar": {
+        "level": 117,
+        "name": "Darkice Pillar Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63568
+      },
+      "117|ethereal mortar": {
+        "level": 117,
+        "name": "Ethereal Mortar Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63562
+      },
+      "117|leap of levinsparks": {
+        "level": 117,
+        "name": "Leap of Levinsparks Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63565
+      },
+      "117|shadow harvest": {
+        "level": 117,
+        "name": "Shadow Harvest Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63554
+      },
+      "117|shield of inevitability": {
+        "level": 117,
+        "name": "Shield of Inevitability Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63333
+      },
+      "118|branched lightning": {
+        "level": 118,
+        "name": "Branched Lightning Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63581
+      },
+      "118|chaos whirl": {
+        "level": 118,
+        "name": "Chaos Whirl Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63602
+      },
+      "118|chillblast": {
+        "level": 118,
+        "name": "Chillblast Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63587
+      },
+      "118|chillmist guard": {
+        "level": 118,
+        "name": "Chillmist Guard Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63599
+      },
+      "118|claw of the duskflame": {
+        "level": 118,
+        "name": "Claw of the Duskflame Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63610
+      },
+      "118|funnel of umbra ice": {
+        "level": 118,
+        "name": "Funnel of Umbra Ice Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63605
+      },
+      "118|lightning maelstrom": {
+        "level": 118,
+        "name": "Lightning Maelstrom Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63584
+      },
+      "118|lure of fyrthek": {
+        "level": 118,
+        "name": "Lure of Fyrthek Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63575
+      },
+      "118|scales of the crystalwing": {
+        "level": 118,
+        "name": "Scales of the Crystalwing Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63578
+      },
+      "119|diabo xi fer's pyroblade": {
+        "level": 119,
+        "name": "Diabo Xi Fer's Pyroblade Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63625
+      },
+      "119|flashbroil": {
+        "level": 119,
+        "name": "Flashbroil Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63628
+      },
+      "119|lunar ice comet": {
+        "level": 119,
+        "name": "Lunar Ice Comet Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63637
+      },
+      "119|moonflame pillar": {
+        "level": 119,
+        "name": "Moonflame Pillar Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63640
+      },
+      "119|moonscale husk": {
+        "level": 119,
+        "name": "Moonscale Husk Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63616
+      },
+      "119|tundra ice cascade": {
+        "level": 119,
+        "name": "Tundra Ice Cascade Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63622
+      },
+      "119|volcanic barrage": {
+        "level": 119,
+        "name": "Volcanic Barrage Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63619
+      },
+      "120|claw of the void": {
+        "level": 120,
+        "name": "Claw of the Void Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63646
+      },
+      "120|ethereal ignition": {
+        "level": 120,
+        "name": "Ethereal Ignition Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63643
+      },
+      "120|hypothermic torrent": {
+        "level": 120,
+        "name": "Hypothermic Torrent Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63655
+      },
+      "120|teladaja": {
+        "level": 120,
+        "name": "Teladaja Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63652
+      },
+      "120|the diabo's fire": {
+        "level": 120,
+        "name": "The Diabo's Fire Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63658
+      },
+      "120|thricewoven lunacy": {
+        "level": 120,
+        "name": "Thricewoven Lunacy Rk. III",
+        "expansion": "Terror of Luclin",
+        "spell_id": 63661
+      }
+    }
+  }
+}

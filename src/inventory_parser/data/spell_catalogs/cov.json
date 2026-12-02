@@ -1,0 +1,449 @@
+{
+  "version": 1,
+  "slug": "cov",
+  "expansion": "Claws of Veeshan",
+  "source": "https://spells.eqresource.com/spellsearch.php",
+  "fetched_at": "2026-12-01T23:53:54.702342+00:00",
+  "spells": {
+    "BRD": {
+      "111|requiem for the cursed": {
+        "level": 111,
+        "name": "Requiem for the Cursed Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61325
+      },
+      "112|dirge of the restless": {
+        "level": 112,
+        "name": "Dirge of the Restless Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61344
+      },
+      "113|reflexive rebuttal": {
+        "level": 113,
+        "name": "Reflexive Rebuttal Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61356
+      },
+      "114|desirae's demand": {
+        "level": 114,
+        "name": "Desirae's Demand Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61347
+      },
+      "115|coalition of sticks and stones": {
+        "level": 115,
+        "name": "Coalition of Sticks and Stones Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61350
+      },
+      "115|yelinak's insult": {
+        "level": 115,
+        "name": "Yelinak's Insult Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61362
+      }
+    },
+    "BST": {
+      "112|auspice of kildrukaun": {
+        "level": 112,
+        "name": "Auspice of Kildrukaun Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61542
+      },
+      "113|venomous coalition": {
+        "level": 113,
+        "name": "Venomous Coalition Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61600
+      },
+      "114|reflexive riving": {
+        "level": 114,
+        "name": "Reflexive Riving Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61615
+      },
+      "115|ikatiar's vindication": {
+        "level": 115,
+        "name": "Ikatiar's Vindication Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61606
+      }
+    },
+    "BER": {
+      "113|shriveling strikes": {
+        "level": 113,
+        "name": "Shriveling Strikes Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61634
+      },
+      "114|arcslash": {
+        "level": 114,
+        "name": "Arcslash Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61640
+      },
+      "115|vindicator's coalition": {
+        "level": 115,
+        "name": "Vindicator's Coalition Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61643
+      }
+    },
+    "CLR": {
+      "111|sincere coalition": {
+        "level": 111,
+        "name": "Sincere Coalition Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61080
+      },
+      "112|anticipated intercalation": {
+        "level": 112,
+        "name": "Anticipated Intercalation Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61059
+      },
+      "113|divine consequence": {
+        "level": 113,
+        "name": "Divine Consequence Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61065
+      },
+      "115|jorlleag's retort": {
+        "level": 115,
+        "name": "Jorlleag's Retort Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61071
+      }
+    },
+    "DRU": {
+      "112|nature's reaction": {
+        "level": 112,
+        "name": "Nature's Reaction Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61243
+      },
+      "113|enigmatic ways": {
+        "level": 113,
+        "name": "Enigmatic Ways Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61228
+      },
+      "114|chytrid assault": {
+        "level": 114,
+        "name": "Chytrid Assault Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61234
+      },
+      "115|arbor tender's coalition": {
+        "level": 115,
+        "name": "Arbor Tender's Coalition Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61252
+      }
+    },
+    "ENC": {
+      "111|gravity roil": {
+        "level": 111,
+        "name": "Gravity Roil Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61575
+      },
+      "112|deviser's auspice": {
+        "level": 112,
+        "name": "Deviser's Auspice Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61578
+      },
+      "113|chromatic coalition": {
+        "level": 113,
+        "name": "Chromatic Coalition Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61581
+      },
+      "114|deviser's demand": {
+        "level": 114,
+        "name": "Deviser's Demand Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61587
+      },
+      "115|night's perpetual terror": {
+        "level": 115,
+        "name": "Night's Perpetual Terror Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61568
+      }
+    },
+    "MAG": {
+      "112|auspice of kildrukaun": {
+        "level": 112,
+        "name": "Auspice of Kildrukaun Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61542
+      },
+      "113|komatiite bolt": {
+        "level": 113,
+        "name": "Komatiite Bolt Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61545
+      },
+      "114|flaming blast": {
+        "level": 114,
+        "name": "Flaming Blast Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61539
+      },
+      "115|firebound coalition": {
+        "level": 115,
+        "name": "Firebound Coalition Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61548
+      }
+    },
+    "MNK": {
+      "112|decisive reflexes": {
+        "level": 112,
+        "name": "Decisive Reflexes Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61267
+      },
+      "112|icewalker's coalition": {
+        "level": 112,
+        "name": "Icewalker's Coalition Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61292
+      },
+      "113|curse of fifteen strikes": {
+        "level": 113,
+        "name": "Curse of Fifteen Strikes Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61310
+      },
+      "114|icewalker's precision strike": {
+        "level": 114,
+        "name": "Icewalker's Precision Strike Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61319
+      },
+      "115|phantom fisticuffs": {
+        "level": 115,
+        "name": "Phantom Fisticuffs Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61273
+      }
+    },
+    "NEC": {
+      "113|remote sphere of withering": {
+        "level": 113,
+        "name": "Remote Sphere of Withering Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61455
+      },
+      "114|malevolent coalition": {
+        "level": 114,
+        "name": "Malevolent Coalition Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61467
+      }
+    },
+    "PAL": {
+      "111|reflexive redemption": {
+        "level": 111,
+        "name": "Reflexive Redemption Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61120
+      },
+      "112|sincere penitence": {
+        "level": 112,
+        "name": "Sincere Penitence Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61096
+      },
+      "113|confluent blessing": {
+        "level": 113,
+        "name": "Confluent Blessing Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61105
+      },
+      "114|force of sincerity": {
+        "level": 114,
+        "name": "Force of Sincerity Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61461
+      },
+      "114|stormwall coalition": {
+        "level": 114,
+        "name": "Stormwall Coalition Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61114
+      },
+      "115|valiant deterrence": {
+        "level": 115,
+        "name": "Valiant Deterrence Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61126
+      }
+    },
+    "RNG": {
+      "111|reflexive rimespurs": {
+        "level": 111,
+        "name": "Reflexive Rimespurs Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61139
+      },
+      "111|stealthy shot": {
+        "level": 111,
+        "name": "Stealthy Shot Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61145
+      },
+      "112|arrowstorm": {
+        "level": 112,
+        "name": "Arrowstorm Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61160
+      },
+      "113|arbor stalker's coalition": {
+        "level": 113,
+        "name": "Arbor Stalker's Coalition Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61148
+      },
+      "114|focused blizzard of blades": {
+        "level": 114,
+        "name": "Focused Blizzard of Blades Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61157
+      }
+    },
+    "ROG": {
+      "112|neurotoxic spike trap": {
+        "level": 112,
+        "name": "Neurotoxic Spike Trap Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61396
+      },
+      "113|poisonous coalition": {
+        "level": 113,
+        "name": "Poisonous Coalition Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61384
+      },
+      "114|vindictive puncture": {
+        "level": 114,
+        "name": "Vindictive Puncture Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61393
+      },
+      "115|practiced reflexes": {
+        "level": 115,
+        "name": "Practiced Reflexes Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61365
+      }
+    },
+    "SHD": {
+      "112|reflexive resentment": {
+        "level": 112,
+        "name": "Reflexive Resentment Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61206
+      },
+      "113|confluent disruption": {
+        "level": 113,
+        "name": "Confluent Disruption Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61176
+      },
+      "114|bloodletting coalition": {
+        "level": 114,
+        "name": "Bloodletting Coalition Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61188
+      },
+      "115|impertinent influence": {
+        "level": 115,
+        "name": "Impertinent Influence Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61194
+      }
+    },
+    "SHM": {
+      "111|issuance of malosi": {
+        "level": 111,
+        "name": "Issuance of Malosi Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61402
+      },
+      "112|attentive spirit": {
+        "level": 112,
+        "name": "Attentive Spirit Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61408
+      },
+      "113|ancient coalition": {
+        "level": 113,
+        "name": "Ancient Coalition Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61414
+      },
+      "115|chaotic venin": {
+        "level": 115,
+        "name": "Chaotic Venin Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61437
+      }
+    },
+    "WAR": {
+      "112|confluent expanse": {
+        "level": 112,
+        "name": "Confluent Expanse Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61019
+      },
+      "113|confluent precision": {
+        "level": 113,
+        "name": "Confluent Precision Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61028
+      },
+      "115|shield splinter": {
+        "level": 115,
+        "name": "Shield Splinter Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61002
+      }
+    },
+    "WIZ": {
+      "111|restless ice block": {
+        "level": 111,
+        "name": "Restless Ice Block Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61496
+      },
+      "112|frostbound coalition": {
+        "level": 112,
+        "name": "Frostbound Coalition Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61499
+      },
+      "113|thaumaturgic vortex": {
+        "level": 113,
+        "name": "Thaumaturgic Vortex Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61505
+      },
+      "114|self-incineration": {
+        "level": 114,
+        "name": "Self-Incineration Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61490
+      },
+      "115|idyllic gambit": {
+        "level": 115,
+        "name": "Idyllic Gambit Rk. III",
+        "expansion": "Claws of Veeshan",
+        "spell_id": 61509
+      }
+    }
+  }
+}

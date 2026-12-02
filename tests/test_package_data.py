@@ -36,4 +36,4 @@ def test_read_vendor_json() -> None:
 def test_read_heroic_aas_catalog() -> None:
     text = read_data_text("heroic_aas.json")
     assert "Hero's Fortitude" in text
-    assert '"fortitude": 114' in text
+    assert '"fortitude": 122' in text

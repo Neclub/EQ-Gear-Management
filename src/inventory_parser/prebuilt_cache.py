@@ -23,6 +23,8 @@ from inventory_parser.slot2_augs.paths import (
     CACHE_FILENAMES,
     ICON_CACHE_DIRNAME,
     appdata_dir,
+    is_cache_json_filename,
+    is_raid_bis_catalog_filename,
 )
 
 GITHUB_OWNER = "Neclub"
@@ -68,6 +70,7 @@ _MAP_FILENAMES = frozenset(
     }
 )
 # Whole-catalog / profile snapshots: prefer newer fetched_at, else keep local.
+# raid_bis_catalog.json and raid_bis_catalog_{slug}.json use the same merge.
 _CATALOG_FILENAMES = frozenset(
     {
         "raid_bis_catalog.json",
@@ -254,10 +257,14 @@ def _cache_relative_path(member_name: str) -> str | None:
     return "/".join(rel_parts)
 
 
+def _is_catalog_merge_filename(name: str) -> bool:
+    return name in _CATALOG_FILENAMES or is_raid_bis_catalog_filename(name)
+
+
 def _is_allowed_cache_member(rel: str) -> bool:
     parts = rel.split("/")
     if len(parts) == 1:
-        return parts[0] in CACHE_FILENAMES
+        return is_cache_json_filename(parts[0])
     if parts[0] != ICON_CACHE_DIRNAME:
         return False
     if len(parts) == 2:
@@ -382,7 +389,7 @@ def _merge_json_file(name: str, local_path: Path, remote_bytes: bytes) -> bool:
             return False
         _write_json(local_path, merged)
         return True
-    if name in _CATALOG_FILENAMES:
+    if _is_catalog_merge_filename(name):
         merged = merge_catalog_file(
             local,
             remote,
@@ -474,7 +481,7 @@ def apply_zip_to_appdata(zip_bytes: bytes, *, dest_root: Path | None = None) -> 
                     icons_copied += 1
                 continue
             name = Path(rel).name
-            if name not in CACHE_FILENAMES:
+            if not is_cache_json_filename(name):
                 continue
             local_path = root / name
             if _merge_json_file(name, local_path, data):
@@ -525,9 +532,15 @@ def seed_prebuilt_cache(
             except (OSError, json.JSONDecodeError):
                 meta = {}
 
-    local_present = any((root / name).is_file() for name in CACHE_FILENAMES) or (
-        (root / ICON_CACHE_DIRNAME).is_dir()
-        and any((root / ICON_CACHE_DIRNAME).rglob("*.png"))
+    from inventory_parser.slot2_augs.paths import list_raid_bis_catalog_files
+
+    local_present = (
+        any((root / name).is_file() for name in CACHE_FILENAMES)
+        or bool(list_raid_bis_catalog_files(root))
+        or (
+            (root / ICON_CACHE_DIRNAME).is_dir()
+            and any((root / ICON_CACHE_DIRNAME).rglob("*.png"))
+        )
     )
     if (
         not force

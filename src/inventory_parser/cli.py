@@ -16,6 +16,10 @@ from inventory_parser.export_bundle import build_export_bundle, release_export_m
 from inventory_parser.html_export import write_team_html
 from inventory_parser.output_paths import html_path_for_workbook
 from inventory_parser.slots import SlotFilter
+from inventory_parser.target_expansion import (
+    default_target_expansion,
+    normalize_target_expansion,
+)
 
 
 def generate_workbook(
@@ -30,12 +34,18 @@ def generate_workbook(
     include_type18: bool = True,
     include_raid_bis: bool = True,
     include_anniversary: bool = False,
+    target_expansion: str | None = None,
     also_html: bool = False,
     character_column_order: list[str] | None = None,
     **bundle_kwargs,
 ) -> tuple[Path, list[str], Path | None]:
     """Parse inventories and write the team inventory Excel file."""
     started = time.perf_counter()
+    target = normalize_target_expansion(target_expansion)
+    from inventory_parser.target_expansion import shows_aug_options
+
+    if not shows_aug_options(target):
+        include_anniversary = False
     config = {
         "paths": [str(path) for path in input_paths],
         "outputPath": str(output_path),
@@ -47,6 +57,7 @@ def generate_workbook(
         "includeType18": include_type18,
         "includeRaidBis": include_raid_bis,
         "includeAnniversary": include_anniversary,
+        "targetExpansion": target,
         "outputFormat": "both" if also_html else "excel",
         "characterColumnOrder": list(character_column_order or []),
     }
@@ -64,6 +75,7 @@ def generate_workbook(
                 include_type18=include_type18,
                 include_raid_bis=include_raid_bis,
                 include_anniversary=include_anniversary,
+                target_expansion=target,
                 character_column_order=character_column_order,
                 include_item_cards=also_html,
                 **bundle_kwargs,
@@ -83,6 +95,7 @@ def generate_workbook(
                     type5=bundle.type5,
                     type18=bundle.type18,
                     raid_bis=bundle.raid_bis,
+                    target_expansion=bundle.target_expansion,
                 )
                 html_saved = None
                 if also_html:
@@ -221,6 +234,16 @@ def main(argv: list[str] | None = None) -> int:
         help="Include Gem of Distant Echoes anniversary augs in Type 7/8 recommendations",
     )
     p.add_argument(
+        "--expansion",
+        "--target-expansion",
+        dest="target_expansion",
+        default=None,
+        help=(
+            "Cap report content to this expansion and older "
+            f"(default: {default_target_expansion()})"
+        ),
+    )
+    p.add_argument(
         "--also-html",
         action="store_true",
         help="Also write an interactive HTML report next to the Excel file (same name, .html)",
@@ -247,6 +270,7 @@ def main(argv: list[str] | None = None) -> int:
             include_type18=args.include_type18,
             include_raid_bis=args.include_raid_bis,
             include_anniversary=args.include_anniversary,
+            target_expansion=args.target_expansion,
             also_html=args.also_html,
         )
     except ValueError as exc:

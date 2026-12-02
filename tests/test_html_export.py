@@ -42,10 +42,7 @@ def test_html_path_for_workbook() -> None:
     assert html_path_for_workbook(xlsx) == Path("D:/out/Bristlebane_Team_Inventory.html")
 
 
-def test_write_team_html_structure(tmp_path: Path, monkeypatch) -> None:
-    monkeypatch.setattr(
-        "inventory_parser.html_export.saved_html_theme", lambda: "emerald"
-    )
+def test_write_team_html_structure(tmp_path: Path) -> None:
     inv = EXAMPLES / "Deflub_bristle-Inventory.txt"
     spell = SPELL_DATA / "Deflub_bristle-PAL-MissingSpells.txt"
     bundle = build_export_bundle([inv, spell], include_achievements=False, include_slot2=False)
@@ -58,7 +55,7 @@ def test_write_team_html_structure(tmp_path: Path, monkeypatch) -> None:
     assert "const REPORT =" in text
     assert 'id="sidebar"' in text
     assert 'id="reportTheme"' in text
-    assert 'data-theme="emerald"' in text
+    assert 'data-theme="current"' in text
     assert "eqgm-report-theme" in text
     assert 'id="navList"' in text
     assert 'id="characterFilter"' in text
@@ -97,7 +94,6 @@ def test_write_team_html_structure(tmp_path: Path, monkeypatch) -> None:
     assert "eqgm-html-nav-groups" not in text
 
     report = extract_report_json(text)
-    assert report["htmlTheme"] == "emerald"
     assert report["meta"]["version"]
     assert report["meta"]["appNameShort"] == "EQGM"
     assert "${appShort} v${meta.version}" in text
@@ -117,7 +113,8 @@ def test_write_team_html_structure(tmp_path: Path, monkeypatch) -> None:
     assert report["meta"]["characters"][0]["classAbbr"]
     missing_runes = next(s for s in report["sections"] if s["id"] == "missing_runes")
     assert missing_runes["data"]["classAbbrs"]
-    assert missing_runes["data"]["expansionOptions"][0] == "Shattering of Ro (2025)"
+    assert missing_runes["data"]["expansionOptions"][0] == "Favors of Fortune (2026)"
+    assert "Shattering of Ro (2025)" in missing_runes["data"]["expansionOptions"]
     assert "The Outer Brood (2024)" in missing_runes["data"]["expansionOptions"]
     assert "Laurion's Song (2023)" in missing_runes["data"]["expansionOptions"]
 

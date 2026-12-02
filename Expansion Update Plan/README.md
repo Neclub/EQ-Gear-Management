@@ -10,10 +10,11 @@ Maintainer documentation for adding a new EverQuest expansion to EQ Gear Managem
 | [December-2026-Expansion-Update.md](December-2026-Expansion-Update.md) | Fill-in worksheet for Favors of Fortune (FoF): identity, remaining blanks, code touch list, validation |
 | [FoF-Armor-Draft.md](FoF-Armor-Draft.md) | Beta snapshot of 560 group and raid armor ids, names, and item stats. Not loaded by the app |
 | [FoF-Spell-Draft.md](FoF-Spell-Draft.md) | Beta snapshot of FoF spell rows for all 16 classes. Not loaded by the app |
+| [FoF-Vendor-Draft.json](FoF-Vendor-Draft.json) | In-game raid vendor costs + EQ Resource item ids (finished, ores, T1 containers, spell runes). Not loaded by the app |
 
 ## When to use
 
-Official name is **Favors of Fortune** (FoF / fof / FOF), EQ Resource’s 33rd expansion. Beta notes from the logged-in [fof.eqresource.com](https://fof.eqresource.com/) pages are in the December plan. Armor stats and the beta spell catalog are drafted for a launch diff. **Do not change production code, scrapers, or bundled JSON during beta prep.** Run scrapers only when the raid vendor lists items and spell search is `source=live`. Use [Scrapes-Needed.md](Scrapes-Needed.md) as the launch-day scrape checklist.
+Official name is **Favors of Fortune** (FoF / fof / FOF), EQ Resource’s 33rd expansion. Beta notes from the logged-in [fof.eqresource.com](https://fof.eqresource.com/) pages are in the December plan. Armor stats, the beta spell catalog, and the vendor-cost draft are ready for a launch diff. **Do not change production code, scrapers, or bundled JSON during beta prep.** Run scrapers only when the raid vendor lists items and spell search is `source=live`. Use [Scrapes-Needed.md](Scrapes-Needed.md) as the launch-day scrape checklist.
 
 ## Quick workflow
 

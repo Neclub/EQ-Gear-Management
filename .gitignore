@@ -24,3 +24,7 @@ docs/img/EQGM_icon.png
 
 # Local scrape cache for Heroic AA EQ Resource id lookup
 scripts/_eqr_achievement_index.json
+
+# EQGM-Web cache/ staging from scrape_all_raid_expansions.py
+cache_export/
+.eqgm_web_clone/

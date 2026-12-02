@@ -1,0 +1,3533 @@
+{
+  "version": 1,
+  "slug": "rof",
+  "expansion": "Rain of Fear",
+  "source": "https://spells.eqresource.com/spellsearch.php",
+  "fetched_at": "2026-12-01T23:56:56.045020+00:00",
+  "spells": {
+    "BRD": {
+      "96|aria of absolution": {
+        "level": 96,
+        "name": "Aria of Absolution Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35112
+      },
+      "96|aria of va'ker": {
+        "level": 96,
+        "name": "Aria of Va'Ker Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35115
+      },
+      "96|lullaby of the forsaken": {
+        "level": 96,
+        "name": "Lullaby of the Forsaken Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35118
+      },
+      "96|pulse of salarra": {
+        "level": 96,
+        "name": "Pulse of Salarra Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35121
+      },
+      "96|resounding barrier": {
+        "level": 96,
+        "name": "Resounding Barrier Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35124
+      },
+      "96|siavonn's chant of disease": {
+        "level": 96,
+        "name": "Siavonn's Chant of Disease Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35130
+      },
+      "96|silence of the forsaken": {
+        "level": 96,
+        "name": "Silence of the Forsaken Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35133
+      },
+      "97|aura of salarra": {
+        "level": 97,
+        "name": "Aura of Salarra Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35136
+      },
+      "97|echo of salarra": {
+        "level": 97,
+        "name": "Echo of Salarra Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35142
+      },
+      "97|edoth's chant of frost": {
+        "level": 97,
+        "name": "Edoth's Chant of Frost Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35151
+      },
+      "97|fatesong of protan": {
+        "level": 97,
+        "name": "Fatesong of Protan Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35148
+      },
+      "97|harmony of tone": {
+        "level": 97,
+        "name": "Harmony of Tone Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35241
+      },
+      "98|ameliorating accelerando": {
+        "level": 98,
+        "name": "Ameliorating Accelerando Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35154
+      },
+      "98|chorus of salarra": {
+        "level": 98,
+        "name": "Chorus of Salarra Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35157
+      },
+      "98|doben's spry sonata": {
+        "level": 98,
+        "name": "Doben's Spry Sonata Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35172
+      },
+      "98|gosik's aria": {
+        "level": 98,
+        "name": "Gosik's Aria Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35175
+      },
+      "98|ruaabri's reckless renewal": {
+        "level": 98,
+        "name": "Ruaabri's Reckless Renewal Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35163
+      },
+      "98|siavonn's psalm of potency": {
+        "level": 98,
+        "name": "Siavonn's Psalm of Potency Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35160
+      },
+      "98|slaunk's chant of poison": {
+        "level": 98,
+        "name": "Slaunk's Chant of Poison Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35178
+      },
+      "99|dirge of salubra": {
+        "level": 99,
+        "name": "Dirge of Salubra Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35181
+      },
+      "99|kaficus' song of suffering": {
+        "level": 99,
+        "name": "Kaficus' Song of Suffering Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35166
+      },
+      "99|protan's melodic binding": {
+        "level": 99,
+        "name": "Protan's Melodic Binding Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35244
+      },
+      "99|slumber of motlak": {
+        "level": 99,
+        "name": "Slumber of Motlak Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35184
+      },
+      "99|voice of motlak": {
+        "level": 99,
+        "name": "Voice of Motlak Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35187
+      },
+      "99|war march of protan": {
+        "level": 99,
+        "name": "War March of Protan Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35190
+      },
+      "100|arcane hymn": {
+        "level": 100,
+        "name": "Arcane Hymn Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35193
+      },
+      "100|aura of va'ker": {
+        "level": 100,
+        "name": "Aura of Va'Ker Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35202
+      },
+      "100|echo of va'ker": {
+        "level": 100,
+        "name": "Echo of Va'Ker Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35208
+      },
+      "100|gosik's chant of flame": {
+        "level": 100,
+        "name": "Gosik's Chant of Flame Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35229
+      },
+      "100|kaficus' insult": {
+        "level": 100,
+        "name": "Kaficus' Insult Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35214
+      },
+      "100|kaficus' spiteful lyric": {
+        "level": 100,
+        "name": "Kaficus' Spiteful Lyric Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35217
+      },
+      "100|motlak's lively crescendo": {
+        "level": 100,
+        "name": "Motlak's Lively Crescendo Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35223
+      },
+      "100|reflexive retort": {
+        "level": 100,
+        "name": "Reflexive Retort Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35235
+      },
+      "100|wave of quietude": {
+        "level": 100,
+        "name": "Wave of Quietude Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35232
+      }
+    },
+    "BST": {
+      "96|asp blood": {
+        "level": 96,
+        "name": "Asp Blood Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36342
+      },
+      "96|auspice of shadows": {
+        "level": 96,
+        "name": "Auspice of Shadows Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36054
+      },
+      "96|bestial evulsing": {
+        "level": 96,
+        "name": "Bestial Evulsing Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36321
+      },
+      "96|focus of sanera": {
+        "level": 96,
+        "name": "Focus of Sanera Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36330
+      },
+      "96|natural cooperation": {
+        "level": 96,
+        "name": "Natural Cooperation Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36458
+      },
+      "96|plakt's aggression": {
+        "level": 96,
+        "name": "Plakt's Aggression Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36333
+      },
+      "96|plakt's protection": {
+        "level": 96,
+        "name": "Plakt's Protection Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36336
+      },
+      "96|rest": {
+        "level": 96,
+        "name": "Rest Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34002
+      },
+      "96|salve of blezon": {
+        "level": 96,
+        "name": "Salve of Blezon Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36339
+      },
+      "97|clamor of claws": {
+        "level": 97,
+        "name": "Clamor of Claws Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36348
+      },
+      "97|huaene's melioration": {
+        "level": 97,
+        "name": "Huaene's Melioration Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36360
+      },
+      "97|jaerol's mending": {
+        "level": 97,
+        "name": "Jaerol's Mending Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36351
+      },
+      "97|merciless ferocity": {
+        "level": 97,
+        "name": "Merciless Ferocity Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36345
+      },
+      "97|natigo's endemic": {
+        "level": 97,
+        "name": "Natigo's Endemic Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36354
+      },
+      "97|spiritual vindication": {
+        "level": 97,
+        "name": "Spiritual Vindication Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36357
+      },
+      "97|withering bite": {
+        "level": 97,
+        "name": "Withering Bite Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36467
+      },
+      "98|extraordinary velocity": {
+        "level": 98,
+        "name": "Extraordinary Velocity Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36372
+      },
+      "98|invigorating warder": {
+        "level": 98,
+        "name": "Invigorating Warder Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36366
+      },
+      "98|poantaar's bite": {
+        "level": 98,
+        "name": "Poantaar's Bite Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36381
+      },
+      "98|promised amelioration": {
+        "level": 98,
+        "name": "Promised Amelioration Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35913
+      },
+      "98|ruaabri's fury": {
+        "level": 98,
+        "name": "Ruaabri's Fury Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36378
+      },
+      "99|aegis of nefori": {
+        "level": 99,
+        "name": "Aegis of Nefori Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35703
+      },
+      "99|edoth's chill": {
+        "level": 99,
+        "name": "Edoth's Chill Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36473
+      },
+      "99|frozen carbomate": {
+        "level": 99,
+        "name": "Frozen Carbomate Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36394
+      },
+      "99|growl of the snow leopard": {
+        "level": 99,
+        "name": "Growl of the Snow Leopard Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36409
+      },
+      "99|kromrif lance": {
+        "level": 99,
+        "name": "Kromrif Lance Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36403
+      },
+      "99|kromrif roar": {
+        "level": 99,
+        "name": "Kromrif Roar Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36406
+      },
+      "99|savage rage": {
+        "level": 99,
+        "name": "Savage Rage Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36388
+      },
+      "99|spirit of nak": {
+        "level": 99,
+        "name": "Spirit of Nak Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36415
+      },
+      "99|spiritual evolution": {
+        "level": 99,
+        "name": "Spiritual Evolution Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36421
+      },
+      "100|kesar's feralgia": {
+        "level": 100,
+        "name": "Kesar's Feralgia Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36443
+      },
+      "100|nak's maelstrom": {
+        "level": 100,
+        "name": "Nak's Maelstrom Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36476
+      },
+      "100|pummel": {
+        "level": 100,
+        "name": "Pummel Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36427
+      },
+      "100|reflexive rending": {
+        "level": 100,
+        "name": "Reflexive Rending Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36452
+      },
+      "100|shared merciless ferocity": {
+        "level": 100,
+        "name": "Shared Merciless Ferocity Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36424
+      },
+      "100|spellbreaker's ward": {
+        "level": 100,
+        "name": "Spellbreaker's Ward Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36437
+      },
+      "100|yell at the moon": {
+        "level": 100,
+        "name": "Yell at the Moon Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36430
+      }
+    },
+    "BER": {
+      "96|rest": {
+        "level": 96,
+        "name": "Rest Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34002
+      },
+      "97|seventh wind": {
+        "level": 97,
+        "name": "Seventh Wind Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34005
+      },
+      "98|cry carnage": {
+        "level": 98,
+        "name": "Cry Carnage Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36558
+      },
+      "100|axe of zurel": {
+        "level": 100,
+        "name": "Axe of Zurel Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36570
+      },
+      "100|brutal discipline": {
+        "level": 100,
+        "name": "Brutal Discipline Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36531
+      },
+      "100|fearless frenzy": {
+        "level": 100,
+        "name": "Fearless Frenzy Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36534
+      },
+      "100|shared viciousness": {
+        "level": 100,
+        "name": "Shared Viciousness Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36543
+      }
+    },
+    "CLR": {
+      "96|abrogate the undead": {
+        "level": 96,
+        "name": "Abrogate the Undead Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34074
+      },
+      "96|acquittal": {
+        "level": 96,
+        "name": "Acquittal Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34102
+      },
+      "96|aweclash": {
+        "level": 96,
+        "name": "Aweclash Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34090
+      },
+      "96|graceful remedy": {
+        "level": 96,
+        "name": "Graceful Remedy Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34105
+      },
+      "96|infusion of the graceful": {
+        "level": 96,
+        "name": "Infusion of the Graceful Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34270
+      },
+      "96|soothing glow": {
+        "level": 96,
+        "name": "Soothing Glow Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34096
+      },
+      "96|unity of gezat": {
+        "level": 96,
+        "name": "Unity of Gezat Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34111
+      },
+      "96|vow of vitality": {
+        "level": 96,
+        "name": "Vow of Vitality Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34114
+      },
+      "96|word of renewal": {
+        "level": 96,
+        "name": "Word of Renewal Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34123
+      },
+      "96|yaulp xiii": {
+        "level": 96,
+        "name": "Yaulp XIII Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34129
+      },
+      "97|castigation": {
+        "level": 97,
+        "name": "Castigation Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34150
+      },
+      "97|divine haven": {
+        "level": 97,
+        "name": "Divine Haven Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34135
+      },
+      "97|divine interposition": {
+        "level": 97,
+        "name": "Divine Interposition Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34138
+      },
+      "97|fifteenth emblem": {
+        "level": 97,
+        "name": "Fifteenth Emblem Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34153
+      },
+      "97|mark of tohan": {
+        "level": 97,
+        "name": "Mark of Tohan Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34144
+      },
+      "97|reverent elixir": {
+        "level": 97,
+        "name": "Reverent Elixir Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34141
+      },
+      "97|shackle": {
+        "level": 97,
+        "name": "Shackle Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34078
+      },
+      "97|unified certitude": {
+        "level": 97,
+        "name": "Unified Certitude Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34156
+      },
+      "97|ward of certitude": {
+        "level": 97,
+        "name": "Ward of Certitude Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34276
+      },
+      "97|ward of indictment": {
+        "level": 97,
+        "name": "Ward of Indictment Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34159
+      },
+      "98|bastion of vie": {
+        "level": 98,
+        "name": "Bastion of Vie Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34180
+      },
+      "98|glorified ground": {
+        "level": 98,
+        "name": "Glorified Ground Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34282
+      },
+      "98|issuance of grace": {
+        "level": 98,
+        "name": "Issuance of Grace Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34174
+      },
+      "98|promised reformation": {
+        "level": 98,
+        "name": "Promised Reformation Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34186
+      },
+      "98|reverent light": {
+        "level": 98,
+        "name": "Reverent Light Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34165
+      },
+      "98|sermon of rebuke": {
+        "level": 98,
+        "name": "Sermon of Rebuke Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34192
+      },
+      "98|sound of plangency": {
+        "level": 98,
+        "name": "Sound of Plangency Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34195
+      },
+      "98|thwart corruption": {
+        "level": 98,
+        "name": "Thwart Corruption Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34081
+      },
+      "98|virtuous intervention": {
+        "level": 98,
+        "name": "Virtuous Intervention Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34168
+      },
+      "98|vow of vehemence": {
+        "level": 98,
+        "name": "Vow of Vehemence Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34198
+      },
+      "99|abrogate corruption": {
+        "level": 99,
+        "name": "Abrogate Corruption Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34216
+      },
+      "99|chromacrush": {
+        "level": 99,
+        "name": "Chromacrush Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34207
+      },
+      "99|cleansed blood": {
+        "level": 99,
+        "name": "Cleansed Blood Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34084
+      },
+      "99|glorious rebuke": {
+        "level": 99,
+        "name": "Glorious Rebuke Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34219
+      },
+      "99|hand of graceful infusion": {
+        "level": 99,
+        "name": "Hand of Graceful Infusion Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34298
+      },
+      "99|infallible hammer of reverence": {
+        "level": 99,
+        "name": "Infallible Hammer of Reverence Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34213
+      },
+      "99|mark of the zealot": {
+        "level": 99,
+        "name": "Mark of the Zealot Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34210
+      },
+      "99|shining bastion": {
+        "level": 99,
+        "name": "Shining Bastion Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34289
+      },
+      "99|silent order": {
+        "level": 99,
+        "name": "Silent Order Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34222
+      },
+      "99|tectonic temblor": {
+        "level": 99,
+        "name": "Tectonic Temblor Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34087
+      },
+      "100|armor of the reverent": {
+        "level": 100,
+        "name": "Armor of the Reverent Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34225
+      },
+      "100|aura of the reverent": {
+        "level": 100,
+        "name": "Aura of the Reverent Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34301
+      },
+      "100|elixir of the acquittal": {
+        "level": 100,
+        "name": "Elixir of the Acquittal Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34258
+      },
+      "100|fraught renewal": {
+        "level": 100,
+        "name": "Fraught Renewal Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34243
+      },
+      "100|hand of certitude": {
+        "level": 100,
+        "name": "Hand of Certitude Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34261
+      },
+      "100|olsif's channeled ma": {
+        "level": 100,
+        "name": "Olsif's Channeled Mark III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34234
+      },
+      "100|olsif's retort": {
+        "level": 100,
+        "name": "Olsif's Retort Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34231
+      },
+      "100|rallied bastion of vie": {
+        "level": 100,
+        "name": "Rallied Bastion of Vie Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34264
+      },
+      "100|reforming splash": {
+        "level": 100,
+        "name": "Reforming Splash Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34240
+      },
+      "100|unified hand of certitude": {
+        "level": 100,
+        "name": "Unified Hand of Certitude Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34246
+      },
+      "100|unified hand of gezat": {
+        "level": 100,
+        "name": "Unified Hand of Gezat Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34228
+      },
+      "100|virtuous contravention": {
+        "level": 100,
+        "name": "Virtuous Contravention Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34249
+      },
+      "100|word of reformation": {
+        "level": 100,
+        "name": "Word of Reformation Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34267
+      }
+    },
+    "DRU": {
+      "96|beast's bespelling": {
+        "level": 96,
+        "name": "Beast's Bespelling Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34852
+      },
+      "96|bosquetender's breeze": {
+        "level": 96,
+        "name": "Bosquetender's Breeze Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34861
+      },
+      "96|clutch of ro": {
+        "level": 96,
+        "name": "Clutch of Ro Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35021
+      },
+      "96|hailstorm": {
+        "level": 96,
+        "name": "Hailstorm Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34855
+      },
+      "96|heliacal fire": {
+        "level": 96,
+        "name": "Heliacal Fire Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34858
+      },
+      "96|incinerating sunray": {
+        "level": 96,
+        "name": "Incinerating Sunray Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34871
+      },
+      "96|nature's repose": {
+        "level": 96,
+        "name": "Nature's Repose Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34864
+      },
+      "96|spirit of the steadfast": {
+        "level": 96,
+        "name": "Spirit of the Steadfast Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34836
+      },
+      "96|stemfang": {
+        "level": 96,
+        "name": "Stemfang Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34867
+      },
+      "96|whirlwind of the stormborn": {
+        "level": 96,
+        "name": "Whirlwind of the Stormborn Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34874
+      },
+      "97|beastsnag guard": {
+        "level": 97,
+        "name": "Beastsnag Guard Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34895
+      },
+      "97|frosthowl breath": {
+        "level": 97,
+        "name": "Frosthowl Breath Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34877
+      },
+      "97|frosthowl chill": {
+        "level": 97,
+        "name": "Frosthowl Chill Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34892
+      },
+      "97|granitebark skin": {
+        "level": 97,
+        "name": "Granitebark Skin Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34886
+      },
+      "97|promised recovery": {
+        "level": 97,
+        "name": "Promised Recovery Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34898
+      },
+      "97|rampant growth": {
+        "level": 97,
+        "name": "Rampant Growth Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34839
+      },
+      "97|spikethistle bulwark": {
+        "level": 97,
+        "name": "Spikethistle Bulwark Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34883
+      },
+      "97|sterivida": {
+        "level": 97,
+        "name": "Sterivida Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34889
+      },
+      "97|thornmaw vines": {
+        "level": 97,
+        "name": "Thornmaw Vines Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35027
+      },
+      "97|vinelash assault": {
+        "level": 97,
+        "name": "Vinelash Assault Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34577
+      },
+      "97|wildspark aura": {
+        "level": 97,
+        "name": "Wildspark Aura Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34904
+      },
+      "98|exterminate the unnatural": {
+        "level": 98,
+        "name": "Exterminate the Unnatural Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34842
+      },
+      "98|frostone aura": {
+        "level": 98,
+        "name": "Frostone Aura Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34919
+      },
+      "98|horde of mutillids": {
+        "level": 98,
+        "name": "Horde of Mutillids Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34913
+      },
+      "98|katabatic roar": {
+        "level": 98,
+        "name": "Katabatic Roar Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35030
+      },
+      "98|remote sunfire": {
+        "level": 98,
+        "name": "Remote Sunfire Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34928
+      },
+      "98|skin to seedlings": {
+        "level": 98,
+        "name": "Skin to Seedlings Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34934
+      },
+      "98|spikethistle coat": {
+        "level": 98,
+        "name": "Spikethistle Coat Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34916
+      },
+      "98|survival of the fortuitous": {
+        "level": 98,
+        "name": "Survival of the Fortuitous Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34937
+      },
+      "98|thwart corruption": {
+        "level": 98,
+        "name": "Thwart Corruption Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34081
+      },
+      "98|winter's wildfire": {
+        "level": 98,
+        "name": "Winter's Wildfire Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34940
+      },
+      "99|chant of jaerol": {
+        "level": 99,
+        "name": "Chant of Jaerol Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34846
+      },
+      "99|cleansed blood": {
+        "level": 99,
+        "name": "Cleansed Blood Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34084
+      },
+      "99|frigid moonbeam": {
+        "level": 99,
+        "name": "Frigid Moonbeam Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34955
+      },
+      "99|frigid thornmaw": {
+        "level": 99,
+        "name": "Frigid Thornmaw Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35033
+      },
+      "99|husk of the reptile": {
+        "level": 99,
+        "name": "Husk of the Reptile Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34964
+      },
+      "99|lustrous frost": {
+        "level": 99,
+        "name": "Lustrous Frost Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34949
+      },
+      "99|sporali assault": {
+        "level": 99,
+        "name": "Sporali Assault Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34958
+      },
+      "99|summer suncrest": {
+        "level": 99,
+        "name": "Summer Suncrest Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34982
+      },
+      "99|sunbeam blessing": {
+        "level": 99,
+        "name": "Sunbeam Blessing Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34973
+      },
+      "99|sunbeam blessing trigger": {
+        "level": 99,
+        "name": "Sunbeam Blessing Trigger Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34976
+      },
+      "99|sunblaze": {
+        "level": 99,
+        "name": "Sunblaze Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34979
+      },
+      "99|talisman of the steadfast": {
+        "level": 99,
+        "name": "Talisman of the Steadfast Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34849
+      },
+      "99|tectonic temblor": {
+        "level": 99,
+        "name": "Tectonic Temblor Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34087
+      },
+      "100|adrenaline rush": {
+        "level": 100,
+        "name": "Adrenaline Rush Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34997
+      },
+      "100|chill of the visionary": {
+        "level": 100,
+        "name": "Chill of the Visionary Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35006
+      },
+      "100|gelid crystals": {
+        "level": 100,
+        "name": "Gelid Crystals Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34991
+      },
+      "100|granitebark blessing": {
+        "level": 100,
+        "name": "Granitebark Blessing Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34988
+      },
+      "100|legacy of spikethistles": {
+        "level": 100,
+        "name": "Legacy of Spikethistles Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34985
+      },
+      "100|lunassuage": {
+        "level": 100,
+        "name": "Lunassuage Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35003
+      },
+      "100|mask of the bosquetender": {
+        "level": 100,
+        "name": "Mask of the Bosquetender Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34994
+      },
+      "100|nature's withering wrath": {
+        "level": 100,
+        "name": "Nature's Withering Wrath Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35015
+      },
+      "100|stemfang rush": {
+        "level": 100,
+        "name": "Stemfang Rush Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35036
+      },
+      "100|vivification": {
+        "level": 100,
+        "name": "Vivification Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35012
+      }
+    },
+    "ENC": {
+      "96|chromatic percussion": {
+        "level": 96,
+        "name": "Chromatic Percussion Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36279
+      },
+      "96|confound": {
+        "level": 96,
+        "name": "Confound Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36085
+      },
+      "96|demolished consciousness": {
+        "level": 96,
+        "name": "Demolished Consciousness Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36100
+      },
+      "96|mastermind's rune": {
+        "level": 96,
+        "name": "Mastermind's Rune Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36094
+      },
+      "96|rune of xolok": {
+        "level": 96,
+        "name": "Rune of Xolok Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36091
+      },
+      "96|shield of the dauntless": {
+        "level": 96,
+        "name": "Shield of the Dauntless Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35510
+      },
+      "96|speed of sviir": {
+        "level": 96,
+        "name": "Speed of Sviir Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36097
+      },
+      "96|xorlex's animation": {
+        "level": 96,
+        "name": "Xorlex's Animation Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36088
+      },
+      "97|chromaclash": {
+        "level": 97,
+        "name": "Chromaclash Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36124
+      },
+      "97|confounding flash": {
+        "level": 97,
+        "name": "Confounding Flash Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36103
+      },
+      "97|enunciation of tashan": {
+        "level": 97,
+        "name": "Enunciation of Tashan Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36127
+      },
+      "97|mastermind's aura": {
+        "level": 97,
+        "name": "Mastermind's Aura Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36106
+      },
+      "97|mastermind's echo": {
+        "level": 97,
+        "name": "Mastermind's Echo Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36112
+      },
+      "97|quiescent mind": {
+        "level": 97,
+        "name": "Quiescent Mind Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36118
+      },
+      "97|remote color confluence": {
+        "level": 97,
+        "name": "Remote Color Confluence Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36121
+      },
+      "97|runic radiance aura": {
+        "level": 97,
+        "name": "Runic Radiance Aura Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36285
+      },
+      "97|temptation": {
+        "level": 97,
+        "name": "Temptation Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36130
+      },
+      "97|tempting aura": {
+        "level": 97,
+        "name": "Tempting Aura Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36133
+      },
+      "98|aegis of xorbb": {
+        "level": 98,
+        "name": "Aegis of Xorbb Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36139
+      },
+      "98|amplifying aura": {
+        "level": 98,
+        "name": "Amplifying Aura Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36291
+      },
+      "98|chaotic confounding": {
+        "level": 98,
+        "name": "Chaotic Confounding Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36148
+      },
+      "98|diminishing helix": {
+        "level": 98,
+        "name": "Diminishing Helix Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36155
+      },
+      "98|disorientation": {
+        "level": 98,
+        "name": "Disorientation Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36180
+      },
+      "98|foresight": {
+        "level": 98,
+        "name": "Foresight Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36158
+      },
+      "98|mana reverberation": {
+        "level": 98,
+        "name": "Mana Reverberation Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36162
+      },
+      "98|phantasmal assault": {
+        "level": 98,
+        "name": "Phantasmal Assault Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36186
+      },
+      "98|quiescent issuance": {
+        "level": 98,
+        "name": "Quiescent Issuance Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36142
+      },
+      "98|stifle": {
+        "level": 98,
+        "name": "Stifle Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36152
+      },
+      "98|terrifying rune": {
+        "level": 98,
+        "name": "Terrifying Rune Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36189
+      },
+      "99|brimstone eminence": {
+        "level": 99,
+        "name": "Brimstone Eminence Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36196
+      },
+      "99|color confluence": {
+        "level": 99,
+        "name": "Color Confluence Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36199
+      },
+      "99|confounding constriction": {
+        "level": 99,
+        "name": "Confounding Constriction Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36193
+      },
+      "99|dizzying squall": {
+        "level": 99,
+        "name": "Dizzying Squall Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36202
+      },
+      "99|echo of temptation": {
+        "level": 99,
+        "name": "Echo of Temptation Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36205
+      },
+      "99|legion of xolok": {
+        "level": 99,
+        "name": "Legion of Xolok Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36211
+      },
+      "99|slackening wave": {
+        "level": 99,
+        "name": "Slackening Wave Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36214
+      },
+      "99|umbral auspice": {
+        "level": 99,
+        "name": "Umbral Auspice Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36297
+      },
+      "99|umbral rune": {
+        "level": 99,
+        "name": "Umbral Rune Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36217
+      },
+      "100|hastening of sviir": {
+        "level": 100,
+        "name": "Hastening of Sviir Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36223
+      },
+      "100|impose": {
+        "level": 100,
+        "name": "Impose Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36255
+      },
+      "100|issuance of mana reverberation": {
+        "level": 100,
+        "name": "Issuance of Mana Reverberation Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36276
+      },
+      "100|mana reverberation aura": {
+        "level": 100,
+        "name": "Mana Reverberation Aura Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36227
+      },
+      "100|mesmerizing stare": {
+        "level": 100,
+        "name": "Mesmerizing Stare Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36242
+      },
+      "100|mind squall": {
+        "level": 100,
+        "name": "Mind Squall Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36233
+      },
+      "100|mindcleave": {
+        "level": 100,
+        "name": "Mindcleave Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36239
+      },
+      "100|perilous disorientation": {
+        "level": 100,
+        "name": "Perilous Disorientation Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36306
+      },
+      "100|phantasmal unity": {
+        "level": 100,
+        "name": "Phantasmal Unity Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36252
+      },
+      "100|polyiridescent rune": {
+        "level": 100,
+        "name": "Polyiridescent Rune Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36246
+      },
+      "100|tears of syrkl": {
+        "level": 100,
+        "name": "Tears of Syrkl Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36264
+      },
+      "100|voice of foresight": {
+        "level": 100,
+        "name": "Voice of Foresight Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36267
+      },
+      "100|ward of the mastermind": {
+        "level": 100,
+        "name": "Ward of the Mastermind Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36270
+      }
+    },
+    "MAG": {
+      "96|auspice of shadows": {
+        "level": 96,
+        "name": "Auspice of Shadows Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36054
+      },
+      "96|blast of sand": {
+        "level": 96,
+        "name": "Blast of Sand Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36051
+      },
+      "96|bolt of molten magma": {
+        "level": 96,
+        "name": "Bolt of Molten Magma Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35919
+      },
+      "96|burnout xi": {
+        "level": 96,
+        "name": "Burnout XI Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35922
+      },
+      "96|flameskin": {
+        "level": 96,
+        "name": "Flameskin Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35926
+      },
+      "96|malosenia": {
+        "level": 96,
+        "name": "Malosenia Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35344
+      },
+      "96|shield of the dauntless": {
+        "level": 96,
+        "name": "Shield of the Dauntless Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35510
+      },
+      "97|beam of brimstone": {
+        "level": 97,
+        "name": "Beam of Brimstone Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35933
+      },
+      "97|phantasmal guardian": {
+        "level": 97,
+        "name": "Phantasmal Guardian Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35940
+      },
+      "97|rain of blistersteel": {
+        "level": 97,
+        "name": "Rain of Blistersteel Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36057
+      },
+      "97|salvo of many": {
+        "level": 97,
+        "name": "Salvo of Many Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35937
+      },
+      "97|shock of blistersteel": {
+        "level": 97,
+        "name": "Shock of Blistersteel Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35944
+      },
+      "97|wand of phantasmal modulation": {
+        "level": 97,
+        "name": "Wand of Phantasmal Modulation Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35947
+      },
+      "98|beam of scythes": {
+        "level": 98,
+        "name": "Beam of Scythes Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36060
+      },
+      "98|broiling sands": {
+        "level": 98,
+        "name": "Broiling Sands Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35951
+      },
+      "98|exterminate the unnatural": {
+        "level": 98,
+        "name": "Exterminate the Unnatural Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34842
+      },
+      "98|groundswell stance": {
+        "level": 98,
+        "name": "Groundswell Stance Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35980
+      },
+      "98|infernal skin": {
+        "level": 98,
+        "name": "Infernal Skin Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35954
+      },
+      "98|promised amelioration": {
+        "level": 98,
+        "name": "Promised Amelioration Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35913
+      },
+      "98|renewal of hererra": {
+        "level": 98,
+        "name": "Renewal of Hererra Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35965
+      },
+      "98|summon imperious servant": {
+        "level": 98,
+        "name": "Summon Imperious Servant Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35968
+      },
+      "99|aegis of nefori": {
+        "level": 99,
+        "name": "Aegis of Nefori Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35703
+      },
+      "99|broiling blast": {
+        "level": 99,
+        "name": "Broiling Blast Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36008
+      },
+      "99|chaotic benevolence": {
+        "level": 99,
+        "name": "Chaotic Benevolence Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36063
+      },
+      "99|circle of flameskin": {
+        "level": 99,
+        "name": "Circle of Flameskin Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35990
+      },
+      "99|grant icebound paradox": {
+        "level": 99,
+        "name": "Grant Icebound Paradox Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35999
+      },
+      "99|iceflame eminence": {
+        "level": 99,
+        "name": "Iceflame Eminence Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35993
+      },
+      "99|magmatic veil": {
+        "level": 99,
+        "name": "Magmatic Veil Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35984
+      },
+      "99|rain of scythes": {
+        "level": 99,
+        "name": "Rain of Scythes Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36005
+      },
+      "100|blistersteel malosenia": {
+        "level": 100,
+        "name": "Blistersteel Malosenia Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36069
+      },
+      "100|fickle magma": {
+        "level": 100,
+        "name": "Fickle Magma Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36011
+      },
+      "100|gather magnitude": {
+        "level": 100,
+        "name": "Gather Magnitude Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36014
+      },
+      "100|groundswell bodyguard": {
+        "level": 100,
+        "name": "Groundswell Bodyguard Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36045
+      },
+      "100|mass phantasmal transvergence": {
+        "level": 100,
+        "name": "Mass Phantasmal Transvergence Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36017
+      },
+      "100|phantasmal symbiosis": {
+        "level": 100,
+        "name": "Phantasmal Symbiosis Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36027
+      },
+      "100|relentless servant": {
+        "level": 100,
+        "name": "Relentless Servant Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36021
+      },
+      "100|spear of blistersteel": {
+        "level": 100,
+        "name": "Spear of Blistersteel Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36024
+      },
+      "100|summon imperious minion": {
+        "level": 100,
+        "name": "Summon Imperious Minion Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36033
+      },
+      "100|surge of shadow": {
+        "level": 100,
+        "name": "Surge of Shadow Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 36072
+      }
+    },
+    "MNK": {
+      "96|earthforce discipline": {
+        "level": 96,
+        "name": "Earthforce Discipline Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35091
+      },
+      "96|rest": {
+        "level": 96,
+        "name": "Rest Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34002
+      },
+      "96|shaded apparition": {
+        "level": 96,
+        "name": "Shaded Apparition Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35049
+      },
+      "96|shadewalker's synergy": {
+        "level": 96,
+        "name": "Shadewalker's Synergy Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35045
+      },
+      "97|eagle's balance": {
+        "level": 97,
+        "name": "Eagle's Balance Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35052
+      },
+      "97|seventh wind": {
+        "level": 97,
+        "name": "Seventh Wind Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34005
+      },
+      "97|shaded step": {
+        "level": 97,
+        "name": "Shaded Step Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35061
+      },
+      "97|swift reflexes": {
+        "level": 97,
+        "name": "Swift Reflexes Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35094
+      },
+      "98|echo of prevarication": {
+        "level": 98,
+        "name": "Echo of Prevarication Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35067
+      },
+      "98|eye of the storm": {
+        "level": 98,
+        "name": "Eye of the Storm Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35064
+      },
+      "99|eight-step pattern": {
+        "level": 99,
+        "name": "Eight-Step Pattern Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35076
+      },
+      "99|terrorpalm discipline": {
+        "level": 99,
+        "name": "Terrorpalm Discipline Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35073
+      },
+      "99|zalikor's fang": {
+        "level": 99,
+        "name": "Zalikor's Fang Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35103
+      },
+      "100|forestall death": {
+        "level": 100,
+        "name": "Forestall Death Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35079
+      },
+      "100|heel of zagali": {
+        "level": 100,
+        "name": "Heel of Zagali Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35088
+      },
+      "100|protection of the shadewalker": {
+        "level": 100,
+        "name": "Protection of the Shadewalker Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35106
+      },
+      "100|seven breaths": {
+        "level": 100,
+        "name": "Seven Breaths Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35085
+      }
+    },
+    "NEC": {
+      "96|crippling incapacity": {
+        "level": 96,
+        "name": "Crippling Incapacity Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35682
+      },
+      "96|dissolving venin": {
+        "level": 96,
+        "name": "Dissolving Venin Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35513
+      },
+      "96|grip of zalikor": {
+        "level": 96,
+        "name": "Grip of Zalikor Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35527
+      },
+      "96|plunder essence": {
+        "level": 96,
+        "name": "Plunder Essence Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35516
+      },
+      "96|shield of the dauntless": {
+        "level": 96,
+        "name": "Shield of the Dauntless Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35510
+      },
+      "96|slaunk's swift venom": {
+        "level": 96,
+        "name": "Slaunk's Swift Venom Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35530
+      },
+      "96|vollmondnacht orb": {
+        "level": 96,
+        "name": "Vollmondnacht Orb Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35519
+      },
+      "96|wuran's decay": {
+        "level": 96,
+        "name": "Wuran's Decay Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35524
+      },
+      "97|bonefuse fetish": {
+        "level": 97,
+        "name": "Bonefuse Fetish Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35540
+      },
+      "97|cascading boneshield": {
+        "level": 97,
+        "name": "Cascading Boneshield Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35685
+      },
+      "97|dissolution": {
+        "level": 97,
+        "name": "Dissolution Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35549
+      },
+      "97|halstor's grasp": {
+        "level": 97,
+        "name": "Halstor's Grasp Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35533
+      },
+      "97|itkari's swift deconstruction": {
+        "level": 97,
+        "name": "Itkari's Swift Deconstruction Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35552
+      },
+      "97|scent of dread": {
+        "level": 97,
+        "name": "Scent of Dread Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35555
+      },
+      "97|sigil of the sundered": {
+        "level": 97,
+        "name": "Sigil of the Sundered Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35558
+      },
+      "97|termination": {
+        "level": 97,
+        "name": "Termination Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35546
+      },
+      "98|algid mending": {
+        "level": 98,
+        "name": "Algid Mending Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35579
+      },
+      "98|bestow mortality": {
+        "level": 98,
+        "name": "Bestow Mortality Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35561
+      },
+      "98|chaotic corruption": {
+        "level": 98,
+        "name": "Chaotic Corruption Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35567
+      },
+      "98|deathclutch manacles": {
+        "level": 98,
+        "name": "Deathclutch Manacles Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35585
+      },
+      "98|foreboding": {
+        "level": 98,
+        "name": "Foreboding Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35576
+      },
+      "98|osalur's flashblaze": {
+        "level": 98,
+        "name": "Osalur's Flashblaze Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35588
+      },
+      "98|phantasmal ward": {
+        "level": 98,
+        "name": "Phantasmal Ward Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35700
+      },
+      "98|pyre of the forsaken": {
+        "level": 98,
+        "name": "Pyre of the Forsaken Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35591
+      },
+      "98|shackle": {
+        "level": 98,
+        "name": "Shackle Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34078
+      },
+      "98|sphere of dissolution": {
+        "level": 98,
+        "name": "Sphere of Dissolution Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35594
+      },
+      "98|zombieskin": {
+        "level": 98,
+        "name": "Zombieskin Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35582
+      },
+      "99|aegis of nefori": {
+        "level": 99,
+        "name": "Aegis of Nefori Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35703
+      },
+      "99|bora's swift sickness": {
+        "level": 99,
+        "name": "Bora's Swift Sickness Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35615
+      },
+      "99|clutching darkness": {
+        "level": 99,
+        "name": "Clutching Darkness Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35630
+      },
+      "99|conscripted sacrifice": {
+        "level": 99,
+        "name": "Conscripted Sacrifice Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35618
+      },
+      "99|forsakenside": {
+        "level": 99,
+        "name": "Forsakenside Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35603
+      },
+      "99|halstor's pallid haze": {
+        "level": 99,
+        "name": "Halstor's Pallid Haze Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35600
+      },
+      "99|ignite thoughts": {
+        "level": 99,
+        "name": "Ignite Thoughts Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35633
+      },
+      "99|mind strip": {
+        "level": 99,
+        "name": "Mind Strip Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35636
+      },
+      "99|necrotic cysts": {
+        "level": 99,
+        "name": "Necrotic Cysts Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35606
+      },
+      "99|pyre of marnek": {
+        "level": 99,
+        "name": "Pyre of Marnek Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35612
+      },
+      "100|binaesa venom": {
+        "level": 100,
+        "name": "Binaesa Venom Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35645
+      },
+      "100|binding of itkari": {
+        "level": 100,
+        "name": "Binding of Itkari Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35706
+      },
+      "100|call relentless skeleton": {
+        "level": 100,
+        "name": "Call Relentless Skeleton Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35651
+      },
+      "100|coruscating shadow": {
+        "level": 100,
+        "name": "Coruscating Shadow Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35648
+      },
+      "100|halstor's command": {
+        "level": 100,
+        "name": "Halstor's Command Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35642
+      },
+      "100|impel for blood": {
+        "level": 100,
+        "name": "Impel for Blood Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35654
+      },
+      "100|itkari's swift lifedraw": {
+        "level": 100,
+        "name": "Itkari's Swift Lifedraw Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35666
+      },
+      "100|pernicious wounds": {
+        "level": 100,
+        "name": "Pernicious Wounds Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35676
+      },
+      "100|sanction ally": {
+        "level": 100,
+        "name": "Sanction Ally Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35660
+      },
+      "100|scintillate bones": {
+        "level": 100,
+        "name": "Scintillate Bones Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35673
+      }
+    },
+    "PAL": {
+      "96|abrogate the undead": {
+        "level": 96,
+        "name": "Abrogate the Undead Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34074
+      },
+      "96|expurgate": {
+        "level": 96,
+        "name": "Expurgate Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34325
+      },
+      "96|laudation": {
+        "level": 96,
+        "name": "Laudation Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34337
+      },
+      "96|mark of olsif": {
+        "level": 96,
+        "name": "Mark of Olsif Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34343
+      },
+      "96|reconcile": {
+        "level": 96,
+        "name": "Reconcile Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34346
+      },
+      "96|rest": {
+        "level": 96,
+        "name": "Rest Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34002
+      },
+      "96|reverent force": {
+        "level": 96,
+        "name": "Reverent Force Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34334
+      },
+      "96|reverent purity": {
+        "level": 96,
+        "name": "Reverent Purity Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34328
+      },
+      "96|reverent touch": {
+        "level": 96,
+        "name": "Reverent Touch Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34331
+      },
+      "96|shackle": {
+        "level": 96,
+        "name": "Shackle Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34078
+      },
+      "97|crush of the iceclad": {
+        "level": 97,
+        "name": "Crush of the Iceclad Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34358
+      },
+      "97|dazzling light": {
+        "level": 97,
+        "name": "Dazzling Light Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34367
+      },
+      "97|demand for honor": {
+        "level": 97,
+        "name": "Demand for Honor Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34352
+      },
+      "97|devout audacity": {
+        "level": 97,
+        "name": "Devout Audacity Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34376
+      },
+      "97|holy guardian discipline": {
+        "level": 97,
+        "name": "Holy Guardian Discipline Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34481
+      },
+      "97|lesson of sorrow": {
+        "level": 97,
+        "name": "Lesson of Sorrow Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34370
+      },
+      "97|ostracize": {
+        "level": 97,
+        "name": "Ostracize Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34361
+      },
+      "97|pledged keeper": {
+        "level": 97,
+        "name": "Pledged Keeper Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34349
+      },
+      "97|symbol of burim": {
+        "level": 97,
+        "name": "Symbol of Burim Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34373
+      },
+      "98|armor of formidable grace": {
+        "level": 98,
+        "name": "Armor of Formidable Grace Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34388
+      },
+      "98|armor of reverence": {
+        "level": 98,
+        "name": "Armor of Reverence Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34379
+      },
+      "98|brightwing mantle": {
+        "level": 98,
+        "name": "Brightwing Mantle Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34397
+      },
+      "98|burst of sunrise": {
+        "level": 98,
+        "name": "Burst of Sunrise Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34391
+      },
+      "98|reprove": {
+        "level": 98,
+        "name": "Reprove Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34316
+      },
+      "98|reverent cleansing": {
+        "level": 98,
+        "name": "Reverent Cleansing Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34394
+      },
+      "98|righteous umbrage": {
+        "level": 98,
+        "name": "Righteous Umbrage Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34403
+      },
+      "98|splash of cleansing": {
+        "level": 98,
+        "name": "Splash of Cleansing Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34412
+      },
+      "99|brell's steadfast bulwark": {
+        "level": 99,
+        "name": "Brell's Steadfast Bulwark Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34415
+      },
+      "99|force of reverence": {
+        "level": 99,
+        "name": "Force of Reverence Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34475
+      },
+      "99|mark of the exemplar": {
+        "level": 99,
+        "name": "Mark of the Exemplar Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34418
+      },
+      "99|reinvigorating steel": {
+        "level": 99,
+        "name": "Reinvigorating Steel Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34421
+      },
+      "99|sorrow": {
+        "level": 99,
+        "name": "Sorrow Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34427
+      },
+      "99|steadfast stance": {
+        "level": 99,
+        "name": "Steadfast Stance Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34322
+      },
+      "99|unbroken affirmation": {
+        "level": 99,
+        "name": "Unbroken Affirmation Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34430
+      },
+      "99|wave of sorrow": {
+        "level": 99,
+        "name": "Wave of Sorrow Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34439
+      },
+      "100|aurora of sunrise": {
+        "level": 100,
+        "name": "Aurora of Sunrise Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34442
+      },
+      "100|crush of tarew": {
+        "level": 100,
+        "name": "Crush of Tarew Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34445
+      },
+      "100|force of the iceclad": {
+        "level": 100,
+        "name": "Force of the Iceclad Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34454
+      },
+      "100|glorious expurgation": {
+        "level": 100,
+        "name": "Glorious Expurgation Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34457
+      },
+      "100|hand of the pledged keeper": {
+        "level": 100,
+        "name": "Hand of the Pledged Keeper Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34460
+      },
+      "100|preservation of the iceclad": {
+        "level": 100,
+        "name": "Preservation of the Iceclad Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34463
+      },
+      "100|protective allegiance": {
+        "level": 100,
+        "name": "Protective Allegiance Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34469
+      },
+      "100|reflexive righteousness": {
+        "level": 100,
+        "name": "Reflexive Righteousness Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34490
+      },
+      "100|reverent fury": {
+        "level": 100,
+        "name": "Reverent Fury Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34448
+      }
+    },
+    "RNG": {
+      "96|arbor veil": {
+        "level": 96,
+        "name": "Arbor Veil Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34511
+      },
+      "96|cloudburst": {
+        "level": 96,
+        "name": "Cloudburst Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34517
+      },
+      "96|dreadbeetle swarm": {
+        "level": 96,
+        "name": "Dreadbeetle Swarm Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34520
+      },
+      "96|drifting shadow": {
+        "level": 96,
+        "name": "Drifting Shadow Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34502
+      },
+      "96|forecasted shots": {
+        "level": 96,
+        "name": "Forecasted Shots Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34499
+      },
+      "96|rest": {
+        "level": 96,
+        "name": "Rest Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34002
+      },
+      "96|shield of nettlespines": {
+        "level": 96,
+        "name": "Shield of Nettlespines Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34523
+      },
+      "97|bitter wind": {
+        "level": 97,
+        "name": "Bitter Wind Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34544
+      },
+      "97|cloak of spurs": {
+        "level": 97,
+        "name": "Cloak of Spurs Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34526
+      },
+      "97|enraging heel kicks": {
+        "level": 97,
+        "name": "Enraging Heel Kicks Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34529
+      },
+      "97|jolting heel kicks": {
+        "level": 97,
+        "name": "Jolting Heel Kicks Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34532
+      },
+      "97|jolting shock": {
+        "level": 97,
+        "name": "Jolting Shock Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34535
+      },
+      "97|strength of the bosquestalker": {
+        "level": 97,
+        "name": "Strength of the Bosquestalker Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34541
+      },
+      "97|windblast boon": {
+        "level": 97,
+        "name": "Windblast Boon Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34647
+      },
+      "98|ashcloud boon": {
+        "level": 98,
+        "name": "Ashcloud Boon Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34651
+      },
+      "98|bosquestalker's vigor": {
+        "level": 98,
+        "name": "Bosquestalker's Vigor Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34574
+      },
+      "98|heartspike": {
+        "level": 98,
+        "name": "Heartspike Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34562
+      },
+      "98|herbal balm": {
+        "level": 98,
+        "name": "Herbal Balm Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34556
+      },
+      "98|lingering shadow": {
+        "level": 98,
+        "name": "Lingering Shadow Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34565
+      },
+      "98|shout of the predator": {
+        "level": 98,
+        "name": "Shout of the Predator Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34568
+      },
+      "98|spurcoat": {
+        "level": 98,
+        "name": "Spurcoat Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34571
+      },
+      "98|swarm of vespines": {
+        "level": 98,
+        "name": "Swarm of Vespines Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34547
+      },
+      "98|vileoak ash": {
+        "level": 98,
+        "name": "Vileoak Ash Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34559
+      },
+      "98|vinelash assault": {
+        "level": 98,
+        "name": "Vinelash Assault Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34577
+      },
+      "99|desperate drenching": {
+        "level": 99,
+        "name": "Desperate Drenching Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34581
+      },
+      "99|devastating impact": {
+        "level": 99,
+        "name": "Devastating Impact Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34584
+      },
+      "99|eyes of the howler": {
+        "level": 99,
+        "name": "Eyes of the Howler Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34590
+      },
+      "99|shadowscale": {
+        "level": 99,
+        "name": "Shadowscale Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34599
+      },
+      "99|shared cloak of spurs": {
+        "level": 99,
+        "name": "Shared Cloak of Spurs Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34596
+      },
+      "99|squall of arrows": {
+        "level": 99,
+        "name": "Squall of Arrows Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34593
+      },
+      "99|summer's gale": {
+        "level": 99,
+        "name": "Summer's Gale Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34602
+      },
+      "100|angering shot": {
+        "level": 100,
+        "name": "Angering Shot Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34626
+      },
+      "100|bosquestalker's discipline": {
+        "level": 100,
+        "name": "Bosquestalker's Discipline Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34617
+      },
+      "100|deafening weapons": {
+        "level": 100,
+        "name": "Deafening Weapons Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34611
+      },
+      "100|focused rain of arrows": {
+        "level": 100,
+        "name": "Focused Rain of Arrows Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34638
+      },
+      "100|heartcarve": {
+        "level": 100,
+        "name": "Heartcarve Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34620
+      },
+      "100|inspired by the hunt": {
+        "level": 100,
+        "name": "Inspired by the Hunt Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34629
+      },
+      "100|protection of the bosque": {
+        "level": 100,
+        "name": "Protection of the Bosque Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34623
+      },
+      "100|rain of arrows": {
+        "level": 100,
+        "name": "Rain of Arrows Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34635
+      },
+      "100|reflexive bladespurs": {
+        "level": 100,
+        "name": "Reflexive Bladespurs Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34641
+      }
+    },
+    "ROG": {
+      "96|beset": {
+        "level": 96,
+        "name": "Beset Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35253
+      },
+      "96|blinding blaze": {
+        "level": 96,
+        "name": "Blinding Blaze Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35256
+      },
+      "96|gullible mark": {
+        "level": 96,
+        "name": "Gullible Mark Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35259
+      },
+      "96|rest": {
+        "level": 96,
+        "name": "Rest Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34002
+      },
+      "96|venomous spike trap": {
+        "level": 96,
+        "name": "Venomous Spike Trap Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35320
+      },
+      "97|indiscernible discipline": {
+        "level": 97,
+        "name": "Indiscernible Discipline Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35268
+      },
+      "97|jugular lacerate": {
+        "level": 97,
+        "name": "Jugular Lacerate Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35265
+      },
+      "97|seventh wind": {
+        "level": 97,
+        "name": "Seventh Wind Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34005
+      },
+      "97|spell evasion discipline": {
+        "level": 97,
+        "name": "Spell Evasion Discipline Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35326
+      },
+      "97|weapon covenant": {
+        "level": 97,
+        "name": "Weapon Covenant Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34008
+      },
+      "98|asp blade": {
+        "level": 98,
+        "name": "Asp Blade Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35274
+      },
+      "98|energetic dagger-throw": {
+        "level": 98,
+        "name": "Energetic Dagger-Throw Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35283
+      },
+      "98|fatal aim discipline": {
+        "level": 98,
+        "name": "Fatal Aim Discipline Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35329
+      },
+      "98|gash": {
+        "level": 98,
+        "name": "Gash Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35286
+      },
+      "99|agile-footed discipline": {
+        "level": 99,
+        "name": "Agile-Footed Discipline Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35289
+      },
+      "99|aspbleeder discipline": {
+        "level": 99,
+        "name": "Aspbleeder Discipline Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35335
+      },
+      "99|deceit": {
+        "level": 99,
+        "name": "Deceit Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35292
+      },
+      "99|pinpoint deficiencies": {
+        "level": 99,
+        "name": "Pinpoint Deficiencies Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35298
+      },
+      "100|daggerthrust": {
+        "level": 100,
+        "name": "Daggerthrust Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35307
+      },
+      "100|daring escape": {
+        "level": 100,
+        "name": "Daring Escape Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35310
+      },
+      "100|executioner discipline": {
+        "level": 100,
+        "name": "Executioner Discipline Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35338
+      },
+      "100|incursion": {
+        "level": 100,
+        "name": "Incursion Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35301
+      },
+      "100|smokecloud": {
+        "level": 100,
+        "name": "Smokecloud Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35314
+      }
+    },
+    "SHD": {
+      "96|bond of ralstok": {
+        "level": 96,
+        "name": "Bond of Ralstok Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34677
+      },
+      "96|grelleth's horror": {
+        "level": 96,
+        "name": "Grelleth's Horror Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34665
+      },
+      "96|ralstok's bite": {
+        "level": 96,
+        "name": "Ralstok's Bite Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34683
+      },
+      "96|rest": {
+        "level": 96,
+        "name": "Rest Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34002
+      },
+      "96|terror of poira": {
+        "level": 96,
+        "name": "Terror of Poira Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34689
+      },
+      "96|zombie skin": {
+        "level": 96,
+        "name": "Zombie Skin Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34674
+      },
+      "97|blood of ralstok": {
+        "level": 97,
+        "name": "Blood of Ralstok Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34692
+      },
+      "97|demand for power": {
+        "level": 97,
+        "name": "Demand for Power Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34695
+      },
+      "97|duplicitous audacity": {
+        "level": 97,
+        "name": "Duplicitous Audacity Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34704
+      },
+      "97|gashing blade": {
+        "level": 97,
+        "name": "Gashing Blade Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34716
+      },
+      "97|plague of klonda": {
+        "level": 97,
+        "name": "Plague of Klonda Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34707
+      },
+      "97|shroud of the darksworn": {
+        "level": 97,
+        "name": "Shroud of the Darksworn Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34710
+      },
+      "97|smoldering darkness": {
+        "level": 97,
+        "name": "Smoldering Darkness Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34701
+      },
+      "97|unholy guardian discipline": {
+        "level": 97,
+        "name": "Unholy Guardian Discipline Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34818
+      },
+      "98|bonebrood mantle": {
+        "level": 98,
+        "name": "Bonebrood Mantle Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34732
+      },
+      "98|falhotep's covenant": {
+        "level": 98,
+        "name": "Falhotep's Covenant Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34722
+      },
+      "98|gift of falsin": {
+        "level": 98,
+        "name": "Gift of Falsin Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34719
+      },
+      "98|grelleth's carapace": {
+        "level": 98,
+        "name": "Grelleth's Carapace Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34726
+      },
+      "98|minion of grelleth": {
+        "level": 98,
+        "name": "Minion of Grelleth Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34738
+      },
+      "98|reprove": {
+        "level": 98,
+        "name": "Reprove Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34316
+      },
+      "99|call of gloomhaze": {
+        "level": 99,
+        "name": "Call of Gloomhaze Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34741
+      },
+      "99|drape of the fallen": {
+        "level": 99,
+        "name": "Drape of the Fallen Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34744
+      },
+      "99|repugnance": {
+        "level": 99,
+        "name": "Repugnance Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34753
+      },
+      "99|repugnant bargain": {
+        "level": 99,
+        "name": "Repugnant Bargain Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34807
+      },
+      "99|spear of grelleth": {
+        "level": 99,
+        "name": "Spear of Grelleth Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34747
+      },
+      "99|steadfast stance": {
+        "level": 99,
+        "name": "Steadfast Stance Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34322
+      },
+      "99|surreptitious blight": {
+        "level": 99,
+        "name": "Surreptitious Blight Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34750
+      },
+      "99|unbroken acrimony": {
+        "level": 99,
+        "name": "Unbroken Acrimony Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34756
+      },
+      "100|dire insinuation": {
+        "level": 100,
+        "name": "Dire Insinuation Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34765
+      },
+      "100|dire stricture": {
+        "level": 100,
+        "name": "Dire Stricture Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34768
+      },
+      "100|grelleth's skin": {
+        "level": 100,
+        "name": "Grelleth's Skin Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34771
+      },
+      "100|reflexive rancor": {
+        "level": 100,
+        "name": "Reflexive Rancor Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34801
+      },
+      "100|scarlet blade": {
+        "level": 100,
+        "name": "Scarlet Blade Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34786
+      },
+      "100|terminal breath": {
+        "level": 100,
+        "name": "Terminal Breath Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34777
+      },
+      "100|touch of falsin": {
+        "level": 100,
+        "name": "Touch of Falsin Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34792
+      },
+      "100|touch of klonda": {
+        "level": 100,
+        "name": "Touch of Klonda Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34795
+      }
+    },
+    "SHM": {
+      "96|breath of natigo": {
+        "level": 96,
+        "name": "Breath of Natigo Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35347
+      },
+      "96|curse of insects": {
+        "level": 96,
+        "name": "Curse of Insects Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35468
+      },
+      "96|insistent focusing": {
+        "level": 96,
+        "name": "Insistent Focusing Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35362
+      },
+      "96|rampant growth": {
+        "level": 96,
+        "name": "Rampant Growth Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34839
+      },
+      "96|slaunk's spear of venom": {
+        "level": 96,
+        "name": "Slaunk's Spear of Venom Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35350
+      },
+      "96|spirit of dauntlessness": {
+        "level": 96,
+        "name": "Spirit of Dauntlessness Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35365
+      },
+      "96|spirit of the steadfast": {
+        "level": 96,
+        "name": "Spirit of the Steadfast Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34836
+      },
+      "96|talisman of the snow leopard": {
+        "level": 96,
+        "name": "Talisman of the Snow Leopard Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35353
+      },
+      "96|unity of the courageous": {
+        "level": 96,
+        "name": "Unity of the Courageous Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35359
+      },
+      "97|blezon's recourse": {
+        "level": 97,
+        "name": "Blezon's Recourse Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35471
+      },
+      "97|elsrop's malady": {
+        "level": 97,
+        "name": "Elsrop's Malady Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35381
+      },
+      "97|enalam's drowse": {
+        "level": 97,
+        "name": "Enalam's Drowse Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35390
+      },
+      "97|falhotep's affliction": {
+        "level": 97,
+        "name": "Falhotep's Affliction Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35384
+      },
+      "97|fatigue": {
+        "level": 97,
+        "name": "Fatigue Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35371
+      },
+      "97|feralisenia": {
+        "level": 97,
+        "name": "Feralisenia Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35368
+      },
+      "97|kriegas' faithful": {
+        "level": 97,
+        "name": "Kriegas' Faithful Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35396
+      },
+      "97|malosenia": {
+        "level": 97,
+        "name": "Malosenia Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35344
+      },
+      "97|shackle": {
+        "level": 97,
+        "name": "Shackle Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34078
+      },
+      "98|ancestral pact": {
+        "level": 98,
+        "name": "Ancestral Pact Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35399
+      },
+      "98|antecessor's intervention": {
+        "level": 98,
+        "name": "Antecessor's Intervention Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35402
+      },
+      "98|blezon's mending": {
+        "level": 98,
+        "name": "Blezon's Mending Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35414
+      },
+      "98|halcyon shear": {
+        "level": 98,
+        "name": "Halcyon Shear Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35408
+      },
+      "98|restoring counterbias": {
+        "level": 98,
+        "name": "Restoring Counterbias Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35486
+      },
+      "98|seedspitter's bite": {
+        "level": 98,
+        "name": "Seedspitter's Bite Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35405
+      },
+      "98|vilefeaster's pandemic": {
+        "level": 98,
+        "name": "Vilefeaster's Pandemic Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35411
+      },
+      "99|banescale's venom": {
+        "level": 99,
+        "name": "Banescale's Venom Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35432
+      },
+      "99|chant of jaerol": {
+        "level": 99,
+        "name": "Chant of Jaerol Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34846
+      },
+      "99|falhotep's malosenia": {
+        "level": 99,
+        "name": "Falhotep's Malosenia Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35495
+      },
+      "99|falhotep's rain of venom": {
+        "level": 99,
+        "name": "Falhotep's Rain of Venom Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35417
+      },
+      "99|ice burst": {
+        "level": 99,
+        "name": "Ice Burst Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35423
+      },
+      "99|naganaga": {
+        "level": 99,
+        "name": "Naganaga Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35420
+      },
+      "99|nectar of anguish": {
+        "level": 99,
+        "name": "Nectar of Anguish Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35426
+      },
+      "99|talisman of the steadfast": {
+        "level": 99,
+        "name": "Talisman of the Steadfast Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34849
+      },
+      "100|blood of sanera": {
+        "level": 100,
+        "name": "Blood of Sanera Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35435
+      },
+      "100|enalam's curse": {
+        "level": 100,
+        "name": "Enalam's Curse Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35498
+      },
+      "100|frigid gift": {
+        "level": 100,
+        "name": "Frigid Gift Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35438
+      },
+      "100|pack of kriegas": {
+        "level": 100,
+        "name": "Pack of Kriegas Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35441
+      },
+      "100|phase spider blood": {
+        "level": 100,
+        "name": "Phase Spider Blood Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35456
+      },
+      "100|reckless restoration": {
+        "level": 100,
+        "name": "Reckless Restoration Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35450
+      },
+      "100|talisman of the courageous": {
+        "level": 100,
+        "name": "Talisman of the Courageous Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35459
+      },
+      "100|ward of rejuvenation": {
+        "level": 100,
+        "name": "Ward of Rejuvenation Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35462
+      },
+      "100|wisp of renewal": {
+        "level": 100,
+        "name": "Wisp of Renewal Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35447
+      }
+    },
+    "WAR": {
+      "96|armor of stalwart runes": {
+        "level": 96,
+        "name": "Armor of Stalwart Runes Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34011
+      },
+      "96|krondal's roar": {
+        "level": 96,
+        "name": "Krondal's Roar Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34017
+      },
+      "96|rest": {
+        "level": 96,
+        "name": "Rest Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34002
+      },
+      "97|offensive discipline": {
+        "level": 97,
+        "name": "Offensive Discipline Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34047
+      },
+      "97|seventh wind": {
+        "level": 97,
+        "name": "Seventh Wind Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34005
+      },
+      "97|unbroken attention": {
+        "level": 97,
+        "name": "Unbroken Attention Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34020
+      },
+      "97|weapon covenant": {
+        "level": 97,
+        "name": "Weapon Covenant Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34008
+      },
+      "98|harassing shout": {
+        "level": 98,
+        "name": "Harassing Shout Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34050
+      },
+      "98|ridicule": {
+        "level": 98,
+        "name": "Ridicule Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34029
+      },
+      "99|stormwheel blades": {
+        "level": 99,
+        "name": "Stormwheel Blades Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34035
+      },
+      "99|warrior's auspice": {
+        "level": 99,
+        "name": "Warrior's Auspice Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34056
+      },
+      "100|field guardian": {
+        "level": 100,
+        "name": "Field Guardian Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34038
+      },
+      "100|steadfast defense": {
+        "level": 100,
+        "name": "Steadfast Defense Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34044
+      },
+      "100|tempestuous defense discipline": {
+        "level": 100,
+        "name": "Tempestuous Defense Discipline Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 34062
+      }
+    },
+    "WIZ": {
+      "96|aegis of velishan": {
+        "level": 96,
+        "name": "Aegis of Velishan Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35718
+      },
+      "96|claw of the ashwing": {
+        "level": 96,
+        "name": "Claw of the Ashwing Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35721
+      },
+      "96|concussive salvo": {
+        "level": 96,
+        "name": "Concussive Salvo Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35740
+      },
+      "96|incandescent vortex": {
+        "level": 96,
+        "name": "Incandescent Vortex Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35874
+      },
+      "96|incinerating beam": {
+        "level": 96,
+        "name": "Incinerating Beam Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35749
+      },
+      "96|katelanaka": {
+        "level": 96,
+        "name": "Katelanaka Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35760
+      },
+      "96|lure of the wastes": {
+        "level": 96,
+        "name": "Lure of the Wastes Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35754
+      },
+      "96|shield of the dauntless": {
+        "level": 96,
+        "name": "Shield of the Dauntless Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35510
+      },
+      "96|tears of gosik": {
+        "level": 96,
+        "name": "Tears of Gosik Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35757
+      },
+      "96|wildether barrage": {
+        "level": 96,
+        "name": "Wildether Barrage Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35763
+      },
+      "97|bucolic harvest": {
+        "level": 97,
+        "name": "Bucolic Harvest Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35782
+      },
+      "97|circle of flame": {
+        "level": 97,
+        "name": "Circle of Flame Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35779
+      },
+      "97|cloudburst thunderbolt": {
+        "level": 97,
+        "name": "Cloudburst Thunderbolt Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35878
+      },
+      "97|ethereal salvo": {
+        "level": 97,
+        "name": "Ethereal Salvo Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35770
+      },
+      "97|icebound pillar": {
+        "level": 97,
+        "name": "Icebound Pillar Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35773
+      },
+      "97|leap of static sparks": {
+        "level": 97,
+        "name": "Leap of Static Sparks Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35776
+      },
+      "97|skullfreeze": {
+        "level": 97,
+        "name": "Skullfreeze Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35766
+      },
+      "98|armor of the stonescale": {
+        "level": 98,
+        "name": "Armor of the Stonescale Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35785
+      },
+      "98|barbed lightning": {
+        "level": 98,
+        "name": "Barbed Lightning Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35811
+      },
+      "98|bleakmist guard": {
+        "level": 98,
+        "name": "Bleakmist Guard Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35887
+      },
+      "98|claw of the flamewing": {
+        "level": 98,
+        "name": "Claw of the Flamewing Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35796
+      },
+      "98|ether vortex": {
+        "level": 98,
+        "name": "Ether Vortex Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35883
+      },
+      "98|flashfreeze": {
+        "level": 98,
+        "name": "Flashfreeze Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35799
+      },
+      "98|frigid beam": {
+        "level": 98,
+        "name": "Frigid Beam Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35788
+      },
+      "98|lightning squall": {
+        "level": 98,
+        "name": "Lightning Squall Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35808
+      },
+      "98|magmalure": {
+        "level": 98,
+        "name": "Magmalure Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35793
+      },
+      "99|chaos incandescence": {
+        "level": 99,
+        "name": "Chaos Incandescence Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35817
+      },
+      "99|ethereal hoarfrost": {
+        "level": 99,
+        "name": "Ethereal Hoarfrost Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35823
+      },
+      "99|flamelocked pillar": {
+        "level": 99,
+        "name": "Flamelocked Pillar Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35814
+      },
+      "99|flashsear": {
+        "level": 99,
+        "name": "Flashsear Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35826
+      },
+      "99|hoarfrost cascade": {
+        "level": 99,
+        "name": "Hoarfrost Cascade Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35835
+      },
+      "99|ice slab": {
+        "level": 99,
+        "name": "Ice Slab Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35891
+      },
+      "99|magmatic vent": {
+        "level": 99,
+        "name": "Magmatic Vent Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35841
+      },
+      "99|mul's pyroblade": {
+        "level": 99,
+        "name": "Mul's Pyroblade Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35838
+      },
+      "99|stonescale husk": {
+        "level": 99,
+        "name": "Stonescale Husk Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35820
+      },
+      "100|claw of the icewing": {
+        "level": 100,
+        "name": "Claw of the Icewing Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35847
+      },
+      "100|ethereal incandescence": {
+        "level": 100,
+        "name": "Ethereal Incandescence Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35844
+      },
+      "100|ethereal weave": {
+        "level": 100,
+        "name": "Ethereal Weave Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35898
+      },
+      "100|gosik's fire": {
+        "level": 100,
+        "name": "Gosik's Fire Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35853
+      },
+      "100|hoarfrost vortex": {
+        "level": 100,
+        "name": "Hoarfrost Vortex Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35894
+      },
+      "100|self-destruction": {
+        "level": 100,
+        "name": "Self-Destruction Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35859
+      },
+      "100|tamagrist torrent": {
+        "level": 100,
+        "name": "Tamagrist Torrent Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35850
+      },
+      "100|telanaga": {
+        "level": 100,
+        "name": "Telanaga Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35865
+      },
+      "100|thricewoven mana": {
+        "level": 100,
+        "name": "Thricewoven Mana Rk. III",
+        "expansion": "Rain of Fear",
+        "spell_id": 35868
+      }
+    }
+  }
+}

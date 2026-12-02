@@ -1,0 +1,2236 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+<!-- Google Auto ads (anchor + vignette) + manual-unit loader. This single tag replaces
+     the deprecated enable_page_level_ads push (which Google sunset, silently killing the
+     bottom anchor while manual units kept working). Auto-ad formats are now toggled in the
+     AdSense UI -> Auto ads; anchor is often mobile-only there unless desktop is enabled.
+     This same loader also serves the manual <ins> units, so they need no separate script. -->
+
+	<link rel="stylesheet" href="https://eqresource.com/tabler-icons-subset.css?v=1792826517">
+<link rel="stylesheet" href="https://eqresource.com/eqr.css?v=1792862805">
+<title>Raid Vendor - EQ Resource - The Resource for your EverQuest needs</title>
+
+
+
+
+<link rel="stylesheet" href="https://eqresource.com/vendor.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://eqresource.com/maps/leaflet-gesture-handling.min.css?v=1786870900">
+<link rel="stylesheet" href="https://eqresource.com/maps/eq-map.css?v=1785128865">
+<link rel="stylesheet" href="https://eqresource.com/maps/quest-maps.css?v=1785225278">
+</head>
+<body><a href="https://fof.eqresource.com/cdn-cgi/content?id=UmB6uLpwYBxH4OwlK4qWqlIOeMGYHLv1e5RKHiHD7sU-1796165866.6498244-1.2.1.1-x7d.OnFOXUYRJl7g.rgpzIDHNny9ucDQRaQXzAubAGcLx5oT_37oo0zPm6Oi2mTa" aria-hidden="true" rel="nofollow noopener" style="display: none !important; visibility: hidden !important"></a>
+<div class="overlay" id="ov" onclick="eqDrawer(false)"></div>
+
+<header class="topnav">
+  <button class="burger" onclick="eqDrawer(true)" aria-label="Open menu"><i class="ti ti-menu-2"></i></button>
+  <a class="brand" href="https://eqresource.com"><img class="logo" src="https://eqresource.com/eqr-logo.png" alt="EQ Resource"></a>
+
+  <nav id="navmenu" class="navlinks">
+              <div class="navitem">
+            <button class="trigger" onclick="eqNav(this)">Databases <i class="ti ti-chevron-down chev"></i></button>
+            <div class="dropdown">
+                              <a href="https://items.eqresource.com"><i class="ti ti-sword"></i>Items</a>
+                              <a href="https://spells.eqresource.com"><i class="ti ti-sparkles"></i>Spells & Skills</a>
+                              <a href="https://achievements.eqresource.com"><i class="ti ti-trophy"></i>Achievements</a>
+                              <a href="https://factions.eqresource.com"><i class="ti ti-users-group"></i>Factions</a>
+                          </div>
+          </div>
+                  <div class="navitem mega">
+            <button class="trigger on" onclick="eqNav(this)">Expansions <i class="ti ti-chevron-down chev"></i></button>
+            <div class="dropdown">
+              <div class="megacols">
+                                  <div class="megacol">
+                    <h5>Modern</h5>
+                                          <a href="https://fof.eqresource.com">Favors of Fortune<span class="nd" title="Current"></span></a>
+                                          <a href="https://sor.eqresource.com">Shattering of Ro</a>
+                                          <a href="https://tob.eqresource.com">The Outer Brood</a>
+                                          <a href="https://ls.eqresource.com">Laurion's Song</a>
+                                      </div>
+                                  <div class="megacol">
+                    <h5>Old</h5>
+                                          <a href="https://nos.eqresource.com">Night of Shadows</a>
+                                          <a href="https://tol.eqresource.com">Terror of Luclin</a>
+                                          <a href="https://cov.eqresource.com">Claws of Veeshan</a>
+                                          <a href="https://tov.eqresource.com">Torment of Velious</a>
+                                      </div>
+                                  <div class="megacol">
+                    <h5>Older</h5>
+                                          <a href="https://tbl.eqresource.com">The Burning Lands</a>
+                                          <a href="https://ros.eqresource.com">Ring of Scale</a>
+                                          <a href="https://eok.eqresource.com">Empires of Kunark</a>
+                                          <a href="https://tbm.eqresource.com">The Broken Mirror</a>
+                                          <a href="https://tds.eqresource.com">The Darkened Sea</a>
+                                          <a href="https://cotf.eqresource.com">Call of the Forsaken</a>
+                                          <a href="https://rof.eqresource.com">Rain of Fear</a>
+                                          <a href="https://voa.eqresource.com">Veil of Alaris</a>
+                                          <a href="https://hot.eqresource.com">House of Thule</a>
+                                          <a href="https://tss.eqresource.com">The Serpent's Spine</a>
+                                      </div>
+                              </div>
+            </div>
+          </div>
+                  <div class="navitem">
+            <button class="trigger" onclick="eqNav(this)">Guides <i class="ti ti-chevron-down chev"></i></button>
+            <div class="dropdown">
+                              <a href="https://special.eqresource.com"><i class="ti ti-confetti"></i>Special Event Guides</a>
+                              <a href="https://preview.eqresource.com"><i class="ti ti-eye"></i>Previews</a>
+                              <a href="https://raids.eqresource.com"><i class="ti ti-swords"></i>Raids</a>
+                              <a href="https://articles.eqresource.com"><i class="ti ti-article"></i>Articles</a>
+                              <a href="https://eqresource.com/devtracker.php"><i class="ti ti-broadcast"></i>EQ Dev Tracker</a>
+                          </div>
+          </div>
+                  <div class="navitem">
+            <button class="trigger" onclick="eqNav(this)">Tools <i class="ti ti-chevron-down chev"></i></button>
+            <div class="dropdown">
+                              <a href="https://software.eqresource.com"><i class="ti ti-download"></i>EQResource Software</a>
+                              <a href="https://gambosoft.eqresource.com"><i class="ti ti-device-desktop"></i>GamboSoft</a>
+                              <a href="https://eqresource.com/newsarchive.php"><i class="ti ti-archive"></i>News Archive</a>
+                          </div>
+          </div>
+                  <div class="navitem"><a class="trigger" href="https://eqresource.com/serverstatus.php">Status</a></div>
+                  <div class="navitem"><a class="trigger" href="https://eqresource.com/board/">Forum</a></div>
+                  <div class="navitem"><a class="trigger" href="https://events.eqresource.com">Events</a></div>
+          </nav>
+
+    <div class="searchrow" id="searchrow">
+    <div class="searchwrap">
+      
+      <div class="gcse-searchbox-only" data-resultsUrl="https://eqresource.com/search.php"></div>
+    </div>
+  </div>
+
+  <div class="navright">
+    <button class="searchbtn" type="button" onclick="eqSearch()" aria-label="Search" aria-controls="searchrow"><i class="ti ti-search"></i></button>
+    <div class="topsocial">
+      <a href="https://www.facebook.com/EQResource" aria-label="Facebook"><i class="ti ti-brand-facebook"></i></a>
+      <a href="https://twitter.com/eqresource" aria-label="Twitter / X"><i class="ti ti-brand-x"></i></a>
+      <a href="https://www.youtube.com/EQResource" aria-label="YouTube"><i class="ti ti-brand-youtube"></i></a>
+      <a href="https://discord.gg/AwbHXak" aria-label="Discord"><i class="ti ti-brand-discord"></i></a>
+      <a href="https://bsky.app/profile/eqresource.com" aria-label="Bluesky"><i class="ti ti-brand-bluesky"></i></a>
+    </div>
+    <a class="login" href="https://eqresource.com/board/index.php?topic=64.0">Login</a>  </div>
+</header>
+
+<div class="adwrap ad-leader">
+    <ins class="adsbygoogle ad-leader-unit" style="display:inline-block"
+       data-ad-client="ca-pub-8686271290388928" data-ad-slot="1338115965"></ins>
+  
+</div>
+
+<div class="latest-strip">
+  <span class="ls-label">Latest News</span>
+    <a href="https://eqresource.com/board/index.php?topic=249609">Favors of Fortune Launches</a>
+    <a href="https://eqresource.com/board/index.php?topic=249566">Favors of Fortune Launch Patch 12/1</a>
+    <a href="https://eqresource.com/board/index.php?topic=249549">Feast of Giving + Black Friday Bonuses</a>
+    <a href="https://eqresource.com/board/index.php?topic=249335">Dev Livestream 11/17</a>
+    <a href="https://eqresource.com/board/index.php?topic=249331">Feast of Giving</a>
+    <a href="https://eqresource.com/board/index.php?topic=249330">Raids, Raids, Raids</a>
+    <a href="https://eqresource.com/board/index.php?topic=249013">Multi-Item Select Feature Guide</a>
+    <a href="https://eqresource.com/board/index.php?topic=247440">Favors of Fortune Beta + Pre-Order</a>
+    <a href="https://eqresource.com/board/index.php?topic=247369">Producer&#039;s Letter September 2026</a>
+    <a href="https://eqresource.com/board/index.php?topic=245361">The Serpent&#039;s Spine guides!</a>
+    <a href="https://eqresource.com/board/index.php?topic=244905">Extra Life Incentives</a>
+    <a href="https://special.eqresource.com/krolgartheconfused.php">Community Team + Guide Event Vendor</a>
+    <a href="https://eqresource.com/board/index.php?topic=118">EQResource In-Game Channel</a>
+  </div>
+
+<div class="layout has-rail">
+    <aside class="rail" id="rail">
+    <div class="rail-title" onclick="eqRail(this)"><i class="ti ti-menu-2 rail-burger" aria-hidden="true"></i><span class="rt-label">Favors of Fortune<span class="rt-menu"> Menu</span></span><i class="ti ti-chevron-down chev"></i></div>
+    <div class="rail-body">
+      <a class="item" href="https://fof.eqresource.com"><i class="ti ti-home"></i>Favors of Fortune Home</a>
+              <div class="glabel">Information</div>
+                                          <a class="item" href="maps.php">Maps</a>
+                                                    <a class="item" href="gearoverview.php">Creating Armor</a>
+                                                    <a class="item" href="https://achievements.eqresource.com/categories.php?id=3400">Achievements</a>
+                                                    <a class="item" href="https://factions.eqresource.com/category.php?id=34">Factions</a>
+                                <div class="glabel">Spells</div>
+                                          <a class="item" href="spells.php">Spells</a>
+                                <div class="glabel">Evolver</div>
+                                          <a class="item" href="cloakoffortunesfool.php">Cloak of Fortune's Fool</a>
+                                <div class="glabel">Group</div>
+                                          <a class="item" href="grouparmor.php">Group Armor</a>
+                                                    <a class="item" href="groupgear.php">Group Gear</a>
+                                                    <a class="item" href="groupvendor.php">Group Vendor</a>
+                                <div class="glabel">Raid</div>
+                                          <a class="item" href="raidarmor.php">Raid Armor</a>
+                                                    <a class="item" href="raidgear.php">Raid Gear</a>
+                                                    <a class="item" href="raidvendor.php">Raid Vendor</a>
+                                                    <a class="item" href="raidloottables.php">Raid Loot Tables</a>
+                                <div class="glabel">Augmentations</div>
+                                          <a class="item" href="https://items.eqresource.com/itemsearch.php?searchid=519280">Type 5 Augs</a>
+                                                    <a class="item" href="https://items.eqresource.com/itemsearch.php?searchid=519279">Type 7/8 Augs</a>
+                                <div class="glabel">Tier 1</div>
+                              <div class="railzone collapsed">
+              <div class="zonehead">
+                <button class="ztoggle" onclick="eqZone(this)" aria-label="Toggle zone links"><i class="ti ti-chevron-right"></i></button>
+                <a class="item zonelink" href="amaranthplaneoflove.php">Amaranth, Plane of Love</a>
+              </div>
+              <div class="zonesub">
+                                  <a href="questsamaranthplaneoflove.php"><i class="ti ti-sword" aria-hidden="true"></i>Quests by Name</a>
+                                  <a href="questsnpcamaranthplaneoflove.php"><i class="ti ti-user" aria-hidden="true"></i>Quests by NPC</a>
+                                  <a href="nameamaranthplaneoflove.php"><i class="ti ti-skull" aria-hidden="true"></i>Named Spawn Overview</a>
+                                  <a href="allnameamaranthplaneoflove.php"><i class="ti ti-list-details" aria-hidden="true"></i>Named All Info</a>
+                              </div>
+            </div>
+                                        <div class="railzone collapsed">
+              <div class="zonehead">
+                <button class="ztoggle" onclick="eqZone(this)" aria-label="Toggle zone links"><i class="ti ti-chevron-right"></i></button>
+                <a class="item zonelink" href="emberheartplaneofdesire.php">Emberheart, Plane of Desire</a>
+              </div>
+              <div class="zonesub">
+                                  <a href="questsemberheartplaneofdesire.php"><i class="ti ti-sword" aria-hidden="true"></i>Quests by Name</a>
+                                  <a href="questsnpcemberheartplaneofdesire.php"><i class="ti ti-user" aria-hidden="true"></i>Quests by NPC</a>
+                                  <a href="nameemberheartplaneofdesire.php"><i class="ti ti-skull" aria-hidden="true"></i>Named Spawn Overview</a>
+                                  <a href="allnameemberheartplaneofdesire.php"><i class="ti ti-list-details" aria-hidden="true"></i>Named All Info</a>
+                              </div>
+            </div>
+                                <div class="glabel">Tier 2</div>
+                              <div class="railzone collapsed">
+              <div class="zonehead">
+                <button class="ztoggle" onclick="eqZone(this)" aria-label="Toggle zone links"><i class="ti ti-chevron-right"></i></button>
+                <a class="item zonelink" href="avariceplaneofgreed.php">Avarice, Plane of Greed</a>
+              </div>
+              <div class="zonesub">
+                                  <a href="questsavariceplaneofgreed.php"><i class="ti ti-sword" aria-hidden="true"></i>Quests by Name</a>
+                                  <a href="questsnpcavariceplaneofgreed.php"><i class="ti ti-user" aria-hidden="true"></i>Quests by NPC</a>
+                                  <a href="nameavariceplaneofgreed.php"><i class="ti ti-skull" aria-hidden="true"></i>Named Spawn Overview</a>
+                                  <a href="allnameavariceplaneofgreed.php"><i class="ti ti-list-details" aria-hidden="true"></i>Named All Info</a>
+                              </div>
+            </div>
+                                        <div class="railzone collapsed">
+              <div class="zonehead">
+                <button class="ztoggle" onclick="eqZone(this)" aria-label="Toggle zone links"><i class="ti ti-chevron-right"></i></button>
+                <a class="item zonelink" href="bedlamplaneofmadness.php">Bedlam, Plane of Madness</a>
+              </div>
+              <div class="zonesub">
+                                  <a href="questsbedlamplaneofmadness.php"><i class="ti ti-sword" aria-hidden="true"></i>Quests by Name</a>
+                                  <a href="questsnpcbedlamplaneofmadness.php"><i class="ti ti-user" aria-hidden="true"></i>Quests by NPC</a>
+                                  <a href="namebedlamplaneofmadness.php"><i class="ti ti-skull" aria-hidden="true"></i>Named Spawn Overview</a>
+                                  <a href="allnamebedlamplaneofmadness.php"><i class="ti ti-list-details" aria-hidden="true"></i>Named All Info</a>
+                              </div>
+            </div>
+                                        <div class="railzone collapsed">
+              <div class="zonehead">
+                <button class="ztoggle" onclick="eqZone(this)" aria-label="Toggle zone links"><i class="ti ti-chevron-right"></i></button>
+                <a class="item zonelink" href="serendylplaneofluck.php">Serendyl, Plane of Luck</a>
+              </div>
+              <div class="zonesub">
+                                  <a href="questsserendylplaneofluck.php"><i class="ti ti-sword" aria-hidden="true"></i>Quests by Name</a>
+                                  <a href="questsnpcserendylplaneofluck.php"><i class="ti ti-user" aria-hidden="true"></i>Quests by NPC</a>
+                                  <a href="nameserendylplaneofluck.php"><i class="ti ti-skull" aria-hidden="true"></i>Named Spawn Overview</a>
+                                  <a href="allnameserendylplaneofluck.php"><i class="ti ti-list-details" aria-hidden="true"></i>Named All Info</a>
+                              </div>
+            </div>
+                                        <div class="railzone collapsed">
+              <div class="zonehead">
+                <button class="ztoggle" onclick="eqZone(this)" aria-label="Toggle zone links"><i class="ti ti-chevron-right"></i></button>
+                <a class="item zonelink" href="avernessplaneofguile.php">Averness, Plane of Guile</a>
+              </div>
+              <div class="zonesub">
+                                  <a href="questsavernessplaneofguile.php"><i class="ti ti-sword" aria-hidden="true"></i>Quests by Name</a>
+                                  <a href="questsnpcavernessplaneofguile.php"><i class="ti ti-user" aria-hidden="true"></i>Quests by NPC</a>
+                                  <a href="nameavernessplaneofguile.php"><i class="ti ti-skull" aria-hidden="true"></i>Named Spawn Overview</a>
+                                  <a href="allnameavernessplaneofguile.php"><i class="ti ti-list-details" aria-hidden="true"></i>Named All Info</a>
+                              </div>
+            </div>
+                            </div>
+  </aside>
+  
+  <div class="col">
+<div class="vend-page zone-page">
+  <div class="crumb-line">Expansions ›
+          <a href="https://fof.eqresource.com">Favors of Fortune</a> ›
+        <b>Raid Vendor</b>
+  </div>
+
+  <!-- ===== centered header, mirroring the named-spawn pages ===== -->
+  <div class="zone-head">
+    <div class="zone-eyebrow">Raid Vendor</div>
+    <h1 class="zone-title">Edyrd Wardolahn</h1>
+    <div class="zone-rule"></div>
+  </div>
+
+  <!-- ===== hero: portrait card + who/where/currency card (left) · spawn map (right) ===== -->
+  <div class="vend-feature">
+
+        <div class="vend-portrait">
+      <a class="eq-zoom" href="expacimages/raidvendor_image.jpg" data-caption="Edyrd Wardolahn">
+        <img src="expacimages/raidvendor_image.jpg" alt="Edyrd Wardolahn" loading="lazy">
+      </a>
+    </div>
+    
+    <div class="vend-info">
+      <div class="vend-fact">
+        <div class="k">Zone</div>
+        <div class="v">
+                      <a href="https://fof.eqresource.com/amaranthplaneoflove.php">Amaranth, Plane of Love</a>
+                  </div>
+      </div>
+      <div class="vend-fact">
+        <div class="k">Sells</div>
+        <div class="v">Raid Gear</div>
+      </div>
+      <div class="vend-fact">
+        <div class="k">Currency</div>
+        <div class="v">
+          <a class="vend-currency" href="https://items.eqresource.com/items.php?id=178972">
+            <img src="https://items.eqresource.com/itemimages/5825.png" width="22" height="22" alt="" loading="lazy">
+            <span>Duplicitous Mark</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+        <div class="vend-mapcol">
+      <div id="eqmap-q-2241-s1" class="eqmap-container content-map"></div>
+          </div>
+      </div>
+
+  
+  
+    
+  
+    <!-- ===== filter form (server-side GET, same params as the old page) ===== -->
+  <form class="vend-filters" action="raidvendor.php" method="GET">
+    <input type="hidden" name="stat" value="">
+
+    <label class="vend-search">
+      <i class="ti ti-search" aria-hidden="true"></i>
+      <input type="text" id="vendFind" placeholder="Filter by name" autocomplete="off" oninput="eqVendFind(this.value)">
+    </label>
+
+    <label class="vend-f">
+      <span>Class</span>
+      <select name="class">
+        <option value="">All classes</option>
+                <option value="brd">Bard</option>
+                <option value="bst">Beastlord</option>
+                <option value="ber">Berserker</option>
+                <option value="clr">Cleric</option>
+                <option value="dru">Druid</option>
+                <option value="enc">Enchanter</option>
+                <option value="mag">Magician</option>
+                <option value="mnk">Monk</option>
+                <option value="nec">Necromancer</option>
+                <option value="pal">Paladin</option>
+                <option value="rng">Ranger</option>
+                <option value="rog">Rogue</option>
+                <option value="shd">Shadow Knight</option>
+                <option value="shm">Shaman</option>
+                <option value="war">Warrior</option>
+                <option value="wiz">Wizard</option>
+              </select>
+    </label>
+
+    <label class="vend-f">
+      <span>Slot</span>
+      <select name="type">
+        <option value="">All slots</option>
+                                <option value="arms">Arms</option>
+                <option value="chest">Chest</option>
+                <option value="feet">Feet</option>
+                <option value="hands">Hands</option>
+                <option value="head">Head</option>
+                <option value="legs">Legs</option>
+                <option value="wrist">Wrist</option>
+                        <option value="back">Back</option>
+                <option value="charm">Charm</option>
+                <option value="ear">Ear</option>
+                <option value="face">Face</option>
+                <option value="finger">Finger</option>
+                <option value="neck">Neck</option>
+                <option value="rangex">Range</option>
+                <option value="shoulder">Shoulder</option>
+                <option value="waist">Waist</option>
+                <option value="shield">Shield</option>
+                <option value="bow">Bow</option>
+                <option value="hth">Hand to Hand</option>
+                <option value="1hs">1 Hand Slash</option>
+                <option value="1hb">1 Hand Blunt</option>
+                <option value="1hp">1 Hand Pierce</option>
+                <option value="2hs">2 Hand Slash</option>
+                <option value="2hb">2 Hand Blunt</option>
+                <option value="2hp">2 Hand Pierce</option>
+                <option value="1h">All 1 Handers</option>
+                <option value="2h">All 2 Handers</option>
+              </select>
+    </label>
+
+    <label class="vend-f">
+      <span>Show</span>
+      <select name="filters">
+        <option value="">Everything</option>
+        <option value="nostats">No-stat items only</option>
+      </select>
+    </label>
+
+    <button type="submit" name="Submit" value="Submit" class="vend-apply">Apply</button>
+      </form>
+  
+  <div class="vend-count">
+    <span id="vendCount">88</span> items      </div>
+
+  
+  <div class="vend-scroll">
+    <table class="vend-table">
+      <thead>
+        <tr>
+          <th class="vend-c-item" colspan="2">
+            <a class="vend-sort is-on" href="?Submit=Submit&class=&type=&filters=&stat=">Item <i class="ti ti-chevron-down" aria-hidden="true"></i></a>
+          </th>
+          <th class="vend-c-cost">
+            <a class="vend-sort" href="?Submit=Submit&class=&type=&filters=&stat=altcurrencyamt">Cost</a>
+          </th>
+                    <th class="vend-c-base">
+            <a class="vend-sort" href="?Submit=Submit&class=&type=&filters=&stat=ac">AC</a>
+          </th>
+                    <th class="vend-c-base">
+            <a class="vend-sort" href="?Submit=Submit&class=&type=&filters=&stat=hp">HP</a>
+          </th>
+                    <th class="vend-c-base">
+            <a class="vend-sort" href="?Submit=Submit&class=&type=&filters=&stat=mana">Mana</a>
+          </th>
+                    <th class="vend-c-base">
+            <a class="vend-sort" href="?Submit=Submit&class=&type=&filters=&stat=endurance">End</a>
+          </th>
+                    <th class="vend-c-heroic">
+            <a class="vend-sort" href="?Submit=Submit&class=&type=&filters=&stat=hstr">hStr</a>
+          </th>
+                    <th class="vend-c-heroic">
+            <a class="vend-sort" href="?Submit=Submit&class=&type=&filters=&stat=hsta">hSta</a>
+          </th>
+                    <th class="vend-c-heroic">
+            <a class="vend-sort" href="?Submit=Submit&class=&type=&filters=&stat=hintel">hInt</a>
+          </th>
+                    <th class="vend-c-heroic">
+            <a class="vend-sort" href="?Submit=Submit&class=&type=&filters=&stat=hwis">hWis</a>
+          </th>
+                    <th class="vend-c-heroic">
+            <a class="vend-sort" href="?Submit=Submit&class=&type=&filters=&stat=hagi">hAgi</a>
+          </th>
+                    <th class="vend-c-heroic">
+            <a class="vend-sort" href="?Submit=Submit&class=&type=&filters=&stat=hdex">hDex</a>
+          </th>
+                    <th class="vend-c-heroic">
+            <a class="vend-sort" href="?Submit=Submit&class=&type=&filters=&stat=hcha">hCha</a>
+          </th>
+                  </tr>
+      </thead>
+      <tbody id="vendRows">
+                <tr data-name="a twist of fate">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/6578.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178722">A Twist of Fate</a>
+          </td>
+          <td class="vend-cost">
+            418<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">678</td>
+                    <td class="vend-base">23782</td>
+                    <td class="vend-base">23192</td>
+                    <td class="vend-base">23192</td>
+                    <td class="vend-heroic">46</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">42</td>
+                    <td class="vend-heroic">48</td>
+                    <td class="vend-heroic">47</td>
+                    <td class="vend-heroic">71</td>
+                  </tr>
+                <tr data-name="agape, greataxe of clemency">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/14196.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178759">Agape, Greataxe of Clemency</a>
+          </td>
+          <td class="vend-cost">
+            408<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">848</td>
+                    <td class="vend-base">44270</td>
+                    <td class="vend-base">41770</td>
+                    <td class="vend-base">41770</td>
+                    <td class="vend-heroic">79</td>
+                    <td class="vend-heroic">82</td>
+                    <td class="vend-heroic">80</td>
+                    <td class="vend-heroic">75</td>
+                    <td class="vend-heroic">83</td>
+                    <td class="vend-heroic">89</td>
+                    <td class="vend-heroic">79</td>
+                  </tr>
+                <tr data-name="ardent crush of eros">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/14199.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178746">Ardent Crush of Eros</a>
+          </td>
+          <td class="vend-cost">
+            408<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">560</td>
+                    <td class="vend-base">24671</td>
+                    <td class="vend-base">23391</td>
+                    <td class="vend-base">23391</td>
+                    <td class="vend-heroic">43</td>
+                    <td class="vend-heroic">47</td>
+                    <td class="vend-heroic">48</td>
+                    <td class="vend-heroic">43</td>
+                    <td class="vend-heroic">46</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">44</td>
+                  </tr>
+                <tr data-name="band of fortune">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/6627.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178733">Band of Fortune</a>
+          </td>
+          <td class="vend-cost">
+            418<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">764</td>
+                    <td class="vend-base">23467</td>
+                    <td class="vend-base">23166</td>
+                    <td class="vend-base">23166</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">42</td>
+                    <td class="vend-heroic">49</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">71</td>
+                  </tr>
+                <tr data-name="barrier of reconciliation">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/14228.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178742">Barrier of Reconciliation</a>
+          </td>
+          <td class="vend-cost">
+            408<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">945</td>
+                    <td class="vend-base">24405</td>
+                    <td class="vend-base">23483</td>
+                    <td class="vend-base">23483</td>
+                    <td class="vend-heroic">64</td>
+                    <td class="vend-heroic">48</td>
+                    <td class="vend-heroic">46</td>
+                    <td class="vend-heroic">44</td>
+                    <td class="vend-heroic">43</td>
+                    <td class="vend-heroic">64</td>
+                    <td class="vend-heroic">44</td>
+                  </tr>
+                <tr data-name="baton of mending fractures">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/14203.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178753">Baton of Mending Fractures</a>
+          </td>
+          <td class="vend-cost">
+            432<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">560</td>
+                    <td class="vend-base">24120</td>
+                    <td class="vend-base">23386</td>
+                    <td class="vend-base">23386</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">44</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic">46</td>
+                    <td class="vend-heroic">47</td>
+                    <td class="vend-heroic">41</td>
+                    <td class="vend-heroic">49</td>
+                  </tr>
+                <tr data-name="chrol&#039;s bo staff of retribution">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/14222.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178763">Chrol&#039;s Bo Staff of Retribution</a>
+          </td>
+          <td class="vend-cost">
+            408<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">848</td>
+                    <td class="vend-base">43676</td>
+                    <td class="vend-base">41848</td>
+                    <td class="vend-base">41848</td>
+                    <td class="vend-heroic">78</td>
+                    <td class="vend-heroic">80</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic">80</td>
+                    <td class="vend-heroic">75</td>
+                    <td class="vend-heroic">87</td>
+                    <td class="vend-heroic">81</td>
+                  </tr>
+                <tr data-name="cloak of divine burden">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/8163.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178726">Cloak of Divine Burden</a>
+          </td>
+          <td class="vend-cost">
+            408<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">932</td>
+                    <td class="vend-base">24260</td>
+                    <td class="vend-base">23616</td>
+                    <td class="vend-base">23616</td>
+                    <td class="vend-heroic">49</td>
+                    <td class="vend-heroic">46</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">41</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">71</td>
+                  </tr>
+                <tr data-name="cloak of scorn&#039;s echo">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/2315.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178727">Cloak of Scorn&#039;s Echo</a>
+          </td>
+          <td class="vend-cost">
+            408<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">746</td>
+                    <td class="vend-base">24249</td>
+                    <td class="vend-base">23706</td>
+                    <td class="vend-base">23706</td>
+                    <td class="vend-heroic">43</td>
+                    <td class="vend-heroic">44</td>
+                    <td class="vend-heroic">49</td>
+                    <td class="vend-heroic">49</td>
+                    <td class="vend-heroic">43</td>
+                    <td class="vend-heroic">46</td>
+                    <td class="vend-heroic">71</td>
+                  </tr>
+                <tr data-name="coin of the miser">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/2079.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178739">Coin of the Miser</a>
+          </td>
+          <td class="vend-cost">
+            408<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">618</td>
+                    <td class="vend-base">23740</td>
+                    <td class="vend-base">23248</td>
+                    <td class="vend-base">23248</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">48</td>
+                    <td class="vend-heroic">48</td>
+                    <td class="vend-heroic">43</td>
+                    <td class="vend-heroic">44</td>
+                    <td class="vend-heroic">71</td>
+                  </tr>
+                <tr data-name="crippling grasp of obsession">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/5064.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178735">Crippling Grasp of Obsession</a>
+          </td>
+          <td class="vend-cost">
+            408<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">758</td>
+                    <td class="vend-base">24502</td>
+                    <td class="vend-base">23869</td>
+                    <td class="vend-base">23869</td>
+                    <td class="vend-heroic">48</td>
+                    <td class="vend-heroic">48</td>
+                    <td class="vend-heroic">43</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">71</td>
+                  </tr>
+                <tr data-name="cudgel of the unrequited">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/14200.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178747">Cudgel of the Unrequited</a>
+          </td>
+          <td class="vend-cost">
+            408<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">560</td>
+                    <td class="vend-base">24603</td>
+                    <td class="vend-base">23441</td>
+                    <td class="vend-base">23441</td>
+                    <td class="vend-heroic">43</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">41</td>
+                    <td class="vend-heroic">48</td>
+                    <td class="vend-heroic">48</td>
+                    <td class="vend-heroic">48</td>
+                    <td class="vend-heroic">42</td>
+                  </tr>
+                <tr data-name="dagger of the false heartbeat">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/14212.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178757">Dagger of the False Heartbeat</a>
+          </td>
+          <td class="vend-cost">
+            408<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">560</td>
+                    <td class="vend-base">22390</td>
+                    <td class="vend-base">24774</td>
+                    <td class="vend-base">24774</td>
+                    <td class="vend-heroic">36</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">75</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic">36</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic">42</td>
+                  </tr>
+                <tr data-name="drape of looming shadow">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/5069.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178728">Drape of Looming Shadow</a>
+          </td>
+          <td class="vend-cost">
+            408<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">746</td>
+                    <td class="vend-base">24040</td>
+                    <td class="vend-base">23852</td>
+                    <td class="vend-base">23852</td>
+                    <td class="vend-heroic">41</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">43</td>
+                    <td class="vend-heroic">43</td>
+                    <td class="vend-heroic">47</td>
+                    <td class="vend-heroic">47</td>
+                    <td class="vend-heroic">71</td>
+                  </tr>
+                <tr data-name="fate&#039;s temptation">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/14227.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178743">Fate&#039;s Temptation</a>
+          </td>
+          <td class="vend-cost">
+            408<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">775</td>
+                    <td class="vend-base">23457</td>
+                    <td class="vend-base">23954</td>
+                    <td class="vend-base">23954</td>
+                    <td class="vend-heroic">35</td>
+                    <td class="vend-heroic">44</td>
+                    <td class="vend-heroic">71</td>
+                    <td class="vend-heroic">71</td>
+                    <td class="vend-heroic">36</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic">45</td>
+                  </tr>
+                <tr data-name="fate-bent pike spear">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/14214.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178761">Fate-Bent Pike Spear</a>
+          </td>
+          <td class="vend-cost">
+            408<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">848</td>
+                    <td class="vend-base">44529</td>
+                    <td class="vend-base">41840</td>
+                    <td class="vend-base">41840</td>
+                    <td class="vend-heroic">77</td>
+                    <td class="vend-heroic">80</td>
+                    <td class="vend-heroic">87</td>
+                    <td class="vend-heroic">78</td>
+                    <td class="vend-heroic">86</td>
+                    <td class="vend-heroic">80</td>
+                    <td class="vend-heroic">78</td>
+                  </tr>
+                <tr data-name="favor of the bold">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/14206.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178764">Favor of the Bold</a>
+          </td>
+          <td class="vend-cost">
+            408<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">848</td>
+                    <td class="vend-base">42151</td>
+                    <td class="vend-base">43062</td>
+                    <td class="vend-base">43062</td>
+                    <td class="vend-heroic">63</td>
+                    <td class="vend-heroic">84</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic">137</td>
+                    <td class="vend-heroic">59</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic">86</td>
+                  </tr>
+                <tr data-name="forlorn arms armor of veiled whispers">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/5317.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178995">Forlorn Arms Armor of Veiled Whispers</a>
+          </td>
+          <td class="vend-cost">
+            408<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                  </tr>
+                <tr data-name="forlorn chest armor of veiled whispers">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/5311.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178997">Forlorn Chest Armor of Veiled Whispers</a>
+          </td>
+          <td class="vend-cost">
+            480<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                  </tr>
+                <tr data-name="forlorn feet armor of veiled whispers">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/5312.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178993">Forlorn Feet Armor of Veiled Whispers</a>
+          </td>
+          <td class="vend-cost">
+            360<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                  </tr>
+                <tr data-name="forlorn hands armor of veiled whispers">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/5314.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178992">Forlorn Hands Armor of Veiled Whispers</a>
+          </td>
+          <td class="vend-cost">
+            360<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                  </tr>
+                <tr data-name="forlorn head armor of veiled whispers">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/5315.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178994">Forlorn Head Armor of Veiled Whispers</a>
+          </td>
+          <td class="vend-cost">
+            384<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                  </tr>
+                <tr data-name="forlorn legs armor of veiled whispers">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/5316.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178996">Forlorn Legs Armor of Veiled Whispers</a>
+          </td>
+          <td class="vend-cost">
+            432<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                  </tr>
+                <tr data-name="forlorn wrist armor of veiled whispers">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/5313.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178991">Forlorn Wrist Armor of Veiled Whispers</a>
+          </td>
+          <td class="vend-cost">
+            288<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                  </tr>
+                <tr data-name="fractured blossom warbow">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/14224.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178767">Fractured Blossom Warbow</a>
+          </td>
+          <td class="vend-cost">
+            408<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">708</td>
+                    <td class="vend-base">23559</td>
+                    <td class="vend-base">23181</td>
+                    <td class="vend-base">23181</td>
+                    <td class="vend-heroic">43</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">48</td>
+                    <td class="vend-heroic">48</td>
+                    <td class="vend-heroic">48</td>
+                    <td class="vend-heroic">42</td>
+                    <td class="vend-heroic">42</td>
+                  </tr>
+                <tr data-name="gaudy necklace of avarice">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/2547.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178721">Gaudy Necklace of Avarice</a>
+          </td>
+          <td class="vend-cost">
+            408<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">848</td>
+                    <td class="vend-base">23613</td>
+                    <td class="vend-base">23563</td>
+                    <td class="vend-base">23563</td>
+                    <td class="vend-heroic">44</td>
+                    <td class="vend-heroic">42</td>
+                    <td class="vend-heroic">48</td>
+                    <td class="vend-heroic">48</td>
+                    <td class="vend-heroic">42</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">71</td>
+                  </tr>
+                <tr data-name="gilded amice fastener">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/6831.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=172733">Gilded Amice Fastener</a>
+          </td>
+          <td class="vend-cost">
+            684<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                  </tr>
+                <tr data-name="gilded arm armor lining">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/634.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=172718">Gilded Arm Armor Lining</a>
+          </td>
+          <td class="vend-cost">
+            669<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                  </tr>
+                <tr data-name="gilded belt buckle">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/12511.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=172737">Gilded Belt Buckle</a>
+          </td>
+          <td class="vend-cost">
+            669<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                  </tr>
+                <tr data-name="gilded charm polishing cloth">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/11787.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=172738">Gilded Charm Polishing Cloth</a>
+          </td>
+          <td class="vend-cost">
+            684<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                  </tr>
+                <tr data-name="gilded chest armor lining">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/632.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=172720">Gilded Chest Armor Lining</a>
+          </td>
+          <td class="vend-cost">
+            786<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                  </tr>
+                <tr data-name="gilded claymore of the covetous">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/14197.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178762">Gilded Claymore of the Covetous</a>
+          </td>
+          <td class="vend-cost">
+            408<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">848</td>
+                    <td class="vend-base">44169</td>
+                    <td class="vend-base">41039</td>
+                    <td class="vend-base">41039</td>
+                    <td class="vend-heroic">89</td>
+                    <td class="vend-heroic">137</td>
+                    <td class="vend-heroic">78</td>
+                    <td class="vend-heroic">76</td>
+                    <td class="vend-heroic">73</td>
+                    <td class="vend-heroic">89</td>
+                    <td class="vend-heroic">82</td>
+                  </tr>
+                <tr data-name="gilded cloak fastener">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/12518.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=172734">Gilded Cloak Fastener</a>
+          </td>
+          <td class="vend-cost">
+            669<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                  </tr>
+                <tr data-name="gilded earring clasp">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/12526.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=172730">Gilded Earring Clasp</a>
+          </td>
+          <td class="vend-cost">
+            669<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                  </tr>
+                <tr data-name="gilded essence of finesse">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/6160.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=172744">Gilded Essence of Finesse</a>
+          </td>
+          <td class="vend-cost">
+            669<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                  </tr>
+                <tr data-name="gilded essence of power">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/6163.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=172745">Gilded Essence of Power</a>
+          </td>
+          <td class="vend-cost">
+            669<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                  </tr>
+                <tr data-name="gilded feet armor lining">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/525.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=172716">Gilded Feet Armor Lining</a>
+          </td>
+          <td class="vend-cost">
+            590<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                  </tr>
+                <tr data-name="gilded hand armor lining">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/517.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=172715">Gilded Hand Armor Lining</a>
+          </td>
+          <td class="vend-cost">
+            590<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                  </tr>
+                <tr data-name="gilded head armor lining">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/1121.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=172717">Gilded Head Armor Lining</a>
+          </td>
+          <td class="vend-cost">
+            669<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                  </tr>
+                <tr data-name="gilded idol polishing cloth">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/12515.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=172735">Gilded Idol Polishing Cloth</a>
+          </td>
+          <td class="vend-cost">
+            669<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                  </tr>
+                <tr data-name="gilded leg armor lining">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/1580.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=172719">Gilded Leg Armor Lining</a>
+          </td>
+          <td class="vend-cost">
+            708<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                  </tr>
+                <tr data-name="gilded mask fastener">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/12519.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=172731">Gilded Mask Fastener</a>
+          </td>
+          <td class="vend-cost">
+            669<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                  </tr>
+                <tr data-name="gilded necklace clasp">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/12508.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=172732">Gilded Necklace Clasp</a>
+          </td>
+          <td class="vend-cost">
+            669<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                  </tr>
+                <tr data-name="gilded ring polishing cloth">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/12513.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=172736">Gilded Ring Polishing Cloth</a>
+          </td>
+          <td class="vend-cost">
+            684<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                  </tr>
+                <tr data-name="gilded shield enarmes">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/6807.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=172743">Gilded Shield Enarmes</a>
+          </td>
+          <td class="vend-cost">
+            669<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                  </tr>
+                <tr data-name="gilded string serving">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/6791.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=172746">Gilded String Serving</a>
+          </td>
+          <td class="vend-cost">
+            708<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                  </tr>
+                <tr data-name="gilded wrist armor lining">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/9833.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=172714">Gilded Wrist Armor Lining</a>
+          </td>
+          <td class="vend-cost">
+            471<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                  </tr>
+                <tr data-name="glowing artful strategem">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/14600.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=160699">Glowing Artful Strategem</a>
+          </td>
+          <td class="vend-cost">
+            168<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                  </tr>
+                <tr data-name="greater artful strategem">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/14599.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=160698">Greater Artful Strategem</a>
+          </td>
+          <td class="vend-cost">
+            168<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                  </tr>
+                <tr data-name="heart&#039;s gambit">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/14201.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178758">Heart&#039;s Gambit</a>
+          </td>
+          <td class="vend-cost">
+            418<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">560</td>
+                    <td class="vend-base">22581</td>
+                    <td class="vend-base">24785</td>
+                    <td class="vend-base">24785</td>
+                    <td class="vend-heroic">36</td>
+                    <td class="vend-heroic">48</td>
+                    <td class="vend-heroic">75</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic">38</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic">43</td>
+                  </tr>
+                <tr data-name="heartbreaker, fury of scorn">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/14205.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178760">Heartbreaker, Fury of Scorn</a>
+          </td>
+          <td class="vend-cost">
+            408<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">848</td>
+                    <td class="vend-base">44229</td>
+                    <td class="vend-base">41926</td>
+                    <td class="vend-base">41926</td>
+                    <td class="vend-heroic">85</td>
+                    <td class="vend-heroic">79</td>
+                    <td class="vend-heroic">76</td>
+                    <td class="vend-heroic">85</td>
+                    <td class="vend-heroic">74</td>
+                    <td class="vend-heroic">86</td>
+                    <td class="vend-heroic">81</td>
+                  </tr>
+                <tr data-name="heavenly humming heartstring">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/14223.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178766">Heavenly Humming Heartstring</a>
+          </td>
+          <td class="vend-cost">
+            408<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">708</td>
+                    <td class="vend-base">24408</td>
+                    <td class="vend-base">22415</td>
+                    <td class="vend-base">22873</td>
+                    <td class="vend-heroic">49</td>
+                    <td class="vend-heroic">41</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic">46</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">44</td>
+                    <td class="vend-heroic">47</td>
+                  </tr>
+                <tr data-name="lesser artful strategem">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/14597.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=160696">Lesser Artful Strategem</a>
+          </td>
+          <td class="vend-cost">
+            168<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                  </tr>
+                <tr data-name="lover&#039;s rift folio">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/14230.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178731">Lover&#039;s Rift Folio</a>
+          </td>
+          <td class="vend-cost">
+            418<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">666</td>
+                    <td class="vend-base">23919</td>
+                    <td class="vend-base">23462</td>
+                    <td class="vend-base">23462</td>
+                    <td class="vend-heroic">43</td>
+                    <td class="vend-heroic">46</td>
+                    <td class="vend-heroic">44</td>
+                    <td class="vend-heroic">44</td>
+                    <td class="vend-heroic">49</td>
+                    <td class="vend-heroic">46</td>
+                    <td class="vend-heroic">71</td>
+                  </tr>
+                <tr data-name="lucky porkchop">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/14225.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178729">Lucky Porkchop</a>
+          </td>
+          <td class="vend-cost">
+            408<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">666</td>
+                    <td class="vend-base">23895</td>
+                    <td class="vend-base">23735</td>
+                    <td class="vend-base">23735</td>
+                    <td class="vend-heroic">47</td>
+                    <td class="vend-heroic">49</td>
+                    <td class="vend-heroic">41</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">44</td>
+                    <td class="vend-heroic">71</td>
+                  </tr>
+                <tr data-name="mace of the bleeding heart">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/14204.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178756">Mace of the Bleeding Heart</a>
+          </td>
+          <td class="vend-cost">
+            418<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">560</td>
+                    <td class="vend-base">23442</td>
+                    <td class="vend-base">23962</td>
+                    <td class="vend-base">23962</td>
+                    <td class="vend-heroic">34</td>
+                    <td class="vend-heroic">47</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic">75</td>
+                    <td class="vend-heroic">34</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic">49</td>
+                  </tr>
+                <tr data-name="malevolent spaulders">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/3208.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178725">Malevolent Spaulders</a>
+          </td>
+          <td class="vend-cost">
+            408<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">902</td>
+                    <td class="vend-base">23997</td>
+                    <td class="vend-base">23567</td>
+                    <td class="vend-base">23567</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">44</td>
+                    <td class="vend-heroic">41</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">46</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">71</td>
+                  </tr>
+                <tr data-name="mask of ironclad odds">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/770.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178717">Mask of Ironclad Odds</a>
+          </td>
+          <td class="vend-cost">
+            418<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">994</td>
+                    <td class="vend-base">23804</td>
+                    <td class="vend-base">23111</td>
+                    <td class="vend-base">23111</td>
+                    <td class="vend-heroic">46</td>
+                    <td class="vend-heroic">71</td>
+                    <td class="vend-heroic">44</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">44</td>
+                    <td class="vend-heroic">45</td>
+                  </tr>
+                <tr data-name="median artful strategem">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/14598.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=160697">Median Artful Strategem</a>
+          </td>
+          <td class="vend-cost">
+            168<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                  </tr>
+                <tr data-name="mercy of the warlord">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/14194.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178750">Mercy of the Warlord</a>
+          </td>
+          <td class="vend-cost">
+            418<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">560</td>
+                    <td class="vend-base">24952</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base">22796</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">47</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic">36</td>
+                    <td class="vend-heroic">46</td>
+                    <td class="vend-heroic">46</td>
+                    <td class="vend-heroic">43</td>
+                  </tr>
+                <tr data-name="minor artful strategem">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/14596.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=160695">Minor Artful Strategem</a>
+          </td>
+          <td class="vend-cost">
+            168<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                  </tr>
+                <tr data-name="mirror of indulgent reflection">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/8253.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178738">Mirror of Indulgent Reflection</a>
+          </td>
+          <td class="vend-cost">
+            408<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">618</td>
+                    <td class="vend-base">24277</td>
+                    <td class="vend-base">23282</td>
+                    <td class="vend-base">23282</td>
+                    <td class="vend-heroic">47</td>
+                    <td class="vend-heroic">46</td>
+                    <td class="vend-heroic">44</td>
+                    <td class="vend-heroic">43</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">43</td>
+                    <td class="vend-heroic">71</td>
+                  </tr>
+                <tr data-name="molten cup of the blacksmith">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/14226.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178730">Molten Cup of the Blacksmith</a>
+          </td>
+          <td class="vend-cost">
+            418<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">666</td>
+                    <td class="vend-base">24178</td>
+                    <td class="vend-base">23696</td>
+                    <td class="vend-base">23696</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">46</td>
+                    <td class="vend-heroic">46</td>
+                    <td class="vend-heroic">44</td>
+                    <td class="vend-heroic">43</td>
+                    <td class="vend-heroic">71</td>
+                  </tr>
+                <tr data-name="mother abbess&#039;s locket">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/9616.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178740">Mother Abbess&#039;s Locket</a>
+          </td>
+          <td class="vend-cost">
+            408<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">772</td>
+                    <td class="vend-base">23843</td>
+                    <td class="vend-base">23917</td>
+                    <td class="vend-base">23917</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">44</td>
+                    <td class="vend-heroic">44</td>
+                    <td class="vend-heroic">46</td>
+                    <td class="vend-heroic">46</td>
+                    <td class="vend-heroic">71</td>
+                  </tr>
+                <tr data-name="patterned cloth shawl">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/3234.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178723">Patterned Cloth Shawl</a>
+          </td>
+          <td class="vend-cost">
+            432<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">902</td>
+                    <td class="vend-base">23998</td>
+                    <td class="vend-base">23772</td>
+                    <td class="vend-base">23772</td>
+                    <td class="vend-heroic">48</td>
+                    <td class="vend-heroic">49</td>
+                    <td class="vend-heroic">42</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">42</td>
+                    <td class="vend-heroic">71</td>
+                  </tr>
+                <tr data-name="persuasive cestus of the tithe">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/14207.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178752">Persuasive Cestus of the Tithe</a>
+          </td>
+          <td class="vend-cost">
+            408<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">458</td>
+                    <td class="vend-base">24182</td>
+                    <td class="vend-base">23343</td>
+                    <td class="vend-base">23343</td>
+                    <td class="vend-heroic">43</td>
+                    <td class="vend-heroic">47</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">47</td>
+                    <td class="vend-heroic">43</td>
+                    <td class="vend-heroic">47</td>
+                  </tr>
+                <tr data-name="poker of petals">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/14208.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178748">Poker of Petals</a>
+          </td>
+          <td class="vend-cost">
+            408<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">560</td>
+                    <td class="vend-base">24497</td>
+                    <td class="vend-base">23702</td>
+                    <td class="vend-base">23702</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">44</td>
+                    <td class="vend-heroic">41</td>
+                    <td class="vend-heroic">49</td>
+                    <td class="vend-heroic">46</td>
+                    <td class="vend-heroic">46</td>
+                  </tr>
+                <tr data-name="quiet verdict">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/14210.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178754">Quiet Verdict</a>
+          </td>
+          <td class="vend-cost">
+            408<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">560</td>
+                    <td class="vend-base">24047</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base">23613</td>
+                    <td class="vend-heroic">46</td>
+                    <td class="vend-heroic">46</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic">39</td>
+                    <td class="vend-heroic">37</td>
+                    <td class="vend-heroic">42</td>
+                    <td class="vend-heroic">46</td>
+                  </tr>
+                <tr data-name="ring of divine burden">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/6621.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178732">Ring of Divine Burden</a>
+          </td>
+          <td class="vend-cost">
+            408<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">764</td>
+                    <td class="vend-base">23788</td>
+                    <td class="vend-base">23277</td>
+                    <td class="vend-base">23277</td>
+                    <td class="vend-heroic">47</td>
+                    <td class="vend-heroic">46</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">43</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">71</td>
+                  </tr>
+                <tr data-name="sacred affection">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/14202.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178755">Sacred Affection</a>
+          </td>
+          <td class="vend-cost">
+            408<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">560</td>
+                    <td class="vend-base">23474</td>
+                    <td class="vend-base">23928</td>
+                    <td class="vend-base">23928</td>
+                    <td class="vend-heroic">37</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic">75</td>
+                    <td class="vend-heroic">33</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic">49</td>
+                  </tr>
+                <tr data-name="scornful broadsword of marr">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/14193.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178751">Scornful Broadsword of Marr</a>
+          </td>
+          <td class="vend-cost">
+            408<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">560</td>
+                    <td class="vend-base">24604</td>
+                    <td class="vend-base">22776</td>
+                    <td class="vend-base">22776</td>
+                    <td class="vend-heroic">44</td>
+                    <td class="vend-heroic">75</td>
+                    <td class="vend-heroic">47</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">48</td>
+                    <td class="vend-heroic">44</td>
+                  </tr>
+                <tr data-name="self-sealing steel belt">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/5061.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178736">Self-Sealing Steel Belt</a>
+          </td>
+          <td class="vend-cost">
+            408<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">758</td>
+                    <td class="vend-base">24298</td>
+                    <td class="vend-base">23859</td>
+                    <td class="vend-base">23859</td>
+                    <td class="vend-heroic">41</td>
+                    <td class="vend-heroic">46</td>
+                    <td class="vend-heroic">47</td>
+                    <td class="vend-heroic">47</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">41</td>
+                    <td class="vend-heroic">71</td>
+                  </tr>
+                <tr data-name="shadowed cleaver of torvonnilous">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/14192.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178745">Shadowed Cleaver of Torvonnilous</a>
+          </td>
+          <td class="vend-cost">
+            408<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">560</td>
+                    <td class="vend-base">24359</td>
+                    <td class="vend-base">23679</td>
+                    <td class="vend-base">23679</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">46</td>
+                    <td class="vend-heroic">46</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">46</td>
+                    <td class="vend-heroic">44</td>
+                    <td class="vend-heroic">43</td>
+                  </tr>
+                <tr data-name="shield of solfege">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/14229.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178741">Shield of Solfege</a>
+          </td>
+          <td class="vend-cost">
+            418<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">1110</td>
+                    <td class="vend-base">24210</td>
+                    <td class="vend-base">23126</td>
+                    <td class="vend-base">23126</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">71</td>
+                    <td class="vend-heroic">44</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">46</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">46</td>
+                  </tr>
+                <tr data-name="shoulders of fortune">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/8168.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178724">Shoulders of Fortune</a>
+          </td>
+          <td class="vend-cost">
+            408<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">902</td>
+                    <td class="vend-base">23991</td>
+                    <td class="vend-base">23700</td>
+                    <td class="vend-base">23700</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">48</td>
+                    <td class="vend-heroic">48</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">42</td>
+                    <td class="vend-heroic">71</td>
+                  </tr>
+                <tr data-name="signet of unseen betrayal">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/6569.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178734">Signet of Unseen Betrayal</a>
+          </td>
+          <td class="vend-cost">
+            418<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">764</td>
+                    <td class="vend-base">23743</td>
+                    <td class="vend-base">23369</td>
+                    <td class="vend-base">23369</td>
+                    <td class="vend-heroic">42</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">43</td>
+                    <td class="vend-heroic">49</td>
+                    <td class="vend-heroic">47</td>
+                    <td class="vend-heroic">71</td>
+                  </tr>
+                <tr data-name="silent shadow cowl">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/8172.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178719">Silent Shadow Cowl</a>
+          </td>
+          <td class="vend-cost">
+            408<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">795</td>
+                    <td class="vend-base">23791</td>
+                    <td class="vend-base">23780</td>
+                    <td class="vend-base">23780</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">44</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">46</td>
+                    <td class="vend-heroic">46</td>
+                    <td class="vend-heroic">71</td>
+                  </tr>
+                <tr data-name="snakebitten">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/6550.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178716">Snakebitten</a>
+          </td>
+          <td class="vend-cost">
+            432<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">611</td>
+                    <td class="vend-base">23471</td>
+                    <td class="vend-base">23320</td>
+                    <td class="vend-base">23320</td>
+                    <td class="vend-heroic">41</td>
+                    <td class="vend-heroic">41</td>
+                    <td class="vend-heroic">47</td>
+                    <td class="vend-heroic">46</td>
+                    <td class="vend-heroic">49</td>
+                    <td class="vend-heroic">49</td>
+                    <td class="vend-heroic">71</td>
+                  </tr>
+                <tr data-name="sorshkah&#039;s watchful eye">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/6555.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178715">Sorshkah&#039;s Watchful Eye</a>
+          </td>
+          <td class="vend-cost">
+            408<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">611</td>
+                    <td class="vend-base">23373</td>
+                    <td class="vend-base">23313</td>
+                    <td class="vend-base">23313</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">48</td>
+                    <td class="vend-heroic">48</td>
+                    <td class="vend-heroic">41</td>
+                    <td class="vend-heroic">44</td>
+                    <td class="vend-heroic">71</td>
+                  </tr>
+                <tr data-name="spear of the rightful heir">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/14209.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178749">Spear of the Rightful Heir</a>
+          </td>
+          <td class="vend-cost">
+            408<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">560</td>
+                    <td class="vend-base">24549</td>
+                    <td class="vend-base">23654</td>
+                    <td class="vend-base">23654</td>
+                    <td class="vend-heroic">49</td>
+                    <td class="vend-heroic">44</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">42</td>
+                    <td class="vend-heroic">48</td>
+                    <td class="vend-heroic">44</td>
+                    <td class="vend-heroic">44</td>
+                  </tr>
+                <tr data-name="summoner&#039;s golden bangle">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/2499.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178713">Summoner&#039;s Golden Bangle</a>
+          </td>
+          <td class="vend-cost">
+            418<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">535</td>
+                    <td class="vend-base">22147</td>
+                    <td class="vend-base">24196</td>
+                    <td class="vend-base">24196</td>
+                    <td class="vend-heroic">42</td>
+                    <td class="vend-heroic">46</td>
+                    <td class="vend-heroic">71</td>
+                    <td class="vend-heroic">71</td>
+                    <td class="vend-heroic">48</td>
+                    <td class="vend-heroic">46</td>
+                    <td class="vend-heroic">43</td>
+                  </tr>
+                <tr data-name="taurlton&#039;s filigreed pendant">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/6639.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178720">Taurlton&#039;s Filigreed Pendant</a>
+          </td>
+          <td class="vend-cost">
+            408<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">678</td>
+                    <td class="vend-base">23606</td>
+                    <td class="vend-base">23718</td>
+                    <td class="vend-base">23718</td>
+                    <td class="vend-heroic">47</td>
+                    <td class="vend-heroic">46</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">44</td>
+                    <td class="vend-heroic">42</td>
+                    <td class="vend-heroic">71</td>
+                  </tr>
+                <tr data-name="trunk of treachery">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/3655.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178799">Trunk of Treachery</a>
+          </td>
+          <td class="vend-cost">
+            432<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-base is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic is-zero">0</td>
+                  </tr>
+                <tr data-name="twice-forged earring of the sly">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/1723.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178714">Twice-Forged Earring of the Sly</a>
+          </td>
+          <td class="vend-cost">
+            432<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">611</td>
+                    <td class="vend-base">23548</td>
+                    <td class="vend-base">23502</td>
+                    <td class="vend-base">23502</td>
+                    <td class="vend-heroic">46</td>
+                    <td class="vend-heroic">48</td>
+                    <td class="vend-heroic">41</td>
+                    <td class="vend-heroic">42</td>
+                    <td class="vend-heroic">44</td>
+                    <td class="vend-heroic">46</td>
+                    <td class="vend-heroic">71</td>
+                  </tr>
+                <tr data-name="vazaelle&#039;s staff of datura">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/14215.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178765">Vazaelle&#039;s Staff of Datura</a>
+          </td>
+          <td class="vend-cost">
+            408<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">848</td>
+                    <td class="vend-base">40624</td>
+                    <td class="vend-base">44586</td>
+                    <td class="vend-base">44586</td>
+                    <td class="vend-heroic">68</td>
+                    <td class="vend-heroic">83</td>
+                    <td class="vend-heroic">137</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic">59</td>
+                    <td class="vend-heroic is-zero">0</td>
+                    <td class="vend-heroic">88</td>
+                  </tr>
+                <tr data-name="veil of the brittle truce">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/9635.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178718">Veil of the Brittle Truce</a>
+          </td>
+          <td class="vend-cost">
+            418<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">795</td>
+                    <td class="vend-base">24121</td>
+                    <td class="vend-base">23673</td>
+                    <td class="vend-base">23673</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">46</td>
+                    <td class="vend-heroic">46</td>
+                    <td class="vend-heroic">44</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">71</td>
+                  </tr>
+                <tr data-name="vekziz&#039;s voracious belt">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/5052.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178737">Vekziz&#039;s Voracious Belt</a>
+          </td>
+          <td class="vend-cost">
+            432<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">758</td>
+                    <td class="vend-base">24280</td>
+                    <td class="vend-base">23978</td>
+                    <td class="vend-base">23978</td>
+                    <td class="vend-heroic">42</td>
+                    <td class="vend-heroic">44</td>
+                    <td class="vend-heroic">44</td>
+                    <td class="vend-heroic">41</td>
+                    <td class="vend-heroic">49</td>
+                    <td class="vend-heroic">50</td>
+                    <td class="vend-heroic">71</td>
+                  </tr>
+                <tr data-name="xenia, scorn&#039;s fire">
+          <td class="vend-icon"><img src="https://items.eqresource.com/itemimages/14191.png" width="26" height="26" alt="" loading="lazy"></td>
+          <td class="vend-item">
+            <a class="eqtip" href="https://items.eqresource.com/items.php?id=178744">Xenia, Scorn&#039;s Fire</a>
+          </td>
+          <td class="vend-cost">
+            408<img src="https://items.eqresource.com/itemimages/5825.png" width="16" height="16" alt="Duplicitous Mark" title="Duplicitous Mark" loading="lazy">
+          </td>
+                    <td class="vend-base">560</td>
+                    <td class="vend-base">24696</td>
+                    <td class="vend-base">23762</td>
+                    <td class="vend-base">23762</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">43</td>
+                    <td class="vend-heroic">47</td>
+                    <td class="vend-heroic">43</td>
+                    <td class="vend-heroic">49</td>
+                    <td class="vend-heroic">45</td>
+                    <td class="vend-heroic">44</td>
+                  </tr>
+              </tbody>
+    </table>
+  </div>
+
+  
+
+  
+    <div class="zone-ad"><div class="adwrap ad-content">
+  <ins class="adsbygoogle" style="display:block"
+       data-ad-client="ca-pub-8686271290388928"
+       data-ad-slot="8191740384"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+  
+</div>
+</div>
+  
+</div><!-- /.vend-page -->
+      </div>
+            <aside class="rightcol ads-only">
+                <div class="adwrap ad-half desktop-only">
+                    <ins class="adsbygoogle" style="display:block"
+               data-ad-client="ca-pub-8686271290388928"
+               data-ad-slot="7516426305"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+          
+        </div>
+              </aside>
+        </div>
+<footer class="site-footer">
+  <span class="copy">&copy; 2026 EQ Resource</span>
+  <nav class="flinks">
+    <a href="https://eqresource.com/privacypolicy.php">Privacy Policy</a>
+    <a href="https://eqresource.com/contact.php">Contact Us</a>
+  </nav>
+  <div class="fsocial">
+    <a href="https://www.facebook.com/EQResource" aria-label="Facebook"><i class="ti ti-brand-facebook"></i></a>
+    <a href="https://twitter.com/eqresource" aria-label="Twitter / X"><i class="ti ti-brand-x"></i></a>
+    <a href="https://www.youtube.com/EQResource" aria-label="YouTube"><i class="ti ti-brand-youtube"></i></a>
+    <a href="https://discord.gg/AwbHXak" aria-label="Discord"><i class="ti ti-brand-discord"></i></a>
+    <a href="https://bsky.app/profile/eqresource.com" aria-label="Bluesky"><i class="ti ti-brand-bluesky"></i></a>
+  </div>
+</footer>
+
+<div class="anchor-spacer" aria-hidden="true"></div>
+
+</body>
+</html>

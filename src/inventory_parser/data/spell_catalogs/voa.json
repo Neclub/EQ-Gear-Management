@@ -1,0 +1,3461 @@
+{
+  "version": 1,
+  "slug": "voa",
+  "expansion": "Veil of Alaris",
+  "source": "https://spells.eqresource.com/spellsearch.php",
+  "fetched_at": "2026-12-01T23:57:19.873545+00:00",
+  "spells": {
+    "BRD": {
+      "91|aria of impeccability": {
+        "level": 91,
+        "name": "Aria of Impeccability Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29059
+      },
+      "91|aria of the orator": {
+        "level": 91,
+        "name": "Aria of the Orator Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29062
+      },
+      "91|lullaby of the forlorn": {
+        "level": 91,
+        "name": "Lullaby of the Forlorn Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29065
+      },
+      "91|pulse of lunanyn": {
+        "level": 91,
+        "name": "Pulse of Lunanyn Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29068
+      },
+      "91|silence of the windsong": {
+        "level": 91,
+        "name": "Silence of the Windsong Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29080
+      },
+      "91|thunderous barrier": {
+        "level": 91,
+        "name": "Thunderous Barrier Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29071
+      },
+      "91|wasinai's chant of disease": {
+        "level": 91,
+        "name": "Wasinai's Chant of Disease Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29077
+      },
+      "92|aura of lunanyn": {
+        "level": 92,
+        "name": "Aura of Lunanyn Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29083
+      },
+      "92|echo of lunanyn": {
+        "level": 92,
+        "name": "Echo of Lunanyn Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29089
+      },
+      "92|fatesong of illdaera": {
+        "level": 92,
+        "name": "Fatesong of Illdaera Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29098
+      },
+      "92|kalbrok's chant of frost": {
+        "level": 92,
+        "name": "Kalbrok's Chant of Frost Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29101
+      },
+      "92|lapsing lullaby": {
+        "level": 92,
+        "name": "Lapsing Lullaby Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29095
+      },
+      "93|assuaging accelerando": {
+        "level": 93,
+        "name": "Assuaging Accelerando Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29104
+      },
+      "93|chorus of lunanyn": {
+        "level": 93,
+        "name": "Chorus of Lunanyn Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29107
+      },
+      "93|daevan's aria": {
+        "level": 93,
+        "name": "Daevan's Aria Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29125
+      },
+      "93|hiqork's chant of poison": {
+        "level": 93,
+        "name": "Hiqork's Chant of Poison Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29128
+      },
+      "93|ryken's reckless renewal": {
+        "level": 93,
+        "name": "Ryken's Reckless Renewal Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29113
+      },
+      "93|terasal's spry sonata": {
+        "level": 93,
+        "name": "Terasal's Spry Sonata Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29122
+      },
+      "93|wasinai's psalm of potency": {
+        "level": 93,
+        "name": "Wasinai's Psalm of Potency Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29110
+      },
+      "94|hykast's song of suffering": {
+        "level": 94,
+        "name": "Hykast's Song of Suffering Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29116
+      },
+      "94|oratory of invitation": {
+        "level": 94,
+        "name": "Oratory of Invitation Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29134
+      },
+      "94|oratory of opposition": {
+        "level": 94,
+        "name": "Oratory of Opposition Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29131
+      },
+      "94|slumber of kolain": {
+        "level": 94,
+        "name": "Slumber of Kolain Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29137
+      },
+      "94|voice of kolain": {
+        "level": 94,
+        "name": "Voice of Kolain Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29140
+      },
+      "94|war march of illdaera": {
+        "level": 94,
+        "name": "War March of Illdaera Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29143
+      },
+      "95|arcane address": {
+        "level": 95,
+        "name": "Arcane Address Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29146
+      },
+      "95|aura of the orator": {
+        "level": 95,
+        "name": "Aura of the Orator Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29155
+      },
+      "95|daevan's chant of flame": {
+        "level": 95,
+        "name": "Daevan's Chant of Flame Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29182
+      },
+      "95|echo of the orator": {
+        "level": 95,
+        "name": "Echo of the Orator Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29161
+      },
+      "95|hykast's insult": {
+        "level": 95,
+        "name": "Hykast's Insult Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29167
+      },
+      "95|hykast's spiteful lyric": {
+        "level": 95,
+        "name": "Hykast's Spiteful Lyric Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29170
+      },
+      "95|kolain's lively crescendo": {
+        "level": 95,
+        "name": "Kolain's Lively Crescendo Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29176
+      },
+      "95|wave of the conductor": {
+        "level": 95,
+        "name": "Wave of the Conductor Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29185
+      }
+    },
+    "BST": {
+      "91|bestial rending": {
+        "level": 91,
+        "name": "Bestial Rending Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30240
+      },
+      "91|binaesa blood": {
+        "level": 91,
+        "name": "Binaesa Blood Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30267
+      },
+      "91|focus of klar": {
+        "level": 91,
+        "name": "Focus of Klar Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30255
+      },
+      "91|mea's aggression": {
+        "level": 91,
+        "name": "Mea's Aggression Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30258
+      },
+      "91|mea's protection": {
+        "level": 91,
+        "name": "Mea's Protection Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30261
+      },
+      "91|natural collaboration": {
+        "level": 91,
+        "name": "Natural Collaboration Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30249
+      },
+      "91|reprieve": {
+        "level": 91,
+        "name": "Reprieve Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28002
+      },
+      "91|salve of yubai": {
+        "level": 91,
+        "name": "Salve of Yubai Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30264
+      },
+      "92|brutal ferocity": {
+        "level": 92,
+        "name": "Brutal Ferocity Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30270
+      },
+      "92|mending of the izon": {
+        "level": 92,
+        "name": "Mending of the Izon Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30276
+      },
+      "92|silbar's endemic": {
+        "level": 92,
+        "name": "Silbar's Endemic Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30279
+      },
+      "92|spiritual valiance": {
+        "level": 92,
+        "name": "Spiritual Valiance Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30282
+      },
+      "92|tumult of claws": {
+        "level": 92,
+        "name": "Tumult of Claws Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30273
+      },
+      "92|yurv's mending": {
+        "level": 92,
+        "name": "Yurv's Mending Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30285
+      },
+      "93|beastwood rampart": {
+        "level": 93,
+        "name": "Beastwood Rampart Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30309
+      },
+      "93|empowering warder": {
+        "level": 93,
+        "name": "Empowering Warder Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30291
+      },
+      "93|exceptional velocity": {
+        "level": 93,
+        "name": "Exceptional Velocity Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30297
+      },
+      "93|kolos' fury": {
+        "level": 93,
+        "name": "Kolos' Fury Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30303
+      },
+      "93|promised amendment": {
+        "level": 93,
+        "name": "Promised Amendment Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29850
+      },
+      "93|rotsil's bite": {
+        "level": 93,
+        "name": "Rotsil's Bite Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30306
+      },
+      "94|frostrift lance": {
+        "level": 94,
+        "name": "Frostrift Lance Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30328
+      },
+      "94|frostrift roar": {
+        "level": 94,
+        "name": "Frostrift Roar Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30331
+      },
+      "94|frozen cyanin": {
+        "level": 94,
+        "name": "Frozen Cyanin Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30319
+      },
+      "94|growl of the lion": {
+        "level": 94,
+        "name": "Growl of the Lion Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30334
+      },
+      "94|savage fury": {
+        "level": 94,
+        "name": "Savage Fury Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30313
+      },
+      "94|spirit of bale": {
+        "level": 94,
+        "name": "Spirit of Bale Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30340
+      },
+      "94|spiritual enrichment": {
+        "level": 94,
+        "name": "Spiritual Enrichment Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30346
+      },
+      "95|bale's maelstrom": {
+        "level": 95,
+        "name": "Bale's Maelstrom Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30352
+      },
+      "95|barrage": {
+        "level": 95,
+        "name": "Barrage Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30370
+      },
+      "95|scream at the moon": {
+        "level": 95,
+        "name": "Scream at the Moon Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30373
+      },
+      "95|shared brutal ferocity": {
+        "level": 95,
+        "name": "Shared Brutal Ferocity Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30349
+      },
+      "95|spellbreaker's armor": {
+        "level": 95,
+        "name": "Spellbreaker's Armor Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30380
+      },
+      "95|yahnoa's feralgia": {
+        "level": 95,
+        "name": "Yahnoa's Feralgia Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30386
+      }
+    },
+    "BER": {
+      "91|conquering frenzy": {
+        "level": 91,
+        "name": "Conquering Frenzy Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30411
+      },
+      "91|early retaliation": {
+        "level": 91,
+        "name": "Early Retaliation Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30405
+      },
+      "91|reprieve": {
+        "level": 91,
+        "name": "Reprieve Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28002
+      },
+      "91|tendon slash": {
+        "level": 91,
+        "name": "Tendon Slash Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30414
+      },
+      "92|kick in the teeth": {
+        "level": 92,
+        "name": "Kick in the Teeth Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30420
+      },
+      "92|perturbing scream": {
+        "level": 92,
+        "name": "Perturbing Scream Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30417
+      },
+      "92|sixth wind": {
+        "level": 92,
+        "name": "Sixth Wind Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28005
+      },
+      "93|blood blade": {
+        "level": 93,
+        "name": "Blood Blade Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30423
+      },
+      "93|inner rejuvenation": {
+        "level": 93,
+        "name": "Inner Rejuvenation Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28008
+      },
+      "93|spirited axe throw": {
+        "level": 93,
+        "name": "Spirited Axe Throw Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30429
+      },
+      "93|temple smash": {
+        "level": 93,
+        "name": "Temple Smash Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30432
+      },
+      "93|unyielding will discipline": {
+        "level": 93,
+        "name": "Unyielding Will Discipline Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30435
+      },
+      "94|frenzied resolve discipline": {
+        "level": 94,
+        "name": "Frenzied Resolve Discipline Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30438
+      },
+      "94|jarring blow": {
+        "level": 94,
+        "name": "Jarring Blow Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30447
+      },
+      "94|sundering volley": {
+        "level": 94,
+        "name": "Sundering Volley Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30444
+      },
+      "95|axe of illdaera": {
+        "level": 95,
+        "name": "Axe of Illdaera Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30450
+      },
+      "95|shared savagery": {
+        "level": 95,
+        "name": "Shared Savagery Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30477
+      },
+      "95|steel frenzy": {
+        "level": 95,
+        "name": "Steel Frenzy Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30468
+      },
+      "95|sundering discipline": {
+        "level": 95,
+        "name": "Sundering Discipline Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30465
+      },
+      "96|advanced retaliation": {
+        "level": 96,
+        "name": "Advanced Retaliation Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 36498
+      },
+      "96|capricious rage discipline": {
+        "level": 96,
+        "name": "Capricious Rage Discipline Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 36549
+      },
+      "96|tendon gash": {
+        "level": 96,
+        "name": "Tendon Gash Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 36507
+      },
+      "96|vanquishing frenzy": {
+        "level": 96,
+        "name": "Vanquishing Frenzy Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 36504
+      },
+      "97|punch in the throat": {
+        "level": 97,
+        "name": "Punch in the Throat Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 36510
+      },
+      "97|vicious spiral": {
+        "level": 97,
+        "name": "Vicious Spiral Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 36555
+      },
+      "98|blood brand": {
+        "level": 98,
+        "name": "Blood Brand Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 36513
+      },
+      "98|brutal axe throw": {
+        "level": 98,
+        "name": "Brutal Axe Throw Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 36519
+      },
+      "98|temple crush": {
+        "level": 98,
+        "name": "Temple Crush Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 36522
+      },
+      "99|augmented frenzy": {
+        "level": 99,
+        "name": "Augmented Frenzy Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 36561
+      },
+      "99|brutal volley": {
+        "level": 99,
+        "name": "Brutal Volley Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 36525
+      },
+      "99|jarring crush": {
+        "level": 99,
+        "name": "Jarring Crush Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 36528
+      }
+    },
+    "CLR": {
+      "91|abolish the undead": {
+        "level": 91,
+        "name": "Abolish the Undead Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28083
+      },
+      "91|amnesty": {
+        "level": 91,
+        "name": "Amnesty Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28108
+      },
+      "91|assuage": {
+        "level": 91,
+        "name": "Assuage Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28102
+      },
+      "91|aweburst": {
+        "level": 91,
+        "name": "Aweburst Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28096
+      },
+      "91|faithful remedy": {
+        "level": 91,
+        "name": "Faithful Remedy Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28111
+      },
+      "91|infusion of the faithful": {
+        "level": 91,
+        "name": "Infusion of the Faithful Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28114
+      },
+      "91|unity of the triumvirate": {
+        "level": 91,
+        "name": "Unity of the Triumvirate Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28301
+      },
+      "91|vow of veneration": {
+        "level": 91,
+        "name": "Vow of Veneration Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28129
+      },
+      "91|word of recuperation": {
+        "level": 91,
+        "name": "Word of Recuperation Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28123
+      },
+      "91|yaulp xii": {
+        "level": 91,
+        "name": "Yaulp XII Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28138
+      },
+      "92|divine guard": {
+        "level": 92,
+        "name": "Divine Guard Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28144
+      },
+      "92|divine invocation": {
+        "level": 92,
+        "name": "Divine Invocation Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28147
+      },
+      "92|fourteenth catalyst": {
+        "level": 92,
+        "name": "Fourteenth Catalyst Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28162
+      },
+      "92|mark of erion": {
+        "level": 92,
+        "name": "Mark of Erion Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28153
+      },
+      "92|remonstrance": {
+        "level": 92,
+        "name": "Remonstrance Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28159
+      },
+      "92|unified credence": {
+        "level": 92,
+        "name": "Unified Credence Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28304
+      },
+      "92|ward of recrimination": {
+        "level": 92,
+        "name": "Ward of Recrimination Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28165
+      },
+      "92|zealous elixir": {
+        "level": 92,
+        "name": "Zealous Elixir Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28150
+      },
+      "93|anointed ground": {
+        "level": 93,
+        "name": "Anointed Ground Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28174
+      },
+      "93|armor of vie": {
+        "level": 93,
+        "name": "Armor of Vie Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28193
+      },
+      "93|elysian intervention": {
+        "level": 93,
+        "name": "Elysian Intervention Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28181
+      },
+      "93|issuance of faith": {
+        "level": 93,
+        "name": "Issuance of Faith Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28187
+      },
+      "93|promised restitution": {
+        "level": 93,
+        "name": "Promised Restitution Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28199
+      },
+      "93|rescind corruption": {
+        "level": 93,
+        "name": "Rescind Corruption Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28087
+      },
+      "93|sermon of condemnation": {
+        "level": 93,
+        "name": "Sermon of Condemnation Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28205
+      },
+      "93|sound of fervor": {
+        "level": 93,
+        "name": "Sound of Fervor Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28208
+      },
+      "93|vow of vitriol": {
+        "level": 93,
+        "name": "Vow of Vitriol Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28211
+      },
+      "93|zealous light": {
+        "level": 93,
+        "name": "Zealous Light Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28171
+      },
+      "94|chromacleave": {
+        "level": 94,
+        "name": "Chromacleave Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28220
+      },
+      "94|eradicate corruption": {
+        "level": 94,
+        "name": "Eradicate Corruption Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28235
+      },
+      "94|glorious admonition": {
+        "level": 94,
+        "name": "Glorious Admonition Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28238
+      },
+      "94|hand of faithful infusion": {
+        "level": 94,
+        "name": "Hand of Faithful Infusion Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28223
+      },
+      "94|infallible hammer of zeal": {
+        "level": 94,
+        "name": "Infallible Hammer of Zeal Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28232
+      },
+      "94|mark of the adherent": {
+        "level": 94,
+        "name": "Mark of the Adherent Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28229
+      },
+      "94|perfected blood": {
+        "level": 94,
+        "name": "Perfected Blood Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28090
+      },
+      "94|shining armor": {
+        "level": 94,
+        "name": "Shining Armor Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28244
+      },
+      "94|silent mandate": {
+        "level": 94,
+        "name": "Silent Mandate Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28241
+      },
+      "94|tectonic tremor": {
+        "level": 94,
+        "name": "Tectonic Tremor Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28093
+      },
+      "95|armor of the zealous": {
+        "level": 95,
+        "name": "Armor of the Zealous Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28253
+      },
+      "95|blood of the adherent": {
+        "level": 95,
+        "name": "Blood of the Adherent Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28256
+      },
+      "95|elixir of the beneficent": {
+        "level": 95,
+        "name": "Elixir of the Beneficent Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28289
+      },
+      "95|elysian contravention": {
+        "level": 95,
+        "name": "Elysian Contravention Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28280
+      },
+      "95|fervent renewal": {
+        "level": 95,
+        "name": "Fervent Renewal Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28274
+      },
+      "95|galvos' retort": {
+        "level": 95,
+        "name": "Galvos' Retort Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28262
+      },
+      "95|rallied armor of vie": {
+        "level": 95,
+        "name": "Rallied Armor of Vie Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28295
+      },
+      "95|rejuvenating splash": {
+        "level": 95,
+        "name": "Rejuvenating Splash Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28271
+      },
+      "95|unified hand of credence": {
+        "level": 95,
+        "name": "Unified Hand of Credence Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28277
+      },
+      "95|unified hand of the triumvirate": {
+        "level": 95,
+        "name": "Unified Hand of the Triumvirate Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28259
+      },
+      "95|word of rehabilitation": {
+        "level": 95,
+        "name": "Word of Rehabilitation Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28298
+      }
+    },
+    "DRU": {
+      "91|beast's behest": {
+        "level": 91,
+        "name": "Beast's Behest Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28814
+      },
+      "91|blazing sunray": {
+        "level": 91,
+        "name": "Blazing Sunray Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28839
+      },
+      "91|crashing hail": {
+        "level": 91,
+        "name": "Crashing Hail Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28817
+      },
+      "91|cyclone of the stormborn": {
+        "level": 91,
+        "name": "Cyclone of the Stormborn Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28842
+      },
+      "91|fawnwalker's breeze": {
+        "level": 91,
+        "name": "Fawnwalker's Breeze Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28829
+      },
+      "91|grip of ro": {
+        "level": 91,
+        "name": "Grip of Ro Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28820
+      },
+      "91|heliacal flare": {
+        "level": 91,
+        "name": "Heliacal Flare Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28826
+      },
+      "91|nature's tranquility": {
+        "level": 91,
+        "name": "Nature's Tranquility Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28832
+      },
+      "91|spirit of the indomitable": {
+        "level": 91,
+        "name": "Spirit of the Indomitable Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28798
+      },
+      "91|vinespur": {
+        "level": 91,
+        "name": "Vinespur Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28835
+      },
+      "92|beastwood guard": {
+        "level": 92,
+        "name": "Beastwood Guard Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28863
+      },
+      "92|encompassing breath": {
+        "level": 92,
+        "name": "Encompassing Breath Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28845
+      },
+      "92|lunar chill": {
+        "level": 92,
+        "name": "Lunar Chill Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28860
+      },
+      "92|promised revitalization": {
+        "level": 92,
+        "name": "Promised Revitalization Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28866
+      },
+      "92|sanavida": {
+        "level": 92,
+        "name": "Sanavida Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28857
+      },
+      "92|spineburr bulwark": {
+        "level": 92,
+        "name": "Spineburr Bulwark Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28851
+      },
+      "92|stonebark skin": {
+        "level": 92,
+        "name": "Stonebark Skin Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28854
+      },
+      "92|unfettered growth": {
+        "level": 92,
+        "name": "Unfettered Growth Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28801
+      },
+      "92|wildblaze aura": {
+        "level": 92,
+        "name": "Wildblaze Aura Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28872
+      },
+      "93|abolish the divergent": {
+        "level": 93,
+        "name": "Abolish the Divergent Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28804
+      },
+      "93|frostcloak aura": {
+        "level": 93,
+        "name": "Frostcloak Aura Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28890
+      },
+      "93|horde of vespids": {
+        "level": 93,
+        "name": "Horde of Vespids Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28881
+      },
+      "93|remote sunburst": {
+        "level": 93,
+        "name": "Remote Sunburst Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28899
+      },
+      "93|rescind corruption": {
+        "level": 93,
+        "name": "Rescind Corruption Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28087
+      },
+      "93|roar of kolos": {
+        "level": 93,
+        "name": "Roar of Kolos Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28887
+      },
+      "93|skin to foliage": {
+        "level": 93,
+        "name": "Skin to Foliage Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28905
+      },
+      "93|spineburr coat": {
+        "level": 93,
+        "name": "Spineburr Coat Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28884
+      },
+      "93|survival of the prosperous": {
+        "level": 93,
+        "name": "Survival of the Prosperous Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28908
+      },
+      "93|winter's sear": {
+        "level": 93,
+        "name": "Winter's Sear Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28911
+      },
+      "94|algid moonbeam": {
+        "level": 94,
+        "name": "Algid Moonbeam Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28926
+      },
+      "94|chant of the izon": {
+        "level": 94,
+        "name": "Chant of the Izon Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28808
+      },
+      "94|hide of the reptile": {
+        "level": 94,
+        "name": "Hide of the Reptile Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28935
+      },
+      "94|myconid assault": {
+        "level": 94,
+        "name": "Myconid Assault Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28929
+      },
+      "94|perfected blood": {
+        "level": 94,
+        "name": "Perfected Blood Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28090
+      },
+      "94|silver frost": {
+        "level": 94,
+        "name": "Silver Frost Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28920
+      },
+      "94|summer zenith": {
+        "level": 94,
+        "name": "Summer Zenith Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28953
+      },
+      "94|sunbreeze blessing": {
+        "level": 94,
+        "name": "Sunbreeze Blessing Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28944
+      },
+      "94|sunbreeze blessing trigger": {
+        "level": 94,
+        "name": "Sunbreeze Blessing Trigger Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28947
+      },
+      "94|sunscorch": {
+        "level": 94,
+        "name": "Sunscorch Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28950
+      },
+      "94|talisman of the indomitable": {
+        "level": 94,
+        "name": "Talisman of the Indomitable Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28811
+      },
+      "94|tectonic tremor": {
+        "level": 94,
+        "name": "Tectonic Tremor Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28093
+      },
+      "95|adrenaline flood": {
+        "level": 95,
+        "name": "Adrenaline Flood Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28968
+      },
+      "95|chill of the natureward": {
+        "level": 95,
+        "name": "Chill of the Natureward Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28977
+      },
+      "95|invigoration": {
+        "level": 95,
+        "name": "Invigoration Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28983
+      },
+      "95|legacy of spineburrs": {
+        "level": 95,
+        "name": "Legacy of Spineburrs Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28956
+      },
+      "95|lunalleviation": {
+        "level": 95,
+        "name": "Lunalleviation Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28974
+      },
+      "95|mask of the thicket dweller": {
+        "level": 95,
+        "name": "Mask of the Thicket Dweller Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28965
+      },
+      "95|nature's scorching wrath": {
+        "level": 95,
+        "name": "Nature's Scorching Wrath Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28992
+      },
+      "95|sterlingfrost crystals": {
+        "level": 95,
+        "name": "Sterlingfrost Crystals Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28962
+      },
+      "95|stonebark blessing": {
+        "level": 95,
+        "name": "Stonebark Blessing Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28959
+      },
+      "95|surge of spineburrs": {
+        "level": 95,
+        "name": "Surge of Spineburrs Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28986
+      }
+    },
+    "ENC": {
+      "91|arcanaward's rune": {
+        "level": 91,
+        "name": "Arcanaward's Rune Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30032
+      },
+      "91|chromatic flash": {
+        "level": 91,
+        "name": "Chromatic Flash Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30022
+      },
+      "91|misleading flash": {
+        "level": 91,
+        "name": "Misleading Flash Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30019
+      },
+      "91|rune of tonmek": {
+        "level": 91,
+        "name": "Rune of Tonmek Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30029
+      },
+      "91|seronvall's animation": {
+        "level": 91,
+        "name": "Seronvall's Animation Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30026
+      },
+      "91|shield of bronze": {
+        "level": 91,
+        "name": "Shield of Bronze Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29447
+      },
+      "91|slivered consciousness": {
+        "level": 91,
+        "name": "Slivered Consciousness Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30038
+      },
+      "91|speed of aransir": {
+        "level": 91,
+        "name": "Speed of Aransir Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30035
+      },
+      "92|arctender's aura": {
+        "level": 92,
+        "name": "Arctender's Aura Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30044
+      },
+      "92|arctender's echo": {
+        "level": 92,
+        "name": "Arctender's Echo Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30050
+      },
+      "92|chromaruin": {
+        "level": 92,
+        "name": "Chromaruin Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30062
+      },
+      "92|compelling edict": {
+        "level": 92,
+        "name": "Compelling Edict Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30068
+      },
+      "92|declaration of tashan": {
+        "level": 92,
+        "name": "Declaration of Tashan Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30065
+      },
+      "92|governing aura": {
+        "level": 92,
+        "name": "Governing Aura Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30071
+      },
+      "92|halcyon mind": {
+        "level": 92,
+        "name": "Halcyon Mind Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30056
+      },
+      "92|mislead": {
+        "level": 92,
+        "name": "Mislead Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30041
+      },
+      "92|remote color convergence": {
+        "level": 92,
+        "name": "Remote Color Convergence Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30059
+      },
+      "92|runic glow aura": {
+        "level": 92,
+        "name": "Runic Glow Aura Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30077
+      },
+      "93|aegis of soliadal": {
+        "level": 93,
+        "name": "Aegis of Soliadal Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30083
+      },
+      "93|arcane assault": {
+        "level": 93,
+        "name": "Arcane Assault Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30130
+      },
+      "93|attenuating helix": {
+        "level": 93,
+        "name": "Attenuating Helix Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30099
+      },
+      "93|chaotic confusion": {
+        "level": 93,
+        "name": "Chaotic Confusion Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30092
+      },
+      "93|confusion": {
+        "level": 93,
+        "name": "Confusion Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30124
+      },
+      "93|horrifying rune": {
+        "level": 93,
+        "name": "Horrifying Rune Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30133
+      },
+      "93|mana repercussion": {
+        "level": 93,
+        "name": "Mana Repercussion Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30106
+      },
+      "93|placid issuance": {
+        "level": 93,
+        "name": "Placid Issuance Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30086
+      },
+      "93|premeditation": {
+        "level": 93,
+        "name": "Premeditation Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30102
+      },
+      "93|suffocation": {
+        "level": 93,
+        "name": "Suffocation Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30096
+      },
+      "94|brimstone potency": {
+        "level": 94,
+        "name": "Brimstone Potency Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30142
+      },
+      "94|color convergence": {
+        "level": 94,
+        "name": "Color Convergence Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30145
+      },
+      "94|confusing constriction": {
+        "level": 94,
+        "name": "Confusing Constriction Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30139
+      },
+      "94|dizzying gyre": {
+        "level": 94,
+        "name": "Dizzying Gyre Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30148
+      },
+      "94|echo of coercion": {
+        "level": 94,
+        "name": "Echo of Coercion Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30151
+      },
+      "94|legion of tonmek": {
+        "level": 94,
+        "name": "Legion of Tonmek Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30157
+      },
+      "94|peaceful wave": {
+        "level": 94,
+        "name": "Peaceful Wave Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30166
+      },
+      "94|shadowed rune": {
+        "level": 94,
+        "name": "Shadowed Rune Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30169
+      },
+      "95|arcane unity": {
+        "level": 95,
+        "name": "Arcane Unity Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30204
+      },
+      "95|enforce": {
+        "level": 95,
+        "name": "Enforce Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30207
+      },
+      "95|hastening of aransir": {
+        "level": 95,
+        "name": "Hastening of Aransir Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30175
+      },
+      "95|issuance of mana repercussion": {
+        "level": 95,
+        "name": "Issuance of Mana Repercussion Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30228
+      },
+      "95|mana repercussion aura": {
+        "level": 95,
+        "name": "Mana Repercussion Aura Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30179
+      },
+      "95|mind spiral": {
+        "level": 95,
+        "name": "Mind Spiral Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30185
+      },
+      "95|mindscythe": {
+        "level": 95,
+        "name": "Mindscythe Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30191
+      },
+      "95|polyarcanic rune": {
+        "level": 95,
+        "name": "Polyarcanic Rune Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30198
+      },
+      "95|sedative stare": {
+        "level": 95,
+        "name": "Sedative Stare Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30194
+      },
+      "95|tears of wreliard": {
+        "level": 95,
+        "name": "Tears of Wreliard Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30216
+      },
+      "95|voice of premeditation": {
+        "level": 95,
+        "name": "Voice of Premeditation Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30219
+      },
+      "95|ward of arctending": {
+        "level": 95,
+        "name": "Ward of Arctending Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30222
+      }
+    },
+    "MAG": {
+      "91|bolt of molten steel": {
+        "level": 91,
+        "name": "Bolt of Molten Steel Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29856
+      },
+      "91|burnout x": {
+        "level": 91,
+        "name": "Burnout X Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29859
+      },
+      "91|burst of sand": {
+        "level": 91,
+        "name": "Burst of Sand Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29872
+      },
+      "91|embercoat": {
+        "level": 91,
+        "name": "Embercoat Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29863
+      },
+      "91|maloseneta": {
+        "level": 91,
+        "name": "Maloseneta Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29278
+      },
+      "91|shield of bronze": {
+        "level": 91,
+        "name": "Shield of Bronze Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29447
+      },
+      "92|beam of molten steel": {
+        "level": 92,
+        "name": "Beam of Molten Steel Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29875
+      },
+      "92|rain of molten steel": {
+        "level": 92,
+        "name": "Rain of Molten Steel Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29887
+      },
+      "92|shock of argathian steel": {
+        "level": 92,
+        "name": "Shock of Argathian Steel Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29890
+      },
+      "92|splash of molten steel": {
+        "level": 92,
+        "name": "Splash of Molten Steel Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29893
+      },
+      "92|splendrous guardian": {
+        "level": 92,
+        "name": "Splendrous Guardian Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29881
+      },
+      "92|strike of many": {
+        "level": 92,
+        "name": "Strike of Many Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29878
+      },
+      "92|wand of arcane transvergence": {
+        "level": 92,
+        "name": "Wand of Arcane Transvergence Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29896
+      },
+      "93|abolish the divergent": {
+        "level": 93,
+        "name": "Abolish the Divergent Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28804
+      },
+      "93|beam of razors": {
+        "level": 93,
+        "name": "Beam of Razors Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29900
+      },
+      "93|burning sands": {
+        "level": 93,
+        "name": "Burning Sands Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29903
+      },
+      "93|molten skin": {
+        "level": 93,
+        "name": "Molten Skin Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29906
+      },
+      "93|promised amendment": {
+        "level": 93,
+        "name": "Promised Amendment Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29850
+      },
+      "93|renewal of sirqo": {
+        "level": 93,
+        "name": "Renewal of Sirqo Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29917
+      },
+      "93|steelstance": {
+        "level": 93,
+        "name": "Steelstance Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29926
+      },
+      "93|summon exigent servant": {
+        "level": 93,
+        "name": "Summon Exigent Servant Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29920
+      },
+      "94|chaotic assistance": {
+        "level": 94,
+        "name": "Chaotic Assistance Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29936
+      },
+      "94|circle of embers": {
+        "level": 94,
+        "name": "Circle of Embers Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29942
+      },
+      "94|grant frostrift paradox": {
+        "level": 94,
+        "name": "Grant Frostrift Paradox Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29951
+      },
+      "94|iceflame armor": {
+        "level": 94,
+        "name": "Iceflame Armor Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29945
+      },
+      "94|molten veil": {
+        "level": 94,
+        "name": "Molten Veil Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29930
+      },
+      "94|rain of razors": {
+        "level": 94,
+        "name": "Rain of Razors Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29957
+      },
+      "94|scalding blast": {
+        "level": 94,
+        "name": "Scalding Blast Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29960
+      },
+      "95|arcane symbiosis": {
+        "level": 95,
+        "name": "Arcane Symbiosis Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29980
+      },
+      "95|famished flames": {
+        "level": 95,
+        "name": "Famished Flames Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 30001
+      },
+      "95|fickle flames": {
+        "level": 95,
+        "name": "Fickle Flames Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29965
+      },
+      "95|gather capacity": {
+        "level": 95,
+        "name": "Gather Capacity Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29968
+      },
+      "95|mass arcane transvergence": {
+        "level": 95,
+        "name": "Mass Arcane Transvergence Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29971
+      },
+      "95|ruthless servant": {
+        "level": 95,
+        "name": "Ruthless Servant Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29974
+      },
+      "95|spear of molten steel": {
+        "level": 95,
+        "name": "Spear of Molten Steel Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29977
+      },
+      "95|steelbound bodyguard": {
+        "level": 95,
+        "name": "Steelbound Bodyguard Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29995
+      },
+      "95|summon exigent minion": {
+        "level": 95,
+        "name": "Summon Exigent Minion Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29986
+      },
+      "95|surge of arcanum": {
+        "level": 95,
+        "name": "Surge of Arcanum Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29992
+      }
+    },
+    "MNK": {
+      "91|reprieve": {
+        "level": 91,
+        "name": "Reprieve Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28002
+      },
+      "91|veiled apparition": {
+        "level": 91,
+        "name": "Veiled Apparition Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29008
+      },
+      "91|veilwalker's synergy": {
+        "level": 91,
+        "name": "Veilwalker's Synergy Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29004
+      },
+      "92|sixth wind": {
+        "level": 92,
+        "name": "Sixth Wind Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28005
+      },
+      "92|tiger's balance": {
+        "level": 92,
+        "name": "Tiger's Balance Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29011
+      },
+      "92|void step": {
+        "level": 92,
+        "name": "Void Step Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29020
+      },
+      "93|crane stance": {
+        "level": 93,
+        "name": "Crane Stance Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29029
+      },
+      "93|echo of obfuscation": {
+        "level": 93,
+        "name": "Echo of Obfuscation Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29023
+      },
+      "93|inner rejuvenation": {
+        "level": 93,
+        "name": "Inner Rejuvenation Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28008
+      },
+      "94|diamondpalm discipline": {
+        "level": 94,
+        "name": "Diamondpalm Discipline Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29032
+      },
+      "94|seven-step pattern": {
+        "level": 94,
+        "name": "Seven-Step Pattern Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29035
+      },
+      "94|veiled body": {
+        "level": 94,
+        "name": "Veiled Body Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29038
+      },
+      "95|decry death": {
+        "level": 95,
+        "name": "Decry Death Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29041
+      },
+      "95|heel of kojai": {
+        "level": 95,
+        "name": "Heel of Kojai Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29050
+      },
+      "95|six breaths": {
+        "level": 95,
+        "name": "Six Breaths Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29047
+      }
+    },
+    "NEC": {
+      "91|bleed essence": {
+        "level": 91,
+        "name": "Bleed Essence Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29453
+      },
+      "91|decaying venin": {
+        "level": 91,
+        "name": "Decaying Venin Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29450
+      },
+      "91|dusternacht orb": {
+        "level": 91,
+        "name": "Dusternacht Orb Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29456
+      },
+      "91|grip of zargo": {
+        "level": 91,
+        "name": "Grip of Zargo Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29464
+      },
+      "91|hyboram's swift venom": {
+        "level": 91,
+        "name": "Hyboram's Swift Venom Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29467
+      },
+      "91|quivering veil of fal`kaa": {
+        "level": 91,
+        "name": "Quivering Veil of Fal`Kaa Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29470
+      },
+      "91|shield of bronze": {
+        "level": 91,
+        "name": "Shield of Bronze Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29447
+      },
+      "91|ulork's decay": {
+        "level": 91,
+        "name": "Ulork's Decay Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29461
+      },
+      "92|bonemeld fetish": {
+        "level": 92,
+        "name": "Bonemeld Fetish Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29480
+      },
+      "92|cascading bloodshield": {
+        "level": 92,
+        "name": "Cascading Bloodshield Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29486
+      },
+      "92|doom": {
+        "level": 92,
+        "name": "Doom Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29501
+      },
+      "92|hral's swift deconstruction": {
+        "level": 92,
+        "name": "Hral's Swift Deconstruction Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29507
+      },
+      "92|ivrikdal's grasp": {
+        "level": 92,
+        "name": "Ivrikdal's Grasp Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29473
+      },
+      "92|mortification": {
+        "level": 92,
+        "name": "Mortification Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29504
+      },
+      "92|scent of nightfall": {
+        "level": 92,
+        "name": "Scent of Nightfall Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29510
+      },
+      "92|sigil of the preternatural": {
+        "level": 92,
+        "name": "Sigil of the Preternatural Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29513
+      },
+      "93|bestow decay": {
+        "level": 93,
+        "name": "Bestow Decay Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29516
+      },
+      "93|brimtav's flashblaze": {
+        "level": 93,
+        "name": "Brimtav's Flashblaze Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29543
+      },
+      "93|chaotic contagion": {
+        "level": 93,
+        "name": "Chaotic Contagion Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29522
+      },
+      "93|chilled mending": {
+        "level": 93,
+        "name": "Chilled Mending Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29534
+      },
+      "93|dread": {
+        "level": 93,
+        "name": "Dread Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29531
+      },
+      "93|ghoulskin": {
+        "level": 93,
+        "name": "Ghoulskin Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29537
+      },
+      "93|pyre of the piq'a": {
+        "level": 93,
+        "name": "Pyre of the Piq'a Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29546
+      },
+      "93|shadeslither manacles": {
+        "level": 93,
+        "name": "Shadeslither Manacles Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29540
+      },
+      "93|sphere of withering": {
+        "level": 93,
+        "name": "Sphere of Withering Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29549
+      },
+      "94|ignite potential": {
+        "level": 94,
+        "name": "Ignite Potential Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29588
+      },
+      "94|ivrikdal's pallid haze": {
+        "level": 94,
+        "name": "Ivrikdal's Pallid Haze Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29555
+      },
+      "94|mind abrasion": {
+        "level": 94,
+        "name": "Mind Abrasion Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29591
+      },
+      "94|necrotic sores": {
+        "level": 94,
+        "name": "Necrotic Sores Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29561
+      },
+      "94|prox's swift sickness": {
+        "level": 94,
+        "name": "Prox's Swift Sickness Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29570
+      },
+      "94|pyre of hazarak": {
+        "level": 94,
+        "name": "Pyre of Hazarak Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29567
+      },
+      "94|shadowside": {
+        "level": 94,
+        "name": "Shadowside Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29558
+      },
+      "94|unwitting sacrifice": {
+        "level": 94,
+        "name": "Unwitting Sacrifice Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29573
+      },
+      "94|viscous darkness": {
+        "level": 94,
+        "name": "Viscous Darkness Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29585
+      },
+      "95|blazing shadow": {
+        "level": 95,
+        "name": "Blazing Shadow Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29603
+      },
+      "95|call ruthless skeleton": {
+        "level": 95,
+        "name": "Call Ruthless Skeleton Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29606
+      },
+      "95|coruscate bones": {
+        "level": 95,
+        "name": "Coruscate Bones Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29628
+      },
+      "95|empower ally": {
+        "level": 95,
+        "name": "Empower Ally Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29615
+      },
+      "95|hral's swift lifedraw": {
+        "level": 95,
+        "name": "Hral's Swift Lifedraw Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29621
+      },
+      "95|ivrikdal's command": {
+        "level": 95,
+        "name": "Ivrikdal's Command Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29597
+      },
+      "95|naeya venom": {
+        "level": 95,
+        "name": "Naeya Venom Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29600
+      },
+      "95|necrotizing wounds": {
+        "level": 95,
+        "name": "Necrotizing Wounds Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29632
+      },
+      "95|provocation for blood": {
+        "level": 95,
+        "name": "Provocation for Blood Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29609
+      }
+    },
+    "PAL": {
+      "91|abolish the undead": {
+        "level": 91,
+        "name": "Abolish the Undead Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28083
+      },
+      "91|mark of ragan": {
+        "level": 91,
+        "name": "Mark of Ragan Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28337
+      },
+      "91|mollify": {
+        "level": 91,
+        "name": "Mollify Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28340
+      },
+      "91|paean": {
+        "level": 91,
+        "name": "Paean Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28331
+      },
+      "91|purify": {
+        "level": 91,
+        "name": "Purify Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28319
+      },
+      "91|reprieve": {
+        "level": 91,
+        "name": "Reprieve Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28002
+      },
+      "91|zealous force": {
+        "level": 91,
+        "name": "Zealous Force Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28328
+      },
+      "91|zealous purity": {
+        "level": 91,
+        "name": "Zealous Purity Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28322
+      },
+      "91|zealous touch": {
+        "level": 91,
+        "name": "Zealous Touch Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28325
+      },
+      "92|avowed keeper": {
+        "level": 92,
+        "name": "Avowed Keeper Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28343
+      },
+      "92|brilliant light": {
+        "level": 92,
+        "name": "Brilliant Light Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28364
+      },
+      "92|crush of oseka": {
+        "level": 92,
+        "name": "Crush of Oseka Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28355
+      },
+      "92|lesson of remorse": {
+        "level": 92,
+        "name": "Lesson of Remorse Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28367
+      },
+      "92|provocation for honor": {
+        "level": 92,
+        "name": "Provocation for Honor Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28349
+      },
+      "92|reprimand": {
+        "level": 92,
+        "name": "Reprimand Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28358
+      },
+      "92|righteous audacity": {
+        "level": 92,
+        "name": "Righteous Audacity Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28373
+      },
+      "92|symbol of erillion": {
+        "level": 92,
+        "name": "Symbol of Erillion Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28370
+      },
+      "93|armor of formidable faith": {
+        "level": 93,
+        "name": "Armor of Formidable Faith Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28385
+      },
+      "93|armor of zeal": {
+        "level": 93,
+        "name": "Armor of Zeal Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28376
+      },
+      "93|burst of splendor": {
+        "level": 93,
+        "name": "Burst of Splendor Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28388
+      },
+      "93|prominent mantle": {
+        "level": 93,
+        "name": "Prominent Mantle Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28394
+      },
+      "93|renounce": {
+        "level": 93,
+        "name": "Renounce Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28310
+      },
+      "93|righteous vexation": {
+        "level": 93,
+        "name": "Righteous Vexation Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28400
+      },
+      "93|splash of purification": {
+        "level": 93,
+        "name": "Splash of Purification Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28409
+      },
+      "93|zealous cleansing": {
+        "level": 93,
+        "name": "Zealous Cleansing Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28391
+      },
+      "94|brell's adamantine armor": {
+        "level": 94,
+        "name": "Brell's Adamantine Armor Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28412
+      },
+      "94|contrition": {
+        "level": 94,
+        "name": "Contrition Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28421
+      },
+      "94|mark of the reverent": {
+        "level": 94,
+        "name": "Mark of the Reverent Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28415
+      },
+      "94|rejuvenating steel": {
+        "level": 94,
+        "name": "Rejuvenating Steel Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28418
+      },
+      "94|stoic stance": {
+        "level": 94,
+        "name": "Stoic Stance Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28316
+      },
+      "94|undivided affirmation": {
+        "level": 94,
+        "name": "Undivided Affirmation Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28424
+      },
+      "94|wave of contrition": {
+        "level": 94,
+        "name": "Wave of Contrition Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28433
+      },
+      "95|aurora of splendor": {
+        "level": 95,
+        "name": "Aurora of Splendor Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28436
+      },
+      "95|crush of tides": {
+        "level": 95,
+        "name": "Crush of Tides Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28439
+      },
+      "95|force of oseka": {
+        "level": 95,
+        "name": "Force of Oseka Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28448
+      },
+      "95|glorious exculpation": {
+        "level": 95,
+        "name": "Glorious Exculpation Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28451
+      },
+      "95|hand of the avowed keeper": {
+        "level": 95,
+        "name": "Hand of the Avowed Keeper Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28454
+      },
+      "95|preservation of oseka": {
+        "level": 95,
+        "name": "Preservation of Oseka Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28457
+      },
+      "95|protective dedication": {
+        "level": 95,
+        "name": "Protective Dedication Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28463
+      },
+      "95|zealous fury": {
+        "level": 95,
+        "name": "Zealous Fury Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28442
+      }
+    },
+    "RNG": {
+      "91|announced shots": {
+        "level": 91,
+        "name": "Announced Shots Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28478
+      },
+      "91|drifting veil": {
+        "level": 91,
+        "name": "Drifting Veil Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28481
+      },
+      "91|grasping nettlecoat": {
+        "level": 91,
+        "name": "Grasping Nettlecoat Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28484
+      },
+      "91|purespring": {
+        "level": 91,
+        "name": "Purespring Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28496
+      },
+      "91|reprieve": {
+        "level": 91,
+        "name": "Reprieve Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28002
+      },
+      "91|shield of bramblespikes": {
+        "level": 91,
+        "name": "Shield of Bramblespikes Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28502
+      },
+      "91|veil of alaris": {
+        "level": 91,
+        "name": "Veil of Alaris Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28490
+      },
+      "91|vespid swarm": {
+        "level": 91,
+        "name": "Vespid Swarm Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28499
+      },
+      "92|cloak of burrs": {
+        "level": 92,
+        "name": "Cloak of Burrs Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28505
+      },
+      "92|enraging crescent kicks": {
+        "level": 92,
+        "name": "Enraging Crescent Kicks Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28508
+      },
+      "92|jolting crescent kicks": {
+        "level": 92,
+        "name": "Jolting Crescent Kicks Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28511
+      },
+      "92|jolting impact": {
+        "level": 92,
+        "name": "Jolting Impact Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28514
+      },
+      "92|rime-laced wind": {
+        "level": 92,
+        "name": "Rime-Laced Wind Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28523
+      },
+      "92|strength of the gladetender": {
+        "level": 92,
+        "name": "Strength of the Gladetender Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28520
+      },
+      "93|beastwood ash": {
+        "level": 93,
+        "name": "Beastwood Ash Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28538
+      },
+      "93|burrcoat": {
+        "level": 93,
+        "name": "Burrcoat Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28550
+      },
+      "93|cry of the predator": {
+        "level": 93,
+        "name": "Cry of the Predator Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28547
+      },
+      "93|gladewalker's vigor": {
+        "level": 93,
+        "name": "Gladewalker's Vigor Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28553
+      },
+      "93|heartrip": {
+        "level": 93,
+        "name": "Heartrip Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28541
+      },
+      "93|lingering veil": {
+        "level": 93,
+        "name": "Lingering Veil Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28544
+      },
+      "93|swarm of sand wasps": {
+        "level": 93,
+        "name": "Swarm of Sand Wasps Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28526
+      },
+      "93|wild balm": {
+        "level": 93,
+        "name": "Wild Balm Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28535
+      },
+      "94|desperate downpour": {
+        "level": 94,
+        "name": "Desperate Downpour Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28556
+      },
+      "94|devastating slashes": {
+        "level": 94,
+        "name": "Devastating Slashes Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28559
+      },
+      "94|eyes of the raptor": {
+        "level": 94,
+        "name": "Eyes of the Raptor Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28565
+      },
+      "94|shadowcoat": {
+        "level": 94,
+        "name": "Shadowcoat Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28574
+      },
+      "94|shared cloak of burrs": {
+        "level": 94,
+        "name": "Shared Cloak of Burrs Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28571
+      },
+      "94|summer's squall": {
+        "level": 94,
+        "name": "Summer's Squall Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28577
+      },
+      "94|swarm of arrows": {
+        "level": 94,
+        "name": "Swarm of Arrows Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28568
+      },
+      "95|arrow swarm": {
+        "level": 95,
+        "name": "Arrow Swarm Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28616
+      },
+      "95|deafening edges": {
+        "level": 95,
+        "name": "Deafening Edges Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28595
+      },
+      "95|focused arrow swarm": {
+        "level": 95,
+        "name": "Focused Arrow Swarm Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28619
+      },
+      "95|galvanized by the hunt": {
+        "level": 95,
+        "name": "Galvanized by the Hunt Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28610
+      },
+      "95|heartslash": {
+        "level": 95,
+        "name": "Heartslash Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28601
+      },
+      "95|protection of the copse": {
+        "level": 95,
+        "name": "Protection of the Copse Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28604
+      },
+      "95|provoking shot": {
+        "level": 95,
+        "name": "Provoking Shot Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28607
+      }
+    },
+    "ROG": {
+      "91|accost": {
+        "level": 91,
+        "name": "Accost Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29197
+      },
+      "91|blinding gleam": {
+        "level": 91,
+        "name": "Blinding Gleam Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29200
+      },
+      "91|reprieve": {
+        "level": 91,
+        "name": "Reprieve Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28002
+      },
+      "91|simple mark": {
+        "level": 91,
+        "name": "Simple Mark Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29203
+      },
+      "92|distraction": {
+        "level": 92,
+        "name": "Distraction Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29209
+      },
+      "92|jugular gash": {
+        "level": 92,
+        "name": "Jugular Gash Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29212
+      },
+      "92|razor's edge discipline": {
+        "level": 92,
+        "name": "Razor's Edge Discipline Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29215
+      },
+      "92|sixth wind": {
+        "level": 92,
+        "name": "Sixth Wind Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28005
+      },
+      "92|weapon bond": {
+        "level": 92,
+        "name": "Weapon Bond Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28011
+      },
+      "93|energetic dagger-strike": {
+        "level": 93,
+        "name": "Energetic Dagger-Strike Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29227
+      },
+      "93|inner rejuvenation": {
+        "level": 93,
+        "name": "Inner Rejuvenation Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28008
+      },
+      "93|lacerate": {
+        "level": 93,
+        "name": "Lacerate Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29230
+      },
+      "93|toxic blade": {
+        "level": 93,
+        "name": "Toxic Blade Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29218
+      },
+      "94|delusion": {
+        "level": 94,
+        "name": "Delusion Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29236
+      },
+      "94|pinpoint liabilities": {
+        "level": 94,
+        "name": "Pinpoint Liabilities Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29242
+      },
+      "94|quick-footed discipline": {
+        "level": 94,
+        "name": "Quick-Footed Discipline Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29233
+      },
+      "95|daggerstrike": {
+        "level": 95,
+        "name": "Daggerstrike Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29251
+      },
+      "95|eradicator's discipline": {
+        "level": 95,
+        "name": "Eradicator's Discipline Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29254
+      },
+      "95|onslaught": {
+        "level": 95,
+        "name": "Onslaught Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29245
+      },
+      "95|smokeblind": {
+        "level": 95,
+        "name": "Smokeblind Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29263
+      },
+      "95|wild escape": {
+        "level": 95,
+        "name": "Wild Escape Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29257
+      }
+    },
+    "SHD": {
+      "91|bond of korum": {
+        "level": 91,
+        "name": "Bond of Korum Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28647
+      },
+      "91|ghoul skin": {
+        "level": 91,
+        "name": "Ghoul Skin Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28644
+      },
+      "91|korum's bite": {
+        "level": 91,
+        "name": "Korum's Bite Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28653
+      },
+      "91|reprieve": {
+        "level": 91,
+        "name": "Reprieve Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28002
+      },
+      "91|sholothian horror": {
+        "level": 91,
+        "name": "Sholothian Horror Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28635
+      },
+      "91|terror of desalin": {
+        "level": 91,
+        "name": "Terror of Desalin Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28659
+      },
+      "92|blood of korum": {
+        "level": 92,
+        "name": "Blood of Korum Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28662
+      },
+      "92|gouging blade": {
+        "level": 92,
+        "name": "Gouging Blade Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28689
+      },
+      "92|insidious audacity": {
+        "level": 92,
+        "name": "Insidious Audacity Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28677
+      },
+      "92|plague of piqiorn": {
+        "level": 92,
+        "name": "Plague of Piqiorn Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28680
+      },
+      "92|provocation for power": {
+        "level": 92,
+        "name": "Provocation for Power Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28665
+      },
+      "92|shroud of the shadeborne": {
+        "level": 92,
+        "name": "Shroud of the Shadeborne Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28683
+      },
+      "92|suppurating darkness": {
+        "level": 92,
+        "name": "Suppurating Darkness Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28671
+      },
+      "93|abhorrent sacrifice": {
+        "level": 93,
+        "name": "Abhorrent Sacrifice Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28714
+      },
+      "93|gift of urash": {
+        "level": 93,
+        "name": "Gift of Urash Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28692
+      },
+      "93|minion of sholoth": {
+        "level": 93,
+        "name": "Minion of Sholoth Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28711
+      },
+      "93|recondite mantle": {
+        "level": 93,
+        "name": "Recondite Mantle Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28705
+      },
+      "93|renounce": {
+        "level": 93,
+        "name": "Renounce Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28310
+      },
+      "93|sholothian carapace": {
+        "level": 93,
+        "name": "Sholothian Carapace Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28699
+      },
+      "93|worag's covenant": {
+        "level": 93,
+        "name": "Worag's Covenant Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28695
+      },
+      "94|abhorrence": {
+        "level": 94,
+        "name": "Abhorrence Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28735
+      },
+      "94|call of shadow": {
+        "level": 94,
+        "name": "Call of Shadow Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28723
+      },
+      "94|drape of the sepulcher": {
+        "level": 94,
+        "name": "Drape of the Sepulcher Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28726
+      },
+      "94|perfidious blight": {
+        "level": 94,
+        "name": "Perfidious Blight Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28732
+      },
+      "94|spear of sholoth": {
+        "level": 94,
+        "name": "Spear of Sholoth Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28729
+      },
+      "94|stoic stance": {
+        "level": 94,
+        "name": "Stoic Stance Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28316
+      },
+      "94|undivided acrimony": {
+        "level": 94,
+        "name": "Undivided Acrimony Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28738
+      },
+      "95|crimson blade": {
+        "level": 95,
+        "name": "Crimson Blade Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28771
+      },
+      "95|dire allegation": {
+        "level": 95,
+        "name": "Dire Allegation Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28750
+      },
+      "95|dire stenosis": {
+        "level": 95,
+        "name": "Dire Stenosis Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28753
+      },
+      "95|final gasp": {
+        "level": 95,
+        "name": "Final Gasp Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28762
+      },
+      "95|sholothian skin": {
+        "level": 95,
+        "name": "Sholothian Skin Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28756
+      },
+      "95|touch of piqiorn": {
+        "level": 95,
+        "name": "Touch of Piqiorn Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28780
+      },
+      "95|touch of urash": {
+        "level": 95,
+        "name": "Touch of Urash Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28777
+      }
+    },
+    "SHM": {
+      "91|breath of silbar": {
+        "level": 91,
+        "name": "Breath of Silbar Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29281
+      },
+      "91|hiqork's spear of venom": {
+        "level": 91,
+        "name": "Hiqork's Spear of Venom Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29284
+      },
+      "91|imperative focusing": {
+        "level": 91,
+        "name": "Imperative Focusing Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29299
+      },
+      "91|spirit of resolve": {
+        "level": 91,
+        "name": "Spirit of Resolve Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29302
+      },
+      "91|spirit of the indomitable": {
+        "level": 91,
+        "name": "Spirit of the Indomitable Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28798
+      },
+      "91|talisman of the lion": {
+        "level": 91,
+        "name": "Talisman of the Lion Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29287
+      },
+      "91|unfettered growth": {
+        "level": 91,
+        "name": "Unfettered Growth Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28801
+      },
+      "91|unity of kolos": {
+        "level": 91,
+        "name": "Unity of Kolos Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29293
+      },
+      "92|apathy": {
+        "level": 92,
+        "name": "Apathy Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29308
+      },
+      "92|feralisera": {
+        "level": 92,
+        "name": "Feralisera Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29305
+      },
+      "92|giaborn's malady": {
+        "level": 92,
+        "name": "Giaborn's Malady Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29318
+      },
+      "92|gotikan's recourse": {
+        "level": 92,
+        "name": "Gotikan's Recourse Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29327
+      },
+      "92|hilnaah's faithful": {
+        "level": 92,
+        "name": "Hilnaah's Faithful Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29348
+      },
+      "92|maloseneta": {
+        "level": 92,
+        "name": "Maloseneta Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29278
+      },
+      "92|matip's drowse": {
+        "level": 92,
+        "name": "Matip's Drowse Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29342
+      },
+      "92|yubai's affliction": {
+        "level": 92,
+        "name": "Yubai's Affliction Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29321
+      },
+      "93|ancestral arrangement": {
+        "level": 93,
+        "name": "Ancestral Arrangement Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29351
+      },
+      "93|bite of the grendlaen": {
+        "level": 93,
+        "name": "Bite of the Grendlaen Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29357
+      },
+      "93|gotikan's mending": {
+        "level": 93,
+        "name": "Gotikan's Mending Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29375
+      },
+      "93|halcyon breath": {
+        "level": 93,
+        "name": "Halcyon Breath Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29360
+      },
+      "93|poanag's pandemic": {
+        "level": 93,
+        "name": "Poanag's Pandemic Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29363
+      },
+      "93|progenitor's intervention": {
+        "level": 93,
+        "name": "Progenitor's Intervention Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29354
+      },
+      "93|renewing counterbias": {
+        "level": 93,
+        "name": "Renewing Counterbias Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29366
+      },
+      "94|chant of the izon": {
+        "level": 94,
+        "name": "Chant of the Izon Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28808
+      },
+      "94|hoodoo": {
+        "level": 94,
+        "name": "Hoodoo Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29381
+      },
+      "94|ice mass": {
+        "level": 94,
+        "name": "Ice Mass Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29384
+      },
+      "94|nectar of sholoth": {
+        "level": 94,
+        "name": "Nectar of Sholoth Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29387
+      },
+      "94|stranglefang's venom": {
+        "level": 94,
+        "name": "Stranglefang's Venom Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29393
+      },
+      "94|talisman of the indomitable": {
+        "level": 94,
+        "name": "Talisman of the Indomitable Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28811
+      },
+      "94|yubai's rain of venom": {
+        "level": 94,
+        "name": "Yubai's Rain of Venom Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29378
+      },
+      "95|blood of klar": {
+        "level": 95,
+        "name": "Blood of Klar Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29396
+      },
+      "95|freezing gift": {
+        "level": 95,
+        "name": "Freezing Gift Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29399
+      },
+      "95|issuance of malos": {
+        "level": 95,
+        "name": "Issuance of Malos Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29420
+      },
+      "95|naeya blood": {
+        "level": 95,
+        "name": "Naeya Blood Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29417
+      },
+      "95|pack of hilnaah": {
+        "level": 95,
+        "name": "Pack of Hilnaah Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29402
+      },
+      "95|phantom of renewal": {
+        "level": 95,
+        "name": "Phantom of Renewal Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29408
+      },
+      "95|reckless remedy": {
+        "level": 95,
+        "name": "Reckless Remedy Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29411
+      },
+      "95|talisman of kolos' unity": {
+        "level": 95,
+        "name": "Talisman of Kolos' Unity Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29426
+      },
+      "95|ward of reconstruction": {
+        "level": 95,
+        "name": "Ward of Reconstruction Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29429
+      }
+    },
+    "WAR": {
+      "91|armor of mystical runes": {
+        "level": 91,
+        "name": "Armor of Mystical Runes Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28017
+      },
+      "91|grendlaen roar": {
+        "level": 91,
+        "name": "Grendlaen Roar Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28023
+      },
+      "91|reprieve": {
+        "level": 91,
+        "name": "Reprieve Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28002
+      },
+      "92|sixth wind": {
+        "level": 92,
+        "name": "Sixth Wind Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28005
+      },
+      "92|undivided attention": {
+        "level": 92,
+        "name": "Undivided Attention Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28026
+      },
+      "92|weapon bond": {
+        "level": 92,
+        "name": "Weapon Bond Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28011
+      },
+      "93|inner rejuvenation": {
+        "level": 93,
+        "name": "Inner Rejuvenation Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28008
+      },
+      "93|roar of challenge": {
+        "level": 93,
+        "name": "Roar of Challenge Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28035
+      },
+      "93|vital strike": {
+        "level": 93,
+        "name": "Vital Strike Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28038
+      },
+      "94|barbed tongue discipline": {
+        "level": 94,
+        "name": "Barbed Tongue Discipline Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28044
+      },
+      "94|cyclonic blades": {
+        "level": 94,
+        "name": "Cyclonic Blades Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28041
+      },
+      "95|field defender": {
+        "level": 95,
+        "name": "Field Defender Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28053
+      },
+      "95|knuckle break": {
+        "level": 95,
+        "name": "Knuckle Break Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28059
+      },
+      "95|scorn": {
+        "level": 95,
+        "name": "Scorn Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28062
+      },
+      "95|stalwart defense": {
+        "level": 95,
+        "name": "Stalwart Defense Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 28068
+      }
+    },
+    "WIZ": {
+      "91|aegis of alra": {
+        "level": 91,
+        "name": "Aegis of Alra Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29647
+      },
+      "91|blazing beam": {
+        "level": 91,
+        "name": "Blazing Beam Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29659
+      },
+      "91|concussive barrage": {
+        "level": 91,
+        "name": "Concussive Barrage Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29650
+      },
+      "91|flame vortex": {
+        "level": 91,
+        "name": "Flame Vortex Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29664
+      },
+      "91|frigid lure": {
+        "level": 91,
+        "name": "Frigid Lure Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29668
+      },
+      "91|katelanama": {
+        "level": 91,
+        "name": "Katelanama Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29674
+      },
+      "91|shield of bronze": {
+        "level": 91,
+        "name": "Shield of Bronze Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29447
+      },
+      "91|tears of daevan": {
+        "level": 91,
+        "name": "Tears of Daevan Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29671
+      },
+      "91|wildspark barrage": {
+        "level": 91,
+        "name": "Wildspark Barrage Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29677
+      },
+      "92|cloudburst tempest": {
+        "level": 92,
+        "name": "Cloudburst Tempest Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29684
+      },
+      "92|ethereal barrage": {
+        "level": 92,
+        "name": "Ethereal Barrage Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29689
+      },
+      "92|frozen pillar": {
+        "level": 92,
+        "name": "Frozen Pillar Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29692
+      },
+      "92|leap of plasma": {
+        "level": 92,
+        "name": "Leap of Plasma Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29695
+      },
+      "92|placid harvest": {
+        "level": 92,
+        "name": "Placid Harvest Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29701
+      },
+      "92|ring of flame": {
+        "level": 92,
+        "name": "Ring of Flame Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29698
+      },
+      "92|thoughtfreeze": {
+        "level": 92,
+        "name": "Thoughtfreeze Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29680
+      },
+      "93|armor of the crystalwing": {
+        "level": 93,
+        "name": "Armor of the Crystalwing Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29712
+      },
+      "93|atol's concussive shackles": {
+        "level": 93,
+        "name": "Atol's Concussive Shackles Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29709
+      },
+      "93|beam of rime crystals": {
+        "level": 93,
+        "name": "Beam of Rime Crystals Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29704
+      },
+      "93|blazelure": {
+        "level": 93,
+        "name": "Blazelure Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29715
+      },
+      "93|frost snap": {
+        "level": 93,
+        "name": "Frost Snap Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29718
+      },
+      "93|lightning swarm": {
+        "level": 93,
+        "name": "Lightning Swarm Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29727
+      },
+      "93|power vortex": {
+        "level": 93,
+        "name": "Power Vortex Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29733
+      },
+      "93|shademist guard": {
+        "level": 93,
+        "name": "Shademist Guard Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29737
+      },
+      "93|staccato lightning": {
+        "level": 93,
+        "name": "Staccato Lightning Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29730
+      },
+      "94|burning pillar": {
+        "level": 94,
+        "name": "Burning Pillar Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29743
+      },
+      "94|burnmaster's pyroblade": {
+        "level": 94,
+        "name": "Burnmaster's Pyroblade Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29786
+      },
+      "94|chaos blaze": {
+        "level": 94,
+        "name": "Chaos Blaze Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29746
+      },
+      "94|crystalwing husk": {
+        "level": 94,
+        "name": "Crystalwing Husk Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29749
+      },
+      "94|ethereal frost": {
+        "level": 94,
+        "name": "Ethereal Frost Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29771
+      },
+      "94|flashflares": {
+        "level": 94,
+        "name": "Flashflares Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29774
+      },
+      "94|magmatic outburst": {
+        "level": 94,
+        "name": "Magmatic Outburst Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29789
+      },
+      "94|rime cascade": {
+        "level": 94,
+        "name": "Rime Cascade Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29783
+      },
+      "94|villification of havoc": {
+        "level": 94,
+        "name": "Villification of Havoc Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29752
+      },
+      "95|claw of the abyss": {
+        "level": 95,
+        "name": "Claw of the Abyss Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29795
+      },
+      "95|daevan's fire": {
+        "level": 95,
+        "name": "Daevan's Fire Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29805
+      },
+      "95|ethereal blaze": {
+        "level": 95,
+        "name": "Ethereal Blaze Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29792
+      },
+      "95|frost torrent": {
+        "level": 95,
+        "name": "Frost Torrent Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29798
+      },
+      "95|frost vortex": {
+        "level": 95,
+        "name": "Frost Vortex Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29801
+      },
+      "95|maelstrom of power": {
+        "level": 95,
+        "name": "Maelstrom of Power Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29808
+      },
+      "95|self-devastation": {
+        "level": 95,
+        "name": "Self-Devastation Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29823
+      },
+      "95|splash of phenocrysts": {
+        "level": 95,
+        "name": "Splash of Phenocrysts Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29829
+      },
+      "95|telanama": {
+        "level": 95,
+        "name": "Telanama Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29832
+      },
+      "95|thricewoven potential": {
+        "level": 95,
+        "name": "Thricewoven Potential Rk. III",
+        "expansion": "Veil of Alaris",
+        "spell_id": 29835
+      }
+    }
+  }
+}
