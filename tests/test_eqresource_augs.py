@@ -67,6 +67,56 @@ def test_parse_eqresource_joy_fits_charm_range():
     assert "Range" in aug.allowed_bases
 
 
+def test_parse_type78_focus_aug_with_no_combat_stats():
+    """Weapon/focus Type 7/8 augs often lack AC/HP; still parse for equipped compares."""
+    html = (FIXTURES / "eqresource_aug_164647_focus.html").read_text(encoding="utf-8")
+    aug = parse_eqresource_aug_html(html, "int", item_id=164647)
+    assert aug is not None
+    assert aug.name.startswith("Complimentary Velium Infused Gem of Striking")
+    assert aug.aug_types == frozenset({4, 7, 8})
+    assert aug.allowed_bases == frozenset({"Primary", "Range", "Secondary"})
+    assert aug.stats == {}
+    assert aug.lore is True
+    assert aug.lore_group == "Velium Infused Gem of Striking"
+
+
+def test_focus_aug_range_slot_kept_with_remove_note():
+    """Casters keep Velium Infused Gem of Striking in Range; skip upgrade suggestions."""
+    from inventory_parser.slot2_augs.profiles import VELIUM_STRIKING_RANGE_NOTE
+
+    html = (FIXTURES / "eqresource_aug_164647_focus.html").read_text(encoding="utf-8")
+    data = InventoryData(
+        character="Focuslub",
+        server="test",
+        filepath="Focuslub_test-Inventory.txt",
+        class_abbr="WIZ",
+        items=[
+            InventoryItem("Range", "Test Range", 2, 1, 6),
+            InventoryItem(
+                "Range-Slot1",
+                "Complimentary Velium Infused Gem of Striking",
+                164647,
+                1,
+                0,
+            ),
+        ],
+    )
+    report = compare_character(
+        data,
+        _catalog(),
+        artisans_prize_owned=False,
+        profile="int",
+        class_abbr="WIZ",
+        type78_slot_by_parent_id={2: 1},
+        fetch_eqr_augs=False,
+        eqr_aug_html_by_id={164647: html},
+    )
+    rng = next(c for c in report.comparisons if c.gear_slot == "Range")
+    assert rng.status == "bis"
+    assert rng.note == VELIUM_STRIKING_RANGE_NOTE
+    assert "not in raidloot catalog" not in (rng.note or "")
+
+
 def test_unknown_aug_compared_via_eqresource():
     html = (FIXTURES / "eqresource_aug_169570.html").read_text(encoding="utf-8")
     data = InventoryData(

@@ -250,6 +250,23 @@ def test_type5_catalog_url_is_fof_search() -> None:
     assert TYPE5_CATALOG_URL == "https://items.eqresource.com/itemsearch.php?searchid=519280"
 
 
+def test_cached_type5_catalog_covers_saved_search() -> None:
+    from inventory_parser.type5_augs.recommend import (
+        fetch_type5_catalog,
+        load_cached_type5_catalog,
+    )
+
+    load_cached_type5_catalog.cache_clear()
+    catalog = fetch_type5_catalog(allow_network=False, prefer_bundled=True)
+    by_id = {a.item_id: a for a in catalog}
+    assert len(by_id) == 21
+    assert by_id[178376].name == "Mark of Undying Cruelty"
+    assert by_id[178376].lore is True
+    assert by_id[178174].name == "Totem of Reckless Luck"
+    assert by_id[178174].lore is False
+    assert by_id[178175].lore is False
+
+
 def test_lore_flag_reads_flag_line_not_item_lore_text() -> None:
     from inventory_parser.slot2_augs.eqresource_augs import (
         parse_eqresource_item_flags,

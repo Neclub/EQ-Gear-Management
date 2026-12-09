@@ -5,13 +5,26 @@ All notable changes to EQ Gear Management (EQGM) are documented here. Version nu
 
 ## [Unreleased]
 
+## [1.35.20] - 2026-12-09
+
 ### Added
 
 - **Help → User Manual…:** opens the online user manual (`https://neclub.github.io/EQ-Gear-Management/manual.html`) in the default browser. About also has a **User Manual** button.
 
+### Changed
+
+- **Type 7 (Favors of Fortune):** when Gear up to is Favors of Fortune, the full FoF Type 7 list is merged into the Type 7/8 catalog (not a single “best” pin). Recommendations can use every lore-safe FoF aug — one per Lore Equipped Group, plus each plain Lore piece once — and fill remaining holes from the older Type 7/8 catalog. Slot restrictions still apply.
+- **Type 7/8 Range proc:** when **Velium Infused Gem of Striking** (including Complimentary) is equipped in Range, that slot is left alone (BiS) with the note “Remove if you want a suggested aug for this slot,” so casters can keep the only Range proc stick. Other holes still get normal suggestions.
+- **FoF Type 5 / Type 7 catalogs:** report generation prefers AppData snapshots (`fof_type5_catalog.json`, `fof_type7_catalog.json`, seeded from EQGM-Web `cache/`) instead of hitting the EQ Resource saved searches at runtime. Refresh with `scripts/scrape_fof_aug_catalogs.py`. Cache warm includes those FoF Type 7 item ids with other aug pages.
+
+### Fixed
+
+- **Type 7/8 EQ Resource miss:** equipped Type 7/8 weapon/focus augs that have no AC/HP/heroics on EQ Resource (for example Complimentary Velium Infused Gem of Striking) now parse from the item page, so Range no longer shows “Current aug not in raidloot catalog (EQ Resource miss)” for that miss alone.
+
 ### Docs
 
 - **User Manual:** full web guide at `docs/manual.html` (GitHub Pages: [manual](https://neclub.github.io/EQ-Gear-Management/manual.html)); **Help → User Manual…** and About open it. Word copy at `docs/EQGM-User-Manual.docx`. Product page, README, wiki, and Discord instructions link to it.
+- Wiki **Augs**, site help (`docs/index.html`), and Discord instructions updated for multi-FoF Type 7 recommendations and the Range striking-gem keep note.
 
 ## [1.35.19] - 2026-12-01
 

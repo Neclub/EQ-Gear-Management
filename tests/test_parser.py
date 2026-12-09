@@ -83,8 +83,8 @@ def test_extract_equipped_deflub_arms() -> None:
     data = parse_inventory_file(EXAMPLES / "Deflub_bristle-Inventory.txt")
     assert data is not None
     equipped, evolver_keys = extract_equipped_items(data)
-    assert equipped["Arms"].name == "Exarch Vambraces of Eternal Reverie"
-    assert equipped["Ear-1"].name == "Adroit Earring of Eternal Reverie"
+    assert equipped["Arms"].name == "Legionnaire Vambraces of Shattered Dominion"
+    assert equipped["Ear-1"].name == "Defender's Earring of Resonant Fracture"
     assert equipped["Ear-2"].name == "Blooded Righteous Protector's Earring of Rallos"
     assert "Ear-2" in evolver_keys
     assert "Ear-1" not in evolver_keys

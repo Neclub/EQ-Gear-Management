@@ -37,3 +37,16 @@ def test_read_heroic_aas_catalog() -> None:
     text = read_data_text("heroic_aas.json")
     assert "Hero's Fortitude" in text
     assert '"fortitude": 122' in text
+
+
+def test_fof_aug_catalogs_live_in_appdata_cache() -> None:
+    """FoF Type 5/7 catalogs are AppData / EQGM-Web cache files, not package data."""
+    from pathlib import Path
+
+    from inventory_parser.slot2_augs.paths import CACHE_FILENAMES
+
+    assert "fof_type5_catalog.json" in CACHE_FILENAMES
+    assert "fof_type7_catalog.json" in CACHE_FILENAMES
+    fixtures = Path(__file__).resolve().parent / "fixtures"
+    assert "searchid=519280" in (fixtures / "fof_type5_catalog.json").read_text(encoding="utf-8")
+    assert "Adornment of Love" in (fixtures / "fof_type7_catalog.json").read_text(encoding="utf-8")

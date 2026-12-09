@@ -77,6 +77,8 @@ _CATALOG_FILENAMES = frozenset(
         "eqresource_search_cache.json",
         "eqresource_type18_catalog_cache.json",
         "raidloot_cache.json",
+        "fof_type5_catalog.json",
+        "fof_type7_catalog.json",
     }
 )
 _PROFILE_CATALOG_FILENAMES = frozenset(

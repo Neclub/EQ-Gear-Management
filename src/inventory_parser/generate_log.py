@@ -24,6 +24,8 @@ CACHE_CATEGORY_ORDER: tuple[str, ...] = (
     "Gear T-levels",
     "Type 7/8 catalog",
     "Type 7/8 aug pages",
+    "FoF Type 7 catalog",
+    "Type 5 catalog",
     "Item expansions",
     "Item sockets",
     "Type 18/19 catalog",

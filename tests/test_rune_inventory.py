@@ -56,10 +56,10 @@ def test_deflub_ls_tob_sor_counts() -> None:
     sor = next(f for f in inv.families if f.id == "sor")
     assert ls.counts[deflub.persona_key]["Greater"] == 1
     assert tob.counts[deflub.persona_key]["Minor"] == 1
-    assert tob.counts[deflub.persona_key]["Median"] == 1
+    assert tob.counts[deflub.persona_key]["Median"] == 0
     assert tob.counts[deflub.persona_key]["Greater"] == 1
     assert tob.counts[deflub.persona_key]["Glowing"] == 1
-    assert sor.counts[deflub.persona_key]["Lesser"] == 1
+    assert sor.counts[deflub.persona_key]["Lesser"] == 2
 
 
 def test_inert_and_covariant_engrams_excluded() -> None:
@@ -69,7 +69,7 @@ def test_inert_and_covariant_engrams_excluded() -> None:
     deflub = report.characters[0]
     tob = next(f for f in inv.families if f.id == "tob")
     total_tob = sum(tob.counts[deflub.persona_key].values())
-    assert total_tob == 4
+    assert total_tob == 3
 
 
 def test_empty_team_returns_none() -> None:

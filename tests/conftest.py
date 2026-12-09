@@ -2,10 +2,15 @@
 
 from __future__ import annotations
 
+import shutil
+from pathlib import Path
+
 import pytest
 
 from inventory_parser import character_column_order as _settings_mod
 from inventory_parser.slot2_augs import chest_class, eqresource_gear_tier
+
+_FOF_CATALOG_FIXTURES = Path(__file__).resolve().parent / "fixtures"
 
 
 @pytest.fixture(autouse=True)
@@ -17,13 +22,25 @@ def _isolated_settings(
     """Keep tests off the developer's AppData settings (tier colors, prefs, etc.)."""
     if request.node.name == "test_settings_path_uses_eqgm_appdata":
         return
-    settings_file = tmp_path_factory.mktemp("eqgm-settings") / "settings.json"
+    settings_dir = tmp_path_factory.mktemp("eqgm-settings")
+    settings_file = settings_dir / "settings.json"
     monkeypatch.setattr(_settings_mod, "settings_path", lambda: settings_file)
+    # FoF Type 5/7 catalogs live in AppData (same folder as settings). Seed the
+    # isolated folder from test fixtures so offline catalog tests still work.
+    for name in ("fof_type5_catalog.json", "fof_type7_catalog.json"):
+        src = _FOF_CATALOG_FIXTURES / name
+        if src.is_file():
+            shutil.copy2(src, settings_dir / name)
 
 
 @pytest.fixture(autouse=True)
 def _no_live_chest_lookup(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Keep unit tests offline: only parse chest class from explicit HTML overrides."""
+    """Keep unit tests offline: only parse chest class from explicit HTML overrides.
+
+    Also ignore the developer's AppData item_class_cache.json. resolve_classes_for_inventories
+    reads that cache whenever allow_network is True, which would otherwise flip example
+    characters (for example Deflub) based on local scrape history.
+    """
     original = chest_class.fetch_item_classes
 
     def _fetch(
@@ -45,6 +62,8 @@ def _no_live_chest_lookup(monkeypatch: pytest.MonkeyPatch) -> None:
         return []
 
     monkeypatch.setattr(chest_class, "fetch_item_classes", _fetch)
+    monkeypatch.setattr(chest_class, "_load_cache", lambda: {})
+    monkeypatch.setattr(chest_class, "_save_cache", lambda _data: None)
 
 
 @pytest.fixture(autouse=True)

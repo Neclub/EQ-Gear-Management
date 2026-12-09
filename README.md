@@ -71,7 +71,7 @@ Choose **Excel**, **HTML**, or **Both**. Excel uses a dark theme on every sheet.
 
 #### Augs *(included when inventories are loaded)*
 
-- **Type 7/8 Augs** — recommendations ranked by class weights (**DRU** Spell Damage first, then HWis); only augs that fit type 7/8 holes; equipped Velium Empowered Gem of Freezing is kept as a must-have; if an aug should move to another slot, **Upgrade to** lists the replacement for the hole it leaves
+- **Type 7/8 Augs** — recommendations ranked by class weights (**DRU** Spell Damage first, then HWis); only augs that fit type 7/8 holes; equipped Velium Empowered Gem of Freezing is kept as a must-have; Velium Infused Gem of Striking in Range is left alone with a remove-if-wanted note; for Favors of Fortune the full Type 7 list can fill holes (Lore / Lore Equipped Group limits); if an aug should move to another slot, **Upgrade to** lists the replacement for the hole it leaves
 - **Type 5 Augs** — equipped type 5 augs and Empty holes; expansion + heroic stats; Vanquisher rewards use short labels (`Vanq ToL`, `Vanq NoS`, etc.) linked to the achievement; sortable HTML columns; no upgrade suggestions; link to the EQ Resource Type 5 list
 - **Type 18/19 Augs** — per-class suggestions from the Zarax cheat sheet. Pick a character to set class and see **Owned** (with a gear-slot chip when equipped). **Alternative** shows Owned + slot when equipped, otherwise the craft anvil. Unused Fortifications append to Optional; Enhancement augs under **Filler**. Anniversary picks (Jubilation / Enduring Harmony) marked on the item name with non-anniversary alternatives. Full catalog view still available.
 

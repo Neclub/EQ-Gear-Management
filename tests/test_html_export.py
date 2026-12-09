@@ -195,7 +195,7 @@ def test_html_includes_item_link(tmp_path: Path) -> None:
     out = tmp_path / "crew.html"
     write_team_html(bundle, out)
     text = out.read_text(encoding="utf-8")
-    assert "items.eqresource.com/items.php?id=173940" in text
+    assert "items.eqresource.com/items.php?id=175940" in text
 
 
 def test_html_gear_t_level_item_link_and_name(tmp_path: Path) -> None:
@@ -207,9 +207,9 @@ def test_html_gear_t_level_item_link_and_name(tmp_path: Path) -> None:
     section = next(s for s in report["sections"] if s["id"] == "gear_t_level")
     charm = next(row for row in section["data"]["rows"] if row["slot"] == "Charm")
     cell = charm["cells"][0]
-    assert cell["label"] == "TOB-R2"
-    assert cell["name"] == "Defender's Charm of Rebellion"
-    assert cell["url"] == "https://items.eqresource.com/items.php?id=173940"
+    assert cell["label"] == "SOR-R2"
+    assert cell["name"] == "Duelist's Charm of Resonant Fracture"
+    assert cell["url"] == "https://items.eqresource.com/items.php?id=175940"
 
 
 def test_html_achievement_expansion_labels(tmp_path: Path) -> None:
@@ -224,7 +224,7 @@ def test_html_achievement_expansion_labels(tmp_path: Path) -> None:
     out = tmp_path / "crew.html"
     write_team_html(bundle, out)
     report = extract_report_json(out.read_text(encoding="utf-8"))
-    assert report["meta"]["currentExpansion"] == "Shattering of Ro (2025)"
+    assert report["meta"]["currentExpansion"] == "Favors of Fortune (2026)"
     assert "Rain of Fear (2012)" in report["expansionOrder"]
     assert EVERQUEST_BASE_LABEL in report["expansionOrder"]
     raid = next(s for s in report["sections"] if s["title"] == "Raid Achievements")
@@ -256,9 +256,9 @@ def test_html_achievement_expansion_labels(tmp_path: Path) -> None:
     heroic = next(s for s in report["sections"] if s["id"] == "heroic_aas")
     assert heroic["title"] == "Heroic AA"
     assert heroic["type"] == "heroic_aas"
-    assert heroic["data"]["maxFortitude"] == 114
-    assert heroic["data"]["maxResolution"] == 57
-    assert heroic["data"]["maxVitality"] == 114
+    assert heroic["data"]["maxFortitude"] == 122
+    assert heroic["data"]["maxResolution"] == 61
+    assert heroic["data"]["maxVitality"] == 122
     assert heroic["data"]["statusColumn"] == 6
     assert any(
         isinstance(row[2], dict)
@@ -599,7 +599,7 @@ def test_html_item_cards_are_shared_lookup(tmp_path: Path) -> None:
         include_slot2=False,
         include_raid_bis=False,
         include_item_cards=True,
-        item_inspect_html_by_id={173818: fixture},
+        item_inspect_html_by_id={175807: fixture},
         item_inspect_allow_network=False,
         item_inspect_embed_icons=False,
         fetch_chest_class=False,
@@ -610,8 +610,8 @@ def test_html_item_cards_are_shared_lookup(tmp_path: Path) -> None:
     text = out.read_text(encoding="utf-8")
     report = extract_report_json(text)
     cards = report["itemCards"]
-    assert "173818" in cards
-    card = cards["173818"]
+    assert "175807" in cards
+    card = cards["175807"]
     assert card["name"] == "Exarch Breastplate of Resonant Fracture"
     assert card["reqLevel"] == "130"
     assert any(block["labels"][0] == "AC" for block in card["statBlocks"])

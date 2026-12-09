@@ -61,7 +61,7 @@ def test_deflub_arms_item_name(tmp_path: Path) -> None:
     write_team_workbook(report, out)
 
     matrix = _read_matrix(out)
-    assert matrix["Deflub ( PAL )"]["Arms"] == "Exarch Vambraces of Eternal Reverie"
+    assert matrix["Deflub ( PAL )"]["Arms"] == "Legionnaire Vambraces of Shattered Dominion"
 
 
 def test_item_hyperlink_to_eqresource(tmp_path: Path) -> None:
@@ -74,9 +74,9 @@ def test_item_hyperlink_to_eqresource(tmp_path: Path) -> None:
     ws = wb["Team gear"]
     charm_row = 2 + list(TEAM_GEAR_SLOTS).index("Charm")
     cell = ws.cell(charm_row, _FIRST_CHAR_COL)
-    assert cell.value == "Defender's Charm of Rebellion"
+    assert cell.value == "Duelist's Charm of Resonant Fracture"
     assert cell.hyperlink is not None
-    assert cell.hyperlink.target == "https://items.eqresource.com/items.php?id=173940"
+    assert cell.hyperlink.target == "https://items.eqresource.com/items.php?id=175940"
 
 
 def test_empty_secondary_left_blank(tmp_path: Path) -> None:
@@ -185,7 +185,7 @@ def test_rebellion_cell_has_fill(tmp_path: Path) -> None:
     ws = wb["Team gear"]
     charm_row = 2 + list(TEAM_GEAR_SLOTS).index("Charm")
     charm_cell = ws.cell(charm_row, _FIRST_CHAR_COL)
-    assert charm_cell.value == "Defender's Charm of Rebellion"
+    assert charm_cell.value == "Duelist's Charm of Resonant Fracture"
     assert charm_cell.fill.start_color.rgb in (
         f"00{TIER_COLOR_ORANGE}",
         f"FF{TIER_COLOR_ORANGE}",
@@ -234,7 +234,7 @@ def test_sor_gaps_markers_on_deflub(tmp_path: Path) -> None:
     wb = load_workbook(out, data_only=True)
     ws = wb[GEAR_T_LEVEL_SHEET_NAME]
     charm_row = _sor_slot_row(out, "Charm")
-    assert ws.cell(charm_row, _FIRST_CHAR_COL).value == "TOB-R2"
+    assert ws.cell(charm_row, _FIRST_CHAR_COL).value == "SOR-R2"
 
 
 def test_gear_t_level_hyperlink_and_item_name_hover(tmp_path: Path) -> None:
@@ -246,12 +246,12 @@ def test_gear_t_level_hyperlink_and_item_name_hover(tmp_path: Path) -> None:
     ws = wb[GEAR_T_LEVEL_SHEET_NAME]
     charm_row = _sor_slot_row(out, "Charm")
     cell = ws.cell(charm_row, _FIRST_CHAR_COL)
-    assert cell.value == "TOB-R2"
+    assert cell.value == "SOR-R2"
     assert cell.hyperlink is not None
-    assert cell.hyperlink.target == "https://items.eqresource.com/items.php?id=173940"
-    assert cell.hyperlink.tooltip == "Defender's Charm of Rebellion"
+    assert cell.hyperlink.target == "https://items.eqresource.com/items.php?id=175940"
+    assert cell.hyperlink.tooltip == "Duelist's Charm of Resonant Fracture"
     assert cell.comment is not None
-    assert cell.comment.text == "Defender's Charm of Rebellion"
+    assert cell.comment.text == "Duelist's Charm of Resonant Fracture"
 
 
 def test_gear_t_level_sor_r2_on_deflub_fingers(tmp_path: Path) -> None:

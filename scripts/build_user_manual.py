@@ -746,7 +746,7 @@ def build() -> Path:
         "inventory file. If Velium Empowered Gem of Freezing is equipped, it is kept and assigned to the "
         "legal slot with the best weighted trade-off. If Velium Infused Gem of Striking (including "
         "Complimentary) is in Range, that slot is left alone with a note to remove it if you want a "
-        "suggested aug there.",
+        "suggested aug there. Favors of Fortune Type 7 augs prefer an AppData catalog snapshot at generate time.",
     )
     add_para(doc, "Scoring uses class weights:", bold=True)
     add_bullets(

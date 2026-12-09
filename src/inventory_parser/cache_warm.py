@@ -132,6 +132,12 @@ def collect_icon_ids_from_raid_item_cache(root: Path | None = None) -> set[str]:
 
 
 def scrape_type5_catalog_ids(*, allow_network: bool = True) -> set[int]:
+    """Item ids from the AppData Type 5 catalog (live search only as fallback)."""
+    from inventory_parser.type5_augs.recommend import load_cached_type5_catalog
+
+    cached = {a.item_id for a in load_cached_type5_catalog()}
+    if cached:
+        return cached
     if not allow_network:
         return set()
     try:
@@ -140,6 +146,13 @@ def scrape_type5_catalog_ids(*, allow_network: bool = True) -> set[int]:
         print(f"Type 5 catalog fetch failed: {exc}")
         return set()
     return collect_ids_from_html(html)
+
+
+def scrape_fof_type7_catalog_ids() -> set[int]:
+    """Item ids from the AppData FoF Type 7 catalog."""
+    from inventory_parser.slot2_augs.fof_type7 import load_cached_fof_type7_rows
+
+    return {r.item_id for r in load_cached_fof_type7_rows()}
 
 
 def warm_raid_bis_expansions(
@@ -531,9 +544,12 @@ def warm_all_eqgm_caches(
         summary["type78"] = warm_type78_catalogs(force_refresh=True, on_status=on_status)
         summary["type18"] = warm_type18_catalog(force_refresh=True, on_status=on_status)
         type5_ids = scrape_type5_catalog_ids(allow_network=True)
+        fof_type7_ids = scrape_fof_type7_catalog_ids()
         summary["type5_catalog_ids"] = len(type5_ids)
+        summary["fof_type7_catalog_ids"] = len(fof_type7_ids)
     else:
         type5_ids = set()
+        fof_type7_ids = set()
 
     if do_item_maps:
         ids: set[int] = set()
@@ -543,13 +559,14 @@ def warm_all_eqgm_caches(
         ids |= search_ids
         ids |= type18_ids
         ids |= type5_ids
+        ids |= fof_type7_ids
         # Also ids already in raid item cache keys.
         item_cache = _load_json(item_cache_path())
         for key in item_cache:
             if key != "_version" and str(key).isdigit():
                 ids.add(int(key))
         # Aug page fetches: search/type5/type18 augs only — not raid armor/weapons.
-        aug_ids = set(search_ids) | set(type5_ids) | set(type18_ids)
+        aug_ids = set(search_ids) | set(type5_ids) | set(fof_type7_ids) | set(type18_ids)
         summary["item_maps"] = warm_item_maps(
             ids,
             aug_ids=aug_ids,

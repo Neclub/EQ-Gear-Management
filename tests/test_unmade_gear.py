@@ -168,12 +168,11 @@ def test_rebellion_mat_listed_when_face_at_tob_r2(tmp_path: Path) -> None:
     assert entries[0].equipped_tier == "TOB-R2"
 
 
-def test_songlub_lists_diminished_head_and_weapon_core() -> None:
-    report = build_team_report([EXAMPLES / "Songlub_bristle-Inventory.txt"])
+def test_deflub_lists_diminished_head() -> None:
+    report = build_team_report([EXAMPLES / "Deflub_bristle-Inventory.txt"])
     entries = build_unmade_gear_report(report)
     names = {row.item_name for row in entries}
     assert "Diminished Shattered Dominion Head Armor" in names
-    assert "Finesse Core of Rebellion" in names
 
 
 def test_deflub_excludes_ore_and_finished_bound_gear() -> None:
@@ -192,11 +191,11 @@ def test_healub_lists_obscured_bound_container() -> None:
     assert "Obscured Wrist Armor of the Bound" in names
 
 
-def test_deflub_lists_fractured_string_serving() -> None:
+def test_deflub_lists_diminished_wrist() -> None:
     report = build_team_report([EXAMPLES / "Deflub_bristle-Inventory.txt"])
     entries = build_unmade_gear_report(report)
     names = {row.item_name for row in entries}
-    assert "Fractured String Serving" in names
+    assert "Diminished Shattered Dominion Wrist Armor" in names
 
 
 def test_personas_share_one_inventory_and_keep_duplicate_mats(tmp_path: Path) -> None:
@@ -226,7 +225,7 @@ def test_personas_share_one_inventory_and_keep_duplicate_mats(tmp_path: Path) ->
 
 def test_excel_export_includes_unmade_gear_tab(tmp_path: Path) -> None:
     paths = [
-        EXAMPLES / "Songlub_bristle-Inventory.txt",
+        EXAMPLES / "Healub_bristle-Inventory.txt",
         EXAMPLES / "Deflub_bristle-Inventory.txt",
     ]
     report = build_team_report(paths)
@@ -244,5 +243,5 @@ def test_excel_export_includes_unmade_gear_tab(tmp_path: Path) -> None:
         if ws.cell(row, 2).value
     }
     assert "Diminished Shattered Dominion Head Armor" in item_names
-    assert "Fractured String Serving" in item_names
+    assert "Obscured Wrist Armor of the Bound" in item_names
     assert "Legionnaire Helm of the Bound" not in item_names

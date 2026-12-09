@@ -22,6 +22,9 @@ CACHE_FILENAMES: tuple[str, ...] = (
     "raidloot_cache.json",
     "raid_bis_catalog.json",
     "raid_bis_item_cache.json",
+    # FoF Type 5 / Type 7 saved-search snapshots (same AppData + EQGM-Web cache/)
+    "fof_type5_catalog.json",
+    "fof_type7_catalog.json",
 )
 # SoR uses raid_bis_catalog.json; other expansions use raid_bis_catalog_{slug}.json
 # (same layout EQGM-Web ships under cache/).

@@ -71,21 +71,22 @@ def test_build_tier_code_colors_includes_evolver() -> None:
 
 
 def test_excel_gear_t_level_tier_bucket_colors(tmp_path: Path) -> None:
+    from inventory_parser.excel_theme import set_active_target_expansion
+
+    set_active_target_expansion("Favors of Fortune")
     paths = [EXAMPLES / "Deflub_bristle-Inventory.txt"]
     report = build_team_report(paths)
     out = tmp_path / "tiers.xlsx"
-    write_team_workbook(report, out)
+    write_team_workbook(report, out, target_expansion="Favors of Fortune")
 
     ws = load_workbook(out, data_only=False)[GEAR_T_LEVEL_SHEET_NAME]
+    # Gear up to Favors of Fortune: SoR is the previous expansion (orange).
     sor_r2_row = next(
         r for r in range(2, ws.max_row + 1) if ws.cell(r, _FIRST_CHAR_COL).value == "SOR-R2"
     )
-    assert _rgb_hex(ws.cell(sor_r2_row, _FIRST_CHAR_COL)) == TIER_COLOR_GREEN.upper()
-
-    tob_row = next(
-        r for r in range(2, ws.max_row + 1) if ws.cell(r, _FIRST_CHAR_COL).value == "TOB-R2"
-    )
-    assert _rgb_hex(ws.cell(tob_row, _FIRST_CHAR_COL)) == TIER_COLOR_ORANGE.upper()
+    assert _rgb_hex(ws.cell(sor_r2_row, _FIRST_CHAR_COL)) == TIER_COLOR_ORANGE.upper()
+    assert tier_code_fill_color("FOF-R2") == TIER_COLOR_GREEN
+    assert tier_code_fill_color("TOB-R2") == TIER_COLOR_RED
 
 
 def test_html_theme_tier_codes_match_buckets(tmp_path: Path) -> None:
@@ -95,8 +96,9 @@ def test_html_theme_tier_codes_match_buckets(tmp_path: Path) -> None:
     write_team_html(bundle, out)
     report = extract_report_json(out.read_text(encoding="utf-8"))
     tier_codes = report["theme"]["tierCodes"]
-    assert tier_codes["SOR-R2"] == TIER_COLOR_GREEN
-    assert tier_codes["TOB-R2"] == TIER_COLOR_ORANGE
+    assert tier_codes["FOF-R2"] == TIER_COLOR_GREEN
+    assert tier_codes["SOR-R2"] == TIER_COLOR_ORANGE
+    assert tier_codes["TOB-R2"] == TIER_COLOR_RED
     assert tier_codes["LS-R2"] == TIER_COLOR_RED
     assert tier_codes[EVOLVER_GAP_LABEL] == GEAR_SET_FILLS["evolver"]
     gear = next(s for s in report["sections"] if s["id"] == "team_gear")
@@ -105,9 +107,9 @@ def test_html_theme_tier_codes_match_buckets(tmp_path: Path) -> None:
         for row in gear["data"]["rows"]
         if row["slot"] == "Charm"
         for cell in row["cells"]
-        if cell and "Rebellion" in cell.get("name", "")
+        if cell and "Resonant Fracture" in cell.get("name", "")
     )
-    assert charm_cell["tierCode"] == "TOB-R2"
+    assert charm_cell["tierCode"] == "SOR-R2"
 
 
 def test_custom_tier_colors_apply_to_excel_and_html(tmp_path: Path) -> None:

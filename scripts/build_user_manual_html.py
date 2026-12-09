@@ -389,9 +389,10 @@ def build_body() -> str:
             + p(
                 "Recommendations for type 7/8 holes vs EQ Resource catalog. Class weights: tanks AC→HDex; "
                 "melee HDex; priests HWis; INT casters Spell Damage; DRU Spell Damage then HWis. "
-                "Velium Empowered Gem of Freezing is kept if equipped. Slot recommendations compare Current "
+                "Velium Empowered Gem of Freezing is kept if equipped. Velium Infused Gem of Striking in Range "
+                "is left alone with a remove-if-wanted note. Slot recommendations compare Current "
                 "to Upgrade to; Move from badges show when an aug should relocate. FoF Type 7 list is merged "
-                "with lore-safe rules."
+                "with lore-safe rules (AppData catalog snapshots preferred at generate time)."
             )
             + h(3, "8.2 Type 5 Augs")
             + p(
