@@ -21,7 +21,8 @@ You do **not** need Python. Download the installer, run it, and follow the How t
 
 ### Download
 🔗 https://github.com/Neclub/EQ-Gear-Management/releases
-📖 **Guide:** https://github.com/Neclub/EQ-Gear-Management/wiki
+📖 **User manual:** https://neclub.github.io/EQ-Gear-Management/manual.html
+📖 **Wiki:** https://github.com/Neclub/EQ-Gear-Management/wiki
 
 Get the file named `EQGM-install-x.y.z.exe`
 -# The numbers change with each version. Works on Windows 10 and 11.

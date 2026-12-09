@@ -471,6 +471,10 @@ function bindEvents() {
   document.addEventListener("click", () => $("helpMenu").classList.add("hidden"));
   $("helpMenu").addEventListener("click", (e) => e.stopPropagation());
 
+  $("helpManual").addEventListener("click", () => {
+    $("helpMenu").classList.add("hidden");
+    openUserManual();
+  });
   $("helpTiers").addEventListener("click", () => {
     $("helpMenu").classList.add("hidden");
     showHelpTiers();
@@ -1455,6 +1459,17 @@ async function openWebsite() {
   }
 }
 
+async function openUserManual() {
+  try {
+    const result = await api("open_user_manual");
+    if (!result || !result.ok) {
+      showToast((result && result.error) || "Could not open the user manual.", true);
+    }
+  } catch (err) {
+    showToast(err && err.message ? err.message : String(err), true);
+  }
+}
+
 async function showAbout() {
   const info = await api("get_version");
   const version = escapeHtml(info.version || "");
@@ -1473,11 +1488,13 @@ async function showAbout() {
         </p>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-primary" id="aboutWebsite">Website</button>
+        <button type="button" class="btn btn-primary" id="aboutManual">User Manual</button>
+        <button type="button" class="btn" id="aboutWebsite">Website</button>
         <button type="button" class="btn" id="modalClose">Close</button>
       </div>
     </div>`);
   $("modalClose").addEventListener("click", closeModal);
+  $("aboutManual").addEventListener("click", () => openUserManual());
   $("aboutWebsite").addEventListener("click", () => openWebsite());
 }
 

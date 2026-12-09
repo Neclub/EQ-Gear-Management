@@ -86,7 +86,7 @@ Choose **Excel**, **HTML**, or **Both**. Excel uses a dark theme on every sheet.
 - **Heroic AA** — Fortitude / Resolution / Vitality ranks; the left-panel character filter shows that character's totals, the same as the Character dropdown; hover **F** / **R** / **V**; click a name to open EQ Resource
 - **Achievement Summary** — completed vs incomplete counts per section
 
-For file naming, Alternate Personas, reading each sheet, and troubleshooting, see the **[Wiki](https://github.com/Neclub/EQ-Gear-Management/wiki)**.
+Full user guide (web): **[User Manual](https://neclub.github.io/EQ-Gear-Management/manual.html)** — also **Help → User Manual…** in the app. For file naming, Alternate Personas, reading each sheet, and troubleshooting, see the **[Wiki](https://github.com/Neclub/EQ-Gear-Management/wiki)**.
 
 <p align="center">
   <img src="docs/img/eqgm-icon.png" alt="EQGM" width="160" height="160">

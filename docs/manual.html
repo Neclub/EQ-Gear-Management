@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="EQ Gear Management (EQGM) user manual — install, in-game files, setup, Gear, Spells, Augs, Quests &amp; Achievements, HTML report, and troubleshooting.">
+  <title>EQGM User Manual — EQ Gear Management</title>
+  <link rel="icon" type="image/png" href="img/eqgm-icon.png">
+  <link rel="apple-touch-icon" href="img/eqgm-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0f1e;
+      --panel: #141820;
+      --panel-hover: #1a2030;
+      --text: #d1d5dd;
+      --muted: #8b93a7;
+      --accent: #3b6fd4;
+      --link: #8cb4ff;
+      --border: #2a3140;
+      --gold: #c9a84c;
+      --gold-soft: rgba(201, 168, 76, 0.25);
+      --thead: #1a3a5c;
+      --sidebar-w: 260px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 16px/1.65 "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    a { color: var(--link); }
+    a:hover { color: #a8c4ff; }
+    code {
+      font-family: Consolas, "Cascadia Mono", monospace;
+      font-size: 0.9em;
+      background: rgba(255,255,255,0.06);
+      padding: 0.1em 0.35em;
+      border-radius: 4px;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 10px 20px;
+      background: rgba(10, 15, 30, 0.92);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+    .topbar img { width: 36px; height: 36px; border-radius: 6px; }
+    .topbar .brand {
+      font-family: Cinzel, "Times New Roman", serif;
+      font-weight: 600;
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 1.05rem;
+    }
+    .topbar .brand:hover { color: #dfc06a; }
+    .topbar nav {
+      margin-left: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.9rem;
+    }
+    .topbar nav a { color: var(--muted); text-decoration: none; }
+    .topbar nav a:hover { color: var(--link); }
+    .layout {
+      display: grid;
+      grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+      gap: 0;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px 64px;
+    }
+    .toc {
+      position: sticky;
+      top: 58px;
+      align-self: start;
+      max-height: calc(100vh - 70px);
+      overflow: auto;
+      padding: 24px 16px 24px 0;
+      border-right: 1px solid var(--border);
+    }
+    .toc h2 {
+      margin: 0 0 12px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .toc ul { list-style: none; margin: 0; padding: 0; }
+    .toc li { margin: 0; }
+    .toc a {
+      display: block;
+      padding: 5px 8px;
+      border-radius: 4px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      line-height: 1.35;
+    }
+    .toc a:hover, .toc a:focus {
+      color: var(--text);
+      background: var(--panel-hover);
+    }
+    .content {
+      padding: 28px 0 0 32px;
+      min-width: 0;
+    }
+    .hero-doc {
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-doc .banner {
+      display: block;
+      width: 100%;
+      max-height: 180px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+    }
+    .hero-doc h1 {
+      margin: 0 0 6px;
+      font-family: Cinzel, "Times New Roman", serif;
+      font-size: 1.85rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .hero-doc .meta {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .doc-section {
+      margin: 0 0 36px;
+      scroll-margin-top: 72px;
+    }
+    .doc-section h2 {
+      margin: 0 0 12px;
+      font-family: Cinzel, "Times New Roman", serif;
+      font-size: 1.35rem;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .doc-section h3 {
+      margin: 22px 0 8px;
+      font-size: 1.05rem;
+      color: #e8ecf4;
+      font-weight: 600;
+    }
+    .doc-section p { margin: 0 0 12px; }
+    .doc-section ul, .doc-section ol {
+      margin: 0 0 14px;
+      padding-left: 1.35rem;
+    }
+    .doc-section li { margin: 0 0 6px; }
+    .lead-label {
+      font-weight: 600;
+      color: #e8ecf4;
+      margin-bottom: 4px !important;
+    }
+    .note {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0 0 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--thead);
+      color: #fff;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+    .screenshot { margin: 16px 0 8px; text-align: center; }
+    .screenshot-frame {
+      display: inline-block;
+      max-width: 100%;
+      padding: 8px;
+      border: 1px solid var(--gold);
+      border-radius: 8px;
+      background: #05050a;
+      box-shadow: 0 0 0 1px var(--gold-soft), 0 12px 32px rgba(0,0,0,0.4);
+    }
+    .screenshot-frame img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+    figcaption {
+      margin-top: 10px;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+    footer.doc-foot {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.875rem;
+      text-align: center;
+    }
+    .toc-toggle {
+      display: none;
+      margin-left: auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font: inherit;
+      cursor: pointer;
+    }
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+        padding: 0 16px 48px;
+      }
+      .toc {
+        position: static;
+        max-height: none;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 16px 0;
+        display: none;
+      }
+      .toc.open { display: block; }
+      .toc-toggle { display: inline-block; }
+      .content { padding: 20px 0 0; }
+      .topbar nav .hide-sm { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><img src="img/eqgm-icon.png" alt="" width="36" height="36"> EQGM</a>
+    <nav>
+      <a class="hide-sm" href="index.html">Product page</a>
+      <a class="hide-sm" href="changelog.html">Changelog</a>
+      <a href="https://github.com/Neclub/EQ-Gear-Management/releases">Download</a>
+    </nav>
+    <button type="button" class="toc-toggle" id="tocToggle" aria-expanded="false">Contents</button>
+  </header>
+
+  <div class="layout">
+    <nav class="toc" id="toc" aria-label="Manual contents">
+      <h2>Contents</h2>
+      <ul><li><a href="#intro">1. Introduction</a></li><li><a href="#download">2. Download and Install</a></li><li><a href="#output-files">3. In-Game Output Files</a></li><li><a href="#getting-started">4. Getting Started</a></li><li><a href="#setup">5. Setup Screen</a></li><li><a href="#gear">6. Gear</a></li><li><a href="#spells">7. Spells</a></li><li><a href="#augs">8. Augs</a></li><li><a href="#quests">9. Quests &amp; Achievements</a></li><li><a href="#html-report">10. HTML Report</a></li><li><a href="#excel">11. Excel Workbook</a></li><li><a href="#help-menu">12. Help Menu</a></li><li><a href="#troubleshooting">13. Troubleshooting</a></li><li><a href="#settings">14. Settings</a></li><li><a href="#links">License and links</a></li></ul>
+    </nav>
+
+    <main class="content" id="main">
+      <header class="hero-doc">
+        <img class="banner" src="img/eqgm-banner.png" alt="EQ Gear Management">
+        <h1>User Manual</h1>
+        <p class="meta">EQ Gear Management · Version 1.35.19 · EverQuest Live</p>
+      </header>
+
+      <section class="doc-section" id="intro" aria-labelledby="intro-h"><h2 id="intro-h">1. Introduction</h2><p>EQ Gear Management (EQGM) reads EverQuest /outputfile dumps and builds a team report so you can see gear tiers, missing spells and runes, augment upgrades, raid BiS recommendations, and achievement progress in one place.</p><p class="lead-label">What the app produces:</p><ul><li><strong>Excel workbook</strong> — dark-themed sheets for every included section</li><li><strong>HTML report</strong> — searchable, filterable browser view with the same data (optional)</li><li><strong>Both</strong> — default option; writes Excel and HTML side by side</li></ul><p class="lead-label">Who it is for:</p><ul><li>EverQuest Live players and guilds tracking a roster (not TLP or progression)</li><li>Windows 10/11 with WebView2 (Microsoft Edge runtime — usually already installed)</li><li>No Python install required when using the GitHub installer</li></ul><p class="note">Gear up to covers Favors of Fortune back through Rain of Fear.</p></section>
+<section class="doc-section" id="download" aria-labelledby="download-h"><h2 id="download-h">2. Download and Install</h2><ol><li>Open <a href="https://github.com/Neclub/EQ-Gear-Management/releases">Releases</a> on GitHub.</li><li>Download <code>EQGM-install-x.y.z.exe</code> from the latest release.</li><li>Run the installer. Windows may ask for administrator permission.</li><li>The app installs under Program Files (default: <code>C:\Program Files\EQ Gear Management\</code>), adds a Start Menu shortcut, and can optionally create a Desktop icon.</li><li>Open <strong>EQ Gear Management</strong> from the Start Menu or Desktop shortcut.</li></ol><p>Installed copies check GitHub Releases when they open. If a newer version is available, a popup asks whether to install it. Choosing Yes downloads the installer, launches it, and closes EQGM so the upgrade can finish. You can also use &lt;strong&gt;Help → Check for Updates&lt;/strong&gt;. Settings stay under &lt;code&gt;%LOCALAPPDATA%\EQGM\&lt;/code&gt; across installs.</p><p>Uninstall from Windows Apps &amp;amp; features removes Program Files and shortcuts only. Settings and caches under &lt;code&gt;%LOCALAPPDATA%\EQGM\&lt;/code&gt; are kept by design.</p></section>
+<section class="doc-section" id="output-files" aria-labelledby="output-files-h"><h2 id="output-files-h">3. In-Game Output Files</h2><p>On each character, run these chat commands in EverQuest. EQ writes the files to the root of your EverQuest folder (not the Logs subfolder).</p><div class="table-wrap"><table><thead><tr><th>Command</th><th>What it creates</th></tr></thead><tbody><tr><td><code>/outputfile inventory</code></td><td>Required — <code>Name_server-Inventory.txt</code></td></tr><tr><td><code>/outputfile inventory CHR_Server-CLASS-Inventory.txt</code></td><td>Optional — persona inventory (<code>Name_server-CLASS-Inventory.txt</code>). A hotkey per persona is suggested.</td></tr><tr><td><code>/outputfile missingspells</code></td><td>Optional — spell and rune tabs (<code>Name_server-CLASS-MissingSpells.txt</code>)</td></tr><tr><td><code>/outputfile achievements</code></td><td>Optional — achievement tabs (<code>Name_server-Achievements.txt</code>)</td></tr></tbody></table></div><h3>3.1 Inventory files (required)</h3><p>At least one file named like &lt;code&gt;CharacterName_server-Inventory.txt&lt;/code&gt; (example: &lt;code&gt;CharN_bristle-Inventory.txt&lt;/code&gt;). The file reflects equipped items for the active persona only. Class-tagged inventories use &lt;code&gt;CharacterName_server-CLASS-Inventory.txt&lt;/code&gt;.</p><h3>3.2 Alternate personas</h3><p>Each persona’s worn gear can be its own Team Gear column when you have a separate inventory per class. Achievements and collections are shared — once per character, not per class column.</p><ul><li><strong>Class-tagged inventories (preferred):</strong> matching <code>…-CLASS-Inventory.txt</code> and <code>…-CLASS-MissingSpells.txt</code> files. If any class-tagged inventory exists, the generic inventory for that character is ignored.</li><li><strong>Generic inventory only:</strong> add the spell file for the active persona to label the Team Gear column. Multiple spell files with only a generic inventory skips Team Gear.</li><li><strong>Subfolders:</strong> e.g. <code>PAL/CharN_bristle-Inventory.txt</code> — same-folder class-tagged names are preferred when available.</li><li><strong>Class label:</strong> from the worn Chest when it can be resolved; otherwise from filenames.</li></ul><h3>3.3 Missing Spells files (optional)</h3><p>Named like &lt;code&gt;CharacterName_server-CLASS-MissingSpells.txt&lt;/code&gt;. Place them next to inventories or in a &lt;code&gt;SpellData&lt;/code&gt; subfolder. Never-purchased rank 1 and missing Rk. II are treated as missing Rk. III. You still need at least one inventory file.</p><h3>3.4 Achievement files (optional)</h3><p>Named like &lt;code&gt;CharacterName_server-Achievements.txt&lt;/code&gt;. Place them next to inventories or in an &lt;code&gt;AchievementData&lt;/code&gt; subfolder. Named by character only (no class segment).</p></section>
+<section class="doc-section" id="getting-started" aria-labelledby="getting-started-h"><h2 id="getting-started-h">4. Getting Started — Generate a Report</h2><ol><li>Open EQ Gear Management.</li><li>Click <strong>EQ Folder</strong> and pick the root of your EverQuest folder; select characters.</li><li>Drag names in <strong>Team characters</strong> to set column order if you want.</li><li>Choose <strong>Gear up to</strong> under Expansion if you are working on an older expansion (defaults to Favors of Fortune).</li><li>Optionally customize <strong>Gear tier colors</strong> and <strong>Theme</strong>.</li><li>Use <strong>Browse…</strong> under Output folder to pick where to save. The file is always named <code>{Server}_Team Inventory.xlsx</code> (or <code>{Character}_…</code> for one character).</li><li>Choose <strong>Excel</strong>, <strong>HTML</strong>, or <strong>Both</strong>, then click <strong>Generate Report</strong>.</li></ol><p>When HTML is included, the report opens in your default browser. The setup screen stays open. The first generate (and after Clear Cache) may download the shared catalog cache from GitHub, then fetches true misses from EQ Resource. If Excel already has the file open, the app saves as &lt;code&gt;Team Inventory_1.xlsx&lt;/code&gt;, etc.</p>
+            <figure class="screenshot">
+              <div class="screenshot-frame">
+                <img src="img/eqgm-setup.png" alt="EQ Gear Management setup screen" width="720" height="480">
+              </div>
+              <figcaption>EQGM setup screen — roster, Expansion, and output format</figcaption>
+            </figure>
+            </section>
+<section class="doc-section" id="setup" aria-labelledby="setup-h"><h2 id="setup-h">5. Setup Screen</h2><div class="table-wrap"><table><thead><tr><th>Area</th><th>Contents</th></tr></thead><tbody><tr><td>Left</td><td>Team characters roster with class icons; EQ Folder below the list</td></tr><tr><td>Right (top)</td><td>Expansion — Gear up to dropdown</td></tr><tr><td>Right (middle)</td><td>Gear tier colors; Aug options / Advanced weights when inventories are loaded and Gear-up-to is Laurion’s Song or later</td></tr><tr><td>Right (bottom)</td><td>Output folder and Browse…; Up / Down / Remove / Clear</td></tr><tr><td>Footer</td><td>Status line; Excel / HTML / Both chips; Generate Report</td></tr></tbody></table></div><p>&lt;strong&gt;Theme&lt;/strong&gt; (top right) restyles the setup screen and is saved for next launch. HTML report Theme is separate (chosen in the report). Gear tier colors stay the same in every theme.</p><h3>5.1 Expansion (Gear up to)</h3><p>Choose the expansion you are working toward (Favors of Fortune through Rain of Fear). The report includes that expansion and older content for spells, runes, achievements, Raid BiS, Type 7/8, Type 18/19, Unmade Gear, and gear “current” coloring. Inventory-truth views still show what you have equipped.</p><h3>5.2 Gear tier colors &amp;amp; Aug options</h3><p>Click a swatch to change the five Team Gear / Gear T-Level bucket colors. &lt;strong&gt;Reset to default&lt;/strong&gt; restores the built-in palette. When Aug options appear: &lt;strong&gt;Include Anniversary augs&lt;/strong&gt; (off by default) and &lt;strong&gt;Advanced weights&lt;/strong&gt; (single-character roster).</p><h3>5.3 Output &amp;amp; tips</h3><ul><li>Default save: <code>Downloads\{Server}_Team Inventory.xlsx</code>.</li><li>Output format choice is remembered.</li><li>If export fails, details are in <code>%LOCALAPPDATA%\EQGM\last_report.log</code>.</li><li>Whole raid in one folder works — everyone copies output files into the same directory.</li><li>SpellData / AchievementData subfolders are found automatically.</li></ul></section>
+<section class="doc-section" id="gear" aria-labelledby="gear-h"><h2 id="gear-h">6. Gear</h2><p>From inventory files. Item names and T-codes link to EQ Resource when IDs are present. In HTML, hover a name or T-code for an inspect card.</p><h3>6.1 Team Gear</h3><ul><li>One column per character, one row per equipped slot (visible first, then non-visible).</li><li>Colors show tier bucket — same rules as Gear T-Level.</li><li>Evolver bucket (purple by default) = Evolver special augment slot.</li></ul><h3>6.2 Gear T-Level</h3><p>Same layout as Team Gear; cells show equipped tier codes.</p><div class="table-wrap"><table><thead><tr><th>Cell value</th><th>Meaning</th></tr></thead><tbody><tr><td>(blank)</td><td>Empty slot</td></tr><tr><td>FOF-R2</td><td>Favors of Fortune R2 (Gilded Thorns)</td></tr><tr><td>FOF-R1</td><td>Favors of Fortune R1 (Veiled Whispers)</td></tr><tr><td>SOR-R2</td><td>Shattering of Ro R2 (Resonant Fracture)</td></tr><tr><td>Evolver</td><td>Evolver item (includes FoF Cloaks of Fortune's Fool)</td></tr><tr><td>FOF-G3, TOB-R2, LS-G2, …</td><td>Expansion + group/raid tier</td></tr><tr><td>???</td><td>Equipped but not recognized after lookup</td></tr></tbody></table></div><div class="table-wrap"><table><thead><tr><th>Default color</th><th>When Gear up to is FoF</th><th>Older expansion selected</th></tr></thead><tbody><tr><td>Green</td><td>FOF-R2 (current raid)</td><td>That expansion’s *-R2</td></tr><tr><td>Yellow</td><td>FOF-R1</td><td>That expansion’s *-R1</td></tr><tr><td>Orange</td><td>Previous expansion (SOR-*)</td><td>Expansion before the selection</td></tr><tr><td>Red</td><td>Group / older / ???</td><td>Group, older/newer-than-selected, ???</td></tr><tr><td>Purple</td><td>Evolver</td><td>Evolver</td></tr></tbody></table></div><h3>6.3 Unmade Gear</h3><p>Craft mats and T1 containers still in General bags. Personas sharing a name are listed once without a class. Duplicate mats stay as separate rows. Bag stock is not subtracted from Missing Ores.</p><h3>6.4 Raid BiS</h3><p>Raid T1/T2 armor and jewelry for the selected Gear up to expansion vs equipped gear, scored with class/slot weights. Only items that class can wear are recommended. MAG/BST/NEC keep a pet-focus ear ranked by Enhanced Minion. Evolvers get a BiS pick but are skipped for coin purchases (magenta gem on hover).</p><ul><li><strong>Waist:</strong> HTML dropdown of three best raid belts (Overdrive Punch, Treaded Boon of Potential, Crippling Slicer). Excel shows the class-weighted default.</li><li><strong>Raid coins (HTML):</strong> enter coins to highlight Best Purchase; multiple affordable upgrades rank as 1st / 2nd / 3rd by stats per coin.</li><li><strong>HTML:</strong> paperdoll (green = already BiS, gold = upgrade) plus scored-slot table.</li><li><strong>Excel:</strong> current item, recommended item, tier, vendor cost, stat changes.</li></ul><h3>6.5 Missing Ores</h3><p>Character × ore matrix of raid-vendor ores still needed for Raid BiS upgrades. Evolver slots are excluded from counts. Waist ore is omitted when a T2 ore belt is already equipped.</p></section>
+<section class="doc-section" id="spells" aria-labelledby="spells-h"><h2 id="spells-h">7. Spells</h2><p>From MissingSpells files (Rune Inventory also reads bags). Keeps Gear up to and older content only.</p><h3>7.1 Missing Runes</h3><div class="table-wrap"><table><thead><tr><th>Expansion</th><th>Rk. III rune item</th></tr></thead><tbody><tr><td>Laurion's Song (LS)</td><td>{Tier} Emblem of the Forge</td></tr><tr><td>The Outer Brood (ToB)</td><td>Energized {Tier} Engram</td></tr><tr><td>Shattering of Ro (SoR)</td><td>{Tier} Mirrorshard of Relic</td></tr><tr><td>Favors of Fortune (FoF)</td><td>{Tier} Artful Strategem</td></tr></tbody></table></div><p>Minor / Lesser / Median / Greater / Glowing per expansion. HTML Sort reorders columns; Expansion filter narrows the view.</p><h3>7.2 Missing Spells</h3><p>Missing Rk. III at levels 121–130 (including never purchased). Columns: Character · Level · Rune · Expansion · Spell. Never-purchased spells show a Not Purchased label.</p><h3>7.3 Missing Useful Spells</h3><p>Raccoo’s useful list still in the MissingSpells file (all levels). &lt;strong&gt;Current Rank&lt;/strong&gt; is the rank already owned; the log lists the next rank to buy.</p><h3>7.4 Rune Inventory</h3><p>Raid runes on hand in General, Bank, and Shared Bank (NoS / LS / ToB / SoR / FoF). No MissingSpells file required. Inert/Covariant Engrams are not counted.</p></section>
+<section class="doc-section" id="augs" aria-labelledby="augs-h"><h2 id="augs-h">8. Augs</h2><p>Included automatically when inventories are loaded. Catalogs cache under %LOCALAPPDATA%\EQGM\.</p><h3>8.1 Type 7/8 Augs</h3><p>Recommendations for type 7/8 holes vs EQ Resource catalog. Class weights: tanks AC→HDex; melee HDex; priests HWis; INT casters Spell Damage; DRU Spell Damage then HWis. Velium Empowered Gem of Freezing is kept if equipped. Slot recommendations compare Current to Upgrade to; Move from badges show when an aug should relocate. FoF Type 7 list is merged with lore-safe rules.</p><h3>8.2 Type 5 Augs</h3><p>Equipped type 5 augs and Empty holes; expansion + heroic stats. Vanquisher rewards use short labels (Vanq ToL, Vanq FoF, …). Recommended column uses focus stat (HDex / HInt / HWis) with Lore-once rules. No upgrade suggestions for Vanquisher holes.</p><h3>8.3 Type 18/19 Augs</h3><p>Per-class Primary / Optional suggestions from the Zarax cheat sheet. Unused Fortifications append to Optional; Enhancements under Filler. Anniversary picks (Jubilation / Enduring Harmony) are marked with non-anniversary Alternatives. HTML Suggestions view shows Owned + slot chips; Full catalog view also available.</p></section>
+<section class="doc-section" id="quests" aria-labelledby="quests-h"><h2 id="quests-h">9. Quests and Achievements</h2><p>From achievement files. Gear up to and older content only. Personas share one achievement file.</p><h3>9.1 Missing Collections</h3><p>Incomplete collection items with zone, progress, and Char Has. In HTML, hover Collection for drop location; click a missing item name to copy it. Stalking Fear is omitted.</p><h3>9.2 Quests</h3><p>Unfinished Mercenary and Partisan zone lines. HTML cards with checklists. Filters: Character, Expansion, Zone.</p><h3>9.3 Raid Achievements</h3><p>Incomplete raid event objectives under Conqueror lines. Filters: Character, Expansion, Event.</p><h3>9.4 Hunters</h3><p>Incomplete zone hunter kill lists (rank metas omitted). Filters: Character, Expansion, Zone.</p><h3>9.5 Slayer</h3><p>Megadeath checklist: A Force of Nature, Highly Decorated, Progressive. Completed Megadeath still listed.</p><h3>9.6 Tradeskills</h3><p>Levels from completed Skill (N) achievements — milestones, not live skill. Always listed: Baking, Blacksmithing, Brewing, Fishing, Fletching, Jewelcrafting, Pottery, Tailoring, Research. Special when present: Alchemy, Tinkering, Poisonmaking.</p><h3>9.7 Heroic AA</h3><p>Hero&#x27;s Fortitude / Resolution / Vitality ranks. HTML totals banner and F / R / V chips. Character filter shows that character’s totals.</p><h3>9.8 Achievement Summary</h3><p>Completed vs incomplete counts per section, with completion percentage.</p></section>
+<section class="doc-section" id="html-report" aria-labelledby="html-report-h"><h2 id="html-report-h">10. HTML Report</h2><p>Saved as &lt;code&gt;{prefix}_Team_Inventory.html&lt;/code&gt;. Opens in your default browser. Title graphic shows character count, generated date, and EQGM version.</p><ul><li><strong>Sidebar:</strong> Theme menu, collapsible Gear / Spells / Augs / Quests &amp; Achievements groups, Character filter chips.</li><li><strong>Toolbar:</strong> Search, Visible slots, Character / Expansion / Zone / Event / Rune type / Sort filters as appropriate per section.</li><li>Empty sections are omitted (same rules as Excel).</li><li>If HTML looks outdated after an app update, regenerate the report.</li></ul></section>
+<section class="doc-section" id="excel" aria-labelledby="excel-h"><h2 id="excel-h">11. Excel Workbook</h2><p>Dark theme on every sheet. Sheets mirror the HTML sections and are omitted when empty. Many sheets support AutoFilter. Hover T-Level cells for the item name.</p><ul><li>Gear: Team Gear, Gear T-Level, Unmade Gear, Raid BiS, Missing Ores</li><li>Spells: Missing Runes, Missing Spells, Missing Useful Spells, Rune Inventory</li><li>Augs: Type 7/8 sheets, Type 5, Type 18-19 Augs + Catalog</li><li>Quests &amp; Achievements: Collections, Quests, Raids, Hunters, Slayer, Tradeskills, Heroic AA, Summary</li></ul></section>
+<section class="doc-section" id="help-menu" aria-labelledby="help-menu-h"><h2 id="help-menu-h">12. Help Menu, Updates, and Cache</h2><ul><li><strong>User Manual…</strong> — opens this page in your browser.</li><li><strong>Gear tier colors…</strong> — legend with your custom palette.</li><li><strong>Check for Updates…</strong> — downloads and runs the installer when you choose Yes.</li><li><strong>Clear Cache…</strong> — deletes catalog/item/icon caches; next generate re-seeds from GitHub.</li><li><strong>View last report log…</strong> — opens <code>last_report.log</code>.</li><li><strong>About EQGM…</strong> — version; Website opens the product page.</li></ul></section>
+<section class="doc-section" id="troubleshooting" aria-labelledby="troubleshooting-h"><h2 id="troubleshooting-h">13. Troubleshooting</h2><div class="table-wrap"><table><thead><tr><th>Problem</th><th>What to do</th></tr></thead><tbody><tr><td>“Add at least one *-Inventory.txt”</td><td>Spell files alone are not enough — add inventory files.</td></tr><tr><td>GUI blank or fails to start</td><td>Install the <a href="https://developer.microsoft.com/en-us/microsoft-edge/webview2/">WebView2</a> runtime.</td></tr><tr><td>Spell / achievement tabs empty</td><td>Confirm filenames match the patterns above and character/server names align.</td></tr><tr><td>Aug options hidden</td><td>No inventories loaded, or Gear up to is older than Laurion’s Song.</td></tr><tr><td>Permission denied / save failed</td><td>Close the workbook in Excel and try again.</td></tr><tr><td>Generate Report error</td><td>Read the dialog; check <code>last_report.log</code> for details.</td></tr><tr><td>Stale catalog / aug / Raid BiS data</td><td>Help → Clear Cache, then Generate Report.</td></tr><tr><td>Update download fails</td><td>Check network access to GitHub, or download the installer from Releases manually.</td></tr><tr><td>Uninstall left settings behind</td><td>By design. Delete <code>%LOCALAPPDATA%\EQGM\</code> for a clean slate.</td></tr></tbody></table></div></section>
+<section class="doc-section" id="settings" aria-labelledby="settings-h"><h2 id="settings-h">14. Where Settings Are Stored</h2><p>All user settings and caches live under &lt;code&gt;%LOCALAPPDATA%\EQGM\&lt;/code&gt;, including:</p><ul><li>Last Gear up to, Theme, output format, and Gear tier colors</li><li>Catalog and item-page caches</li><li><code>last_report.log</code> from the most recent Generate Report</li></ul><p>These persist across installs and upgrades. Uninstall does not remove this folder.</p></section>
+<section class="doc-section" id="links" aria-labelledby="links-h"><h2 id="links-h">License and links</h2><p>Apache License 2.0.</p><ul><li><a href="https://github.com/Neclub/EQ-Gear-Management/releases">Releases</a></li><li><a href="index.html">Product page</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="https://github.com/Neclub/EQ-Gear-Management/wiki">Wiki</a></li><li><a href="EQGM-User-Manual.docx">Download Word manual (.docx)</a></li></ul></section>
+
+      <footer class="doc-foot">
+        <p>&copy; <span id="year"></span> EQGM · Apache License 2.0</p>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const toc = document.getElementById("toc");
+    const btn = document.getElementById("tocToggle");
+    if (btn && toc) {
+      btn.addEventListener("click", () => {
+        const open = toc.classList.toggle("open");
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      toc.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", () => {
+          if (window.matchMedia("(max-width: 900px)").matches) {
+            toc.classList.remove("open");
+            btn.setAttribute("aria-expanded", "false");
+          }
+        });
+      });
+    }
+  </script>
+</body>
+</html>

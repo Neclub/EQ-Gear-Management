@@ -359,6 +359,17 @@ def test_open_website_opens_product_page() -> None:
     open_browser.assert_called_once_with(PRODUCT_WEBSITE_URL)
 
 
+def test_open_user_manual_opens_manual_page() -> None:
+    from inventory_parser.web_api import PRODUCT_MANUAL_URL
+
+    api = WebApi()
+    with patch("inventory_parser.web_api.webbrowser.open") as open_browser:
+        result = api.open_user_manual()
+    assert result["ok"] is True
+    assert result["url"] == PRODUCT_MANUAL_URL
+    open_browser.assert_called_once_with(PRODUCT_MANUAL_URL)
+
+
 def test_open_last_report_log_missing(tmp_path, monkeypatch) -> None:
     monkeypatch.setattr(
         "inventory_parser.web_api.last_report_log_path",
@@ -384,10 +395,11 @@ def test_open_last_report_log_opens_existing(tmp_path, monkeypatch) -> None:
 
 
 def test_get_version_includes_website_url() -> None:
-    from inventory_parser.web_api import PRODUCT_WEBSITE_URL
+    from inventory_parser.web_api import PRODUCT_MANUAL_URL, PRODUCT_WEBSITE_URL
 
     info = WebApi().get_version()
     assert info["websiteUrl"] == PRODUCT_WEBSITE_URL
+    assert info["manualUrl"] == PRODUCT_MANUAL_URL
     assert "version" in info
 
 

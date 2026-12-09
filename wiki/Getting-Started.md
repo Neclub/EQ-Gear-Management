@@ -37,4 +37,6 @@ Output: `{Server}_Team Inventory.xlsx` (and `{Server}_Team_Inventory.html` if HT
 
 If Excel already has the file open, the app saves as `Team Inventory_1.xlsx`, etc.
 
+Online manual (same content, hosted with the product page): [User Manual](https://neclub.github.io/EQ-Gear-Management/manual.html) — also **Help → User Manual…** in the app.
+
 More on the UI: [[Setup Screen]]. Reading each section: [[Gear]], [[Spells]], [[Augs]], [[Quests and Achievements]], [[HTML Report]]. Stuck? [[Troubleshooting]].

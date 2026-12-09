@@ -18,7 +18,7 @@ Built for **EverQuest Live** only (not TLP or progression). **Gear up to** cover
 
 Product page: [neclub.github.io/EQ-Gear-Management](https://neclub.github.io/EQ-Gear-Management/) · Changelog: [changelog](https://neclub.github.io/EQ-Gear-Management/changelog.html)
 
-Installed copies check GitHub Releases when they open. If a newer version is available, a popup asks whether to install it. **Yes** downloads the installer, launches it (Windows may ask for administrator permission), and closes EQGM so the upgrade can finish. You can also use **Help → Check for Updates**. The app version appears in the window title and under **Help → About EQGM**; **Website** there opens the product page. Settings stay under `%LOCALAPPDATA%\EQGM\` across installs.
+Installed copies check GitHub Releases when they open. If a newer version is available, a popup asks whether to install it. **Yes** downloads the installer, launches it (Windows may ask for administrator permission), and closes EQGM so the upgrade can finish. You can also use **Help → Check for Updates**. The app version appears in the window title and under **Help → About EQGM**. **Help → User Manual…** (also **User Manual** in About) opens the [online user manual](https://neclub.github.io/EQ-Gear-Management/manual.html); **Website** opens the product page. Settings stay under `%LOCALAPPDATA%\EQGM\` across installs.
 
 ---
 

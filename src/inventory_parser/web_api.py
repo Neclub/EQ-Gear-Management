@@ -74,6 +74,7 @@ from inventory_parser.web_bridge import (
 )
 
 PRODUCT_WEBSITE_URL = "https://neclub.github.io/EQ-Gear-Management/"
+PRODUCT_MANUAL_URL = "https://neclub.github.io/EQ-Gear-Management/manual.html"
 
 _HOME_PATH = str(Path.home())
 _HOME_PATH_RE = re.compile(re.escape(_HOME_PATH), re.IGNORECASE) if _HOME_PATH else None
@@ -283,6 +284,7 @@ class WebApi:
             "version": __version__,
             "logoDataUri": eq_logo_data_uri(),
             "websiteUrl": PRODUCT_WEBSITE_URL,
+            "manualUrl": PRODUCT_MANUAL_URL,
         }
 
     def check_for_updates(self) -> dict:
@@ -316,6 +318,10 @@ class WebApi:
     def open_website(self) -> dict:
         webbrowser.open(PRODUCT_WEBSITE_URL)
         return {"ok": True, "url": PRODUCT_WEBSITE_URL}
+
+    def open_user_manual(self) -> dict:
+        webbrowser.open(PRODUCT_MANUAL_URL)
+        return {"ok": True, "url": PRODUCT_MANUAL_URL}
 
     def apply_update(self, url: str) -> dict:
         """Download the GitHub installer, launch it, then close EQGM on success."""

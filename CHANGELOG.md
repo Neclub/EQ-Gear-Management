@@ -5,6 +5,14 @@ All notable changes to EQ Gear Management (EQGM) are documented here. Version nu
 
 ## [Unreleased]
 
+### Added
+
+- **Help → User Manual…:** opens the online user manual (`https://neclub.github.io/EQ-Gear-Management/manual.html`) in the default browser. About also has a **User Manual** button.
+
+### Docs
+
+- **User Manual:** full web guide at `docs/manual.html` (GitHub Pages: [manual](https://neclub.github.io/EQ-Gear-Management/manual.html)); **Help → User Manual…** and About open it. Word copy at `docs/EQGM-User-Manual.docx`. Product page, README, wiki, and Discord instructions link to it.
+
 ## [1.35.19] - 2026-12-01
 
 ### Added
