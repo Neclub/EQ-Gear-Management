@@ -5,6 +5,22 @@ All notable changes to EQ Gear Management (EQGM) are documented here. Version nu
 
 ## [Unreleased]
 
+## [1.35.21] - 2026-12-11
+
+### Added
+
+- **Raid BiS HTML:** hover item inspect cards on equipped and recommended gear (same cards as Team Gear), including recommended BiS pieces that are not yet equipped.
+
+### Changed
+
+- **HTML report polish:** denser tables; clearer empty states when filters hide everything; smoother icons, title plaque, and motion (respects reduced-motion).
+- **HTML sidebar:** app version under Team Inventory Report.
+- **Dev scrape (`scrape_all_raid_expansions`):** refreshes packaged `fof_r1_vendor_items.json` (with the same FoF skip rules as `build_vendor_json.py`) and FoF Type 5 / Type 7 AppData catalogs alongside the other expansions.
+
+### Docs
+
+- **User Manual / wiki / product page / Discord:** Raid BiS inspect-card hover, sidebar version under Team Inventory Report, and clearer HTML empty-state notes.
+
 ## [1.35.20] - 2026-12-09
 
 ### Added

@@ -2,7 +2,9 @@
 
 Warms (EQGM-Web ``cache/`` compatible):
   - raid_bis_catalog.json / raid_bis_catalog_{slug}.json + raid_bis_item_cache.json
+    (Favors of Fortune first: raidvendor / raidarmor / raidgear + Cloak of Fortune's Fool)
   - Type 7/8 (eqresource_search_cache, raidloot_cache, eqresource_aug_cache)
+  - FoF Type 5 / Type 7 saved-search catalogs (fof_type5_catalog.json, fof_type7_catalog.json)
   - Type 18/19 catalogs + item meta
   - Type 5 catalog item ids → sockets / expansion / aug page caches
   - item_sockets, item_class, eqresource_expansion, eqresource_gear_tier
@@ -10,7 +12,7 @@ Warms (EQGM-Web ``cache/`` compatible):
 
 Also:
   - src/inventory_parser/data/spell_catalogs/ + spell_expansions_121_130.json
-  - known *_r1_vendor_items.json for Gear T-Level
+  - known *_r1_vendor_items.json for Gear T-Level (including fof_r1_vendor_items.json)
   - optional ``--push-eqgm-web`` commits/pushes cache/ to Neclub/EQGM-Web
 
 Dev-only; not used by Generate Report.
@@ -19,6 +21,7 @@ Dev-only; not used by Generate Report.
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import re
 import sys
@@ -61,11 +64,39 @@ USER_AGENT = "EQGM/1.0 (raid expansion scraper; local dev tool)"
 SPELL_DELAY_SEC = 1.0
 GEAR_DELAY_SEC = 0.05
 
+# Same pattern as scripts/build_vendor_json.py (attrs may appear before href).
 LINK_RE = re.compile(
-    r'<a\s+href=(?:"|\')?(?:https?://items\.eqresource\.com/)?items\.php\?id=(?P<id>\d+)(?:"|\')?>'
-    r"(?P<name>[^<]+)</a>",
+    r'<a\s+(?:[^>]*?\s)?href=(?:"|\')?(?:https?://items\.eqresource\.com/)?'
+    r'items\.php\?id=(?P<id>\d+)(?:"|\')?[^>]*>(?P<name>[^<]+)</a>',
     re.I,
 )
+
+_VENDOR_SKIP_MOD = None
+
+
+def _vendor_should_skip(name: str, expansion_slug: str) -> bool:
+    """Reuse skip rules from build_vendor_json.py (FoF mats/runes/containers, etc.)."""
+    global _VENDOR_SKIP_MOD
+    if _VENDOR_SKIP_MOD is None:
+        path = ROOT / "scripts" / "build_vendor_json.py"
+        spec = importlib.util.spec_from_file_location("build_vendor_json", path)
+        if spec is None or spec.loader is None:
+            return False
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        _VENDOR_SKIP_MOD = mod
+    return bool(_VENDOR_SKIP_MOD.should_skip(name, expansion_slug))
+
+
+def _load_fof_aug_scrape_mod():
+    path = ROOT / "scripts" / "scrape_fof_aug_catalogs.py"
+    spec = importlib.util.spec_from_file_location("scrape_fof_aug_catalogs", path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"Cannot load {path}")
+    mod = importlib.util.module_from_spec(spec)
+    # Package is already on sys.path; script imports inventory_parser.*.
+    spec.loader.exec_module(mod)
+    return mod
 
 _ARMOR_SLOTS = {"Head", "Chest", "Arms", "Legs", "Feet", "Hands", "Wrist"}
 _JEWELRY_SLOTS = {
@@ -140,6 +171,7 @@ def sync_legacy_vendor_json(
     if legacy not in VENDOR_JSON_FILES or not items:
         return None
     tier_code = {
+        "fof": "FOF-R1",
         "sor": "SOR-R1",
         "tob": "TOB-R1",
         "ls": "LS-R1",
@@ -151,12 +183,43 @@ def sync_legacy_vendor_json(
     legacy_items = [
         {"name": row["name"], "tier_code": tier_code, "item_id": row["item_id"]}
         for row in items
+        if not _vendor_should_skip(str(row["name"]), expansion.slug)
     ]
+    if not legacy_items:
+        return None
     legacy_path.write_text(
         json.dumps({"tier_code": tier_code, "items": legacy_items}, indent=2) + "\n",
         encoding="utf-8",
     )
     return legacy_path
+
+
+def refresh_fof_aug_catalogs(*, delay_sec: float) -> dict[str, int]:
+    """Scrape FoF Type 5 / Type 7 saved searches into AppData (exported with cache/)."""
+    from inventory_parser.slot2_augs.fof_type7 import (
+        FOF_TYPE7_CATALOG_FILENAME,
+        load_cached_fof_type7_augs,
+        load_cached_fof_type7_rows,
+    )
+    from inventory_parser.slot2_augs.paths import appdata_dir
+    from inventory_parser.type5_augs.recommend import (
+        TYPE5_CATALOG_FILENAME,
+        load_cached_type5_catalog,
+    )
+
+    mod = _load_fof_aug_scrape_mod()
+    out_dir = appdata_dir()
+    type7 = mod.scrape_type7(delay_sec=delay_sec)
+    type5 = mod.scrape_type5(delay_sec=delay_sec)
+    mod._write(out_dir / FOF_TYPE7_CATALOG_FILENAME, type7)
+    mod._write(out_dir / TYPE5_CATALOG_FILENAME, type5)
+    load_cached_fof_type7_rows.cache_clear()
+    load_cached_fof_type7_augs.cache_clear()
+    load_cached_type5_catalog.cache_clear()
+    return {
+        "fof_type7": len(type7.get("augs") or []),
+        "fof_type5": len(type5.get("augs") or []),
+    }
 
 
 def scrape_spells_for_expansion(
@@ -491,6 +554,16 @@ def main(argv: list[str] | None = None) -> int:
 
     if do_augs or do_maps or do_icons:
         print("\n=== Shared EQGM caches (augs / maps / icons) ===")
+        if do_augs and not args.dry_run:
+            print("  Refreshing FoF Type 5 / Type 7 catalogs…")
+            try:
+                fof_counts = refresh_fof_aug_catalogs(delay_sec=args.spell_delay)
+                print(
+                    f"  FoF catalogs: type7={fof_counts['fof_type7']} "
+                    f"type5={fof_counts['fof_type5']}"
+                )
+            except Exception as exc:  # noqa: BLE001 — continue warm with prior AppData
+                print(f"  FoF aug catalog refresh FAILED: {exc}")
         # Raid catalogs already refreshed above when do_gear; do not fetch twice.
         warm_all_eqgm_caches(
             do_raid=False,

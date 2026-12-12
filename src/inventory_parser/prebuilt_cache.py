@@ -47,6 +47,8 @@ _DOWNLOAD_TIMEOUT_SECONDS = 180
 _MAX_API_BYTES = 1_048_576
 _MAX_ZIP_BYTES = 150 * 1024 * 1024
 _MAX_URL_LENGTH = 500
+# Skip the GitHub SHA request when catalogs are on disk and were confirmed recently.
+_SHA_CHECK_MAX_AGE_SECONDS = 12 * 60 * 60
 
 _ALLOWED_ZIP_REDIRECT_HOSTS = frozenset(
     {
@@ -138,7 +140,10 @@ def meta_path() -> Path:
 
 
 def _load_meta() -> dict:
-    path = meta_path()
+    return _load_meta_at(meta_path())
+
+
+def _load_meta_at(path: Path) -> dict:
     if not path.is_file():
         return {}
     try:
@@ -148,13 +153,57 @@ def _load_meta() -> dict:
     return data if isinstance(data, dict) else {}
 
 
-def _save_meta(sha: str) -> None:
+def _now_iso() -> str:
+    return datetime.now().astimezone().isoformat(timespec="seconds")
+
+
+def _checked_at_is_fresh(meta: dict) -> bool:
+    """True when ``checked_at`` is present and within the SHA-check skip window."""
+    raw = meta.get("checked_at")
+    if not isinstance(raw, str) or not raw.strip():
+        return False
+    try:
+        checked = datetime.fromisoformat(raw.strip())
+    except ValueError:
+        return False
+    if checked.tzinfo is None:
+        checked = checked.astimezone()
+    age = (datetime.now().astimezone() - checked).total_seconds()
+    return 0 <= age <= _SHA_CHECK_MAX_AGE_SECONDS
+
+
+def _local_cache_present(root: Path) -> bool:
+    from inventory_parser.slot2_augs.paths import list_raid_bis_catalog_files
+
+    return (
+        any((root / name).is_file() for name in CACHE_FILENAMES)
+        or bool(list_raid_bis_catalog_files(root))
+        or (
+            (root / ICON_CACHE_DIRNAME).is_dir()
+            and any((root / ICON_CACHE_DIRNAME).rglob("*.png"))
+        )
+    )
+
+
+def _meta_file_for(root: Path | None) -> Path:
+    return (root / META_FILENAME) if root is not None else meta_path()
+
+
+def _save_meta(sha: str, *, root: Path | None = None, pulled: bool = True) -> None:
+    """Write prebuilt meta. ``pulled`` updates ``pulled_at``; always refreshes ``checked_at``."""
+    path = _meta_file_for(root)
+    prior = _load_meta_at(path)
+    now = _now_iso()
     payload = {
         "sha": sha,
         "repo": f"{GITHUB_OWNER}/{GITHUB_REPO}",
-        "pulled_at": datetime.now().astimezone().isoformat(timespec="seconds"),
+        "checked_at": now,
     }
-    meta_path().write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    if pulled:
+        payload["pulled_at"] = now
+    elif prior.get("pulled_at"):
+        payload["pulled_at"] = prior["pulled_at"]
+    path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
 
 
 def delete_prebuilt_meta() -> bool:
@@ -516,6 +565,21 @@ def seed_prebuilt_cache(
         if on_status is not None:
             on_status(message)
 
+    meta = _load_meta_at(_meta_file_for(dest_root))
+    local_present = _local_cache_present(root)
+    if (
+        not force
+        and local_present
+        and meta.get("sha")
+        and _checked_at_is_fresh(meta)
+    ):
+        return SeedResult(
+            ok=True,
+            skipped=True,
+            reason="recently_checked",
+            sha=str(meta.get("sha")),
+        )
+
     try:
         sha_fn = fetch_sha or fetch_cache_tree_sha
         sha = sha_fn()
@@ -523,32 +587,15 @@ def seed_prebuilt_cache(
         record_problem(f"Prebuilt cache: could not check GitHub ({exc})")
         return SeedResult(ok=False, skipped=True, reason="sha_check_failed", error=str(exc))
 
-    meta = _load_meta() if dest_root is None else {}
-    if dest_root is not None:
-        meta_file = root / META_FILENAME
-        if meta_file.is_file():
-            try:
-                loaded = json.loads(meta_file.read_text(encoding="utf-8"))
-                if isinstance(loaded, dict):
-                    meta = loaded
-            except (OSError, json.JSONDecodeError):
-                meta = {}
-
-    from inventory_parser.slot2_augs.paths import list_raid_bis_catalog_files
-
-    local_present = (
-        any((root / name).is_file() for name in CACHE_FILENAMES)
-        or bool(list_raid_bis_catalog_files(root))
-        or (
-            (root / ICON_CACHE_DIRNAME).is_dir()
-            and any((root / ICON_CACHE_DIRNAME).rglob("*.png"))
-        )
-    )
     if (
         not force
         and meta.get("sha") == sha
         and local_present
     ):
+        try:
+            _save_meta(sha, root=dest_root, pulled=False)
+        except OSError as exc:
+            record_problem(f"Prebuilt cache: could not save meta ({exc})")
         return SeedResult(ok=True, skipped=True, reason="up_to_date", sha=sha)
 
     _status("Downloading catalog cache from GitHub…")
@@ -588,20 +635,7 @@ def seed_prebuilt_cache(
 
     result.sha = sha
     try:
-        if dest_root is None:
-            _save_meta(sha)
-        else:
-            (root / META_FILENAME).write_text(
-                json.dumps(
-                    {
-                        "sha": sha,
-                        "repo": f"{GITHUB_OWNER}/{GITHUB_REPO}",
-                        "pulled_at": datetime.now().astimezone().isoformat(timespec="seconds"),
-                    },
-                    indent=2,
-                ),
-                encoding="utf-8",
-            )
+        _save_meta(sha, root=dest_root, pulled=True)
     except OSError as exc:
         record_problem(f"Prebuilt cache: could not save meta ({exc})")
 

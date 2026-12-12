@@ -5,6 +5,7 @@ from __future__ import annotations
 import io
 import json
 import zipfile
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -159,9 +160,10 @@ def test_seed_skips_when_sha_matches(tmp_path: Path, monkeypatch: pytest.MonkeyP
         json.dumps({"sha": "abc123"}),
         encoding="utf-8",
     )
-    called = {"zip": False}
+    called = {"zip": False, "sha": 0}
 
     def _sha() -> str:
+        called["sha"] += 1
         return "abc123"
 
     def _zip() -> bytes:
@@ -177,6 +179,77 @@ def test_seed_skips_when_sha_matches(tmp_path: Path, monkeypatch: pytest.MonkeyP
     assert result.skipped is True
     assert result.reason == "up_to_date"
     assert called["zip"] is False
+    assert called["sha"] == 1
+    meta = json.loads((tmp_path / META_FILENAME).read_text(encoding="utf-8"))
+    assert meta["sha"] == "abc123"
+    assert meta.get("checked_at")
+
+
+def test_seed_skips_github_when_checked_recently(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(
+        "inventory_parser.prebuilt_cache.appdata_dir",
+        lambda: tmp_path,
+    )
+    (tmp_path / "eqresource_aug_cache.json").write_text("{}", encoding="utf-8")
+    checked = datetime.now().astimezone().isoformat(timespec="seconds")
+    (tmp_path / META_FILENAME).write_text(
+        json.dumps({"sha": "abc123", "checked_at": checked}),
+        encoding="utf-8",
+    )
+    called = {"sha": False, "zip": False}
+
+    def _sha() -> str:
+        called["sha"] = True
+        return "abc123"
+
+    def _zip() -> bytes:
+        called["zip"] = True
+        return b""
+
+    result = seed_prebuilt_cache(
+        dest_root=tmp_path,
+        fetch_sha=_sha,
+        download_zip=_zip,
+    )
+    assert result.ok is True
+    assert result.skipped is True
+    assert result.reason == "recently_checked"
+    assert result.sha == "abc123"
+    assert called["sha"] is False
+    assert called["zip"] is False
+
+
+def test_seed_checks_github_when_checked_at_stale(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(
+        "inventory_parser.prebuilt_cache.appdata_dir",
+        lambda: tmp_path,
+    )
+    (tmp_path / "eqresource_aug_cache.json").write_text("{}", encoding="utf-8")
+    stale = (datetime.now().astimezone() - timedelta(hours=13)).isoformat(
+        timespec="seconds"
+    )
+    (tmp_path / META_FILENAME).write_text(
+        json.dumps({"sha": "abc123", "checked_at": stale}),
+        encoding="utf-8",
+    )
+    called = {"sha": 0}
+
+    def _sha() -> str:
+        called["sha"] += 1
+        return "abc123"
+
+    result = seed_prebuilt_cache(
+        dest_root=tmp_path,
+        fetch_sha=_sha,
+        download_zip=lambda: b"",
+    )
+    assert result.ok is True
+    assert result.reason == "up_to_date"
+    assert called["sha"] == 1
 
 
 def test_seed_fail_open_on_network_error(tmp_path: Path) -> None:
@@ -209,6 +282,8 @@ def test_seed_downloads_and_writes_meta(tmp_path: Path) -> None:
     assert result.icons_copied == 1
     meta = json.loads((tmp_path / META_FILENAME).read_text(encoding="utf-8"))
     assert meta["sha"] == "sha-new"
+    assert meta.get("checked_at")
+    assert meta.get("pulled_at")
     assert resolve_icon_png_path("42", cache_dir=tmp_path / "item_icons") is not None
 
 

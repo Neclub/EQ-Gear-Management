@@ -521,8 +521,8 @@ def build() -> Path:
         doc,
         "Gear sections come from inventory files. Excel uses a dark theme on every sheet. "
         "Item names and Gear T-Level codes link to EQ Resource when the inventory includes item IDs. "
-        "In HTML, hover a Team Gear name or Gear T-Level code for an EQ Resource–style inspect card; "
-        "Excel shows the item name on T-code hover.",
+        "In HTML, hover a Team Gear name, Gear T-Level code, or Raid BiS equipped/recommended item "
+        "for an EQ Resource–style inspect card; Excel shows the item name on T-code hover.",
     )
 
     add_heading(doc, "6.1 Team Gear", 2)
@@ -628,7 +628,8 @@ def build() -> Path:
         doc,
         "Excel: a Raid BiS sheet with current item, recommended item, tier, vendor cost/item, and stat changes. "
         "HTML: inventory-window paperdoll (green outline = already BiS, gold = upgrade) plus a table of every "
-        "scored slot. Character names use a gold nameplate with a class badge.",
+        "scored slot. Character names use a gold nameplate with a class badge. Hover equipped or recommended "
+        "items for the same inspect card as Team Gear.",
     )
 
     add_heading(doc, "6.5 Missing Ores", 2)
@@ -937,17 +938,18 @@ def build() -> Path:
         doc,
         "When HTML or Both is selected (default Both), the app saves {prefix}_Team_Inventory.html next "
         "to the Excel path stem. The .html opens in your default browser when generation finishes. "
-        "HTML reports show the EQGM version on the title graphic next to the generated date and character count.",
+        "HTML reports show the EQGM version under Team Inventory Report in the sidebar and on the title "
+        "graphic next to the generated date and character count.",
     )
 
     add_heading(doc, "10.1 Layout", 2)
     add_bullets(
         doc,
         [
-            "Left sidebar — EQGM crest, Theme menu, collapsible section groups (Gear, Spells, Augs, "
-            "Quests & Achievements), gold-rail section buttons, then Character filter chips. "
-            "Each open starts with Gear expanded on Team Gear; other groups start collapsed. "
-            "Theme changes report colors immediately and is remembered in that browser.",
+            "Left sidebar — EQGM crest, Team Inventory Report with version, Theme menu, collapsible "
+            "section groups (Gear, Spells, Augs, Quests & Achievements), gold-rail section buttons, then "
+            "Character filter chips. Each open starts with Gear expanded on Team Gear; other groups "
+            "start collapsed. Theme changes report colors immediately and is remembered in that browser.",
             "Main area — title nameplate, toolbar, and the active section’s table.",
             "Footer — gear-tier color legend when viewing Team Gear.",
         ],

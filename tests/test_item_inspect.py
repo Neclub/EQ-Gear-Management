@@ -1,6 +1,9 @@
 from pathlib import Path
 
+from types import SimpleNamespace
+
 from inventory_parser.item_inspect import (
+    collect_raid_bis_item_ids,
     inspect_from_dict,
     inspect_to_dict,
     parse_item_inspect,
@@ -68,3 +71,22 @@ def test_parse_item_page_still_uses_scoring_stats() -> None:
     assert "purity" not in item.stats
     assert item.fits_class("PAL")
     assert not item.fits_class("WAR")
+
+
+def test_collect_raid_bis_item_ids_includes_current_recommended_and_choices() -> None:
+    raid_bis = SimpleNamespace(
+        characters=[
+            SimpleNamespace(
+                slots=[
+                    SimpleNamespace(
+                        current_id=100,
+                        recommended_id=200,
+                        choices=[SimpleNamespace(item_id=200), SimpleNamespace(item_id=300)],
+                    ),
+                    SimpleNamespace(current_id=100, recommended_id=None, choices=[]),
+                ]
+            )
+        ]
+    )
+    assert collect_raid_bis_item_ids(raid_bis) == [100, 200, 300]
+    assert collect_raid_bis_item_ids(None) == []

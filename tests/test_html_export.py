@@ -92,11 +92,23 @@ def test_write_team_html_structure(tmp_path: Path) -> None:
     assert "function navGroupStartsExpanded" in text
     assert "group.items.some(({ idx }) => idx === 0)" in text
     assert "eqgm-html-nav-groups" not in text
+    assert 'id="sidebarVersion"' in text
+    assert "sidebar-brand-version" in text
+    assert "nav-badge" not in text
+    assert "function sectionNavCount" not in text
+    assert "function renderEmptyState" in text
+    assert "empty-state" in text
+    assert "padding: 5px 9px" in text
+    assert 'font: 14px/1.45 "Segoe UI"' in text
+    assert "prefers-reduced-motion" in text
+    assert "titlePlaqueGrad" in text
+    assert "vector-effect: non-scaling-stroke" in text
 
     report = extract_report_json(text)
     assert report["meta"]["version"]
     assert report["meta"]["appNameShort"] == "EQGM"
     assert "${appShort} v${meta.version}" in text
+    assert 'versionEl.textContent = meta.version ? "v" + meta.version : ""' in text
     assert report["meta"]["reportTitle"]
     assert report["meta"]["characterCount"] >= 1
     assert report["meta"]["characters"]
@@ -625,6 +637,8 @@ def test_html_item_cards_are_shared_lookup(tmp_path: Path) -> None:
     assert "item-inspect-col" in text
     assert "item-inspect-heroic" in text
     assert "function inspectStatColHtml" in text
+    assert "function bindItemInspectIn" in text
+    assert "data-item-id=" in text
     assert "var(--panel)" in text
     assert "var(--gold)" in text
     assert "var(--heroic)" in text

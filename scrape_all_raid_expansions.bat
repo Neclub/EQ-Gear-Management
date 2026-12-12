@@ -19,13 +19,15 @@ exit /b %ERRORLEVEL%
 :help
 echo Scrapes EQ Resource into AppData + EQGM-Web cache_export/
 echo.
-echo Icons are packaged as item_icons\^<id//1000^>\^<id^>.png ^(GitHub ~1000 files/dir^).
+echo Includes Favors of Fortune ^(FoF^): raidarmor/raidgear/raidvendor, Cloak of
+echo Fortune's Fool evolvers, fof_r1_vendor_items.json, spells, and FoF Type 5/7
+echo aug catalogs. Icons are item_icons\^<id//1000^>\^<id^>.png ^(GitHub ~1000/dir^).
 echo.
 echo Common flags:
 echo   --push-eqgm-web     Commit+push cache/ to Neclub/EQGM-Web after export
 echo   --eqgm-web-dir DIR  Local EQGM-Web clone ^(default: sibling EQGM_Web^)
 echo   --no-export-cache   Skip writing cache_export/
-echo   --only nos,tob      Limit expansions
+echo   --only fof,nos      Limit expansions ^(default: all, FoF first^)
 echo.
 echo Example:
 echo   scrape_all_raid_expansions.bat --push-eqgm-web

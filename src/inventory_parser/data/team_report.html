@@ -86,7 +86,7 @@
 html { color-scheme: var(--color-scheme); }
 body {
   margin: 0;
-  font: 13px/1.4 "Segoe UI", system-ui, sans-serif;
+  font: 14px/1.45 "Segoe UI", system-ui, sans-serif;
   background: var(--bg);
   color: var(--text);
 }
@@ -113,8 +113,31 @@ body {
   margin-bottom: 12px;
   color: inherit;
 }
-.sidebar-brand img { width: 40px; height: 40px; object-fit: contain; flex-shrink: 0; }
-.sidebar-brand span { font-weight: 600; font-size: 14px; line-height: 1.3; }
+.sidebar-brand img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  flex-shrink: 0;
+  image-rendering: -webkit-optimize-contrast;
+}
+.sidebar-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.sidebar-brand-title {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.25;
+}
+.sidebar-brand-version {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
 .report-theme {
   padding: 0 16px 14px;
   border-bottom: 1px solid var(--border);
@@ -205,9 +228,9 @@ body {
 .nav-btn {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   width: 100%;
-  padding: 8px 10px;
+  padding: 7px 8px 7px 10px;
   border: 1px solid var(--border);
   border-left: 3px solid var(--gold-soft);
   border-radius: 8px;
@@ -218,9 +241,17 @@ body {
   text-align: left;
   cursor: pointer;
   transition:
-    background 0.25s ease,
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    color 0.2s ease;
+}
+.nav-btn-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .nav-btn:hover {
   background: var(--panel-hover);
@@ -253,8 +284,16 @@ body {
   fill: none;
   stroke: var(--gold);
   opacity: 1;
+  vector-effect: non-scaling-stroke;
+  shape-rendering: geometricPrecision;
 }
 .nav-btn.active svg { stroke: var(--on-accent); }
+.nav-group-toggle svg,
+.search-wrap svg,
+th.sticky-col svg {
+  vector-effect: non-scaling-stroke;
+  shape-rendering: geometricPrecision;
+}
 .char-filter-section {
   margin-top: 16px;
   padding: 16px 16px 0;
@@ -391,14 +430,14 @@ body {
   font: inherit;
 }
 #toolbar label { color: var(--muted); font-size: 12px; }
-#content { flex: 1; padding: 16px 24px; overflow: auto; }
+#content { flex: 1; padding: 12px 20px; overflow: auto; }
 .panel { display: none; }
 .panel.active { display: block; }
 .table-wrap {
   overflow: auto;
   max-height: calc(100vh - 220px);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 6px;
 }
 .table-wrap a { text-decoration: underline; }
 table { width: 100%; border-collapse: collapse; }
@@ -408,15 +447,16 @@ table.gear-table {
 }
 th, td {
   border: 1px solid var(--border);
-  padding: 7px 10px;
+  padding: 5px 9px;
   text-align: left;
   vertical-align: middle;
   white-space: nowrap;
+  font-size: 13px;
 }
 .cell-chip {
   display: inline-block;
-  margin-left: 8px;
-  padding: 1px 8px;
+  margin-left: 6px;
+  padding: 0 6px;
   border-radius: 999px;
   font-size: 11px;
   font-weight: 600;
@@ -434,7 +474,7 @@ th {
   cursor: pointer;
   user-select: none;
   font-weight: 600;
-  font-size: 12px;
+  font-size: 13px;
 }
 th.sort-asc::after { content: " ▲"; font-size: 10px; }
 th.sort-desc::after { content: " ▼"; font-size: 10px; }
@@ -446,8 +486,8 @@ th.sticky-col, td.sticky-col {
   width: 1%;
   max-width: 96px;
   white-space: nowrap;
-  padding-left: 8px;
-  padding-right: 10px;
+  padding-left: 6px;
+  padding-right: 8px;
 }
 th.sticky-col svg {
   width: 12px;
@@ -667,6 +707,31 @@ th.copy-col-head {
 }
 .heroic-status.completed { color: var(--ok); }
 .heroic-status.incomplete { color: var(--bad); }
+.empty-state {
+  margin: 8px 0 12px;
+  padding: 18px 16px;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--muted);
+  animation: empty-state-in 0.22s ease;
+}
+.empty-state-title {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+.empty-state-hint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+@keyframes empty-state-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 .heroic-empty {
   color: var(--muted);
   max-width: 920px;
@@ -1473,6 +1538,13 @@ th.copy-col-head {
     filter: drop-shadow(0 0 4px #c026d3);
     color: #e879f9;
   }
+  .empty-state,
+  .nav-btn,
+  .nav-group-toggle .nav-chevron,
+  .char-chip {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 .raid-bis-waist-pick {
   display: flex;
@@ -1867,29 +1939,29 @@ th.copy-col-head {
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
   <!-- Lucide-style stroke icons (MIT) -->
-  <symbol id="icon-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <symbol id="icon-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
     <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
   </symbol>
-  <symbol id="icon-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <symbol id="icon-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
     <line x1="18" x2="18" y1="20" y2="10"/>
     <line x1="12" x2="12" y1="20" y2="4"/>
     <line x1="6" x2="6" y1="20" y2="14"/>
   </symbol>
-  <symbol id="icon-rune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <symbol id="icon-rune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="12" cy="12" r="10"/>
     <path d="M8 12h8"/>
     <path d="M12 8v8"/>
   </symbol>
-  <symbol id="icon-rune-stack" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <symbol id="icon-rune-stack" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
     <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/>
     <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/>
     <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/>
   </symbol>
-  <symbol id="icon-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <symbol id="icon-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
     <path d="M12 7v14"/>
     <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>
   </symbol>
-  <symbol id="icon-anvil" viewBox="0 0 24 24" fill="currentColor">
+  <symbol id="icon-anvil" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0.6" stroke-linejoin="round">
     <path d="M4 6H15.2C17.2 6 19.8 6.9 21.2 8.4C21.7 8.95 21.55 9.75 20.9 10.2C19.2 11.25 17.3 11.55 15.7 11.65C15.4 13.5 14.4 15.25 12.7 16.35H19V17.5L17.7 19.6H14.3C13.35 18.45 12.55 18.2 12 18.2C11.45 18.2 10.65 18.45 9.7 19.6H6.3L5 17.5V16.35H10.5C8.55 15.1 7.55 13.3 7.35 11.5C5.7 11.35 4.1 10.9 3.1 9.95C2.5 9.4 2.55 8.5 3.2 7.95C3.1 7.35 3.25 6.55 4 6Z"/>
   </symbol>
   <symbol id="icon-anvil-craft" viewBox="0 0 24 24">
@@ -1900,12 +1972,12 @@ th.copy-col-head {
     <path fill="none" stroke="#f5e8ff" stroke-width="1" stroke-linecap="round" d="M14.7 11.2v1.4"/>
     <path fill="none" stroke="#f5e8ff" stroke-width="1.05" stroke-linecap="round" d="M6.4 18.4h2.1M15.5 18.4h2.1"/>
   </symbol>
-  <symbol id="icon-chest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <symbol id="icon-chest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
     <rect width="20" height="5" x="2" y="3" rx="1"/>
     <path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/>
     <path d="M10 12h4"/>
   </symbol>
-  <symbol id="icon-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <symbol id="icon-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
     <path d="M8 21h8"/>
     <path d="M12 17v4"/>
     <path d="M7 4h10"/>
@@ -1913,44 +1985,44 @@ th.copy-col-head {
     <path d="M5 5H3a2 2 0 0 0 2 2"/>
     <path d="M19 5h2a2 2 0 0 1-2 2"/>
   </symbol>
-  <symbol id="icon-scroll" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <symbol id="icon-scroll" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
     <path d="M15 12h-5"/>
     <path d="M15 8h-5"/>
     <path d="M19 17V5a2 2 0 0 0-2-2H4"/>
     <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/>
   </symbol>
-  <symbol id="icon-gem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <symbol id="icon-gem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
     <path d="M6 3h12l4 6-10 12L2 9z"/>
     <path d="M2 9h20"/>
     <path d="M12 21 8 9l4-6 4 6z"/>
   </symbol>
-  <symbol id="icon-armor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <symbol id="icon-armor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
     <path d="M4 8l8-5 8 5v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9z"/>
     <path d="M12 11v8"/>
   </symbol>
-  <symbol id="icon-coins" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <symbol id="icon-coins" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="8" cy="8" r="6"/>
     <path d="M18.09 10.37A6 6 0 1 1 10.34 18"/>
     <path d="M7 6h1v4"/>
   </symbol>
-  <symbol id="icon-evolver" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round">
+  <symbol id="icon-evolver" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round">
     <path fill-opacity="0.35" d="M12 2 5 10l7 12 7-12z"/>
     <path fill="none" d="M5 10h14"/>
     <path fill-opacity="0.55" d="M12 2 9 10l3 12 3-12z"/>
   </symbol>
-  <symbol id="icon-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <symbol id="icon-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="12" cy="12" r="10"/>
     <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
     <path d="M12 17h.01"/>
   </symbol>
-  <symbol id="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+  <symbol id="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
     <circle cx="11" cy="11" r="7"/><path d="M20 20l-3-3"/>
   </symbol>
-  <symbol id="icon-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <symbol id="icon-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
     <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/>
     <circle cx="12" cy="10" r="3"/>
   </symbol>
-  <symbol id="icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <symbol id="icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
     <polyline points="6 9 12 15 18 9"/>
   </symbol>
 </svg>
@@ -1958,7 +2030,10 @@ th.copy-col-head {
   <aside id="sidebar">
     <div class="sidebar-brand">
       <img id="logo" alt="EQGM" width="40" height="40">
-      <span>Team Inventory Report</span>
+      <div class="sidebar-brand-text">
+        <span class="sidebar-brand-title">Team Inventory Report</span>
+        <span class="sidebar-brand-version" id="sidebarVersion"></span>
+      </div>
     </div>
     <div class="report-theme">
       <label for="reportTheme">Theme</label>
@@ -2841,6 +2916,13 @@ function bindItemInspectCard(node, itemId) {
   node.addEventListener("blur", hideItemInspectCard);
 }
 
+function bindItemInspectIn(root) {
+  if (!root || !root.querySelectorAll) return;
+  root.querySelectorAll("[data-item-id]").forEach((node) => {
+    bindItemInspectCard(node, node.getAttribute("data-item-id"));
+  });
+}
+
 function updateGearMatrixContent(content, section, tierMode) {
   const data = section.data;
   const q = (state.searches[section.id] || "").trim().toLowerCase();
@@ -3037,11 +3119,41 @@ function showHeaderTipBalloon(anchor, text, extraClass) {
   balloon.style.top = top + "px";
 }
 
+function renderEmptyState(container, opts) {
+  const wrap = el("div", "empty-state");
+  wrap.appendChild(el("p", "empty-state-title", (opts && opts.title) || "Nothing to show"));
+  if (opts && opts.hint) wrap.appendChild(el("p", "empty-state-hint", opts.hint));
+  container.appendChild(wrap);
+  return wrap;
+}
+
+function emptyStateForFilterMiss(hasAnyRows) {
+  if (hasAnyRows) {
+    return {
+      title: "No rows match the current filters.",
+      hint: "Clear Character, Expansion, Zone, Event, or Search filters to see more.",
+    };
+  }
+  return null;
+}
+
 function updateTableContent(content, section) {
   hideHeaderTipBalloon();
   const data = section.data;
   const sort = state.sorts[section.id] || { col: null, dir: 1 };
   const rows = filteredTableRows(section);
+  if (!rows.length) {
+    const miss = emptyStateForFilterMiss((data.rows || []).length > 0);
+    if (miss) {
+      renderEmptyState(content, miss);
+    } else {
+      renderEmptyState(content, {
+        title: data.empty || "Nothing to show in this section.",
+        hint: "This section has no rows for the current report.",
+      });
+    }
+    return;
+  }
 
   const wrap = el("div", "table-wrap");
   const table = document.createElement("table");
@@ -3170,7 +3282,14 @@ function updateAchievementGroupsContent(content, section) {
   const rows = filteredTableRows(section);
   const list = el("div", "quest-list");
   if (!rows.length) {
-    list.appendChild(el("p", "quest-empty", spec.empty || "No matching achievements."));
+    const miss = emptyStateForFilterMiss((section.data.rows || []).length > 0);
+    renderEmptyState(
+      list,
+      miss || {
+        title: spec.empty || "No matching achievements.",
+        hint: "Nothing incomplete for this section in the current report.",
+      }
+    );
     content.appendChild(list);
     return;
   }
@@ -3266,7 +3385,14 @@ function updateTradeskillsContent(content, section) {
   const cards = filteredTradeskillCards(section);
   const list = el("div", "quest-list");
   if (!cards.length) {
-    list.appendChild(el("p", "quest-empty", data.empty || "No tradeskill achievements found."));
+    const miss = emptyStateForFilterMiss((data.cards || []).length > 0);
+    renderEmptyState(
+      list,
+      miss || {
+        title: data.empty || "No tradeskill achievements found.",
+        hint: "Tradeskill levels come from completed achievements in the dump.",
+      }
+    );
     content.appendChild(list);
     return;
   }
@@ -3429,7 +3555,14 @@ function updateHeroicAasContent(content, section) {
 
   const rows = filteredHeroicRows(section);
   if (!rows.length) {
-    content.appendChild(el("p", "heroic-empty", "No matching Heroic AAs."));
+    const miss = emptyStateForFilterMiss((section.data.rows || []).length > 0);
+    renderEmptyState(
+      content,
+      miss || {
+        title: "No matching Heroic AAs.",
+        hint: "Nothing incomplete for this section in the current report.",
+      }
+    );
   } else {
     const groups = [];
     const index = new Map();
@@ -3658,7 +3791,9 @@ function slot2ItemHref(url, id) {
 }
 function slot2ItemLink(url, name, id) {
   if (!name) return "";
-  if (id) return `<a href="${slot2Esc(slot2ItemHref(url, id))}" target="_blank" rel="noopener">${slot2Esc(name)}</a>`;
+  if (id) {
+    return `<a href="${slot2Esc(slot2ItemHref(url, id))}" target="_blank" rel="noopener" data-item-id="${slot2Esc(String(id))}">${slot2Esc(name)}</a>`;
+  }
   return slot2Esc(name);
 }
 function slot2RowKeys(row, data) {
@@ -3973,12 +4108,18 @@ function updateType5AugsContent(panel, section) {
   }
 
   if (!(data.rows || []).length) {
-    root.appendChild(el("p", "empty-msg", "No type 5 holes found on equipped gear."));
+    renderEmptyState(root, {
+      title: "No type 5 holes found on equipped gear.",
+      hint: "Type 5 recommendations appear when equipped gear has empty or filled type 5 sockets.",
+    });
     panel.appendChild(root);
     return;
   }
   if (!rows.length) {
-    root.appendChild(el("p", "empty-msg", "No rows for this character."));
+    renderEmptyState(root, {
+      title: "No rows match the current filters.",
+      hint: "Clear Character or Search filters to see more type 5 rows.",
+    });
     panel.appendChild(root);
     return;
   }
@@ -4303,7 +4444,10 @@ function updateType18AugsContent(panel, section) {
 function renderType18Suggestions(root, data, url, q, filters) {
   const suggestions = data.suggestions || [];
   if (!suggestions.length) {
-    root.appendChild(el("p", "empty-msg", "No class suggestions available."));
+    renderEmptyState(root, {
+      title: "No class suggestions available.",
+      hint: "Type 18/19 suggestions appear when the catalog has class guides for this report.",
+    });
     return;
   }
 
@@ -4472,7 +4616,10 @@ function renderType18Suggestions(root, data, url, q, filters) {
   const optional = rows.filter((r) => r.priority === "optional");
   const filler = rows.filter((r) => r.priority === "filler");
   if (!rows.length) {
-    root.appendChild(el("p", "empty-msg", "No suggestions match the search."));
+    renderEmptyState(root, {
+      title: "No suggestions match the search.",
+      hint: "Clear Search or pick another class to see Type 18/19 suggestions.",
+    });
     return;
   }
   renderPriority("Primary", primary);
@@ -4580,11 +4727,17 @@ function renderType18Catalog(root, data, url, q, filters) {
   }
 
   if (!(data.rows || []).length) {
-    root.appendChild(el("p", "empty-msg", "No Type 18/19 augs in the catalog."));
+    renderEmptyState(root, {
+      title: "No Type 18/19 augs in the catalog.",
+      hint: "The catalog is empty for this report’s Gear up to expansion.",
+    });
     return;
   }
   if (!rows.length) {
-    root.appendChild(el("p", "empty-msg", "No augs match the current filters."));
+    renderEmptyState(root, {
+      title: "No augs match the current filters.",
+      hint: "Clear category, type, anniversary, or Search filters to see more.",
+    });
     return;
   }
 
@@ -4772,15 +4925,16 @@ function raidBisMatchesChar(ch, sectionId) {
 function raidBisItemHtml(url, name, id, icons, iconId) {
   if (!name) return "";
   const href = slot2ItemHref(url, id);
+  const idAttr = id ? ` data-item-id="${slot2Esc(String(id))}"` : "";
   if (iconId && icons && icons[iconId]) {
     const img = `<img src="${slot2Esc(icons[iconId])}" alt="${slot2Esc(name)}">`;
     if (id) {
-      return `<a href="${slot2Esc(href)}" target="_blank" rel="noopener">${img}</a>`;
+      return `<a href="${slot2Esc(href)}" target="_blank" rel="noopener"${idAttr}>${img}</a>`;
     }
     return img;
   }
   if (id) {
-    return `<a href="${slot2Esc(href)}" target="_blank" rel="noopener">${slot2Esc(name)}</a>`;
+    return `<a href="${slot2Esc(href)}" target="_blank" rel="noopener"${idAttr}>${slot2Esc(name)}</a>`;
   }
   return slot2Esc(name);
 }
@@ -4859,8 +5013,11 @@ function raidBisWaistSelectHtml(url, slot) {
   const href = slot.recommendedId
     ? slot2ItemHref(url, slot.recommendedId)
     : "";
+  const idAttr = slot.recommendedId
+    ? ` data-item-id="${slot2Esc(String(slot.recommendedId))}"`
+    : "";
   const link = href
-    ? `<a class="waist-link" href="${slot2Esc(href)}" target="_blank" rel="noopener">${slot2Esc(slot.recommendedName || "EQ Resource")}</a>`
+    ? `<a class="waist-link" href="${slot2Esc(href)}" target="_blank" rel="noopener"${idAttr}>${slot2Esc(slot.recommendedName || "EQ Resource")}</a>`
     : "";
   return `<div class="raid-bis-waist-pick"><select data-raid-bis-waist="1">${opts}</select>${link}</div>`;
 }
@@ -5174,7 +5331,10 @@ function updateRaidBisContent(panel, section) {
   }
   const chars = (data.characters || []).filter((ch) => raidBisMatchesChar(ch, section.id));
   if (!chars.length) {
-    root.appendChild(el("p", "empty-msg", "No characters match the current filter."));
+    renderEmptyState(root, {
+      title: "No characters match the current filter.",
+      hint: "Clear the Character filter to see Raid BiS for the full roster.",
+    });
     panel.appendChild(root);
     return;
   }
@@ -5317,6 +5477,7 @@ function updateRaidBisContent(panel, section) {
       });
     });
     raidBisBindTipBalloons(card);
+    bindItemInspectIn(card);
     const coinsInput = card.querySelector("input[data-raid-bis-coins]");
     if (coinsInput) {
       const applyCoins = () => {
@@ -5539,27 +5700,28 @@ function paintTitleGraphic(title, subtitle, logoUri) {
   const defs = svgEl("defs");
   const filter = svgEl("filter", {
     id: "titleGoldPop",
-    x: "-8%",
-    y: "-40%",
-    width: "116%",
-    height: "180%",
+    x: "-12%",
+    y: "-50%",
+    width: "124%",
+    height: "200%",
+    "color-interpolation-filters": "sRGB",
   });
   filter.appendChild(svgEl("feDropShadow", {
     in: "SourceGraphic",
     dx: "0",
-    dy: "1",
-    stdDeviation: "0.2",
+    dy: "0.5",
+    stdDeviation: "0.35",
     "flood-color": gold,
-    "flood-opacity": "0.95",
+    "flood-opacity": "0.75",
     result: "edge",
   }));
   filter.appendChild(svgEl("feDropShadow", {
     in: "SourceGraphic",
     dx: "0",
     dy: "0",
-    stdDeviation: "2.4",
+    stdDeviation: "3.2",
     "flood-color": gold,
-    "flood-opacity": "0.32",
+    "flood-opacity": "0.28",
     result: "glow",
   }));
   const merge = svgEl("feMerge");
@@ -5567,7 +5729,17 @@ function paintTitleGraphic(title, subtitle, logoUri) {
   merge.appendChild(svgEl("feMergeNode", { in: "edge" }));
   merge.appendChild(svgEl("feMergeNode", { in: "SourceGraphic" }));
   filter.appendChild(merge);
+  const plaqueGrad = svgEl("linearGradient", {
+    id: "titlePlaqueGrad",
+    x1: "0%",
+    y1: "0%",
+    x2: "0%",
+    y2: "100%",
+  });
+  plaqueGrad.appendChild(svgEl("stop", { offset: "0%", "stop-color": panel, "stop-opacity": "1" }));
+  plaqueGrad.appendChild(svgEl("stop", { offset: "100%", "stop-color": panel, "stop-opacity": "0.92" }));
   defs.appendChild(filter);
+  defs.appendChild(plaqueGrad);
   svg.appendChild(defs);
 
   svg.appendChild(svgEl("rect", {
@@ -5575,27 +5747,30 @@ function paintTitleGraphic(title, subtitle, logoUri) {
     y: "0.5",
     width: String(width - 1),
     height: String(height - 1),
-    rx: "18",
-    fill: panel,
+    rx: "16",
+    fill: "url(#titlePlaqueGrad)",
     stroke: border,
+    "stroke-width": "1",
   }));
   svg.appendChild(svgEl("rect", {
     x: String(textX),
-    y: String(titleY + 6),
+    y: String(titleY + 7),
     width: String(Math.max(titleW, 48)),
-    height: "2",
-    rx: "1",
+    height: "2.5",
+    rx: "1.25",
     fill: gold,
-    opacity: "0.9",
+    opacity: "0.85",
   }));
 
   if (logoUri) {
+    const crestY = Math.round((height - crest) / 2);
     svg.appendChild(svgEl("image", {
       href: logoUri,
       x: String(padX),
-      y: String((height - crest) / 2),
+      y: String(crestY),
       width: String(crest),
       height: String(crest),
+      preserveAspectRatio: "xMidYMid meet",
     }));
   }
 
@@ -5654,6 +5829,11 @@ function init() {
     const favicon = document.getElementById("favicon");
     if (favicon) favicon.href = meta.logoDataUri;
   }
+  const versionEl = document.getElementById("sidebarVersion");
+  if (versionEl) {
+    versionEl.textContent = meta.version ? "v" + meta.version : "";
+    versionEl.hidden = !meta.version;
+  }
   const title = meta.reportTitle || "Team Inventory";
   const datePart = (meta.generatedAt || "").split(" ")[0];
   const appShort = meta.appNameShort || "EQGM";
@@ -5687,7 +5867,7 @@ function init() {
       btn.type = "button";
       btn.dataset.idx = String(idx);
       btn.appendChild(icon(sectionIconName(section.id)));
-      btn.appendChild(document.createTextNode(section.title));
+      btn.appendChild(el("span", "nav-btn-label", section.title));
       btn.addEventListener("click", () => setActiveTab(idx));
       items.appendChild(btn);
     });

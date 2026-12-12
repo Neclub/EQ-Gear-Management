@@ -68,7 +68,7 @@ Per-class suggestions from the Zarax cheat sheet (Primary / Optional / Filler), 
 ### 👑 Raid BiS
 Compares what you are wearing to the **Gear up to** expansion’s raid armor and jewelry. Only items that class can wear are recommended. MAG/BST/NEC keep a pet-focus ear ranked by Enhanced Minion level. The paperdoll uses real item icons (not class/slot labels). Catalog reuses disk cache after the first fetch (usable classes are stored per item).
 
-Enter raid coins on each character card to highlight the best vendor upgrade. When coins cover more than one, those rows show **1st**, **2nd**, **3rd** (best stats per coin first). Evolvers still get a Best in slot pick, but that slot is skipped when spending coins. Item pages looked up on EQ Resource are saved after the first fetch and reused until **Help → Clear Cache**.
+Enter raid coins on each character card to highlight the best vendor upgrade. When coins cover more than one, those rows show **1st**, **2nd**, **3rd** (best stats per coin first). Evolvers still get a Best in slot pick, but that slot is skipped when spending coins. In the web report, hover an equipped or recommended item for an inspect card (same as Team Gear). Item pages looked up on EQ Resource are saved after the first fetch and reused until **Help → Clear Cache**.
 
 -# Current raid gear only. Hover **Raid BiS** in the web report for the scoring notes.
 

@@ -220,8 +220,15 @@ def _choice_dict(choice: FolderCharacterChoice) -> dict:
 class WebApi:
     """JS-callable API for the HTML setup and report viewer."""
 
+    # Cap webview progress round-trips (~10/s). Cache-hit loops can emit hundreds
+    # of ticks; the CLI never uses this callback.
+    _PROGRESS_MIN_INTERVAL_S = 0.1
+
     def __init__(self) -> None:
         self._window: webview.Window | None = None
+        self._progress_lock = threading.Lock()
+        self._progress_pending: dict | None = None
+        self._progress_last_sent = 0.0
 
     def bind_window(self, window: webview.Window) -> None:
         self._window = window
@@ -521,7 +528,7 @@ class WebApi:
             "rows": tier_legend_entries(target_expansion=resolved),
         }
 
-    def _notify_progress(self, payload: dict) -> None:
+    def _send_progress(self, payload: dict) -> None:
         window = self._window
         if window is None:
             return
@@ -533,6 +540,28 @@ class WebApi:
             # Window may already be closed while generation is still running.
             pass
 
+    def _notify_progress(self, payload: dict) -> None:
+        """Queue a progress update; send at most ~10 times per second."""
+        now = time.perf_counter()
+        with self._progress_lock:
+            self._progress_pending = payload
+            if now - self._progress_last_sent < self._PROGRESS_MIN_INTERVAL_S:
+                return
+            to_send = self._progress_pending
+            self._progress_pending = None
+            self._progress_last_sent = now
+        self._send_progress(to_send)
+
+    def _flush_progress(self) -> None:
+        """Send any throttled progress payload so the status line reaches the end."""
+        with self._progress_lock:
+            to_send = self._progress_pending
+            self._progress_pending = None
+            if to_send is not None:
+                self._progress_last_sent = time.perf_counter()
+        if to_send is not None:
+            self._send_progress(to_send)
+
     def generate_report(self, config: dict) -> dict:
         """Start report generation on a background thread."""
         window = self._window
@@ -542,9 +571,11 @@ class WebApi:
         def work() -> None:
             try:
                 result = self._generate_report_sync(config)
+                self._flush_progress()
                 payload = json.dumps(result, ensure_ascii=False)
                 window.evaluate_js(f"window.onGenerateComplete({payload})")
             except Exception as exc:
+                self._flush_progress()
                 err = json.dumps(_gui_error_payload(exc), ensure_ascii=False)
                 window.evaluate_js(f"window.onGenerateComplete({err})")
             finally:

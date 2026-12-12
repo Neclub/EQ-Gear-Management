@@ -2,13 +2,13 @@
 
 When **HTML** or **Both** is selected next to **Generate Report** (default **Both**), the app saves `{prefix}_Team_Inventory.html` next to the Excel path stem (e.g. `Bristlebane_Team_Inventory.html`). HTML-only mode writes that file without creating a workbook. The `.html` opens in your default browser when generation finishes; you can also double-click it later in Chrome, Edge, Firefox, etc.
 
-HTML reports show the EQGM version on the title graphic next to the generated date (for example `9 characters · generated 2026-08-24 · EQGM v1.34.4`), so a shared file tells you which build produced it.
+HTML reports show the EQGM version under **Team Inventory Report** in the sidebar and on the title graphic next to the generated date (for example `9 characters · generated 2026-08-24 · EQGM v1.34.4`), so a shared file tells you which build produced it.
 
 ---
 
 ## Layout
 
-- **Left sidebar** — EQGM crest, **Theme** menu, collapsible section groups (**Gear**, **Spells**, **Augs**, **Quests & Achievements**), gold-rail section buttons, Lucide-style icons, then **Character filter** chips (directly under the nav, not at the bottom of the window). Each open starts with **Gear** expanded on **Team Gear**; the other groups start collapsed. Click a group heading to expand or collapse its tabs. **Theme** changes the report colors immediately. The choice is remembered in that browser.
+- **Left sidebar** — EQGM crest, **Team Inventory Report** with version, **Theme** menu, collapsible section groups (**Gear**, **Spells**, **Augs**, **Quests & Achievements**), gold-rail section buttons, Lucide-style icons, then **Character filter** chips (directly under the nav, not at the bottom of the window). Each open starts with **Gear** expanded on **Team Gear**; the other groups start collapsed. Click a group heading to expand or collapse its tabs. **Theme** changes the report colors immediately. The choice is remembered in that browser.
 - **Main area** — rounded title nameplate (e.g. `Bristlebane Team Inventory`, character count, generation date, and EQGM version), toolbar, and the active section’s table
 - **Footer** — gear-tier color legend when viewing **Team Gear**
 
@@ -43,6 +43,8 @@ Same sections as Excel (omitted when empty, same rules as the workbook), grouped
 | **Collection** | Missing Collections | Hover the name for a chip with where that collection drops |
 | **Missing Item** | Missing Collections | Hover the header for a copy reminder; click an item name to copy it |
 
-Gear-set and tier colors match the Excel theme. Item names, Gear T-Level codes, and Missing Spells / Missing Useful Spells names link to EQ Resource. Hover a Team Gear name or Gear T-Level code for an EQ Resource–style inspect card (icon, flags, stats, augs, effects). The first HTML generate after updating fetches unique equipped item pages; later runs reuse the item cache. Any EQ Resource item page, including an odd Range item or an old augment, is saved after the first lookup and is not downloaded again until **Help → Clear Cache**. Inspect cards omit Power Source.
+Gear-set and tier colors match the Excel theme. Item names, Gear T-Level codes, and Missing Spells / Missing Useful Spells names link to EQ Resource. Hover a Team Gear name, Gear T-Level code, or Raid BiS equipped/recommended item for an EQ Resource–style inspect card (icon, flags, stats, augs, effects). The first HTML generate after updating fetches unique equipped and Raid BiS item pages; later runs reuse the item cache. Any EQ Resource item page, including an odd Range item or an old augment, is saved after the first lookup and is not downloaded again until **Help → Clear Cache**. Inspect cards omit Power Source.
+
+Tables are denser than earlier builds. When filters hide every row, the section shows a clearer empty state instead of a blank table. Motion on icons and the title plaque respects reduced-motion settings.
 
 If HTML looks outdated after an app update, regenerate the report.

@@ -323,6 +323,30 @@ def test_select_expansions_rejects_unknown() -> None:
         scrape_mod.select_expansions(["not-a-real-expac"])
     got = scrape_mod.select_expansions(["NoS", "sor"])
     assert [e.slug for e in got] == ["nos", "sor"]
+    fof_only = scrape_mod.select_expansions(["fof"])
+    assert [e.slug for e in fof_only] == ["fof"]
+
+
+def test_sync_legacy_vendor_json_includes_fof(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    scrape_mod = _load_scrape_mod()
+    from inventory_parser.eqresource_expansions import EQRESOURCE_BY_SLUG
+
+    monkeypatch.setattr(scrape_mod, "data_dir", lambda: tmp_path)
+    items = [
+        {"name": "Band of Fortune", "item_id": 178733},
+        {"name": "Gilded Arm Armor Lining", "item_id": 1},
+        {"name": "Glowing Artful Strategem", "item_id": 2},
+        {"name": "Forlorn Head Armor of Veiled Whispers", "item_id": 3},
+        {"name": "Trunk of Treachery", "item_id": 4},
+        {"name": "Gilded Claymore of the Covetous", "item_id": 178760},
+    ]
+    path = scrape_mod.sync_legacy_vendor_json(EQRESOURCE_BY_SLUG["fof"], items)
+    assert path is not None
+    assert path.name == "fof_r1_vendor_items.json"
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    names = {row["name"] for row in payload["items"]}
+    assert names == {"Band of Fortune", "Gilded Claymore of the Covetous"}
+    assert all(row["tier_code"] == "FOF-R1" for row in payload["items"])
 
 
 def test_parse_raidgear_weapon_row() -> None:

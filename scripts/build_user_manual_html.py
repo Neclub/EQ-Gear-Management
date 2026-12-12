@@ -277,7 +277,7 @@ def build_body() -> str:
             "6. Gear",
             p(
                 "From inventory files. Item names and T-codes link to EQ Resource when IDs are present. "
-                "In HTML, hover a name or T-code for an inspect card."
+                "In HTML, hover a Team Gear name, T-code, or Raid BiS equipped/recommended item for an inspect card."
             )
             + h(3, "6.1 Team Gear")
             + ul(
@@ -462,7 +462,8 @@ def build_body() -> str:
             "10. HTML Report",
             p(
                 "Saved as <code>{prefix}_Team_Inventory.html</code>. Opens in your default browser. "
-                "Title graphic shows character count, generated date, and EQGM version."
+                "Title graphic shows character count, generated date, and EQGM version. The sidebar also "
+                "shows the version under Team Inventory Report."
             )
             + ul(
                 [
@@ -470,7 +471,7 @@ def build_body() -> str:
                     "Achievements groups, Character filter chips.",
                     "<strong>Toolbar:</strong> Search, Visible slots, Character / Expansion / Zone / Event / "
                     "Rune type / Sort filters as appropriate per section.",
-                    "Empty sections are omitted (same rules as Excel).",
+                    "Empty sections are omitted (same rules as Excel). Filtered-empty views show a clearer empty state.",
                     "If HTML looks outdated after an app update, regenerate the report.",
                 ]
             ),
