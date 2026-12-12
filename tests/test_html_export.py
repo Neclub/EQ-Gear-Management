@@ -54,6 +54,12 @@ def test_write_team_html_structure(tmp_path: Path) -> None:
     assert "Team Inventory Report" in text
     assert "const REPORT =" in text
     assert 'id="sidebar"' in text
+    assert 'id="sidebarToggle"' in text
+    assert "function bindSidebarToggle" in text
+    assert "eqgm-html-sidebar" in text
+    assert "sidebar-hidden" in text
+    assert "width 0.28s ease" in text
+    assert 'id="icon-panel-left"' in text
     assert 'id="reportTheme"' in text
     assert 'data-theme="current"' in text
     assert "eqgm-report-theme" in text
@@ -93,7 +99,16 @@ def test_write_team_html_structure(tmp_path: Path) -> None:
     assert "group.items.some(({ idx }) => idx === 0)" in text
     assert "eqgm-html-nav-groups" not in text
     assert 'id="sidebarVersion"' in text
+    assert 'id="sidebarBrandTitle"' in text
+    assert 'id="sidebarCharCount"' in text
+    assert 'id="sidebarBrandSep"' in text
     assert "sidebar-brand-version" in text
+    assert "sidebar-brand-chars" in text
+    assert "sidebar-brand-sep" in text
+    assert 'const generatedTip = "Generated " + datePart;' in text
+    assert "showHeaderTipBalloon(brandTitle, generatedTip)" in text
+    assert "sidebarGenerated" not in text
+    assert 'charsEl.textContent = charCount + " Character"' in text
     assert "nav-badge" not in text
     assert "function sectionNavCount" not in text
     assert "function renderEmptyState" in text
@@ -107,15 +122,24 @@ def test_write_team_html_structure(tmp_path: Path) -> None:
     report = extract_report_json(text)
     assert report["meta"]["version"]
     assert report["meta"]["appNameShort"] == "EQGM"
-    assert "${appShort} v${meta.version}" in text
-    assert 'versionEl.textContent = meta.version ? "v" + meta.version : ""' in text
+    assert 'versionEl.textContent = hasVersion ? "v" + meta.version : ""' in text
+    assert "sepEl.hidden = !hasVersion" in text
+    assert "${appShort} v${meta.version}" not in text
+    assert "characters · generated" not in text
     assert report["meta"]["reportTitle"]
     assert report["meta"]["characterCount"] >= 1
     assert report["meta"]["characters"]
     assert report["meta"]["logoDataUri"].startswith("data:image/png;base64,")
+    assert report["meta"]["titleBarDataUri"].startswith("data:image/png;base64,")
+    assert report["meta"]["projectUrl"] == "https://github.com/Neclub/EQ-Gear-Management"
     assert 'rel="icon"' in text
     assert report["meta"]["logoDataUri"] in text
+    assert report["meta"]["titleBarDataUri"] in text
     assert "favicon.href = meta.logoDataUri" in text
+    assert "title-bar-banner" in text
+    assert "title-bar-link" in text
+    assert "meta.titleBarDataUri" in text
+    assert "meta.projectUrl" in text
     titles = [section["title"] for section in report["sections"]]
     assert "Team Gear" in titles
     assert "Gear T-Level" in titles

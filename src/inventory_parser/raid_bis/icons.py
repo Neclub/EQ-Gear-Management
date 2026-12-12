@@ -117,9 +117,9 @@ def collect_icon_data_uris(
         if resolve_icon_png_path(icon_id) is None
     ]
     if missing and allow_network and on_status is not None:
-        on_status("Fetching item icons from EQ Resource…", 0, len(missing))
+        on_status("Fetching item icons from EQ Resource...", 0, len(missing))
     elif ids and on_status is not None:
-        on_status("Using cached item icons…", 1, 1)
+        on_status("Using cached item icons...", 1, 1)
 
     out: dict[str, str] = {}
     fetched = 0
@@ -130,7 +130,7 @@ def collect_icon_data_uris(
                 fetched += 1
                 if on_status is not None:
                     on_status(
-                        f"Fetching item icons from EQ Resource… ({fetched}/{len(missing)})",
+                        f"Fetching item icons from EQ Resource... ({fetched}/{len(missing)})",
                         fetched,
                         len(missing),
                     )
@@ -141,7 +141,7 @@ def collect_icon_data_uris(
             fetched += 1
             if on_status is not None:
                 on_status(
-                    f"Fetching item icons from EQ Resource… ({fetched}/{len(missing)})",
+                    f"Fetching item icons from EQ Resource... ({fetched}/{len(missing)})",
                     fetched,
                     len(missing),
                 )

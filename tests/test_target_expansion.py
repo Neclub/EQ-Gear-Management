@@ -58,6 +58,8 @@ def test_default_is_favors_of_fortune_not_wip() -> None:
 
 
 def test_raid_bis_expansions_for_target_filters_by_gear_up_to() -> None:
+    from inventory_parser.target_expansion import previous_raid_bis_expansion
+
     sor = raid_bis_expansions_for_target("Shattering of Ro")
     assert sor[0] == "Shattering of Ro"
     assert "The Outer Brood" in sor
@@ -80,6 +82,8 @@ def test_raid_bis_expansions_for_target_filters_by_gear_up_to() -> None:
     assert fof_cfg is not None
     assert fof_cfg["slug"] == "fof"
     assert raid_bis_config("Underfoot") is None
+    assert previous_raid_bis_expansion("Favors of Fortune") == "Shattering of Ro"
+    assert previous_raid_bis_expansion("Shattering of Ro") == "The Outer Brood"
 
 
 def test_normalize_and_labels() -> None:

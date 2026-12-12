@@ -49,10 +49,21 @@ EQGM_WEB_BRANCH = "main"
 _ITEM_ID_RE = re.compile(r"items\.php\?id=(\d+)", re.IGNORECASE)
 
 
+def _ascii_console(message: str) -> str:
+    """Keep status printable on Windows cp1252 consoles."""
+    return (
+        message.replace("\u2192", "->")
+        .replace("\u2026", "...")
+        .replace("\u2014", "-")
+        .replace("\u2013", "-")
+    )
+
+
 def _status(on_status: StatusFn | None, message: str) -> None:
+    text = _ascii_console(message)
     if on_status is not None:
-        on_status(message)
-    print(message)
+        on_status(text)
+    print(text)
 
 
 def _http_get_text(url: str) -> str:

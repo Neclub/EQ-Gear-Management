@@ -555,7 +555,7 @@ def main(argv: list[str] | None = None) -> int:
     if do_augs or do_maps or do_icons:
         print("\n=== Shared EQGM caches (augs / maps / icons) ===")
         if do_augs and not args.dry_run:
-            print("  Refreshing FoF Type 5 / Type 7 catalogs…")
+            print("  Refreshing FoF Type 5 / Type 7 catalogs...")
             try:
                 fof_counts = refresh_fof_aug_catalogs(delay_sec=args.spell_delay)
                 print(
@@ -581,7 +581,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if export_dir is not None and (do_gear or do_augs or do_maps or do_icons):
         written = export_eqgm_web_cache(export_dir, include_icons=do_icons)
-        print(f"\nEQGM-Web cache export → {export_dir}")
+        print(f"\nEQGM-Web cache export -> {export_dir}")
         print(f"  copied {len(written)} entr(y/ies): {', '.join(written) or '(none)'}")
         # Icons are rewritten as item_icons/{id//1000}/{id}.png for GitHub's ~1000/dir limit.
         do_push = args.push_eqgm_web and not args.no_push_eqgm_web

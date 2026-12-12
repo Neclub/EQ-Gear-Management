@@ -93,6 +93,7 @@ body {
 #app { display: flex; min-height: 100vh; }
 #sidebar {
   width: var(--sidebar-w);
+  min-width: 0;
   flex-shrink: 0;
   background: var(--bg);
   border-right: 1px solid var(--border);
@@ -102,7 +103,26 @@ body {
   position: sticky;
   top: 0;
   height: 100vh;
+  overflow-x: hidden;
   overflow-y: auto;
+  opacity: 1;
+  transition:
+    width 0.28s ease,
+    opacity 0.22s ease,
+    border-right-width 0.28s ease,
+    padding 0.28s ease;
+}
+#sidebar > * {
+  min-width: calc(var(--sidebar-w) - 1px);
+}
+#app.sidebar-hidden #sidebar {
+  width: 0;
+  padding-left: 0;
+  padding-right: 0;
+  border-right-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
 }
 .sidebar-brand {
   display: flex;
@@ -130,13 +150,37 @@ body {
   font-weight: 600;
   font-size: 14px;
   line-height: 1.25;
+  width: fit-content;
+  max-width: 100%;
+  cursor: default;
+  border-radius: 4px;
 }
-.sidebar-brand-version {
+.sidebar-brand-title[tabindex] {
+  cursor: help;
+}
+.sidebar-brand-title:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 2px;
+}
+.sidebar-brand-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.sidebar-brand-version,
+.sidebar-brand-chars,
+.sidebar-brand-sep {
   font-size: 11px;
   font-weight: 500;
   line-height: 1.2;
   color: var(--muted);
   letter-spacing: 0.02em;
+}
+.sidebar-brand-sep {
+  opacity: 0.7;
+  user-select: none;
 }
 .report-theme {
   padding: 0 16px 14px;
@@ -370,6 +414,37 @@ th.sticky-col svg {
   padding: 20px 24px 12px;
   border-bottom: 1px solid var(--border);
 }
+.sidebar-toggle {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-top: 22px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--muted);
+  cursor: pointer;
+}
+.sidebar-toggle:hover {
+  color: var(--text);
+  background: var(--panel-hover);
+  border-color: var(--gold-soft);
+}
+.sidebar-toggle:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.sidebar-toggle svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
 .page-header-row { flex: 1; min-width: 200px; }
 .sr-only {
   position: absolute;
@@ -392,7 +467,28 @@ th.sticky-col svg {
   height: auto;
   max-width: 100%;
 }
-#pageHeader .meta { color: var(--muted); font-size: 12px; }
+#pageHeader h1.title-graphic a.title-bar-link {
+  display: inline-block;
+  max-width: min(100%, 420px);
+  line-height: 0;
+  border-radius: 8px;
+  text-decoration: none;
+  color: inherit;
+}
+#pageHeader h1.title-graphic a.title-bar-link:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+#pageHeader h1.title-graphic img.title-bar-banner {
+  display: block;
+  height: 78px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
+  border-radius: 8px;
+}
+#pageHeader .meta { color: var(--muted); font-size: 12px; margin-top: 6px; }
 #toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -1541,7 +1637,9 @@ th.copy-col-head {
   .empty-state,
   .nav-btn,
   .nav-group-toggle .nav-chevron,
-  .char-chip {
+  .char-chip,
+  .sidebar-toggle,
+  #sidebar {
     animation: none !important;
     transition: none !important;
   }
@@ -1808,10 +1906,27 @@ th.copy-col-head {
   #app { flex-direction: column; }
   #sidebar {
     width: 100%;
+    max-height: 70vh;
     height: auto;
     position: static;
     border-right: none;
     border-bottom: 1px solid var(--border);
+    transition:
+      max-height 0.32s ease,
+      opacity 0.22s ease,
+      padding 0.28s ease,
+      border-bottom-width 0.28s ease;
+  }
+  #sidebar > * {
+    min-width: 0;
+  }
+  #app.sidebar-hidden #sidebar {
+    width: 100%;
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-bottom-width: 0;
+    opacity: 0;
   }
   .char-filter-section { margin-top: 12px; }
   #characterFilter { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
@@ -2025,14 +2140,22 @@ th.copy-col-head {
   <symbol id="icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
     <polyline points="6 9 12 15 18 9"/>
   </symbol>
+  <symbol id="icon-panel-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="3" width="18" height="18" rx="2"/>
+    <path d="M9 3v18"/>
+  </symbol>
 </svg>
 <div id="app">
   <aside id="sidebar">
     <div class="sidebar-brand">
       <img id="logo" alt="EQGM" width="40" height="40">
       <div class="sidebar-brand-text">
-        <span class="sidebar-brand-title">Team Inventory Report</span>
-        <span class="sidebar-brand-version" id="sidebarVersion"></span>
+        <span class="sidebar-brand-title" id="sidebarBrandTitle">Team Inventory Report</span>
+        <div class="sidebar-brand-meta">
+          <span class="sidebar-brand-version" id="sidebarVersion"></span>
+          <span class="sidebar-brand-sep" id="sidebarBrandSep" hidden aria-hidden="true">·</span>
+          <span class="sidebar-brand-chars" id="sidebarCharCount"></span>
+        </div>
       </div>
     </div>
     <div class="report-theme">
@@ -2058,6 +2181,7 @@ th.copy-col-head {
   </aside>
   <div id="main">
     <header id="pageHeader">
+      <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-controls="sidebar" aria-expanded="true" title="Hide sidebar" aria-label="Hide sidebar"></button>
       <div class="page-header-row">
         <h1 id="reportTitle"></h1>
         <div class="meta" id="reportMeta"></div>
@@ -5022,10 +5146,19 @@ function raidBisWaistSelectHtml(url, slot) {
   return `<div class="raid-bis-waist-pick"><select data-raid-bis-waist="1">${opts}</select>${link}</div>`;
 }
 
+function raidBisSlotCurrencyName(slot, currencyName) {
+  return (slot && slot.vendorCurrencyName) || currencyName || "";
+}
+
+function raidBisSlotCurrencyIconId(slot, currencyIconId) {
+  return (slot && slot.vendorCurrencyIconId) || currencyIconId || "";
+}
+
 function raidBisCostTip(slot, currencyName) {
   if (slot.vendorCost == null || slot.vendorCost === "") return "";
   const amount = String(slot.vendorCost);
-  const curr = currencyName ? ` ${currencyName}` : "";
+  const currName = raidBisSlotCurrencyName(slot, currencyName);
+  const curr = currName ? ` ${currName}` : "";
   const ore = slot.vendorItemName && slot.vendorItemName !== slot.recommendedName
     ? ` · ${slot.vendorItemName}`
     : "";
@@ -5036,8 +5169,9 @@ function raidBisCoinHtml(slot, currencyName, icons, currencyIconId) {
   const tip = raidBisCostTip(slot, currencyName);
   if (!tip) return "";
   let inner = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-coins"></use></svg>';
-  if (currencyIconId && icons && icons[currencyIconId]) {
-    inner = `<img src="${slot2Esc(icons[currencyIconId])}" alt="">`;
+  const iconId = raidBisSlotCurrencyIconId(slot, currencyIconId);
+  if (iconId && icons && icons[iconId]) {
+    inner = `<img src="${slot2Esc(icons[iconId])}" alt="">`;
   }
   return `<span class="raid-bis-coin raid-bis-tip" data-tip="${slot2Esc(tip)}" tabindex="0">${inner}</span>`;
 }
@@ -5050,7 +5184,7 @@ function hideRaidBisTipBalloon() {
 
 function raidBisSectionTips(currencyName) {
   const lines = [
-    "Current raid gear only.",
+    "Current raid gear for most slots; ears also compete with the previous expansion when those score higher.",
     "Evolvers are not scored and may still be BiS — vendor cost is still shown, but they are skipped when choosing coin purchases.",
     "Waist belts are a personal choice — pick among the three effect belts in Best in slot.",
   ];
@@ -5153,10 +5287,14 @@ function raidBisEquippedHtml(url, slot) {
   return `<div class="raid-bis-equipped">${name}${gem}</div>`;
 }
 
-function raidBisPurchaseCandidates(slots) {
+function raidBisPurchaseCandidates(slots, currencyName) {
   return (slots || []).filter((s) => {
     if (s.scored === false || s.status === "bis" || s.status === "weapon") return false;
     if (s.currentIsEvolver) return false;
+    // Previous-expansion ear costs use a different currency — skip for this coin box.
+    if (s.vendorCurrencyName && currencyName && s.vendorCurrencyName !== currencyName) {
+      return false;
+    }
     return Number(s.vendorCost) > 0 && Number(s.scoreGain) > 0;
   }).map((s) => ({
     gearSlot: s.gearSlot,
@@ -5237,7 +5375,10 @@ function raidBisBestPurchases(items, coins) {
 }
 
 function raidBisApplyPurchases(card, slots, coins, currencyName) {
-  const picks = raidBisBestPurchases(raidBisPurchaseCandidates(slots), coins);
+  const picks = raidBisBestPurchases(
+    raidBisPurchaseCandidates(slots, currencyName),
+    coins
+  );
   const rankBySlot = new Map(picks.map((p, i) => [p.gearSlot, i + 1]));
   card.querySelectorAll("tr[data-gear-slot]").forEach((tr) => {
     const bubble = tr.querySelector("[data-best-purchase]");
@@ -5423,8 +5564,9 @@ function updateRaidBisContent(panel, section) {
       const recBit = slot.recommendedName && slot.recommendedName !== slot.currentName
         ? ` → ${slot.recommendedName}`
         : "";
+      const slotCurr = raidBisSlotCurrencyName(slot, currencyName);
       const costBit = slot.vendorCost != null
-        ? ` (${slot.vendorCost}${currencyName ? ` ${currencyName}` : ""})`
+        ? ` (${slot.vendorCost}${slotCurr ? ` ${slotCurr}` : ""})`
         : "";
       box.title = `${slotName}: ${showName || "empty"}${recBit}${costBit}`;
       const wrap = el("div", "slot-name");
@@ -5664,11 +5806,42 @@ function svgEl(name, attrs) {
 
 let titlePaintArgs = null;
 
-function paintTitleGraphic(title, subtitle, logoUri) {
-  titlePaintArgs = { title, subtitle, logoUri };
+function paintTitleGraphic(title, subtitle, logoUri, titleBarUri, projectUrl) {
+  titlePaintArgs = { title, subtitle, logoUri, titleBarUri, projectUrl };
   const h1 = document.getElementById("reportTitle");
   const metaEl = document.getElementById("reportMeta");
   if (!h1) return;
+
+  if (titleBarUri) {
+    const img = document.createElement("img");
+    img.className = "title-bar-banner";
+    img.src = titleBarUri;
+    img.alt = "";
+    img.width = 420;
+    img.height = 78;
+    img.decoding = "async";
+    let banner = img;
+    if (projectUrl) {
+      const link = document.createElement("a");
+      link.className = "title-bar-link";
+      link.href = projectUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.title = "Open EQGM on GitHub";
+      link.setAttribute("aria-label", "EQ Gear Management on GitHub");
+      link.appendChild(img);
+      banner = link;
+    }
+    const sr = el("span", "sr-only", subtitle ? `${title}. ${subtitle}` : title);
+    h1.classList.add("title-graphic");
+    h1.style.setProperty("--title-graphic-w", "420px");
+    h1.replaceChildren(banner, sr);
+    if (metaEl) {
+      metaEl.textContent = subtitle || "";
+      metaEl.classList.toggle("hidden", !subtitle);
+    }
+    return;
+  }
 
   const gold = cssToken("--gold", "#c9a84c");
   const panel = cssToken("--panel", "#141820");
@@ -5816,13 +5989,52 @@ function bindReportTheme() {
     document.documentElement.dataset.theme = id;
     try { localStorage.setItem("eqgm-report-theme", id); } catch (e) {}
     if (titlePaintArgs) {
-      paintTitleGraphic(titlePaintArgs.title, titlePaintArgs.subtitle, titlePaintArgs.logoUri);
+      paintTitleGraphic(
+        titlePaintArgs.title,
+        titlePaintArgs.subtitle,
+        titlePaintArgs.logoUri,
+        titlePaintArgs.titleBarUri,
+        titlePaintArgs.projectUrl,
+      );
     }
+  });
+}
+
+const SIDEBAR_STORAGE_KEY = "eqgm-html-sidebar";
+
+function setSidebarHidden(hidden) {
+  const app = document.getElementById("app");
+  const btn = document.getElementById("sidebarToggle");
+  if (!app) return;
+  app.classList.toggle("sidebar-hidden", hidden);
+  if (btn) {
+    const label = hidden ? "Show sidebar" : "Hide sidebar";
+    btn.setAttribute("aria-expanded", hidden ? "false" : "true");
+    btn.setAttribute("aria-label", label);
+    btn.title = label;
+    btn.replaceChildren(icon("icon-panel-left"));
+  }
+  try {
+    localStorage.setItem(SIDEBAR_STORAGE_KEY, hidden ? "hidden" : "shown");
+  } catch (e) {}
+}
+
+function bindSidebarToggle() {
+  const btn = document.getElementById("sidebarToggle");
+  if (!btn) return;
+  let hidden = false;
+  try {
+    hidden = localStorage.getItem(SIDEBAR_STORAGE_KEY) === "hidden";
+  } catch (e) {}
+  setSidebarHidden(hidden);
+  btn.addEventListener("click", () => {
+    setSidebarHidden(!document.getElementById("app")?.classList.contains("sidebar-hidden"));
   });
 }
 
 function init() {
   bindReportTheme();
+  bindSidebarToggle();
   const meta = REPORT.meta;
   if (meta.logoDataUri) {
     document.getElementById("logo").src = meta.logoDataUri;
@@ -5830,17 +6042,43 @@ function init() {
     if (favicon) favicon.href = meta.logoDataUri;
   }
   const versionEl = document.getElementById("sidebarVersion");
+  const hasVersion = Boolean(meta.version);
   if (versionEl) {
-    versionEl.textContent = meta.version ? "v" + meta.version : "";
-    versionEl.hidden = !meta.version;
+    versionEl.textContent = hasVersion ? "v" + meta.version : "";
+    versionEl.hidden = !hasVersion;
+  }
+  const charCount = meta.characterCount || 0;
+  const charsEl = document.getElementById("sidebarCharCount");
+  if (charsEl) {
+    charsEl.textContent = charCount + " Character" + (charCount === 1 ? "" : "s");
+    charsEl.hidden = false;
+  }
+  const sepEl = document.getElementById("sidebarBrandSep");
+  if (sepEl) sepEl.hidden = !hasVersion;
+  const datePart = (meta.generatedAt || "").split(" ")[0];
+  const brandTitle = document.getElementById("sidebarBrandTitle");
+  if (brandTitle && datePart) {
+    const generatedTip = "Generated " + datePart;
+    brandTitle.tabIndex = 0;
+    brandTitle.setAttribute("aria-label", "Team Inventory Report. " + generatedTip);
+    brandTitle.addEventListener("mouseenter", () => showHeaderTipBalloon(brandTitle, generatedTip));
+    brandTitle.addEventListener("mouseleave", hideHeaderTipBalloon);
+    brandTitle.addEventListener("focus", () => showHeaderTipBalloon(brandTitle, generatedTip));
+    brandTitle.addEventListener("blur", hideHeaderTipBalloon);
   }
   const title = meta.reportTitle || "Team Inventory";
-  const datePart = (meta.generatedAt || "").split(" ")[0];
-  const appShort = meta.appNameShort || "EQGM";
-  const versionPart = meta.version ? ` · ${appShort} v${meta.version}` : "";
-  const subtitle = `${meta.characterCount || 0} characters · generated ${datePart}${versionPart}`;
-  document.getElementById("reportMeta").textContent = subtitle;
-  paintTitleGraphic(title, subtitle, meta.logoDataUri || "");
+  const metaEl = document.getElementById("reportMeta");
+  if (metaEl) {
+    metaEl.textContent = "";
+    metaEl.classList.add("hidden");
+  }
+  paintTitleGraphic(
+    title,
+    "",
+    meta.logoDataUri || "",
+    meta.titleBarDataUri || "",
+    meta.projectUrl || "",
+  );
 
   const nav = document.getElementById("navList");
   const content = document.getElementById("content");

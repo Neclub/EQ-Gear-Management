@@ -41,7 +41,7 @@ flowchart LR
 |------|--------|
 | **Official name + logged-in beta skeleton (2026-10-09)** | Section 1.1 and the site map filled. Armor tier phrases recorded as candidates in 1.6. Production code unchanged. |
 | **Beta drafts (2026-10-11 / 2026-10-12)** | 560 armor ids, names, and stats. Beta spell rows for 16 classes (`images/fof.jpg`, levels 126–130). Diff targets only; scrapers not run. |
-| **Vendor screenshot draft (2026-11-20)** | In-game raid vendor costs + Firefox EQ Resource ids in [FoF-Vendor-Draft.json](FoF-Vendor-Draft.json). Skip / unmade patterns filled below; `raidvendor.php` still 404; production code unchanged. |
+| **Vendor screenshot draft (2026-11-20)** | In-game raid vendor costs + Firefox EQ Resource ids (local vendor draft, since removed). Skip / unmade patterns filled below; `raidvendor.php` still 404; production code unchanged. |
 | **Beta / PTR** | Confirm 1.6 phrases from inventory dumps once placeholder gear names are gone. Level band for 1.5 still open. |
 | **Vendor page lists items, and spell search is `source=live`** | Confirm 1.2 vendor URL + skip list. Spell image `fof.jpg` is already known from beta. Diff the drafts, then run scrapers. 1.11 `expacimages` stem `fof` is already observed. |
 | **Launch + 1–3 days** | Patch skip rules, tier regex, unmade mat rules from real bag items. Fill 1.8 / 1.10 / 1.12 from dumps. |
@@ -136,7 +136,7 @@ Armor matrices are `.armor-matrix` tables, one per tier: 16 classes by Wrist, Ha
 | Tier code | `FOF-R1` |
 | Raid currency name | `Duplicitous Mark` |
 | Raid currency item id | `178972` ([items.eqresource.com](https://items.eqresource.com/items.php?id=178972); beta item page 2026-11-19) |
-| Skip — tradeskill mat prefix/suffix + 2–3 example names | Prefix `Gilded` **plus** existing suffix list (`Lining`, `Polishing Cloth`, `Fastener`, `Clasp`, `Buckle`, `Enarmes`, `String Serving`, `Essence of`). Examples: `Gilded Belt Buckle` (`172737`), `Gilded Chest Armor Lining` (`172720`), `Gilded Essence of Power` (`172745`). Do **not** skip `Gilded Claymore of the Covetous` (finished weapon, `178762`). From [FoF-Vendor-Draft.json](FoF-Vendor-Draft.json); not in `should_skip()` yet |
+| Skip — tradeskill mat prefix/suffix + 2–3 example names | Prefix `Gilded` **plus** existing suffix list (`Lining`, `Polishing Cloth`, `Fastener`, `Clasp`, `Buckle`, `Enarmes`, `String Serving`, `Essence of`). Examples: `Gilded Belt Buckle` (`172737`), `Gilded Chest Armor Lining` (`172720`), `Gilded Essence of Power` (`172745`). Do **not** skip `Gilded Claymore of the Covetous` (finished weapon, `178762`). From the 2026-11-20 vendor screenshot draft; not in `should_skip()` yet |
 | Skip — spell rune turn-ins + 2–3 example names | `{Tier} Artful Strategem` (1.5). Examples: `Minor Artful Strategem` (`160695`), `Glowing Artful Strategem` (`160699`). Not in `should_skip()` yet |
 | Skip — containers / junk + 2–3 example names | `Forlorn {Arms\|Chest\|Feet\|Hands\|Head\|Legs\|Wrist} Armor of Veiled Whispers`. Examples: `Forlorn Wrist Armor of Veiled Whispers` (`178991`), `Forlorn Chest Armor of Veiled Whispers` (`178997`). Not in `should_skip()` yet |
 
@@ -177,7 +177,7 @@ Currency fallbacks (when FoF is added to Raid BiS): [`eqresource_expansions.py`]
 
 **When:** Beta rows captured 2026-10-11. Re-scrape `source=live` before changing production spell files.
 
-**Where to look:** Logged-in beta search `spellsearch.php?class={code}&level=126&range=greater&expac=fof&source=beta`. Snapshot: [FoF-Spell-Draft.md](FoF-Spell-Draft.md) and [FoF-Spell-Draft.json](FoF-Spell-Draft.json). Class codes are in [`Examples/SpellData/Class120_130.txt`](../Examples/SpellData/Class120_130.txt).
+**Where to look:** Logged-in beta search `spellsearch.php?class={code}&level=126&range=greater&expac=fof&source=beta`. Beta spell snapshot (removed after launch) had 359 rows / 56 Rk. III. Class codes are in [`Examples/SpellData/Class120_130.txt`](../Examples/SpellData/Class120_130.txt).
 
 **Where it goes:**
 - [`src/inventory_parser/spell_scrape.py`](../src/inventory_parser/spell_scrape.py) — `EXPANSION_BY_IMAGE` and `LEVEL_MAX`
@@ -211,7 +211,7 @@ https://spells.eqresource.com/spellsearch.php?name=&class=wiz&level=121&range=gr
 
 **When:** Spelling confirmed 2026-11-20 from the in-game vendor screenshot and EQ Resource item pages (`Artful`, not `Arful`). Level band and inert variants are still open.
 
-**Where to look:** Inventory dump rune stacks; vendor skip list from 1.2; [FoF-Vendor-Draft.json](FoF-Vendor-Draft.json); SoR/ToB/LS patterns below.
+**Where to look:** Inventory dump rune stacks; vendor skip list from 1.2; 2026-11-20 vendor screenshot draft (removed after launch); SoR/ToB/LS patterns below.
 
 **Where it goes:**
 - [`src/inventory_parser/data/spell_rune_inventory.json`](../src/inventory_parser/data/spell_rune_inventory.json) — new `families` entry (`id`: `fof`, `label`: `FoF`)
@@ -256,7 +256,7 @@ Examples of existing patterns:
 
 **When:** Beta notes recorded 2026-10-09 from logged-in armor matrices. Confirm from an inventory dump before any code change.
 
-**Where to look:** `grouparmor.php` and `raidarmor.php`. Finished armor is `{ClassSet} {piece} of {TierPhrase}`. Full id, name, and stat snapshot (names 2026-10-11, stats 2026-10-12, 560 items): [FoF-Armor-Draft.md](FoF-Armor-Draft.md) and [FoF-Armor-Draft.json](FoF-Armor-Draft.json). Every armor name contains its tier phrase. Twenty hand items (Ranger, Rogue, Shaman, Berserker) are spelled `Guantlets` on EQ Resource. Non-armor rows on `groupgear.php` / `raidgear.php` are still placeholders (`all back //GT1 ACstrsta`, `petclasses ear //GT1`, `all back //RT1 ACstrsta`).
+**Where to look:** `grouparmor.php` and `raidarmor.php`. Finished armor is `{ClassSet} {piece} of {TierPhrase}`. Full id/name/stat beta snapshot (names 2026-10-11, stats 2026-10-12, 560 items) was removed after launch. Every armor name contains its tier phrase. Twenty hand items (Ranger, Rogue, Shaman, Berserker) are spelled `Guantlets` on EQ Resource. Non-armor rows on `groupgear.php` / `raidgear.php` are still placeholders (`all back //GT1 ACstrsta`, `petclasses ear //GT1`, `all back //RT1 ACstrsta`).
 
 **Where it goes:** [`src/inventory_parser/gear_tiers.py`](../src/inventory_parser/gear_tiers.py) — new `GearTier` rows at **top** of `_GEAR_TIERS` (newest first). Tradeskill exclusions also go in `_is_tradeskill_item()` and vendor `should_skip()`. **Do not edit that file during beta prep.**
 
@@ -272,7 +272,7 @@ Class set names (same on group and raid): Warrior Legionnaire, Cleric Illuminato
 | `FOF-G2` | `the Unraveling Mind` | Legionnaire Bracer of the Unraveling Mind (`178201`) | EQR Group Tier 2 |
 | `FOF-G1` | `Sworn Devotion` | Legionnaire Bracer of Sworn Devotion (`178001`) | EQR Group Tier 1 |
 
-Tradeskill exclusions (must NOT match gear tiers) — vendor mats from [FoF-Vendor-Draft.json](FoF-Vendor-Draft.json); still not in `_is_tradeskill_item()`:
+Tradeskill exclusions (must NOT match gear tiers) — vendor mats from the 2026-11-20 vendor screenshot draft; still not in `_is_tradeskill_item()`:
 
 | Kind | Pattern | Example names |
 |------|---------|---------------|
@@ -302,7 +302,7 @@ Tradeskill exclusions (must NOT match gear tiers) — vendor mats from [FoF-Vend
 | T2 examples (name → inferred slot) | 1. `Gilded Chest Armor Lining` (`172720`) → Chest  2. `Gilded Wrist Armor Lining` (`172714`) → Wrist-1  3. `Gilded Amice Fastener` (`172733`) → Shoulders |
 | Weapon essence / core names (if any) | `Gilded Essence of Finesse` (`172744`) / `Gilded Essence of Power` (`172745`) → Primary (same idea as SoR Fractured essences) |
 
-Source: [FoF-Vendor-Draft.json](FoF-Vendor-Draft.json). Do not edit [`unmade_gear.py`](../src/inventory_parser/unmade_gear.py) during beta prep.
+Source: 2026-11-20 vendor screenshot draft (removed after launch). Do not edit [`unmade_gear.py`](../src/inventory_parser/unmade_gear.py) during beta prep.
 
 **Prompt:**
 > For Favors of Fortune, confirm T1 `Forlorn … Armor of Veiled Whispers` and T2 `Gilded …` mats still match bag dumps at launch. Give any extra inert names to ignore.

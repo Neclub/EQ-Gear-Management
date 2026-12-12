@@ -10,11 +10,16 @@ from inventory_parser.raid_bis.compare import (
     collect_paperdoll_icon_ids,
     compare_character,
     format_stat_deltas,
+    merge_previous_expansion_ears,
     missing_paperdoll_icons,
     rank_tuple,
     score_stats,
 )
-from inventory_parser.raid_bis.models import RaidGearCandidate
+from inventory_parser.raid_bis.models import (
+    RaidGearCandidate,
+    RaidVendorCatalog,
+    RaidVendorItem,
+)
 from inventory_parser.slot2_augs.weights import resolve_weights
 from inventory_parser.team_report import CharacterGear
 
@@ -511,6 +516,151 @@ def test_equipped_ring_is_not_recommended_for_the_other_finger() -> None:
     assert loadout["Fingers-1"].item_id == 31
 
 
+def test_evolver_finger_gets_second_best_ring() -> None:
+    """Best ring goes on the free finger; evolver finger only gets 2nd best."""
+    best = _cand(
+        item_id=40,
+        name="Best Ring",
+        stats={"ac": 100, "hdex": 20},
+        classes=frozenset({"WAR"}),
+        slots=frozenset({"Fingers"}),
+    )
+    second = _cand(
+        item_id=41,
+        name="Second Ring",
+        stats={"ac": 90, "hdex": 15},
+        classes=frozenset({"WAR"}),
+        slots=frozenset({"Fingers"}),
+    )
+    third = _cand(
+        item_id=42,
+        name="Third Ring",
+        stats={"ac": 80, "hdex": 10},
+        classes=frozenset({"WAR"}),
+        slots=frozenset({"Fingers"}),
+    )
+    catalog = [best, second, third]
+
+    # Evolver on Fingers-1 → best on Fingers-2, 2nd on Fingers-1
+    equipped_left = {
+        "Fingers-1": EquippedItem(name="Evolver Ring", item_id=99, is_evolver=True),
+    }
+    loadout = build_ideal_loadout(catalog, class_abbr="WAR", equipped=equipped_left)
+    assert loadout["Fingers-2"].item_id == 40
+    assert loadout["Fingers-1"].item_id == 41
+
+    # Evolver on Fingers-2 → best on Fingers-1, 2nd on Fingers-2
+    equipped_right = {
+        "Fingers-2": EquippedItem(name="Evolver Ring", item_id=99, is_evolver=True),
+    }
+    loadout = build_ideal_loadout(catalog, class_abbr="WAR", equipped=equipped_right)
+    assert loadout["Fingers-1"].item_id == 40
+    assert loadout["Fingers-2"].item_id == 41
+
+    ch = CharacterGear(character="Warlub", server="test", filepath="x", class_abbr="WAR")
+    ch.slots["Fingers-1"] = EquippedItem(name="Evolver Ring", item_id=99, is_evolver=True)
+    report = compare_character(ch, catalog)
+    by_slot = {row.gear_slot: row for row in report.slots}
+    assert by_slot["Fingers-2"].recommended_id == 40
+    assert by_slot["Fingers-1"].recommended_id == 41
+    assert by_slot["Fingers-1"].current_is_evolver is True
+
+
+def test_previous_expansion_ear_wins_with_that_expansion_vendor_cost() -> None:
+    """Ears compete with the previous expansion; coin tip uses that vendor currency."""
+    current_ear = _cand(
+        item_id=100,
+        name="Current Ear",
+        stats={"ac": 80, "hdex": 10, "hp": 1000},
+        classes=frozenset({"WAR"}),
+        slots=frozenset({"Ear"}),
+        tier="T2",
+    )
+    previous_ear = _cand(
+        item_id=200,
+        name="Previous Ear",
+        stats={"ac": 120, "hdex": 25, "hp": 2000},
+        classes=frozenset({"WAR"}),
+        slots=frozenset({"Ear"}),
+        tier="T2",
+    )
+    other_ear = _cand(
+        item_id=101,
+        name="Other Current Ear",
+        stats={"ac": 70, "hdex": 8, "hp": 900},
+        classes=frozenset({"WAR"}),
+        slots=frozenset({"Ear"}),
+        tier="T1",
+    )
+    items = [current_ear, other_ear]
+    prev_ids = merge_previous_expansion_ears(items, [previous_ear])
+    assert prev_ids == frozenset({200})
+    assert any(c.item_id == 200 for c in items)
+
+    current_vendor = RaidVendorCatalog(
+        currency_name="Duplicitous Mark",
+        currency_icon_id="1",
+        items=[
+            RaidVendorItem(
+                item_id=901, name="Gilded Earring Clasp", cost=500, is_ore=True
+            ),
+        ],
+    )
+    previous_vendor = RaidVendorCatalog(
+        currency_name="Forgotten Ruined Coin",
+        currency_icon_id="2",
+        items=[
+            RaidVendorItem(
+                item_id=902, name="Fractured Earring Clasp", cost=321, is_ore=True
+            ),
+        ],
+    )
+
+    ch = CharacterGear(character="Warlub", server="test", filepath="x", class_abbr="WAR")
+    report = compare_character(
+        ch,
+        items,
+        vendor=current_vendor,
+        previous_ear_ids=prev_ids,
+        previous_vendor=previous_vendor,
+    )
+    by_slot = {row.gear_slot: row for row in report.slots}
+    # Best ear is previous expansion; 2nd ear is best current.
+    assert by_slot["Ear-1"].recommended_id == 200
+    assert by_slot["Ear-1"].vendor_cost == 321
+    assert by_slot["Ear-1"].vendor_item_name == "Fractured Earring Clasp"
+    assert by_slot["Ear-1"].vendor_currency_name == "Forgotten Ruined Coin"
+    assert by_slot["Ear-1"].vendor_currency_icon_id == "2"
+    assert "Previous-expansion ear" in by_slot["Ear-1"].note
+    assert by_slot["Ear-2"].recommended_id == 100
+    assert by_slot["Ear-2"].vendor_currency_name is None
+    assert by_slot["Ear-2"].vendor_cost == 500
+
+
+def test_current_ear_still_wins_when_stronger_than_previous() -> None:
+    current_ear = _cand(
+        item_id=110,
+        name="Strong Current Ear",
+        stats={"ac": 200, "hdex": 40, "hp": 3000},
+        classes=frozenset({"WAR"}),
+        slots=frozenset({"Ear"}),
+        tier="T2",
+    )
+    previous_ear = _cand(
+        item_id=210,
+        name="Weak Previous Ear",
+        stats={"ac": 50, "hdex": 5, "hp": 500},
+        classes=frozenset({"WAR"}),
+        slots=frozenset({"Ear"}),
+        tier="T2",
+    )
+    items = [current_ear]
+    prev_ids = merge_previous_expansion_ears(items, [previous_ear])
+    loadout = build_ideal_loadout(items, class_abbr="WAR")
+    assert loadout["Ear-1"].item_id == 110
+    assert 210 in prev_ids
+
+
 def test_wrists_can_equip_the_same_item():
     bracer = _cand(
         item_id=20,
@@ -727,8 +877,10 @@ def test_html_section_present(tmp_path: Path):
     assert "raid-bis-legend" in html
     assert "raid-bis-heading" in html
     assert "raidBisSectionTips" in html
-    assert "Current raid gear only." in html
+    assert "Current raid gear for most slots; ears also compete with the previous expansion when those score higher." in html
     assert "Evolvers are not scored and may still be BiS — vendor cost is still shown, but they are skipped when choosing coin purchases." in html
+    assert "vendorCurrencyName" in html
+    assert "s.vendorCurrencyName !== currencyName" in html
     assert "Waist belts are a personal choice — pick among the three effect belts in Best in slot." in html
     assert "Enter this character's ${currencyName} to mark the best vendor ore purchase(s) among upgrades." in html
     assert "raid-bis-tip-list" in html

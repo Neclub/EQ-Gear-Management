@@ -5,6 +5,19 @@ All notable changes to EQ Gear Management (EQGM) are documented here. Version nu
 
 ## [Unreleased]
 
+## [1.35.22] - 2026-12-12
+
+### Changed
+
+- **HTML report title bar:** cinematic EQGM banner plaque (fixed 78px height); banner links to the GitHub repo.
+- **HTML sidebar:** version and character count on one row under **Team Inventory Report**; hover the title for `Generated YYYY-MM-DD`. Toggle button hides/shows the left pane with a short slide/fade (remembered in the browser; respects reduced-motion).
+- **Raid BiS ears:** ear recommendations also compete with the previous Gear-up-to expansion’s catalog when those score higher. Previous-expansion picks note that fact and show that expansion’s vendor currency/cost on hover.
+- **Raid BiS rings:** when one finger wears an Evolver, the free finger gets the best ring and the Evolver finger gets the second-best (replace-evolver reference only).
+
+### Docs
+
+- **User Manual / wiki / product page / Discord:** HTML title banner and collapsible sidebar meta; Raid BiS previous-expansion ears and Evolver finger fill order.
+
 ## [1.35.21] - 2026-12-11
 
 ### Added

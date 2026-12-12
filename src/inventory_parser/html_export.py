@@ -9,6 +9,7 @@ from pathlib import Path
 
 from inventory_parser import APP_NAME, APP_NAME_SHORT, __version__
 from inventory_parser.appearance import DEFAULT_THEME
+from inventory_parser.app_updates import GITHUB_DOWNLOAD_HOST, GITHUB_OWNER, GITHUB_REPO
 from inventory_parser.achievement_parser import (
     EVERQUEST_BASE_LABEL,
     EXPANSIONS_NEWEST_FIRST,
@@ -355,6 +356,12 @@ def _serialize_rune_inventory(report: RuneInventoryReport) -> dict:
 
 def _eq_logo_data_uri() -> str:
     data = asset_path("eq-icon.png").read_bytes()
+    encoded = base64.standard_b64encode(data).decode("ascii")
+    return f"data:image/png;base64,{encoded}"
+
+
+def _title_bar_data_uri() -> str:
+    data = asset_path("eqgm-title-bar.png").read_bytes()
     encoded = base64.standard_b64encode(data).decode("ascii")
     return f"data:image/png;base64,{encoded}"
 
@@ -900,6 +907,8 @@ def serialize_report(bundle: ExportBundle) -> dict:
                 for character in report.characters
             ],
             "logoDataUri": _eq_logo_data_uri(),
+            "titleBarDataUri": _title_bar_data_uri(),
+            "projectUrl": f"https://{GITHUB_DOWNLOAD_HOST}/{GITHUB_OWNER}/{GITHUB_REPO}",
             "currentExpansion": _current_expansion_label(bundle),
         },
         "theme": {

@@ -47,7 +47,7 @@ Re-scrapes all existing vendor pages too: SoR, ToB, LS, NoS, ANI27.
 - R1 vendor URL: `https://fof.eqresource.com/raidvendor.php` (404 as of 2026-10-12; content not confirmed)
 - Tier code: `FOF-R1`
 - Raid currency: **Duplicitous Mark** (item id `178972`, [EQ Resource](https://items.eqresource.com/items.php?id=178972); beta 2026-11-19). Use as `currency_fallback` when FoF enters Raid BiS
-- Skip rules (drafted from [FoF-Vendor-Draft.json](FoF-Vendor-Draft.json); not in `should_skip()` yet):
+- Skip rules (drafted from the 2026-11-20 in-game vendor screenshot + EQ Resource ids; not in `should_skip()` yet):
   - Tradeskill: `Gilded` + suffix list (`Lining`, `Polishing Cloth`, `Fastener`, `Clasp`, `Buckle`, `Enarmes`, `String Serving`, `Essence of`). Do not skip `Gilded Claymore of the Covetous`
   - Containers: `Forlorn {slot} Armor of Veiled Whispers`
   - Runes: `{Tier} Artful Strategem`
@@ -105,7 +105,7 @@ That is **16 HTTP fetches** (one per class).
 - Canonical expansion name: `Favors of Fortune`
 - `LEVEL_MAX`: `130` (beta has no spell above 130; confirm on `source=live`)
 - Spell level block for FoF: `126–130`
-- Beta diff target: [FoF-Spell-Draft.json](FoF-Spell-Draft.json) — 359 rows, 56 Rk. III. Monk, Paladin, and Shadow Knight had no level 130 heading in that snapshot
+- Beta snapshot (removed after launch): 359 rows, 56 Rk. III. Monk, Paladin, and Shadow Knight had no level 130 heading in that snapshot
 
 The parser only keeps Rk. III rows, and it matches unquoted `href=spells.php?id=`. Check the script fetch, not a browser-saved copy of the page.
 
@@ -146,15 +146,9 @@ py -3 scripts/convert_useful_spells.py
 
 ---
 
-## Already captured (diff at launch — do not ship)
+## Beta drafts (removed after FoF launch)
 
-These files are not loaded by the app and are not outputs of the scripts above.
-
-| Draft | Captured | Launch check |
-|---|---|---|
-| [FoF-Armor-Draft.json](FoF-Armor-Draft.json) | 2026-10-11 names; 2026-10-12 stats. 560 group/raid armor pieces | Diff `item_id`, `name`, and `stats` against the logged-in item pages. Anonymous item pages hide beta stats. Required level 130; group purity 50; raid purity 75 |
-| [FoF-Spell-Draft.json](FoF-Spell-Draft.json) | 2026-10-11 beta search, 16 classes | Diff against the same class URLs with `source=live` before scrape **3**. Expect `fof.jpg` and levels 126–130 |
-| [FoF-Vendor-Draft.json](FoF-Vendor-Draft.json) | 2026-11-20 in-game costs + Firefox EQ Resource ids. 88 rows (finished / ore / T1 container / spell rune) | Diff costs and ids against live `raidvendor.php` before scrape **1**. Finished list may be incomplete. Spell rune costs were not on the screenshot |
+The FoF armor / spell / vendor draft snapshots used for launch diff were deleted from this folder after ship. For the next expansion, keep similar beta diffs local (or outside git) until scrapes land in production.
 
 ## Do not retarget these searches
 

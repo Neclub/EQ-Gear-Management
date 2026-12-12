@@ -2,14 +2,14 @@
 
 When **HTML** or **Both** is selected next to **Generate Report** (default **Both**), the app saves `{prefix}_Team_Inventory.html` next to the Excel path stem (e.g. `Bristlebane_Team_Inventory.html`). HTML-only mode writes that file without creating a workbook. The `.html` opens in your default browser when generation finishes; you can also double-click it later in Chrome, Edge, Firefox, etc.
 
-HTML reports show the EQGM version under **Team Inventory Report** in the sidebar and on the title graphic next to the generated date (for example `9 characters · generated 2026-08-24 · EQGM v1.34.4`), so a shared file tells you which build produced it.
+HTML reports show the EQGM version and character count under **Team Inventory Report** in the sidebar. Hover **Team Inventory Report** for the generation date (for example `Generated 2026-12-12`).
 
 ---
 
 ## Layout
 
-- **Left sidebar** — EQGM crest, **Team Inventory Report** with version, **Theme** menu, collapsible section groups (**Gear**, **Spells**, **Augs**, **Quests & Achievements**), gold-rail section buttons, Lucide-style icons, then **Character filter** chips (directly under the nav, not at the bottom of the window). Each open starts with **Gear** expanded on **Team Gear**; the other groups start collapsed. Click a group heading to expand or collapse its tabs. **Theme** changes the report colors immediately. The choice is remembered in that browser.
-- **Main area** — rounded title nameplate (e.g. `Bristlebane Team Inventory`, character count, generation date, and EQGM version), toolbar, and the active section’s table
+- **Left sidebar** — EQGM crest, **Team Inventory Report** (hover for generation date) with version and character count under it, **Theme** menu, collapsible section groups (**Gear**, **Spells**, **Augs**, **Quests & Achievements**), gold-rail section buttons, Lucide-style icons, then **Character filter** chips (directly under the nav, not at the bottom of the window). Each open starts with **Gear** expanded on **Team Gear**; the other groups start collapsed. Click a group heading to expand or collapse its tabs. **Theme** changes the report colors immediately. The choice is remembered in that browser. Use the panel button left of the title banner to hide or show the sidebar (also remembered).
+- **Main area** — cinematic EQGM title banner (fixed height; links to the GitHub repo), toolbar, and the active section’s table
 - **Footer** — gear-tier color legend when viewing **Team Gear**
 
 ---

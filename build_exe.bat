@@ -5,6 +5,7 @@ cd /d "%~dp0"
 set "OUT_INSTALLER="
 echo.
 for /f "delims=" %%V in ('py "%~dp0scripts\print_package_version.py"') do set "IP_VER=%%V"
+rem Nuitka standalone output dir is named after scripts\pyinstaller_gui.py (entry stem).
 set "OUT_EXE=%~dp0dist\pyinstaller_gui.dist\EQGM.exe"
 set "OUT_INSTALLER=%~dp0dist\EQGM-install-%IP_VER%.exe"
 
@@ -30,7 +31,7 @@ if errorlevel 1 (
 )
 
 echo.
-echo Building Nuitka standalone GUI...
+echo Building Nuitka standalone GUI (output: dist\pyinstaller_gui.dist\)...
 py -3 "%~dp0scripts\run_pyinstaller.py"
 if errorlevel 1 (
   echo.

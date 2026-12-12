@@ -599,6 +599,10 @@ def build() -> Path:
         [
             "MAG, BST, and NEC keep a pet-focus ear (Enhanced Minion or Summoner in the name), ranked by "
             "Enhanced Minion level only.",
+            "Ears also compete with the previous Gear-up-to expansion when those score higher; those picks "
+            "note Previous-expansion ear and show that expansion’s vendor currency/cost on hover.",
+            "When one finger wears an Evolver, the free finger gets the best ring and the Evolver finger "
+            "gets the second-best (replace-evolver reference only).",
             "Evolvers are not scored and may still be BiS; they get a Best in slot pick and show vendor cost, "
             "but that slot is skipped when choosing coin purchases. A pulsing magenta gem marks an Evolver on hover.",
             "Primary, Secondary, Ammo, and Power Source are shown on the paperdoll but not scored.",
@@ -938,19 +942,21 @@ def build() -> Path:
         doc,
         "When HTML or Both is selected (default Both), the app saves {prefix}_Team_Inventory.html next "
         "to the Excel path stem. The .html opens in your default browser when generation finishes. "
-        "HTML reports show the EQGM version under Team Inventory Report in the sidebar and on the title "
-        "graphic next to the generated date and character count.",
+        "HTML reports show the EQGM version and character count under Team Inventory Report in the sidebar. "
+        "Hover Team Inventory Report for the generation date.",
     )
 
     add_heading(doc, "10.1 Layout", 2)
     add_bullets(
         doc,
         [
-            "Left sidebar — EQGM crest, Team Inventory Report with version, Theme menu, collapsible "
-            "section groups (Gear, Spells, Augs, Quests & Achievements), gold-rail section buttons, then "
-            "Character filter chips. Each open starts with Gear expanded on Team Gear; other groups "
-            "start collapsed. Theme changes report colors immediately and is remembered in that browser.",
-            "Main area — title nameplate, toolbar, and the active section’s table.",
+            "Left sidebar — EQGM crest, Team Inventory Report (hover for generation date) with version "
+            "and character count under it, Theme menu, collapsible section groups (Gear, Spells, Augs, "
+            "Quests & Achievements), gold-rail section buttons, then Character filter chips. Each open "
+            "starts with Gear expanded on Team Gear; other groups start collapsed. Theme changes report "
+            "colors immediately and is remembered in that browser. Use the panel button left of the title "
+            "banner to hide or show the sidebar (also remembered).",
+            "Main area — EQGM title banner (links to the GitHub repo), toolbar, and the active section’s table.",
             "Footer — gear-tier color legend when viewing Team Gear.",
         ],
     )

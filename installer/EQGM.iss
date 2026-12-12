@@ -1,5 +1,6 @@
 ; EQ Gear Management — Inno Setup installer (EQLog Parser–style layout).
 ; Compile with ISCC.exe after Nuitka builds dist\pyinstaller_gui.dist\
+; (folder name comes from the Nuitka entry script scripts\pyinstaller_gui.py).
 ;
 ; Version is passed from build_exe.bat:
 ;   ISCC.exe /DMyAppVersion=1.35.11 installer\EQGM.iss

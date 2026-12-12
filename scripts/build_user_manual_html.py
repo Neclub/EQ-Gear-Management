@@ -320,8 +320,11 @@ def build_body() -> str:
             + p(
                 "Raid T1/T2 armor and jewelry for the selected Gear up to expansion vs equipped gear, "
                 "scored with class/slot weights. Only items that class can wear are recommended. "
-                "MAG/BST/NEC keep a pet-focus ear ranked by Enhanced Minion. Evolvers get a BiS pick but are "
-                "skipped for coin purchases (magenta gem on hover)."
+                "MAG/BST/NEC keep a pet-focus ear ranked by Enhanced Minion. Ears also compete with the "
+                "previous expansion when those score higher (vendor tip uses that expansion’s currency). "
+                "When one finger wears an Evolver, the free finger gets the best ring and the Evolver finger "
+                "gets the second-best. Evolvers get a BiS pick but are skipped for coin purchases "
+                "(magenta gem on hover)."
             )
             + ul(
                 [
@@ -462,13 +465,15 @@ def build_body() -> str:
             "10. HTML Report",
             p(
                 "Saved as <code>{prefix}_Team_Inventory.html</code>. Opens in your default browser. "
-                "Title graphic shows character count, generated date, and EQGM version. The sidebar also "
-                "shows the version under Team Inventory Report."
+                "The sidebar shows the EQGM version and character count under Team Inventory Report; "
+                "hover that title for the generation date. The main area uses an EQGM title banner that "
+                "links to the GitHub repo."
             )
             + ul(
                 [
                     "<strong>Sidebar:</strong> Theme menu, collapsible Gear / Spells / Augs / Quests &amp; "
-                    "Achievements groups, Character filter chips.",
+                    "Achievements groups, Character filter chips. Use the panel button left of the title "
+                    "banner to hide or show the sidebar (remembered in the browser).",
                     "<strong>Toolbar:</strong> Search, Visible slots, Character / Expansion / Zone / Event / "
                     "Rune type / Sort filters as appropriate per section.",
                     "Empty sections are omitted (same rules as Excel). Filtered-empty views show a clearer empty state.",
