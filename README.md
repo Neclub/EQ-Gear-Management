@@ -41,7 +41,7 @@ EQ writes those files to the root of your **EverQuest** folder (not the Logs sub
 
 1. Open **EQ Gear Management**.
 2. Click **EQ Folder** and pick the root of your EverQuest folder; select which characters to import.
-3. Drag names in **Team characters** to set column order if you want. Choose **Gear up to** under **Expansion** if you are working on an older expansion (defaults to Favors of Fortune). Reports keep that expansion and older content. **Theme** (top right) restyles the window and is saved for the next launch; an HTML report has its own **Theme** menu in the sidebar, and the browser remembers that choice. Under **Gear tier colors**, click a swatch to customize Team Gear / Gear T-Level colors — they follow the Gear up to expansion and persist the next time you open the app. **Browse…** under **Output folder** picks where to save; the file is always named `{Server}_Team Inventory.xlsx` (or `{Character}_…` for a single character).
+3. Drag names in **Team characters** to set column order if you want. Choose **Gear up to** under **Expansion** if you are working on an older expansion (defaults to Favors of Fortune). Reports keep that expansion and older content. Under **Gear options**, choose **Raid** (default), **Group**, or **F2P** BiS — Group and F2P are experimental and a work in progress; F2P skips Prestige items and lists Rank 1 spells only. **Theme** (top right) restyles the window and is saved for the next launch; an HTML report has its own **Theme** menu in the sidebar, and the browser remembers that choice. Under **Gear tier colors**, click a swatch to customize Team Gear / Gear T-Level colors — they follow the Gear up to expansion and persist the next time you open the app. **Browse…** under **Output folder** picks where to save; the file is always named `{Server}_Team Inventory.xlsx` (or `{Character}_…` for a single character).
 4. Choose **Excel**, **HTML**, or **Both**, then click **Generate Report**.
 
 <p align="center">
@@ -64,9 +64,9 @@ Choose **Excel**, **HTML**, or **Both**. Excel uses a dark theme on every sheet.
 
 #### Spells *(MissingSpells files; Rune Inventory also uses bags)*
 
-- **Missing Runes** — Minor / Lesser / Median / Greater / Glowing runes still needed, by spell expansion. HTML can sort columns (roster, name, class, most missing) and filter by expansion
-- **Missing Spells** — missing Rk. III spells at 121–130, including spells that were never purchased; names link to EQ Resource
-- **Missing Useful Spells** — Raccoo’s useful list still in the MissingSpells file (all levels). **Current Rank** is the rank already owned (the log lists the next rank to buy)
+- **Missing Runes** — Minor / Lesser / Median / Greater / Glowing runes still needed, by spell expansion. HTML can sort columns (roster, name, class, most missing) and filter by expansion. Omitted in **F2P** mode
+- **Missing Spells** — missing Rk. III spells at 121–130, including spells that were never purchased; names link to EQ Resource. In **F2P** mode, only never-purchased Rank 1 spells
+- **Missing Useful Spells** — Raccoo’s useful list still in the MissingSpells file (all levels). **Current Rank** is the rank already owned (the log lists the next rank to buy). In **F2P** mode, Rank 1 only
 - **Rune Inventory** — raid runes on hand in bags, bank, and shared bank
 
 #### Augs *(included when inventories are loaded)*

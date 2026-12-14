@@ -5,6 +5,23 @@ All notable changes to EQ Gear Management (EQGM) are documented here. Version nu
 
 ## [Unreleased]
 
+## [1.35.23] - 2026-12-14
+
+### Added
+
+- **Gear options (Raid / Group / F2P):** setup panel under Expansion selects which BiS catalog to use. Raid is default; Group and F2P are experimental and a work in progress. Group uses `group_bis_catalog*`; F2P uses the group catalog but excludes Prestige (subscription-only) items, and Type 5 / 7/8 / 18/19 recommendations also skip Prestige augs. F2P Missing Spells / Useful Spells list Rank 1 only (never-purchased bare names) and omit the Missing Runes sheet. Choice is saved in settings.
+
+### Changed
+
+- **Prebuilt catalog cache:** desktop Generate Report seeds from the EQGM-Web GitHub Release zip (`cache-latest` / `eqgm-cache.zip`, SHA-256 verified) instead of the whole-repo zipball / Contents tree check. Group BiS catalogs are allowlisted for seed/merge/Clear Cache.
+- **Item inspect cache:** accept compact `raid_bis_item_cache` `statBlocks` as `[label, value]` pair lists (and still read legacy `{labels, values}`); `ITEM_CACHE_VERSION` aligned to 10.
+- **Scrapes:** removed in-repo scrape / cache-warm tooling (`scrape_all_raid_expansions`, `build_vendor_json`, FoF aug scrape, spell scrape scripts, `cache_warm.py`). **EQ Item Scraper** publishes AppData catalogs to EQGM-Web; EQGM only seeds and consumes them. Packaged vendor/spell JSON is copied from Item Scraper’s `eqgm/.../data/` when those files change.
+- **FoF vendor names:** packaged `fof_r1_vendor_items.json` stores real apostrophes (not `&#039;`) so Gear T-Level exact-name matches work.
+
+### Docs
+
+- **User Manual / wiki / product page / Discord:** Gear options (Raid / Group / F2P); Group and F2P marked experimental / work in progress; F2P spell and Prestige notes.
+
 ## [1.35.22] - 2026-12-12
 
 ### Changed

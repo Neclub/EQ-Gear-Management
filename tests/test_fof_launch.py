@@ -55,8 +55,11 @@ def test_fof_vendor_json_names_are_r1() -> None:
     names = {item["name"] for item in data["items"]}
     assert len(names) >= 50
     assert all(item.get("tier_code", data.get("tier_code")) == "FOF-R1" for item in data["items"])
+    assert all("&#" not in name and "&amp;" not in name for name in names)
     assert classify_gear_tier("Band of Fortune").code == "FOF-R1"
     assert classify_gear_tier("Shoulders of Fortune").code == "FOF-R1"
+    assert classify_gear_tier("Heart's Gambit").code == "FOF-R1"
+    assert classify_gear_tier("Summoner's Golden Bangle").code == "FOF-R1"
     assert not any("Fortune's Fool" in n for n in names)
 
 

@@ -17,6 +17,7 @@ from inventory_parser.missing_spells import (
     is_missing_spells_file,
     lacks_rank_suffix,
     current_rank_from_log,
+    normalize_spell_display_name,
     normalize_spell_rank_iii,
     parse_missing_spells_file,
     parse_missing_spells_filename,
@@ -321,3 +322,47 @@ def test_dedupe_unpurchased_and_rk2_same_level(tmp_path: Path) -> None:
     assert len(matches) == 1
     assert matches[0].spell_name == "Appeasement Rk. III"
     assert matches[0].not_purchased is False
+
+
+def test_normalize_spell_display_name_f2p_rank1() -> None:
+    assert normalize_spell_display_name("Appeasement", gear_mode="f2p") == "Appeasement"
+    assert normalize_spell_display_name("Appeasement Rk. II", gear_mode="f2p") == "Appeasement"
+    assert (
+        normalize_spell_display_name("Appeasement", gear_mode="raid") == "Appeasement Rk. III"
+    )
+
+
+def test_f2p_spell_report_rank1_only(tmp_path: Path) -> None:
+    spell_file = tmp_path / "Zenbane_bristle-CLR-MissingSpells.txt"
+    spell_file.write_text(
+        "\n".join(
+            [
+                "126\tAppeasement",
+                "126\tAwestruck XVII",
+                "126\tWord of Wellbeing Rk. II",
+                "126\tCommittal Rk. III",
+            ]
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    pk = persona_key("Zenbane", "bristle", "CLR")
+    team = TeamGearReport(
+        spell_characters=[
+            CharacterGear(
+                character="Zenbane",
+                server="bristle",
+                filepath="",
+                class_abbr="CLR",
+            )
+        ]
+    )
+    report = build_spell_rune_report(
+        team, spell_paths={pk: spell_file}, gear_mode="f2p"
+    )
+    assert report is not None
+    names = {e.spell_name for e in report.entries}
+    assert names == {"Appeasement", "Awestruck XVII"}
+    assert all(e.not_purchased for e in report.entries)
+    assert all(not e.spell_name.endswith("Rk. III") for e in report.entries)
+    assert report.counts_by_persona.get(pk) == {}

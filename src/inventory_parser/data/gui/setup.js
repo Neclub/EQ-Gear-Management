@@ -19,6 +19,7 @@ const state = {
   outputFormat: "both",
   guiTheme: "current",
   targetExpansion: "Favors of Fortune",
+  gearMode: "raid",
   expansionChoices: [],
   generating: false,
 };
@@ -358,6 +359,37 @@ async function setTargetExpansion(name, { persist = true } = {}) {
   syncSlot2Options();
 }
 
+function normalizeGearMode(value) {
+  const text = String(value || "").trim().toLowerCase();
+  if (text === "group" || text === "f2p" || text === "raid") return text;
+  return "raid";
+}
+
+function fillGearModeSelect() {
+  const sel = $("gearMode");
+  if (!sel) return;
+  sel.value = normalizeGearMode(state.gearMode);
+}
+
+async function setGearMode(mode, { persist = true } = {}) {
+  const normalized = normalizeGearMode(mode);
+  state.gearMode = normalized;
+  const sel = $("gearMode");
+  if (sel && sel.value !== normalized) sel.value = normalized;
+  if (persist) {
+    try {
+      const result = await api("set_gear_mode", normalized);
+      if (result && result.gearMode) {
+        state.gearMode = normalizeGearMode(result.gearMode);
+        if (sel) sel.value = state.gearMode;
+      }
+    } catch (_) {
+      /* preference save is best-effort */
+    }
+  }
+  refreshUI();
+}
+
 let eventsBound = false;
 let startupUpdateChecked = false;
 
@@ -432,6 +464,11 @@ async function initApp() {
     state.targetExpansion = saved;
     fillExpansionSelect();
     await setTargetExpansion(state.targetExpansion, { persist: false });
+    state.gearMode = normalizeGearMode(
+      (prefs && prefs.gearMode) || (prefs && prefs.defaultGearMode) || state.gearMode
+    );
+    fillGearModeSelect();
+    await setGearMode(state.gearMode, { persist: false });
     if (prefs && prefs.outputFormat) {
       await setOutputFormat(prefs.outputFormat, { persist: false });
     }
@@ -441,6 +478,7 @@ async function initApp() {
   } catch (_) {
     /* defaults already applied */
     fillExpansionSelect();
+    fillGearModeSelect();
     prefsLoaded = false;
   }
 
@@ -516,6 +554,9 @@ function bindEvents() {
 
   $("targetExpansion").addEventListener("change", () => {
     void setTargetExpansion($("targetExpansion").value);
+  });
+  $("gearMode").addEventListener("change", () => {
+    void setGearMode($("gearMode").value);
   });
   $("includeAnniversary").addEventListener("change", () => {
     state.includeAnniversary = $("includeAnniversary").checked;
@@ -973,7 +1014,12 @@ async function updateStatus() {
   if (state.includeSlot2) text += " • Type 7/8 Augs";
   if (state.includeType5) text += " • Type 5 Augs";
   if (state.includeType18) text += " • Type 18/19 Augs";
-  if (state.includeRaidBis) text += " • Raid BiS";
+  if (state.includeRaidBis) {
+    const mode = normalizeGearMode(state.gearMode);
+    const bisLabel =
+      mode === "group" ? "Group BiS" : mode === "f2p" ? "F2P BiS" : "Raid BiS";
+    text += ` • ${bisLabel}`;
+  }
   status.textContent = text;
 }
 
@@ -988,6 +1034,8 @@ function setGenerating(on) {
   $("btnBrowse").disabled = on;
   const expansionSel = $("targetExpansion");
   if (expansionSel) expansionSel.disabled = on;
+  const gearModeSel = $("gearMode");
+  if (gearModeSel) gearModeSel.disabled = on;
   OUTPUT_FORMATS.forEach((fmt) => {
     const chip = $(`chipFormat${fmt[0].toUpperCase()}${fmt.slice(1)}`);
     if (chip) chip.disabled = on;
@@ -1205,6 +1253,10 @@ async function generateReport() {
   if (expansionSel && expansionSel.value) {
     state.targetExpansion = expansionSel.value;
   }
+  const gearModeSel = $("gearMode");
+  if (gearModeSel && gearModeSel.value) {
+    state.gearMode = normalizeGearMode(gearModeSel.value);
+  }
   const allowAugOptions = targetAllowsAugOptions(state.targetExpansion);
   if (!allowAugOptions) {
     state.includeAnniversary = false;
@@ -1218,8 +1270,9 @@ async function generateReport() {
     state.useWeightOverrides &&
     state.weightEdits &&
     Object.keys(state.weightEdits).length > 0;
-  // Keep the last Gear-up-to choice for the next launch.
+  // Keep the last Gear-up-to / gear-mode choices for the next launch.
   void setTargetExpansion(state.targetExpansion, { persist: true });
+  void setGearMode(state.gearMode, { persist: true });
 
   const config = {
     paths: state.filePaths,
@@ -1233,6 +1286,7 @@ async function generateReport() {
     includeRaidBis: state.includeRaidBis,
     includeAnniversary: allowAugOptions && state.includeAnniversary,
     targetExpansion: state.targetExpansion,
+    gearMode: normalizeGearMode(state.gearMode),
     advancedWeights: !!useAdvanced,
     sessionWeights: useAdvanced ? { ...(state.weightEdits || {}) } : null,
     outputFormat: state.outputFormat,

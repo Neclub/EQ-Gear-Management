@@ -94,6 +94,7 @@ STATUS_FILL_NEUTRAL = PatternFill("solid", fgColor="374151")
 STATUS_FILLS: dict[str, PatternFill] = {
     "bis": STATUS_FILL_BIS,
     "upgrade": STATUS_FILL_UPGRADE,
+    "lower": STATUS_FILL_NEUTRAL,
     "empty": STATUS_FILL_EMPTY,
     "unknown": STATUS_FILL_UNKNOWN,
     "weapon": STATUS_FILL_NEUTRAL,

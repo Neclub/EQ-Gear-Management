@@ -327,3 +327,43 @@ def test_no_useful_tab_without_entries(tmp_path: Path) -> None:
     wb = load_workbook(out, data_only=True)
     assert MISSING_USEFUL_SPELLS_SHEET_NAME not in wb.sheetnames
     assert GEAR_T_LEVEL_SHEET_NAME in wb.sheetnames
+
+
+def test_f2p_useful_spells_rank1_only(tmp_path: Path) -> None:
+    spell_file = tmp_path / "Healub_bristle-CLR-MissingSpells.txt"
+    spell_file.write_text(
+        "\n".join(
+            [
+                "126\tAppeasement",
+                "126\tWord of Wellbeing Rk. II",
+                "128\tEminent Intervention Rk. III",
+            ]
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    char = CharacterGear(
+        character="Healub",
+        server="bristle",
+        filepath="",
+        class_abbr="CLR",
+    )
+    team = TeamGearReport(characters=[char], spell_characters=[char])
+    pk = persona_key("Healub", "bristle", "CLR")
+    useful_by_class = {
+        "CLR": [
+            UsefulSpell("Appeasement", 126, "SOR", "III"),
+            UsefulSpell("Word of Wellbeing", 126, "SOR", "III"),
+            UsefulSpell("Eminent Intervention", 128, "SOR", "III"),
+        ],
+    }
+    report = build_missing_useful_spells_report(
+        team,
+        spell_paths={pk: spell_file},
+        useful_by_class=useful_by_class,
+        gear_mode="f2p",
+    )
+    assert report is not None
+    assert [(e.spell_name, e.current_rank) for e in report.entries] == [
+        ("Appeasement", "Missing"),
+    ]

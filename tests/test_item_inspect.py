@@ -55,11 +55,41 @@ def test_inspect_dict_roundtrip_drops_power_source() -> None:
     parsed = parse_item_inspect(CHEST_HTML, 175821)
     assert parsed is not None
     raw = inspect_to_dict(parsed)
+    assert isinstance(raw["statBlocks"][0], list)
+    assert isinstance(raw["statBlocks"][0][0], list)
+    assert raw["statBlocks"][0][0][0] == "AC"
     raw["augSlotsBottom"] = list(raw["augSlotsBottom"]) + ["Power Source"]
     card = inspect_from_dict(raw, item_id=175821)
     assert card is not None
     assert "Power Source" not in card.aug_slots_bottom
     assert "Power Source" not in inspect_to_dict(card)["augSlotsBottom"]
+
+
+def test_inspect_from_dict_accepts_legacy_and_pair_list_stat_blocks() -> None:
+    legacy = {
+        "name": "Test Item",
+        "statBlocks": [
+            {"labels": ["AC", "HP"], "values": ["100", "200"]},
+            {"labels": ["Strength"], "values": ["10 + 5"]},
+        ],
+    }
+    pairs = {
+        "name": "Test Item",
+        "statBlocks": [
+            [["AC", "100"], ["HP", "200"]],
+            [["Strength", "10 + 5"]],
+        ],
+    }
+    legacy_card = inspect_from_dict(legacy, item_id=1)
+    pairs_card = inspect_from_dict(pairs, item_id=1)
+    assert legacy_card is not None and pairs_card is not None
+    assert legacy_card.stat_blocks[0].labels == ["AC", "HP"]
+    assert legacy_card.stat_blocks[0].values == ["100", "200"]
+    assert pairs_card.stat_blocks[0].labels == legacy_card.stat_blocks[0].labels
+    assert pairs_card.stat_blocks[0].values == legacy_card.stat_blocks[0].values
+    assert pairs_card.stat_blocks[1].values == ["10 + 5"]
+    dumped = inspect_to_dict(pairs_card)
+    assert dumped["statBlocks"] == pairs["statBlocks"]
 
 
 def test_parse_item_page_still_uses_scoring_stats() -> None:

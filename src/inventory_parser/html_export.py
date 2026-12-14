@@ -514,43 +514,51 @@ def serialize_report(bundle: ExportBundle) -> dict:
     )
 
     if bundle.raid_bis is not None:
+        from inventory_parser.gear_mode import bis_section_title
         from inventory_parser.raid_bis.html import serialize_raid_bis_section
         from inventory_parser.raid_bis.ore_needs import serialize_ore_needs_section
 
+        mode = getattr(bundle.raid_bis, "gear_mode", None) or bundle.gear_mode
+        bis_title = bis_section_title(mode)
         sections.append(
             {
                 "id": "raid_bis",
-                "title": "Raid BiS",
+                "title": bis_title,
                 "type": "raid_bis",
                 "data": serialize_raid_bis_section(bundle.raid_bis),
             }
         )
-        sections.append(
-            {
-                "id": "missing_ores",
-                "title": "Missing Ores",
-                "type": "missing_ores",
-                "data": serialize_ore_needs_section(bundle.raid_bis),
-            }
-        )
+        # Missing Ores is raid-vendor only.
+        if mode == "raid" and bundle.raid_bis.catalog.vendor is not None:
+            sections.append(
+                {
+                    "id": "missing_ores",
+                    "title": "Missing Ores",
+                    "type": "missing_ores",
+                    "data": serialize_ore_needs_section(bundle.raid_bis),
+                }
+            )
 
     if bundle.spell_report is not None:
         spell_chars = _spell_characters(report, bundle.spell_report)
+        from inventory_parser.gear_mode import uses_rank1_spells_only
         from inventory_parser.spell_runes import load_rune_config
 
         config = load_rune_config()
-        sections.append(
-            {
-                "id": "missing_runes",
-                "title": "Missing Runes",
-                "type": "missing_runes",
-                "data": _serialize_missing_runes(
-                    bundle.spell_report,
-                    spell_chars,
-                    config.tiers,
-                ),
-            }
-        )
+        # F2P Rank 1 only — Rk. III rune turn-ins do not apply.
+        if not uses_rank1_spells_only(bundle.gear_mode):
+            sections.append(
+                {
+                    "id": "missing_runes",
+                    "title": "Missing Runes",
+                    "type": "missing_runes",
+                    "data": _serialize_missing_runes(
+                        bundle.spell_report,
+                        spell_chars,
+                        config.tiers,
+                    ),
+                }
+            )
         sections.append(
             {
                 "id": "spell_list",

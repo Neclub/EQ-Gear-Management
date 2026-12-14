@@ -6,8 +6,9 @@ may each be used once, and only one aug from each Lore Equipped Group is kept.
 Slots that still need a piece after those claims fall back to the older catalog.
 
 Report generation prefers ``%LOCALAPPDATA%\\EQGM\\fof_type7_catalog.json``
-(seeded from EQGM-Web ``cache/``) so the saved search URL is not fetched at
-runtime. Refresh with ``scripts/scrape_fof_aug_catalogs.py``.
+(seeded from EQGM-Web ``cache-latest``) so the saved search URL is not fetched
+at runtime. Refresh catalogs with **EQ Item Scraper** (Push to EQGM-Web);
+desktop EQGM re-seeds on Generate Report / Clear Cache.
 """
 
 from __future__ import annotations

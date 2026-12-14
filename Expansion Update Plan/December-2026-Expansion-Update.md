@@ -1,6 +1,6 @@
 # December Expansion Update Plan
 
-Target: **December 2026** EQ expansion — **Favors of Fortune**. Scrape-only checklist: [`Scrapes-Needed.md`](Scrapes-Needed.md). This repo does not scrape at runtime — it uses **bundled JSON** built from EQ Resource pages plus **regex/name rules** for gear, runes, and craft mats. Every new expansion touches the same pipeline Shattering of Ro (SoR) uses today.
+Target: **December 2026** EQ expansion — **Favors of Fortune**. Current scrape workflow: [`Scrapes-Needed.md`](Scrapes-Needed.md) (**EQ Item Scraper** only). This worksheet’s Phase 2 commands (`build_vendor_json.py`, `scrape_spell_expansions.py`, in-repo scrape scripts) are **obsolete** — keep the filled identity / code-touch tables as a historical pattern for the next expansion.
 
 **Launch status (2026-12-01):** implemented. See the master checklist at the end of this file. The sections below are the original worksheet and still show the beta-era notes.
 

@@ -41,6 +41,11 @@ from inventory_parser.item_inspect import (
 from inventory_parser.slot2_augs.build import Slot2Export, build_slot2_export, report_progress
 from inventory_parser.slot2_augs.chest_class import apply_resolved_classes_to_team
 from inventory_parser.slot2_augs.eqresource_gear_tier import apply_resolved_gear_tiers_to_team
+from inventory_parser.gear_mode import (
+    DEFAULT_GEAR_MODE,
+    bis_section_title,
+    normalize_gear_mode,
+)
 from inventory_parser.target_expansion import (
     default_target_expansion,
     format_target_expansion_label,
@@ -68,6 +73,7 @@ class ExportBundle:
     raid_bis: RaidBisExport | None = None
     item_inspect: ItemInspectExport | None = None
     target_expansion: str = field(default_factory=default_target_expansion)
+    gear_mode: str = DEFAULT_GEAR_MODE
 
 
 def release_export_memory() -> None:
@@ -88,6 +94,7 @@ def build_export_bundle(
     include_item_cards: bool = False,
     include_anniversary: bool = False,
     target_expansion: str | None = None,
+    gear_mode: str | None = None,
     session_weights: dict[str, float] | None = None,
     on_progress: Callable[[dict], None] | None = None,
     character_column_order: list[str] | None = None,
@@ -95,6 +102,7 @@ def build_export_bundle(
 ) -> ExportBundle:
     """Parse inputs and build reports for Excel/HTML export."""
     target = normalize_target_expansion(target_expansion)
+    mode = normalize_gear_mode(gear_mode)
     from inventory_parser.excel_theme import set_active_target_expansion
 
     set_active_target_expansion(target)
@@ -157,6 +165,7 @@ def build_export_bundle(
                 report,
                 inventory_paths=inventory_paths,
                 extra_spell_paths=spell_file_paths,
+                gear_mode=mode,
             ),
             target,
         )
@@ -167,6 +176,7 @@ def build_export_bundle(
                 report,
                 inventory_paths=inventory_paths,
                 extra_spell_paths=spell_file_paths,
+                gear_mode=mode,
             ),
             target,
         )
@@ -227,6 +237,7 @@ def build_export_bundle(
                 include_anniversary=include_anniversary,
                 session_weights=session_weights,
                 target_expansion=target,
+                gear_mode=mode,
                 on_progress=on_progress,
                 **slot2_kwargs,
             ),
@@ -249,6 +260,7 @@ def build_export_bundle(
                 catalog=type5_catalog,
                 catalog_html_by_page=type5_catalog_html_by_page,
                 catalog_item_html_by_id=type5_catalog_item_html_by_id,
+                gear_mode=mode,
                 on_progress=on_progress,
             ),
             target,
@@ -304,6 +316,7 @@ def build_export_bundle(
                 class_abbrs=type18_class_abbrs,
                 characters=type18_characters,
                 target_expansion=target,
+                gear_mode=mode,
                 on_progress=on_progress,
             ),
             target,
@@ -313,12 +326,13 @@ def build_export_bundle(
     raid_bis = None
     if include_raid_bis:
         bis_cfg = raid_bis_config(target)
+        section = bis_section_title(mode)
         if bis_cfg is None:
             label = format_target_expansion_label(target)
             if is_wip_expansion(target):
-                warnings.append(f"{label} Raid BiS not available yet.")
+                warnings.append(f"{label} {section} not available yet.")
             else:
-                warnings.append(f"Raid BiS is not available for {label}.")
+                warnings.append(f"{section} is not available for {label}.")
         else:
             raid_bis = build_raid_bis_export(
                 report,
@@ -329,6 +343,7 @@ def build_export_bundle(
                 hydrate=bool(raid_bis_hydrate),
                 embed_icons=bool(raid_bis_embed_icons),
                 expansion=target,
+                gear_mode=mode,
             )
             warnings.extend(raid_bis.warnings)
 
@@ -365,4 +380,5 @@ def build_export_bundle(
         raid_bis=raid_bis,
         item_inspect=item_inspect,
         target_expansion=target,
+        gear_mode=mode,
     )

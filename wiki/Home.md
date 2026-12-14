@@ -28,7 +28,7 @@ Installed copies check GitHub Releases when they open. If a newer version is ava
 |------|----------|
 | [[Getting Started]] | Requirements, download, EQ Folder, generate Excel / HTML / Both |
 | [[In-Game Output Files]] | `/outputfile` commands, naming, personas, SpellData / AchievementData |
-| [[Setup Screen]] | Roster, Expansion / Gear up to, Theme, gear tier colors, output format |
+| [[Setup Screen]] | Roster, Expansion / Gear up to, Gear options (Raid / Group / F2P; Group & F2P experimental), Theme, gear tier colors, output format |
 | [[Gear]] | Team Gear, Gear T-Level, Unmade Gear, Raid BiS, Missing Ores |
 | [[Spells]] | Missing Runes, Missing Spells, Useful Spells, Rune Inventory |
 | [[Augs]] | Type 7/8, Type 5, Type 18/19 |

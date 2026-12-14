@@ -123,9 +123,11 @@ def write_team_workbook(
     type18=None,
     raid_bis=None,
     target_expansion: str | None = None,
+    gear_mode: str | None = None,
 ) -> Path:
     """Write team gear workbook with item sheet and SOR gap tracking sheet."""
     from inventory_parser.excel_theme import set_active_target_expansion
+    from inventory_parser.gear_mode import uses_rank1_spells_only
     from inventory_parser.target_expansion import normalize_target_expansion
 
     if target_expansion is not None:
@@ -147,10 +149,11 @@ def write_team_workbook(
     _write_sor_gaps_sheet(ws_sor, report, slots_tab2)
 
     if spell_report is not None:
-        ws_runes = wb.create_sheet("Missing Runes")
-        _write_missing_runes_sheet(ws_runes, report, spell_report)
+        if not uses_rank1_spells_only(gear_mode):
+            ws_runes = wb.create_sheet("Missing Runes")
+            _write_missing_runes_sheet(ws_runes, report, spell_report)
         ws_list = wb.create_sheet(MISSING_SPELLS_SHEET_NAME)
-        _write_spell_list_sheet(ws_list, report, spell_report)
+        _write_spell_list_sheet(ws_list, report, spell_report, gear_mode=gear_mode)
 
     if missing_useful_report is not None and missing_useful_report.entries:
         ws_useful = wb.create_sheet(MISSING_USEFUL_SPELLS_SHEET_NAME)
@@ -217,7 +220,8 @@ def write_team_workbook(
         )
 
         append_raid_bis_sheet(wb, raid_bis)
-        append_missing_ores_sheet(wb, raid_bis)
+        if getattr(raid_bis, "gear_mode", "raid") == "raid" and raid_bis.catalog.vendor:
+            append_missing_ores_sheet(wb, raid_bis)
 
     apply_workbook_dark_mode(wb)
     return _save_with_fallback(wb, output_path)
@@ -760,14 +764,23 @@ def _write_spell_list_sheet(
     ws: Worksheet,
     team: TeamGearReport,
     spell_report: SpellRuneReport,
+    *,
+    gear_mode: str | None = None,
 ) -> None:
+    from inventory_parser.gear_mode import uses_rank1_spells_only
+
+    rank1_only = uses_rank1_spells_only(gear_mode)
     ws.sheet_properties.tabColor = "3D4A6E"
     last_row = _spell_list_last_row(len(spell_report.entries))
 
     row = _write_spell_sheet_banner(
         ws,
         title=MISSING_SPELLS_SHEET_NAME,
-        subtitle="Every missing Rank III spell from /outputfile missingspells",
+        subtitle=(
+            "Never-purchased Rank 1 spells from /outputfile missingspells (F2P)"
+            if rank1_only
+            else "Every missing Rank III spell from /outputfile missingspells"
+        ),
         merge_cols=5,
     )
 
@@ -825,13 +838,17 @@ def _write_spell_list_sheet(
         ws.freeze_panes = ws.cell(detail_header_row + 1, 1).coordinate
 
     row += 1
-    note = ws.cell(
-        row,
-        1,
-        "Rank III lines, plus unpurchased rank 1 spells shown as Rk. III with Not Purchased. "
-        "Rune tier matches spell level within each band. "
-        "Add blocks in spell_rune_bands.json for future level caps.",
+    note_text = (
+        "F2P accounts may only scribe Rank 1. Lists never-purchased Rank 1 spells "
+        "(no Rk. II / Rk. III upgrades). Missing Runes is omitted for F2P."
+        if rank1_only
+        else (
+            "Rank III lines, plus unpurchased rank 1 spells shown as Rk. III with Not Purchased. "
+            "Rune tier matches spell level within each band. "
+            "Add blocks in spell_rune_bands.json for future level caps."
+        )
     )
+    note = ws.cell(row, 1, note_text)
     note.font = FONT_LEGEND
     note.fill = FILL_SHEET
     note.alignment = _ALIGN_WRAP

@@ -101,6 +101,41 @@ class ItemInspectExport:
     expansion_data_uris: dict[str, str] = field(default_factory=dict)
 
 
+def _stat_block_to_pairs(block: StatBlock) -> list[list[str]]:
+    pairs: list[list[str]] = []
+    for i, label in enumerate(block.labels):
+        lab = str(label).strip()
+        if not lab:
+            continue
+        value = block.values[i] if i < len(block.values) else ""
+        pairs.append([lab, str(value)])
+    return pairs
+
+
+def _stat_block_from_raw(block: object) -> StatBlock | None:
+    """Accept pair-list blocks or legacy ``{labels, values}`` objects."""
+    if isinstance(block, list):
+        labels: list[str] = []
+        values: list[str] = []
+        for pair in block:
+            if not isinstance(pair, (list, tuple)) or not pair:
+                continue
+            lab = str(pair[0]).strip()
+            if not lab:
+                continue
+            labels.append(lab)
+            values.append(str(pair[1]) if len(pair) > 1 else "")
+        if labels:
+            return StatBlock(labels=labels, values=values)
+        return None
+    if isinstance(block, dict):
+        labels = [str(x) for x in (block.get("labels") or []) if str(x).strip()]
+        values = [str(x) for x in (block.get("values") or [])]
+        if labels:
+            return StatBlock(labels=labels, values=values[: len(labels)])
+    return None
+
+
 def inspect_to_dict(item: ItemInspect) -> dict:
     payload = {
         "name": item.name,
@@ -119,9 +154,9 @@ def inspect_to_dict(item: ItemInspect) -> dict:
         "augSlotsTop": _aug_slots_without_power_source(item.aug_slots_top),
         "augSlotsBottom": _aug_slots_without_power_source(item.aug_slots_bottom),
         "statBlocks": [
-            {"labels": list(block.labels), "values": list(block.values)}
+            pairs
             for block in item.stat_blocks
-            if block.labels
+            if (pairs := _stat_block_to_pairs(block))
         ],
         "effect": item.effect,
         "focus": item.focus,
@@ -139,12 +174,9 @@ def inspect_from_dict(raw: dict, *, item_id: int = 0) -> ItemInspect | None:
         return None
     blocks: list[StatBlock] = []
     for block in raw.get("statBlocks") or []:
-        if not isinstance(block, dict):
-            continue
-        labels = [str(x) for x in (block.get("labels") or []) if str(x).strip()]
-        values = [str(x) for x in (block.get("values") or [])]
-        if labels:
-            blocks.append(StatBlock(labels=labels, values=values[: len(labels)]))
+        parsed = _stat_block_from_raw(block)
+        if parsed is not None:
+            blocks.append(parsed)
     return ItemInspect(
         item_id=iid,
         name=name,

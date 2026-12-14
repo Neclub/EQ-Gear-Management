@@ -1,40 +1,20 @@
-"""Registry, multi-tier raidgear, weapons, spells, and scraper dry-run."""
+"""Registry, multi-tier raidgear, weapons, and spell-search parsing."""
 
 from __future__ import annotations
 
-import importlib.util
-import json
-import sys
-from pathlib import Path
-
-import pytest
-
 from inventory_parser.eqresource_expansions import scrapable_slugs
-from inventory_parser.slot2_augs.paths import (
-    is_cache_json_filename,
-    is_raid_bis_catalog_filename,
-)
-
-_ROOT = Path(__file__).resolve().parents[1]
-_SCRAPE_PATH = _ROOT / "scripts" / "scrape_all_raid_expansions.py"
-
-
-def _load_scrape_mod():
-    spec = importlib.util.spec_from_file_location(
-        "scrape_all_raid_expansions", _SCRAPE_PATH
-    )
-    assert spec and spec.loader
-    mod = importlib.util.module_from_spec(spec)
-    sys.modules[spec.name] = mod
-    spec.loader.exec_module(mod)
-    return mod
 from inventory_parser.raid_bis.catalog import (
     _merge_raidgear_candidates,
     fetch_raidgear_slot,
+    merge_hydrated,
     parse_item_page,
     parse_raidgear_html,
 )
 from inventory_parser.raid_bis.models import RaidGearCandidate, WEAPON_TYPE_SLOTS
+from inventory_parser.slot2_augs.paths import (
+    is_cache_json_filename,
+    is_raid_bis_catalog_filename,
+)
 from inventory_parser.spell_scrape import parse_spell_search_html, spell_search_url
 from inventory_parser.target_expansion import raid_bis_config
 
@@ -100,8 +80,6 @@ def test_parse_item_page_raid_tier_3_and_4() -> None:
 
 
 def test_merge_hydrated_preserves_raidgear_source() -> None:
-    from inventory_parser.raid_bis.catalog import merge_hydrated
-
     base = RaidGearCandidate(
         item_id=1,
         name="Ear Stub",
@@ -119,29 +97,6 @@ def test_merge_hydrated_preserves_raidgear_source() -> None:
     assert merged.source == "EQ Resource raidgear"
     assert merged.name == "Fancy Ear"
     assert merged.stats.get("ac") == 12
-
-
-def test_item_kind_classifies_jewelry_without_source_tag() -> None:
-    scrape_mod = _load_scrape_mod()
-    ear = RaidGearCandidate(
-        item_id=1, name="Fancy Ear", slots=frozenset({"Ear"}), source="EQ Resource"
-    )
-    assert scrape_mod._item_kind(ear) == "jewelry"
-    belt = RaidGearCandidate(
-        item_id=2, name="Belt", slots=frozenset({"Waist"}), source="EQ Resource"
-    )
-    assert scrape_mod._item_kind(belt) == "jewelry"
-    bow = RaidGearCandidate(
-        item_id=3,
-        name="Longbow of Fracture",
-        slots=frozenset({"Range"}),
-        source="EQ Resource",
-    )
-    assert scrape_mod._item_kind(bow) == "weapon"
-    orb = RaidGearCandidate(
-        item_id=4, name="Orb of Fracture", slots=frozenset({"Range"}), source="EQ Resource"
-    )
-    assert scrape_mod._item_kind(orb) == "jewelry"
 
 
 def test_merge_raidgear_candidates_prefers_richer_row() -> None:
@@ -235,118 +190,6 @@ def test_spell_search_url_includes_expac() -> None:
     assert "class=wiz" in url
     assert "expac=nos" in url
     assert "source=live" in url
-
-
-def test_scraper_dry_run_and_eqgm_web_export(tmp_path: Path) -> None:
-    scrape_mod = _load_scrape_mod()
-
-    assert scrape_mod.main(["--dry-run", "--only", "nos", "--no-export-cache"]) == 0
-
-    appdata = tmp_path / "appdata"
-    appdata.mkdir()
-    (appdata / "raid_bis_catalog.json").write_text(
-        json.dumps({"catalog": {"fetched_at": "2026-01-01T00:00:00+00:00", "items": []}}),
-        encoding="utf-8",
-    )
-    (appdata / "raid_bis_catalog_nos.json").write_text(
-        json.dumps({"catalog": {"fetched_at": "2026-01-01T00:00:00+00:00", "items": [1]}}),
-        encoding="utf-8",
-    )
-    (appdata / "raid_bis_item_cache.json").write_text(
-        json.dumps({"_version": 8, "1": {"ok": True}}),
-        encoding="utf-8",
-    )
-    export_dir = tmp_path / "cache"
-    written = scrape_mod.export_eqgm_web_cache(export_dir, appdata=appdata)
-    assert "raid_bis_catalog.json" in written
-    assert "raid_bis_catalog_nos.json" in written
-    assert "raid_bis_item_cache.json" in written
-    assert (export_dir / "raid_bis_catalog_nos.json").is_file()
-
-    spell_data = {
-        "version": 1,
-        "slug": "nos",
-        "expansion": "Night of Shadows",
-        "source": "https://spells.eqresource.com/spellsearch.php",
-        "fetched_at": "now",
-        "spells": {
-            "WIZ": {
-                "126|sample spell": {
-                    "level": 126,
-                    "name": "Sample Spell Rk. III",
-                    "expansion": "Night of Shadows",
-                    "spell_id": 1,
-                },
-                "100|old spell": {
-                    "level": 100,
-                    "name": "Old Spell Rk. III",
-                    "expansion": "Night of Shadows",
-                    "spell_id": 2,
-                },
-            }
-        },
-    }
-    spell_dir = tmp_path / "spell_catalogs"
-    scrape_mod.write_spell_catalog(spell_data, spell_dir)
-    # Also need LS/ToB/SoR-style rows that pass EXPANSION_BY_IMAGE for high-level rebuild.
-    ls_data = {
-        "version": 1,
-        "slug": "ls",
-        "expansion": "Laurion's Song",
-        "spells": {
-            "WIZ": {
-                "122|cloud": {
-                    "level": 122,
-                    "name": "Cloud Rk. III",
-                    "expansion": "Laurion's Song",
-                    "spell_id": 9,
-                }
-            }
-        },
-    }
-    scrape_mod.write_spell_catalog(ls_data, spell_dir)
-    out = tmp_path / "spell_expansions_121_130.json"
-    total = scrape_mod.rebuild_high_level_spell_catalog(spell_dir, out)
-    rebuilt = json.loads(out.read_text(encoding="utf-8"))
-    # NoS 126 row kept; level 100 dropped; LS 122 kept.
-    wiz = rebuilt["spells"]["WIZ"]
-    assert any(int(v["level"]) == 126 for v in wiz.values())
-    assert any(int(v["level"]) == 122 for v in wiz.values())
-    assert all(int(v["level"]) >= 121 for v in wiz.values())
-    assert total >= 2
-
-
-def test_select_expansions_rejects_unknown() -> None:
-    scrape_mod = _load_scrape_mod()
-
-    with pytest.raises(SystemExit):
-        scrape_mod.select_expansions(["not-a-real-expac"])
-    got = scrape_mod.select_expansions(["NoS", "sor"])
-    assert [e.slug for e in got] == ["nos", "sor"]
-    fof_only = scrape_mod.select_expansions(["fof"])
-    assert [e.slug for e in fof_only] == ["fof"]
-
-
-def test_sync_legacy_vendor_json_includes_fof(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    scrape_mod = _load_scrape_mod()
-    from inventory_parser.eqresource_expansions import EQRESOURCE_BY_SLUG
-
-    monkeypatch.setattr(scrape_mod, "data_dir", lambda: tmp_path)
-    items = [
-        {"name": "Band of Fortune", "item_id": 178733},
-        {"name": "Gilded Arm Armor Lining", "item_id": 1},
-        {"name": "Glowing Artful Strategem", "item_id": 2},
-        {"name": "Forlorn Head Armor of Veiled Whispers", "item_id": 3},
-        {"name": "Trunk of Treachery", "item_id": 4},
-        {"name": "Gilded Claymore of the Covetous", "item_id": 178760},
-    ]
-    path = scrape_mod.sync_legacy_vendor_json(EQRESOURCE_BY_SLUG["fof"], items)
-    assert path is not None
-    assert path.name == "fof_r1_vendor_items.json"
-    payload = json.loads(path.read_text(encoding="utf-8"))
-    names = {row["name"] for row in payload["items"]}
-    assert names == {"Band of Fortune", "Gilded Claymore of the Covetous"}
-    assert all(row["tier_code"] == "FOF-R1" for row in payload["items"])
 
 
 def test_parse_raidgear_weapon_row() -> None:

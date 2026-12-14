@@ -51,7 +51,7 @@ Files named like:
 
 Example: `Healub_bristle-CLR-MissingSpells.txt`
 
-From `/outputfile missingspells`. One line per spell: `level` + tab + `spell name`. Rank 1 spells that were never purchased are listed by name only (EverQuest does not write `Rk. I`). Rank is only `Rk. II` or `Rk. III`; roman numerals in the spell name (for example Yaulp XIX) are the spell line, not rank. EQGM treats never-purchased rank 1 and missing Rk. II as missing Rk. III. The **CLASS** in the MissingSpells filename identifies the persona for pairing files; class-tagged inventory filenames use the same abbreviation. Column labels and useful-spell matching prefer the worn Chest class when it can be resolved.
+From `/outputfile missingspells`. One line per spell: `level` + tab + `spell name`. Rank 1 spells that were never purchased are listed by name only (EverQuest does not write `Rk. I`). Rank is only `Rk. II` or `Rk. III`; roman numerals in the spell name (for example Yaulp XIX) are the spell line, not rank. In Raid/Group mode EQGM treats never-purchased rank 1 and missing Rk. II as missing Rk. III. In **F2P** mode only never-purchased Rank 1 lines are listed (no Rk. II / Rk. III upgrades), and Missing Runes is omitted. The **CLASS** in the MissingSpells filename identifies the persona for pairing files; class-tagged inventory filenames use the same abbreviation. Column labels and useful-spell matching prefer the worn Chest class when it can be resolved.
 
 You can put spell files:
 

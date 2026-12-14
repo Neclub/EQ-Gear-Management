@@ -650,8 +650,17 @@ def test_html_item_cards_are_shared_lookup(tmp_path: Path) -> None:
     card = cards["175807"]
     assert card["name"] == "Exarch Breastplate of Resonant Fracture"
     assert card["reqLevel"] == "130"
-    assert any(block["labels"][0] == "AC" for block in card["statBlocks"])
-    assert any(block["labels"][0] == "Magic" for block in card["statBlocks"])
+    def _block_first_label(block: object) -> str:
+        if isinstance(block, list) and block and isinstance(block[0], list):
+            return str(block[0][0] or "")
+        if isinstance(block, dict):
+            labels = block.get("labels") or []
+            return str(labels[0] or "") if labels else ""
+        return ""
+
+    assert any(_block_first_label(block) == "AC" for block in card["statBlocks"])
+    assert any(_block_first_label(block) == "Magic" for block in card["statBlocks"])
+    assert "function normalizeInspectStatBlock" in text
     gear = next(s for s in report["sections"] if s["id"] == "team_gear")
     for row in gear["data"]["rows"]:
         for cell in row["cells"]:

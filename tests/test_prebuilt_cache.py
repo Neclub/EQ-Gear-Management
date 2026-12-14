@@ -1,7 +1,8 @@
-"""Tests for seeding AppData from the EQGM-Web GitHub prebuilt cache."""
+"""Tests for seeding AppData from the EQGM-Web GitHub Release cache zip."""
 
 from __future__ import annotations
 
+import hashlib
 import io
 import json
 import zipfile
@@ -16,6 +17,7 @@ from inventory_parser.prebuilt_cache import (
     apply_zip_to_appdata,
     merge_catalog_file,
     merge_map_cache,
+    parse_sha256_digest,
     seed_prebuilt_cache,
 )
 from inventory_parser.raid_bis.catalog import ITEM_CACHE_VERSION
@@ -26,12 +28,24 @@ from inventory_parser.slot2_augs.paths import clear_disk_caches
 PNG_MIN = b"\x89PNG\r\n\x1a\n" + b"\x00" * 8
 
 
-def _make_cache_zip(members: dict[str, bytes]) -> bytes:
+def _make_cache_zip(members: dict[str, bytes], *, prefix: str = "cache/") -> bytes:
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as zf:
         for rel, data in members.items():
-            zf.writestr(f"EQGM-Web-main/cache/{rel}", data)
+            zf.writestr(f"{prefix}{rel}", data)
     return buf.getvalue()
+
+
+def _sha256(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def test_parse_sha256_digest_hex_and_sha256sum() -> None:
+    digest = "a" * 64
+    assert parse_sha256_digest(digest) == digest
+    assert parse_sha256_digest(f"{digest}  eqgm-cache.zip\n") == digest
+    with pytest.raises(ValueError):
+        parse_sha256_digest("not-a-digest")
 
 
 def test_merge_map_local_wins() -> None:
@@ -139,11 +153,25 @@ def test_apply_zip_merges_json_and_copies_sharded_icon(tmp_path: Path) -> None:
     assert (tmp_path / "item_icons" / "expac-tol.jpg").is_file()
 
 
+def test_apply_zip_accepts_legacy_repo_zipball_prefix(tmp_path: Path) -> None:
+    zip_bytes = _make_cache_zip(
+        {
+            "item_class_cache.json": json.dumps(
+                {"10": {"classes": ["WAR"], "fetched_at": "2026-09-01T00:00:00+00:00"}}
+            ).encode("utf-8")
+        },
+        prefix="EQGM-Web-main/cache/",
+    )
+    result = apply_zip_to_appdata(zip_bytes, dest_root=tmp_path)
+    assert result.ok is True
+    assert "item_class_cache.json" in result.files_written
+
+
 def test_apply_zip_rejects_zip_slip(tmp_path: Path) -> None:
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as zf:
-        zf.writestr("EQGM-Web-main/cache/../evil.json", b"{}")
-        zf.writestr("EQGM-Web-main/cache/item_icons/../../outside.png", PNG_MIN)
+        zf.writestr("cache/../evil.json", b"{}")
+        zf.writestr("cache/item_icons/../../outside.png", PNG_MIN)
     result = apply_zip_to_appdata(buf.getvalue(), dest_root=tmp_path)
     assert result.ok is True
     assert not (tmp_path / "evil.json").exists()
@@ -156,15 +184,16 @@ def test_seed_skips_when_sha_matches(tmp_path: Path, monkeypatch: pytest.MonkeyP
         lambda: tmp_path,
     )
     (tmp_path / "eqresource_aug_cache.json").write_text("{}", encoding="utf-8")
+    digest = "a" * 64
     (tmp_path / META_FILENAME).write_text(
-        json.dumps({"sha": "abc123"}),
+        json.dumps({"sha": digest}),
         encoding="utf-8",
     )
     called = {"zip": False, "sha": 0}
 
     def _sha() -> str:
         called["sha"] += 1
-        return "abc123"
+        return digest
 
     def _zip() -> bytes:
         called["zip"] = True
@@ -181,7 +210,7 @@ def test_seed_skips_when_sha_matches(tmp_path: Path, monkeypatch: pytest.MonkeyP
     assert called["zip"] is False
     assert called["sha"] == 1
     meta = json.loads((tmp_path / META_FILENAME).read_text(encoding="utf-8"))
-    assert meta["sha"] == "abc123"
+    assert meta["sha"] == digest
     assert meta.get("checked_at")
 
 
@@ -195,14 +224,14 @@ def test_seed_skips_github_when_checked_recently(
     (tmp_path / "eqresource_aug_cache.json").write_text("{}", encoding="utf-8")
     checked = datetime.now().astimezone().isoformat(timespec="seconds")
     (tmp_path / META_FILENAME).write_text(
-        json.dumps({"sha": "abc123", "checked_at": checked}),
+        json.dumps({"sha": "a" * 64, "checked_at": checked}),
         encoding="utf-8",
     )
     called = {"sha": False, "zip": False}
 
     def _sha() -> str:
         called["sha"] = True
-        return "abc123"
+        return "a" * 64
 
     def _zip() -> bytes:
         called["zip"] = True
@@ -216,7 +245,7 @@ def test_seed_skips_github_when_checked_recently(
     assert result.ok is True
     assert result.skipped is True
     assert result.reason == "recently_checked"
-    assert result.sha == "abc123"
+    assert result.sha == "a" * 64
     assert called["sha"] is False
     assert called["zip"] is False
 
@@ -232,15 +261,16 @@ def test_seed_checks_github_when_checked_at_stale(
     stale = (datetime.now().astimezone() - timedelta(hours=13)).isoformat(
         timespec="seconds"
     )
+    digest = "b" * 64
     (tmp_path / META_FILENAME).write_text(
-        json.dumps({"sha": "abc123", "checked_at": stale}),
+        json.dumps({"sha": digest, "checked_at": stale}),
         encoding="utf-8",
     )
     called = {"sha": 0}
 
     def _sha() -> str:
         called["sha"] += 1
-        return "abc123"
+        return digest
 
     result = seed_prebuilt_cache(
         dest_root=tmp_path,
@@ -262,6 +292,20 @@ def test_seed_fail_open_on_network_error(tmp_path: Path) -> None:
     assert result.error is not None
 
 
+def test_seed_fail_open_on_sha_mismatch(tmp_path: Path) -> None:
+    zip_bytes = _make_cache_zip({"item_class_cache.json": b"{}"})
+    result = seed_prebuilt_cache(
+        dest_root=tmp_path,
+        fetch_sha=lambda: "0" * 64,
+        download_zip=lambda: zip_bytes,
+    )
+    assert result.ok is False
+    assert result.skipped is True
+    assert result.reason == "download_failed"
+    assert "mismatch" in (result.error or "").lower()
+    assert not (tmp_path / "item_class_cache.json").exists()
+
+
 def test_seed_downloads_and_writes_meta(tmp_path: Path) -> None:
     zip_bytes = _make_cache_zip(
         {
@@ -271,9 +315,10 @@ def test_seed_downloads_and_writes_meta(tmp_path: Path) -> None:
             "item_icons/0/42.png": PNG_MIN,
         }
     )
+    digest = _sha256(zip_bytes)
     result = seed_prebuilt_cache(
         dest_root=tmp_path,
-        fetch_sha=lambda: "sha-new",
+        fetch_sha=lambda: digest,
         download_zip=lambda: zip_bytes,
     )
     assert result.ok is True
@@ -281,9 +326,10 @@ def test_seed_downloads_and_writes_meta(tmp_path: Path) -> None:
     assert "item_class_cache.json" in result.files_written
     assert result.icons_copied == 1
     meta = json.loads((tmp_path / META_FILENAME).read_text(encoding="utf-8"))
-    assert meta["sha"] == "sha-new"
+    assert meta["sha"] == digest
     assert meta.get("checked_at")
     assert meta.get("pulled_at")
+    assert meta.get("release_tag") == "cache-latest"
     assert resolve_icon_png_path("42", cache_dir=tmp_path / "item_icons") is not None
 
 

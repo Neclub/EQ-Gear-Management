@@ -2085,3 +2085,132 @@ def test_raid_bis_follows_gear_up_to_expansion():
     assert hot.raid_bis is not None
     assert hot.raid_bis.expansion == "House of Thule"
 
+
+def test_compare_marks_weaker_catalog_pick_as_lower():
+    strong = _cand(
+        item_id=100,
+        name="Raid Chest",
+        stats={"ac": 900, "hp": 20000, "hstr": 80},
+        classes=frozenset({"WAR"}),
+        slots=frozenset({"Chest"}),
+        tier="T2",
+    )
+    weak = _cand(
+        item_id=200,
+        name="Group Chest",
+        stats={"ac": 400, "hp": 10000, "hstr": 30},
+        classes=frozenset({"WAR"}),
+        slots=frozenset({"Chest"}),
+        tier="T1",
+    )
+    ch = CharacterGear(
+        character="Warlub",
+        server="test",
+        filepath="x",
+        class_abbr="WAR",
+    )
+    ch.slots["Chest"] = EquippedItem(name=strong.name, item_id=strong.item_id)
+    report = compare_character(
+        ch, [weak], equipped_stats={100: strong}, gear_mode="group"
+    )
+    chest = next(s for s in report.slots if s.gear_slot == "Chest")
+    assert chest.status == "lower"
+    assert chest.recommended_id == 200
+    assert chest.score_gain == 0.0
+    assert "Equipped scores higher" in chest.note
+    assert report.slots_changed == 0
+    assert report.total_deltas == {}
+
+
+def test_compare_empty_slot_note_uses_section_title():
+    ch = CharacterGear(
+        character="Warlub",
+        server="test",
+        filepath="x",
+        class_abbr="WAR",
+    )
+    report = compare_character(ch, [], gear_mode="f2p")
+    chest = next(s for s in report.slots if s.gear_slot == "Chest")
+    assert chest.status == "unknown"
+    assert "F2P BiS" in chest.note
+    assert "raid item" not in chest.note.casefold()
+
+
+def test_should_skip_placeholder_group_names():
+    from inventory_parser.raid_bis.catalog import should_skip_name
+
+    assert should_skip_name("all charm")
+    assert should_skip_name("all finger //GGMM AC")
+    assert should_skip_name("all shield")
+    assert not should_skip_name("Legionnaire Bracer of Sworn Devotion")
+
+
+def test_fetch_catalog_refetches_empty_vendor_stub(tmp_path: Path, monkeypatch):
+    import json
+
+    from inventory_parser.raid_bis.catalog import fetch_catalog
+    from inventory_parser.raid_bis.models import RaidVendorCatalog, RaidVendorItem
+
+    monkeypatch.setattr(
+        "inventory_parser.raid_bis.catalog.appdata_dir",
+        lambda: tmp_path,
+    )
+    cache_payload = {
+        "catalog": {
+            "fetched_at": "2026-09-01T00:00:00+00:00",
+            "urls": ["https://tds.eqresource.com/raidarmor.php"],
+            "items": [
+                {
+                    "item_id": 1,
+                    "name": "Test Chest",
+                    "stats": {"ac": 10},
+                    "classes": ["WAR"],
+                    "slots": ["Chest"],
+                    "tier": "T1",
+                }
+            ],
+            "expansion": "tds",
+        },
+        "vendor": {
+            "currencyName": "Raid coins",
+            "currencyId": None,
+            "currencyIconId": None,
+            "url": "https://tds.eqresource.com/raidvendor.php",
+            "warning": None,
+            "items": [],
+        },
+    }
+    (tmp_path / "raid_bis_catalog_tds.json").write_text(
+        json.dumps(cache_payload),
+        encoding="utf-8",
+    )
+
+    live = RaidVendorCatalog(
+        currency_name="Sebilisian Coin",
+        currency_id=1,
+        items=[
+            RaidVendorItem(item_id=99, name="Head Armor Lining", cost=5, is_ore=True)
+        ],
+        url="https://tds.eqresource.com/raidvendor.php",
+    )
+    calls: list[bool] = []
+
+    def fake_load_vendor(**kwargs):
+        calls.append(bool(kwargs.get("allow_network")))
+        return live
+
+    monkeypatch.setattr(
+        "inventory_parser.raid_bis.catalog._load_vendor",
+        fake_load_vendor,
+    )
+    catalog = fetch_catalog(
+        expansion="The Darkened Sea",
+        allow_network=True,
+        hydrate=False,
+    )
+    assert catalog.from_cache is True
+    assert calls == [True]
+    assert catalog.vendor is not None
+    assert len(catalog.vendor.items) == 1
+    assert catalog.vendor.currency_name == "Sebilisian Coin"
+

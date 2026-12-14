@@ -1,4 +1,4 @@
-"""Seed %LOCALAPPDATA%\\EQGM\\ caches from the EQGM-Web GitHub prebuilt cache."""
+"""Seed %LOCALAPPDATA%\\EQGM\\ caches from the EQGM-Web GitHub Release zip."""
 
 from __future__ import annotations
 
@@ -24,27 +24,31 @@ from inventory_parser.slot2_augs.paths import (
     ICON_CACHE_DIRNAME,
     appdata_dir,
     is_cache_json_filename,
+    is_group_bis_catalog_filename,
     is_raid_bis_catalog_filename,
 )
 
 GITHUB_OWNER = "Neclub"
 GITHUB_REPO = "EQGM-Web"
-GITHUB_API_HOST = "api.github.com"
 GITHUB_DOWNLOAD_HOST = "github.com"
-CODELOAD_HOST = "codeload.github.com"
 USER_AGENT = "EQGM (prebuilt cache; local tool)"
 
-CACHE_CONTENTS_URL = (
-    f"https://{GITHUB_API_HOST}/repos/{GITHUB_OWNER}/{GITHUB_REPO}/contents/cache?ref=main"
+CACHE_RELEASE_TAG = "cache-latest"
+CACHE_ZIP_ASSET = "eqgm-cache.zip"
+CACHE_SHA_ASSET = "eqgm-cache.sha256"
+CACHE_SHA_URL = (
+    f"https://{GITHUB_DOWNLOAD_HOST}/{GITHUB_OWNER}/{GITHUB_REPO}"
+    f"/releases/download/{CACHE_RELEASE_TAG}/{CACHE_SHA_ASSET}"
 )
-ZIPBALL_URL = (
-    f"https://{CODELOAD_HOST}/{GITHUB_OWNER}/{GITHUB_REPO}/zip/refs/heads/main"
+CACHE_ZIP_URL = (
+    f"https://{GITHUB_DOWNLOAD_HOST}/{GITHUB_OWNER}/{GITHUB_REPO}"
+    f"/releases/download/{CACHE_RELEASE_TAG}/{CACHE_ZIP_ASSET}"
 )
 
 META_FILENAME = "prebuilt_cache_meta.json"
 _TIMEOUT_SECONDS = 15
 _DOWNLOAD_TIMEOUT_SECONDS = 180
-_MAX_API_BYTES = 1_048_576
+_MAX_SHA_BYTES = 4096
 _MAX_ZIP_BYTES = 150 * 1024 * 1024
 _MAX_URL_LENGTH = 500
 # Skip the GitHub SHA request when catalogs are on disk and were confirmed recently.
@@ -52,7 +56,6 @@ _SHA_CHECK_MAX_AGE_SECONDS = 12 * 60 * 60
 
 _ALLOWED_ZIP_REDIRECT_HOSTS = frozenset(
     {
-        CODELOAD_HOST,
         GITHUB_DOWNLOAD_HOST,
         "objects.githubusercontent.com",
         "release-assets.githubusercontent.com",
@@ -72,10 +75,11 @@ _MAP_FILENAMES = frozenset(
     }
 )
 # Whole-catalog / profile snapshots: prefer newer fetched_at, else keep local.
-# raid_bis_catalog.json and raid_bis_catalog_{slug}.json use the same merge.
+# raid/group_bis_catalog.json and *_catalog_{slug}.json use the same merge.
 _CATALOG_FILENAMES = frozenset(
     {
         "raid_bis_catalog.json",
+        "group_bis_catalog.json",
         "eqresource_search_cache.json",
         "eqresource_type18_catalog_cache.json",
         "raidloot_cache.json",
@@ -93,6 +97,7 @@ _PROFILE_CATALOG_FILENAMES = frozenset(
 _ICON_NAME_RE = re.compile(r"^(\d+)\.png$")
 _EXPAC_NAME_RE = re.compile(r"^expac-[a-z0-9_-]+\.(jpg|png)$", re.IGNORECASE)
 _SHARD_RE = re.compile(r"^\d+$")
+_SHA256_HEX_RE = re.compile(r"^[0-9a-fA-F]{64}$")
 
 StatusFn = Callable[[str], None]
 
@@ -110,18 +115,8 @@ class SeedResult:
     error: str | None = None
 
 
-class _SameHostHttpsRedirectHandler(urllib.request.HTTPRedirectHandler):
-    """Follow HTTPS redirects only while the host stays on the GitHub API."""
-
-    def redirect_request(self, req, fp, code, msg, headers, newurl):
-        parsed = urlparse(newurl)
-        if parsed.scheme != "https" or parsed.hostname != GITHUB_API_HOST:
-            raise urllib.error.URLError("Refusing redirect away from GitHub API.")
-        return super().redirect_request(req, fp, code, msg, headers, newurl)
-
-
 class _ZipDownloadRedirectHandler(urllib.request.HTTPRedirectHandler):
-    """Follow HTTPS redirects only to GitHub download / codeload hosts."""
+    """Follow HTTPS redirects only to GitHub download / release CDN hosts."""
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         parsed = urlparse(newurl)
@@ -173,11 +168,15 @@ def _checked_at_is_fresh(meta: dict) -> bool:
 
 
 def _local_cache_present(root: Path) -> bool:
-    from inventory_parser.slot2_augs.paths import list_raid_bis_catalog_files
+    from inventory_parser.slot2_augs.paths import (
+        list_group_bis_catalog_files,
+        list_raid_bis_catalog_files,
+    )
 
     return (
         any((root / name).is_file() for name in CACHE_FILENAMES)
         or bool(list_raid_bis_catalog_files(root))
+        or bool(list_group_bis_catalog_files(root))
         or (
             (root / ICON_CACHE_DIRNAME).is_dir()
             and any((root / ICON_CACHE_DIRNAME).rglob("*.png"))
@@ -197,6 +196,7 @@ def _save_meta(sha: str, *, root: Path | None = None, pulled: bool = True) -> No
     payload = {
         "sha": sha,
         "repo": f"{GITHUB_OWNER}/{GITHUB_REPO}",
+        "release_tag": CACHE_RELEASE_TAG,
         "checked_at": now,
     }
     if pulled:
@@ -218,50 +218,48 @@ def delete_prebuilt_meta() -> bool:
         return False
 
 
-def fetch_cache_tree_sha(timeout: float = _TIMEOUT_SECONDS) -> str:
-    """Return the GitHub tree SHA (or a stable fingerprint) for ``cache/``."""
-    # Prefer the object form so we get the real tree SHA when GitHub supports it.
+def parse_sha256_digest(text: str) -> str:
+    """Parse a one-line hex digest (optionally ``hex  filename`` sha256sum form)."""
+    lines = [ln.strip() for ln in (text or "").splitlines() if ln.strip()]
+    if not lines:
+        raise ValueError("Empty cache SHA-256 digest.")
+    token = lines[0].split()[0]
+    if not _SHA256_HEX_RE.fullmatch(token):
+        raise ValueError("Invalid cache SHA-256 digest.")
+    return token.lower()
+
+
+def fetch_cache_release_sha(timeout: float = _TIMEOUT_SECONDS) -> str:
+    """Return the SHA-256 hex digest published next to ``eqgm-cache.zip``."""
+    if not isinstance(CACHE_SHA_URL, str) or len(CACHE_SHA_URL) > _MAX_URL_LENGTH:
+        raise ValueError("Unexpected SHA URL.")
     req = urllib.request.Request(
-        CACHE_CONTENTS_URL,
+        CACHE_SHA_URL,
         headers={
             "User-Agent": USER_AGENT,
-            "Accept": "application/vnd.github.object+json",
+            "Accept": "text/plain,*/*",
         },
     )
-    opener = urllib.request.build_opener(_SameHostHttpsRedirectHandler)
+    opener = urllib.request.build_opener(_ZipDownloadRedirectHandler)
     with opener.open(req, timeout=timeout) as resp:
         final = urlparse(resp.geturl())
-        if final.scheme != "https" or final.hostname != GITHUB_API_HOST:
-            raise ValueError("Unexpected GitHub response host.")
-        body = resp.read(_MAX_API_BYTES + 1)
-    if len(body) > _MAX_API_BYTES:
-        raise ValueError("GitHub response too large.")
-    data = json.loads(body.decode("utf-8"))
-    if isinstance(data, dict) and data.get("sha"):
-        return str(data["sha"])
-    if isinstance(data, list):
-        parts: list[str] = []
-        for entry in data:
-            if not isinstance(entry, dict):
-                continue
-            name = str(entry.get("name") or "")
-            sha = str(entry.get("sha") or "")
-            if name and sha:
-                parts.append(f"{name}:{sha}")
-        if not parts:
-            raise ValueError("Empty GitHub cache listing.")
-        return hashlib.sha1("\n".join(sorted(parts)).encode("utf-8")).hexdigest()
-    raise ValueError("Unexpected GitHub cache listing.")
+        host = (final.hostname or "").lower()
+        if final.scheme != "https" or host not in _ALLOWED_ZIP_REDIRECT_HOSTS:
+            raise ValueError("Unexpected SHA download host.")
+        body = resp.read(_MAX_SHA_BYTES + 1)
+    if len(body) > _MAX_SHA_BYTES:
+        raise ValueError("Cache SHA response too large.")
+    return parse_sha256_digest(body.decode("utf-8"))
 
 
-def _download_zipball() -> bytes:
-    if not isinstance(ZIPBALL_URL, str) or len(ZIPBALL_URL) > _MAX_URL_LENGTH:
-        raise ValueError("Unexpected zip URL.")
+def _download_https_bytes(url: str, *, accept: str, max_bytes: int) -> bytes:
+    if not isinstance(url, str) or len(url) > _MAX_URL_LENGTH:
+        raise ValueError("Unexpected download URL.")
     req = urllib.request.Request(
-        ZIPBALL_URL,
+        url,
         headers={
             "User-Agent": USER_AGENT,
-            "Accept": "application/zip",
+            "Accept": accept,
         },
     )
     opener = urllib.request.build_opener(_ZipDownloadRedirectHandler)
@@ -269,12 +267,12 @@ def _download_zipball() -> bytes:
         final = urlparse(resp.geturl())
         host = (final.hostname or "").lower()
         if final.scheme != "https" or host not in _ALLOWED_ZIP_REDIRECT_HOSTS:
-            raise ValueError("Unexpected zip download host.")
+            raise ValueError("Unexpected download host.")
         length_hdr = resp.headers.get("Content-Length")
         if length_hdr is not None:
             try:
-                if int(length_hdr) > _MAX_ZIP_BYTES:
-                    raise ValueError("Prebuilt cache zip is too large.")
+                if int(length_hdr) > max_bytes:
+                    raise ValueError("Prebuilt cache download is too large.")
             except ValueError as exc:
                 if "too large" in str(exc):
                     raise
@@ -285,10 +283,18 @@ def _download_zipball() -> bytes:
             if not chunk:
                 break
             written += len(chunk)
-            if written > _MAX_ZIP_BYTES:
-                raise ValueError("Prebuilt cache zip is too large.")
+            if written > max_bytes:
+                raise ValueError("Prebuilt cache download is too large.")
             buf.write(chunk)
-    data = buf.getvalue()
+    return buf.getvalue()
+
+
+def _download_cache_zip() -> bytes:
+    data = _download_https_bytes(
+        CACHE_ZIP_URL,
+        accept="application/zip,application/octet-stream,*/*",
+        max_bytes=_MAX_ZIP_BYTES,
+    )
     if len(data) < 4 or data[:2] != b"PK":
         raise ValueError("Downloaded file is not a zip archive.")
     return data
@@ -296,7 +302,7 @@ def _download_zipball() -> bytes:
 
 def _cache_relative_path(member_name: str) -> str | None:
     """Return path under cache/ for a zip member, or None if not allowed."""
-    # Zip members look like EQGM-Web-main/cache/...
+    # Release zip members look like cache/... (repo zipball used EQGM-Web-*/cache/...).
     parts = member_name.replace("\\", "/").split("/")
     try:
         idx = parts.index("cache")
@@ -309,7 +315,11 @@ def _cache_relative_path(member_name: str) -> str | None:
 
 
 def _is_catalog_merge_filename(name: str) -> bool:
-    return name in _CATALOG_FILENAMES or is_raid_bis_catalog_filename(name)
+    return (
+        name in _CATALOG_FILENAMES
+        or is_raid_bis_catalog_filename(name)
+        or is_group_bis_catalog_filename(name)
+    )
 
 
 def _is_allowed_cache_member(rel: str) -> bool:
@@ -368,9 +378,13 @@ def _load_local_json(path: Path) -> dict:
     return data if isinstance(data, dict) else {}
 
 
-def _write_json(path: Path, data: dict) -> None:
+def _write_json(path: Path, data: dict, *, compact: bool = False) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+    if compact:
+        text = json.dumps(data, separators=(",", ":"), ensure_ascii=False)
+    else:
+        text = json.dumps(data, indent=2)
+    path.write_text(text, encoding="utf-8")
 
 
 def merge_map_cache(local: dict, remote: dict, *, require_item_version: bool = False) -> dict:
@@ -428,6 +442,7 @@ def _merge_json_file(name: str, local_path: Path, remote_bytes: bytes) -> bool:
     if remote is None:
         return False
     local = _load_local_json(local_path)
+    compact = name == "raid_bis_item_cache.json"
     if name in _MAP_FILENAMES:
         merged = merge_map_cache(
             local,
@@ -438,7 +453,7 @@ def _merge_json_file(name: str, local_path: Path, remote_bytes: bytes) -> bool:
             return False
         if merged == local and local_path.is_file():
             return False
-        _write_json(local_path, merged)
+        _write_json(local_path, merged, compact=compact)
         return True
     if _is_catalog_merge_filename(name):
         merged = merge_catalog_file(
@@ -450,12 +465,12 @@ def _merge_json_file(name: str, local_path: Path, remote_bytes: bytes) -> bool:
             return False
         if merged == local and local_path.is_file():
             return False
-        _write_json(local_path, merged)
+        _write_json(local_path, merged, compact=compact)
         return True
     # Unknown but allowlisted name: copy only if missing.
     if local_path.is_file():
         return False
-    _write_json(local_path, remote)
+    _write_json(local_path, remote, compact=compact)
     return True
 
 
@@ -500,7 +515,7 @@ def _copy_icon_member(rel: str, data: bytes, dest_root: Path) -> bool:
 
 
 def apply_zip_to_appdata(zip_bytes: bytes, *, dest_root: Path | None = None) -> SeedResult:
-    """Extract and merge allowlisted cache members from a zipball into AppData."""
+    """Extract and merge allowlisted cache members from a release zip into AppData."""
     root = dest_root if dest_root is not None else appdata_dir()
     root.mkdir(parents=True, exist_ok=True)
     files_written: list[str] = []
@@ -554,7 +569,7 @@ def seed_prebuilt_cache(
     download_zip: Callable[[], bytes] | None = None,
 ) -> SeedResult:
     """
-    Pull the EQGM-Web ``cache/`` tree into AppData when missing or outdated.
+    Pull the EQGM-Web ``cache-latest`` release zip into AppData when missing or outdated.
 
     Fail-open: network or parse errors return ``ok=False`` without raising so
     Generate Report can continue with live fetches.
@@ -581,10 +596,10 @@ def seed_prebuilt_cache(
         )
 
     try:
-        sha_fn = fetch_sha or fetch_cache_tree_sha
+        sha_fn = fetch_sha or fetch_cache_release_sha
         sha = sha_fn()
     except (urllib.error.URLError, TimeoutError, ValueError, OSError, json.JSONDecodeError) as exc:
-        record_problem(f"Prebuilt cache: could not check GitHub ({exc})")
+        record_problem(f"Prebuilt cache: could not check GitHub Release ({exc})")
         return SeedResult(ok=False, skipped=True, reason="sha_check_failed", error=str(exc))
 
     if (
@@ -598,10 +613,13 @@ def seed_prebuilt_cache(
             record_problem(f"Prebuilt cache: could not save meta ({exc})")
         return SeedResult(ok=True, skipped=True, reason="up_to_date", sha=sha)
 
-    _status("Downloading catalog cache from GitHub…")
+    _status("Downloading catalog cache release from GitHub…")
     try:
-        zip_fn = download_zip or _download_zipball
+        zip_fn = download_zip or _download_cache_zip
         zip_bytes = zip_fn()
+        digest = hashlib.sha256(zip_bytes).hexdigest()
+        if digest != sha:
+            raise ValueError("Prebuilt cache zip SHA-256 mismatch.")
     except (urllib.error.URLError, TimeoutError, ValueError, OSError) as exc:
         record_problem(f"Prebuilt cache: download failed ({exc})")
         return SeedResult(ok=False, skipped=True, reason="download_failed", sha=sha, error=str(exc))
@@ -611,7 +629,7 @@ def seed_prebuilt_cache(
     try:
         staging_dir.mkdir(parents=True, exist_ok=True)
         with tempfile.NamedTemporaryFile(
-            prefix="eqgm-web-cache-",
+            prefix="eqgm-cache-",
             suffix=".zip",
             dir=str(staging_dir),
             delete=False,
@@ -645,5 +663,5 @@ def seed_prebuilt_cache(
     if result.icons_copied:
         detail_parts.append(f"{result.icons_copied} icons")
     detail = ", ".join(detail_parts) if detail_parts else "no changes"
-    record_cache("Prebuilt GitHub cache", detail)
+    record_cache("Prebuilt GitHub cache", f"Release {CACHE_ZIP_ASSET}: {detail}")
     return result

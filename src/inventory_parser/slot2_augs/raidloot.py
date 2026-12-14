@@ -176,6 +176,8 @@ class AugCandidate:
     source: str = ""
     stats: dict[str, int] = field(default_factory=dict)
     aug_types: frozenset[int] = field(default_factory=frozenset)
+    # True when EQ Resource marks the aug Prestige (subscription-only).
+    prestige: bool = False
 
     def lore_group_key(self) -> str:
         """Casefolded lore-group id/name, or empty when the aug is not grouped."""
@@ -645,6 +647,10 @@ def _parse_aug_block(
         lore = True
     if item_id == ARTISANS_PRIZE_ID:
         lore = True
+    prestige = bool(
+        re.search(r'class="itemflag"\s*>\s*PRESTIGE\s*<', detail, re.IGNORECASE)
+        or re.search(r"\bPRESTIGE\b", _html_to_text(detail), re.IGNORECASE)
+    )
 
     return AugCandidate(
         item_id=item_id,
@@ -666,6 +672,7 @@ def _parse_aug_block(
         aug_types=parse_aug_slot_types(detail) or (
             TYPE78_AUG_TYPES if item_id == ARTISANS_PRIZE_ID else frozenset()
         ),
+        prestige=prestige,
     )
 
 
@@ -863,6 +870,7 @@ def _candidate_from_dict(d: dict, profile: ProfileId) -> AugCandidate:
         source=d.get("source", ""),
         stats=stats,
         aug_types=frozenset(int(t) for t in (d.get("aug_types") or []) if str(t).isdigit()),
+        prestige=bool(d.get("prestige", False)),
     )
 
 
@@ -885,6 +893,7 @@ def _candidate_to_dict(a: AugCandidate) -> dict:
         "stats": dict(a.stats or a.effective_stats()),
         "stats_v": 2,
         "aug_types": sorted(a.aug_types),
+        "prestige": bool(a.prestige),
     }
 
 

@@ -34,6 +34,12 @@ from inventory_parser.character_column_order import (
     saved_output_format,
     tier_colors_are_custom,
 )
+from inventory_parser.gear_mode import (
+    default_gear_mode,
+    normalize_gear_mode,
+    save_gear_mode,
+    saved_gear_mode,
+)
 from inventory_parser.target_expansion import (
     default_target_expansion,
     dropdown_payload,
@@ -356,6 +362,8 @@ class WebApi:
             "expansions": dropdown_payload(),
             "defaultTargetExpansion": default_target_expansion(),
             "targetExpansion": saved_target_expansion(),
+            "defaultGearMode": default_gear_mode(),
+            "gearMode": saved_gear_mode(),
         }
 
     def set_output_format(self, value: str) -> dict:
@@ -366,6 +374,9 @@ class WebApi:
 
     def set_target_expansion(self, value: str) -> dict:
         return {"targetExpansion": save_target_expansion(value)}
+
+    def set_gear_mode(self, value: str) -> dict:
+        return {"gearMode": save_gear_mode(value)}
 
     def get_class_weight_defaults(
         self, class_abbr: str | None = None, profile: str | None = None
@@ -633,12 +644,17 @@ class WebApi:
         include_raid_bis = bool(config.get("includeRaidBis"))
         include_anniversary = bool(config.get("includeAnniversary"))
         target_expansion = normalize_target_expansion(config.get("targetExpansion"))
+        gear_mode = normalize_gear_mode(config.get("gearMode"))
         from inventory_parser.target_expansion import shows_aug_options
 
         if not shows_aug_options(target_expansion):
             include_anniversary = False
         try:
             save_target_expansion(target_expansion)
+        except OSError:
+            pass
+        try:
+            save_gear_mode(gear_mode)
         except OSError:
             pass
         session_weights = None
@@ -675,6 +691,7 @@ class WebApi:
                 include_raid_bis=include_raid_bis,
                 include_anniversary=include_anniversary,
                 target_expansion=target_expansion,
+                gear_mode=gear_mode,
                 session_weights=session_weights,
                 on_progress=on_progress,
                 character_column_order=column_order,
@@ -705,6 +722,7 @@ class WebApi:
                 type18=bundle.type18,
                 raid_bis=bundle.raid_bis,
                 target_expansion=bundle.target_expansion,
+                gear_mode=bundle.gear_mode,
             )
             if write_html:
                 html_saved = write_team_html(bundle, html_path_for_workbook(saved))

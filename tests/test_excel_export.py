@@ -431,3 +431,35 @@ def test_excel_not_purchased_next_to_rk3_name(tmp_path: Path) -> None:
     appease = by_name["Appeasement Rk. III  Not Purchased"]
     assert appease.hyperlink is not None
     assert appease.hyperlink.target == "https://spells.eqresource.com/spells.php?id=71168"
+
+
+def test_excel_f2p_omits_missing_runes_and_shows_rank1(tmp_path: Path) -> None:
+    from inventory_parser.missing_spells import persona_key
+    from inventory_parser.team_report import CharacterGear, TeamGearReport
+
+    spell_file = tmp_path / "Zenbane_bristle-CLR-MissingSpells.txt"
+    spell_file.write_text(
+        "126\tAppeasement\n126\tWord of Wellbeing Rk. II\n",
+        encoding="utf-8",
+    )
+    char = CharacterGear(
+        character="Zenbane",
+        server="bristle",
+        filepath="",
+        class_abbr="CLR",
+    )
+    team = TeamGearReport(characters=[char], spell_characters=[char])
+    pk = persona_key("Zenbane", "bristle", "CLR")
+    spell = build_spell_rune_report(
+        team, spell_paths={pk: spell_file}, gear_mode="f2p"
+    )
+    assert spell is not None
+    out = tmp_path / "zenbane_f2p.xlsx"
+    write_team_workbook(team, out, spell_report=spell, gear_mode="f2p")
+    wb = load_workbook(out, data_only=True)
+    assert "Missing Runes" not in wb.sheetnames
+    assert MISSING_SPELLS_SHEET_NAME in wb.sheetnames
+    names = {wb[MISSING_SPELLS_SHEET_NAME].cell(r, 5).value for r in range(1, wb[MISSING_SPELLS_SHEET_NAME].max_row + 1)}
+    assert "Appeasement  Not Purchased" in names
+    assert "Word of Wellbeing Rk. III" not in names
+    assert not any(isinstance(v, str) and "Rk. III" in v for v in names if v)

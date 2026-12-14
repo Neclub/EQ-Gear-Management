@@ -16,6 +16,7 @@ from inventory_parser.export_bundle import build_export_bundle, release_export_m
 from inventory_parser.html_export import write_team_html
 from inventory_parser.output_paths import html_path_for_workbook
 from inventory_parser.slots import SlotFilter
+from inventory_parser.gear_mode import normalize_gear_mode, saved_gear_mode
 from inventory_parser.target_expansion import (
     default_target_expansion,
     normalize_target_expansion,
@@ -35,6 +36,7 @@ def generate_workbook(
     include_raid_bis: bool = True,
     include_anniversary: bool = False,
     target_expansion: str | None = None,
+    gear_mode: str | None = None,
     also_html: bool = False,
     character_column_order: list[str] | None = None,
     **bundle_kwargs,
@@ -42,6 +44,7 @@ def generate_workbook(
     """Parse inventories and write the team inventory Excel file."""
     started = time.perf_counter()
     target = normalize_target_expansion(target_expansion)
+    mode = normalize_gear_mode(gear_mode)
     from inventory_parser.target_expansion import shows_aug_options
 
     if not shows_aug_options(target):
@@ -58,6 +61,7 @@ def generate_workbook(
         "includeRaidBis": include_raid_bis,
         "includeAnniversary": include_anniversary,
         "targetExpansion": target,
+        "gearMode": mode,
         "outputFormat": "both" if also_html else "excel",
         "characterColumnOrder": list(character_column_order or []),
     }
@@ -76,6 +80,7 @@ def generate_workbook(
                 include_raid_bis=include_raid_bis,
                 include_anniversary=include_anniversary,
                 target_expansion=target,
+                gear_mode=mode,
                 character_column_order=character_column_order,
                 include_item_cards=also_html,
                 **bundle_kwargs,
@@ -96,6 +101,7 @@ def generate_workbook(
                     type18=bundle.type18,
                     raid_bis=bundle.raid_bis,
                     target_expansion=bundle.target_expansion,
+                    gear_mode=bundle.gear_mode,
                 )
                 html_saved = None
                 if also_html:
@@ -244,6 +250,16 @@ def main(argv: list[str] | None = None) -> int:
         ),
     )
     p.add_argument(
+        "--gear-mode",
+        dest="gear_mode",
+        choices=("raid", "group", "f2p"),
+        default=None,
+        help=(
+            "BiS catalog: raid, group, or f2p (group without Prestige); "
+            "default is the last saved Gear option (raid if unset)"
+        ),
+    )
+    p.add_argument(
         "--also-html",
         action="store_true",
         help="Also write an interactive HTML report next to the Excel file (same name, .html)",
@@ -271,6 +287,7 @@ def main(argv: list[str] | None = None) -> int:
             include_raid_bis=args.include_raid_bis,
             include_anniversary=args.include_anniversary,
             target_expansion=args.target_expansion,
+            gear_mode=args.gear_mode if args.gear_mode is not None else saved_gear_mode(),
             also_html=args.also_html,
         )
     except ValueError as exc:

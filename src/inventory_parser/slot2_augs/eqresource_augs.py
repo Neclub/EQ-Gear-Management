@@ -478,6 +478,11 @@ def parse_eqresource_lore_flag(html: str) -> bool:
     return "lore" in flags or "lore equipped" in flags
 
 
+def parse_eqresource_prestige_flag(html: str) -> bool:
+    """True when the item is Prestige (subscription / All Access only)."""
+    return "prestige" in parse_eqresource_item_flags(html)
+
+
 def parse_eqresource_aug_html(
     html: str,
     profile: ProfileId,
@@ -537,6 +542,7 @@ def parse_eqresource_aug_html(
         source="EQ Resource",
         stats=stats,
         aug_types=aug_types,
+        prestige=parse_eqresource_prestige_flag(html),
     )
 
 
@@ -581,6 +587,7 @@ def _aug_from_cache_entry(
         source="EQ Resource",
         stats=stats,
         aug_types=types,
+        prestige=bool(entry.get("prestige", False)),
     )
 
 
@@ -649,6 +656,7 @@ def fetch_eqresource_aug(
                 "stats": dict(aug.stats),
                 "stats_v": CACHE_STATS_VERSION,
                 "aug_types": sorted(aug.aug_types),
+                "prestige": bool(aug.prestige),
             }
         _save_cache(cache)
     return aug
@@ -728,6 +736,7 @@ def resolve_eqresource_augs(
                         "stats": dict(aug.stats),
                         "stats_v": CACHE_STATS_VERSION,
                         "aug_types": sorted(aug.aug_types),
+                        "prestige": bool(aug.prestige),
                     }
                 dirty = True
                 fetched_live += 1

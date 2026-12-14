@@ -76,7 +76,7 @@ Discovery: `team_report.discover_*`, `missing_spells.split_input_paths` / `disco
 
 1. **Normalize** `target_expansion` (“Gear up to”); set Excel theme expansion context.
 2. **Split** paths into inventory / MissingSpells / Achievements.
-3. **Seed prebuilt cache** from GitHub repo **Neclub/EQGM-Web** `cache/` into `%LOCALAPPDATA%\EQGM\` (unless `skip_prebuilt_cache`).
+3. **Seed prebuilt cache** from GitHub Release **Neclub/EQGM-Web** tag `cache-latest` (`eqgm-cache.zip`) into `%LOCALAPPDATA%\EQGM\` (unless `skip_prebuilt_cache`). Gear mode (**Raid** / **Group** / **F2P**) selects which BiS catalog the report uses; F2P also filters Prestige augs and Rank 1–only Missing Spells (no Missing Runes).
 4. **`build_team_report`** — parse inventories → `TeamGearReport` (`CharacterGear` per persona + equipped slots).
 5. **Resolve class** from chest item / overrides (`slot2_augs.chest_class`) when missing from filename.
 6. **Resolve gear T-levels** from EQ Resource (`slot2_augs.eqresource_gear_tier`).
@@ -189,8 +189,7 @@ Grouped like the HTML sidebar / Excel sheets.
 |--------|------|
 | `http_fetch.py` | HTTPS allowlist: `*.eqresource.com`, `raidloot.com` |
 | `eqresource_item_page.py` | Item page fetch + AppData `item_pages/` |
-| `prebuilt_cache.py` | Seed/merge from **EQGM-Web** GitHub `cache/` |
-| `cache_warm.py` | Maintainer tooling: warm AppData and sync into EQGM-Web clone |
+| `prebuilt_cache.py` | Seed/merge from **EQGM-Web** GitHub Release `eqgm-cache.zip` (published by EQ Item Scraper) |
 | `slot2_augs/paths.py` | AppData root, cache filename allowlist, clear caches |
 | `app_updates.py` | Check **EQ-Gear-Management** GitHub Releases; download installer |
 
@@ -233,11 +232,19 @@ Assets: `src/inventory_parser/assets/` (icons, etc.).
 | `item_icons/` | Cached item icon PNGs |
 | `item_pages/` | Cached EQ Resource item HTML |
 | `prebuilt_cache_meta.json` | Last EQGM-Web seed metadata |
+| `group_bis_catalog.json` / `group_bis_catalog_{slug}.json` | Per-expansion Group BiS catalogs (F2P filters out Prestige) |
 | Generate log | Written by `generate_log.py` after CLI/GUI runs |
 
 **Clear Cache** (GUI) deletes catalog/icon/item-page caches; it does **not** wipe `settings.json` or weight overrides.
 
-**Prebuilt seed source:** `https://github.com/Neclub/EQGM-Web` (`cache/` on `main`). Local wins on item-id map conflicts; catalogs prefer newer `fetched_at`.
+**Prebuilt seed source (desktop):** GitHub Release tag `cache-latest` on `https://github.com/Neclub/EQGM-Web` — assets `eqgm-cache.zip` + `eqgm-cache.sha256` (zip members are `cache/...`, same layout as the in-repo tree kept for EQGM-Web/Render). Meta stores that SHA-256 in `prebuilt_cache_meta.json`. Local wins on item-id map conflicts; catalogs prefer newer `fetched_at`.
+
+**Who publishes scrapes:** **EQ Item Scraper** (separate project) is the only maintainer scrape + Push tool. It writes AppData catalogs, pushes unzipped `cache/` to EQGM-Web (web/Render), and uploads the Release zip desktop EQGM seeds. EQGM does **not** ship scrape scripts.
+
+| Artifact | Produced by EQ Item Scraper | Consumed by EQGM |
+|----------|----------------------------|------------------|
+| `raid_bis_catalog*.json`, `group_bis_catalog*.json`, `raid_bis_item_cache.json`, FoF Type 5/7, Type 7/8/18 caches, icons, item maps | Push → EQGM-Web `cache/` + `cache-latest` zip | `prebuilt_cache.seed_prebuilt_cache` → `%LOCALAPPDATA%\EQGM\` |
+| Packaged `*_r1_vendor_items.json`, `spell_catalogs/*.json`, `spell_expansions_121_130.json` | Written under Item Scraper’s `eqgm/src/inventory_parser/data/` (not in the web zip) | Copy into this repo’s `src/inventory_parser/data/` when they change, then commit with the release |
 
 ---
 
@@ -249,7 +256,7 @@ Outbound HTTPS only (no inbound server):
 |-------------|-----|
 | `*.eqresource.com` | Item pages, searches, raidarmor/raidgear/raidvendor, spells, achievements |
 | `raidloot.com` | Supplemental aug/item data |
-| `api.github.com` / `github.com` / `codeload.github.com` | App updates (EQ-Gear-Management releases); prebuilt cache (EQGM-Web) |
+| `api.github.com` / `github.com` / release CDN hosts | App updates (EQ-Gear-Management releases); prebuilt cache zip (EQGM-Web `cache-latest`) |
 
 `http_fetch.py` enforces HTTPS + host allowlist (including redirects). Update/cache code has size and URL checks.
 
@@ -263,7 +270,7 @@ Outbound HTTPS only (no inbound server):
 - Raid BiS uses `raid_bis_config(target)` for hosts/abbrev; WIP expansions can warn “not available yet.”
 - Team Gear “current green” tier codes: `CURRENT_RAID_TIER_BY_EXPANSION`.
 
-When adding a new expansion, follow [`Expansion Update Plan/`](Expansion%20Update%20Plan/README.md) (scrapes, vendor JSON, spell catalogs, gear tiers, tests) — do not invent launch data during beta.
+When adding a new expansion, follow [`Expansion Update Plan/`](Expansion%20Update%20Plan/README.md) (EQ Item Scraper for catalogs, then EQGM config + packaged data copy, tests) — do not invent launch data during beta.
 
 ---
 
@@ -297,7 +304,7 @@ Both share `build_export_bundle` and the same writers. Prefer fixing bugs in the
 Related repos:
 
 - **EQ-Gear-Management** — this app source + GitHub Releases installers + Pages (`docs/`).
-- **EQGM-Web** — shared prebuilt `cache/` consumed at generate time.
+- **EQGM-Web** — shared prebuilt `cache/` (in-repo for web/Render; Release zip for desktop EQGM).
 
 ---
 
@@ -313,7 +320,7 @@ py -3 -m pytest -q
 - Network-heavy paths accept overrides (`html_overrides`, `item_html_by_id`, `allow_network=False`) so unit tests stay offline.
 - After substantive Python edits, run pytest before publishing.
 
-Maintainer scrape / convert scripts: `scripts/` (`scrape_spell_expansions.py`, `scrape_fof_aug_catalogs.py`, `build_vendor_json.py`, `cache_warm` helpers, user-manual builders, etc.).
+Maintainer tooling in this repo: `scripts/` convert helpers and user-manual builders. **Scrapes and EQGM-Web Push:** use **EQ Item Scraper** (see its `SYSTEM.md`).
 
 ---
 
@@ -338,7 +345,7 @@ Maintainer scrape / convert scripts: `scripts/` (`scrape_spell_expansions.py`, `
 | Add an Excel/HTML section | Builder module → hook in `export_bundle.py` → `excel_export.py` / `html_export.py` (+ package excel/html helpers) |
 | Change Type 7/8 scoring | `slot2_augs/weights.py`, `data/weights/`, `slot2_augs/compare.py` |
 | Change Raid BiS scoring / slots | `raid_bis/compare.py`, `raid_bis/models.py`, `raid_bis/catalog.py` |
-| Add Gear-up-to expansion | `Expansion Update Plan/` + `target_expansion.py` + scrapers + bundled JSON |
+| Add Gear-up-to expansion | `Expansion Update Plan/` + EQ Item Scraper + `target_expansion.py` + bundled JSON copy |
 | Change setup UI | `data/gui/setup.html` + `setup.js` + `web_api.py` |
 | Change themes | `appearance.py`, `data/gui/themes.css` |
 | Change AppData cache names | `slot2_augs/paths.py` **and** EQGM-Web `cache/` allowlist |
@@ -346,4 +353,4 @@ Maintainer scrape / convert scripts: `scripts/` (`scrape_spell_expansions.py`, `
 
 ---
 
-*This document describes the codebase as of version **1.35.21**. Update it when architecture, cache layout, or release process changes.*
+*This document describes the codebase as of the Unreleased tree after EQ Item Scraper became the sole scrape publisher. Update it when architecture, cache layout, or release process changes.*
