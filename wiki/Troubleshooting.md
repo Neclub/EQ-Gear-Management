@@ -20,8 +20,8 @@
 | Stale or wrong catalog / aug / Raid BiS / item-page data after an update | **Help → Clear Cache**, then Generate Report (re-seeds from GitHub, then fetches true misses into `%LOCALAPPDATA%\EQGM\`, including saved item pages). |
 | HTML looks outdated after an update | Regenerate the report. |
 | Installer or update asks for administrator permission | Expected — the app installs under Program Files. Allow UAC, finish the wizard, then open EQ Gear Management from the Start Menu if it does not relaunch. |
-| Update download fails | Check network access to GitHub. **Help → Check for Updates** again, or download `EQGM-install-x.y.z.exe` from [Releases](https://github.com/Neclub/EQ-Gear-Management/releases) and run it manually. |
-| Still using an old portable `EQGM-x.y.z.exe` | Install once from the latest Release (`EQGM-install-x.y.z.exe`). Settings in `%LOCALAPPDATA%\EQGM\` carry over. You can delete the old portable exe afterward. |
+| Update download fails | Check network access to GitHub. **Help → Check for Updates** again, or download `EQGM-install-x.y.z.msi` from [Releases](https://github.com/Neclub/EQ-Gear-Management/releases) and run it manually. |
+| Still using an old portable `EQGM-x.y.z.exe` | Install once from the latest Release (`EQGM-install-x.y.z.msi`). Settings in `%LOCALAPPDATA%\EQGM\` carry over. You can delete the old portable exe afterward. |
 | Uninstall left settings behind | By design. Uninstall removes Program Files and shortcuts; `%LOCALAPPDATA%\EQGM\` (settings and caches) stays. Delete that folder manually if you want a clean slate. |
 
 More help: [[Getting Started]], [[In-Game Output Files]], [[Setup Screen]].

@@ -30,10 +30,14 @@ _MAX_INSTALLER_BYTES = 200 * 1024 * 1024
 _MAX_URL_LENGTH = 500
 _VERSION_RE = re.compile(r"^v?(\d+)\.(\d+)\.(\d+)$")
 _EXE_NAME_RE = re.compile(r"^EQGM-install-\d+\.\d+\.\d+\.exe$")
+_MSI_NAME_RE = re.compile(r"^EQGM-install-\d+\.\d+\.\d+\.msi$")
+_INSTALLER_NAME_RE = re.compile(r"^EQGM-install-\d+\.\d+\.\d+\.(msi|exe)$")
 _DOWNLOAD_PATH_RE = re.compile(
     rf"^/{re.escape(GITHUB_OWNER)}/{re.escape(GITHUB_REPO)}"
-    r"/releases/download/(v?(\d+\.\d+\.\d+))/EQGM-install-(\d+\.\d+\.\d+)\.exe$"
+    r"/releases/download/(v?(\d+\.\d+\.\d+))/EQGM-install-(\d+\.\d+\.\d+)\.(msi|exe)$"
 )
+_EXE_MAGIC = b"MZ"
+_MSI_MAGIC = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"
 _ALLOWED_DOWNLOAD_REDIRECT_HOSTS = frozenset(
     {
         GITHUB_DOWNLOAD_HOST,
@@ -92,7 +96,7 @@ def is_newer(latest: str, current: str) -> bool:
 
 
 def is_allowed_download_url(url: str) -> bool:
-    """True only for this repo's HTTPS GitHub Release EQGM-install-x.y.z.exe asset."""
+    """True only for this repo's HTTPS GitHub Release EQGM-install-x.y.z.(msi|exe) asset."""
     if not isinstance(url, str) or not url or len(url) > _MAX_URL_LENGTH:
         return False
     if any(ord(ch) < 32 or ch == "\\" for ch in url):
@@ -118,18 +122,26 @@ def installer_filename_from_url(url: str) -> str | None:
     if not is_allowed_download_url(url):
         return None
     name = Path(unquote(urlparse(url).path)).name
-    if not _EXE_NAME_RE.fullmatch(name):
+    if not _INSTALLER_NAME_RE.fullmatch(name):
         return None
     return name
 
 
-def exe_asset_url(payload: dict) -> str | None:
-    for asset in payload.get("assets") or []:
-        name = str(asset.get("name") or "")
-        url = str(asset.get("browser_download_url") or "").strip()
-        if _EXE_NAME_RE.fullmatch(name) and is_allowed_download_url(url):
-            return url
+def installer_asset_url(payload: dict) -> str | None:
+    """Prefer EQGM-install-x.y.z.msi when present; fall back to EQGM-install-x.y.z.exe."""
+    assets = payload.get("assets") or []
+    for pattern in (_MSI_NAME_RE, _EXE_NAME_RE):
+        for asset in assets:
+            name = str(asset.get("name") or "")
+            url = str(asset.get("browser_download_url") or "").strip()
+            if pattern.fullmatch(name) and is_allowed_download_url(url):
+                return url
     return None
+
+
+def exe_asset_url(payload: dict) -> str | None:
+    """Backward-compatible alias for installer_asset_url."""
+    return installer_asset_url(payload)
 
 
 def updates_dir() -> Path:
@@ -195,7 +207,7 @@ def check_for_updates(current: str | None = None) -> dict:
             "message": "You have the latest version.",
         }
 
-    download_url = exe_asset_url(payload)
+    download_url = installer_asset_url(payload)
     if not download_url:
         return {
             "ok": False,
@@ -221,7 +233,7 @@ def check_for_updates(current: str | None = None) -> dict:
 
 def _launch_installer(path: Path) -> None:
     if os.name == "nt":
-        os.startfile(str(path))  # noqa: S606 — intentional: launch signed Inno setup
+        os.startfile(str(path))  # noqa: S606 — intentional: launch signed Windows installer
     else:
         subprocess.Popen([str(path)], shell=False, cwd=str(path.parent))  # noqa: S603
 
@@ -262,8 +274,14 @@ def download_and_launch_installer(url: str) -> dict:
                 except ValueError:
                     pass
 
-            first = resp.read(2)
-            if first != b"MZ":
+            expected_magic = _MSI_MAGIC if dest.suffix.lower() == ".msi" else _EXE_MAGIC
+            first = b""
+            while len(first) < len(expected_magic):
+                piece = resp.read(len(expected_magic) - len(first))
+                if not piece:
+                    break
+                first += piece
+            if first != expected_magic:
                 return {"ok": False, "error": "Downloaded file is not a Windows installer."}
 
             written = len(first)

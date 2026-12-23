@@ -5,6 +5,22 @@ All notable changes to EQ Gear Management (EQGM) are documented here. Version nu
 
 ## [Unreleased]
 
+## [1.35.24] - 2026-12-23
+
+### Added
+
+- **Unmade Gear: Recommended Container** (Excel + HTML): a new column after Target Slot links to the EQ Traders page for the container each raid drop goes in (Night of Shadows through Favors of Fortune). Armor linings use their slot's armor container. Gear and weapon drops use the container that makes the character's Raid BiS item for that slot; a weapon drop with only one class-fitting container uses that one. Otherwise the cell is blank. T1 containers (Veiled Whispers, Bound, Diminished Shattered) are already the container and stay blank. Unmade Gear now also lists NoS Apparitional and LS Valiant raid drops. The drop-to-container map is `data/unmade_containers.json`, built from EQ Traders' No Skill pages by `scripts/build_unmade_containers.py`.
+
+### Changed
+
+- **Windows MSI installer & auto-update transition:** GitHub Releases now ship **`EQGM-install-x.y.z.msi`** (WiX v6) alongside the legacy `EQGM-install-x.y.z.exe` installer. **Help → Check for Updates** and the startup update check prefer the `.msi` asset and fall back to `.exe` when needed. Installing the `.msi` over an older Inno Setup copy silently removes the legacy uninstaller entry so only one **EQ Gear Management** entry remains in Windows Installed Apps while keeping `%LOCALAPPDATA%\EQGM\` settings and caches intact.
+- **Gear tier colors follow Gear options:** the five bucket colors (and your saved custom colors) stay the same, but which tiers land in each bucket now depends on the BiS catalog. Raid is unchanged. **Group:** green = current group G3 or raid tiers, yellow = G2, orange = G1. **F2P:** green = any current-expansion tier (F2P cannot go past it), yellow = previous expansion G3, orange = other previous-expansion tiers. The setup panel relabels as soon as you change the dropdown; Excel and HTML Team Gear / Gear T-Level colors and legends match.
+- **Simpler red label:** "{N} group, older/newer, ???, other" is now "Lower tier / unknown (???)" in Raid and "Older gear / unknown (???)" in Group and F2P.
+
+### Docs
+
+- **README / wiki / product page / User Manual / Discord:** download instructions point to `EQGM-install-x.y.z.msi`; Unmade Gear Recommended Container and Gear options–aware tier colors documented.
+
 ## [1.35.23] - 2026-12-14
 
 ### Added

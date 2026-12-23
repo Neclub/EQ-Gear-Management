@@ -294,9 +294,10 @@ Both share `build_export_bundle` and the same writers. Prefer fixing bugs in the
 | Piece | Role |
 |-------|------|
 | `run_gui.bat` | Local GUI launch |
-| `build_exe.bat` | Nuitka standalone build into `dist/pyinstaller_gui.dist/` (stem from `scripts/pyinstaller_gui.py`) |
-| `installer/EQGM.iss` | Inno Setup 6 → `EQGM-install-x.y.z.exe` |
-| `publish_release.bat` | After clean tree + pushed source: build installer, `gh release create` |
+| `build_exe.bat` | Nuitka standalone build into `dist/pyinstaller_gui.dist/` (stem from `scripts/pyinstaller_gui.py`), then packages + signs both MSI and legacy EXE |
+| `installer/EQGM.wixproj` + `installer/EQGM.wxs` | WiX v6 (via `.NET SDK` `dotnet build`) → `EQGM-install-x.y.z.msi` (preferred by in-app updater; silently removes legacy Inno install before copying files; keep 3-part `x.y.z` within MSI `ProductVersion` bounds) |
+| `installer/EQGM.iss` | Inno Setup 6 → `EQGM-install-x.y.z.exe` (transitional fallback for older `1.35.x` clients) |
+| `publish_release.bat` | After clean tree + pushed source: build installers, `gh release create` with both `.msi` and `.exe` |
 | `.github/workflows/` | Discord notify on release / test notify — **not** installer CI on push to `main` |
 
 **Publish sequence** (also in `.cursor/rules/publish-new-build.mdc`): bump `__version__` → changelog → docs/wiki/Pages → tests → push `main` (+ wiki repo if needed) → **then** `publish_release.bat`. Do not commit `dist/`. Do not treat `git push` alone as a release.

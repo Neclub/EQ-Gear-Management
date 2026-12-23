@@ -98,6 +98,32 @@ def test_parse_all_except_charm_range():
     assert excluded == frozenset({"Charm", "Range", "Primary", "Secondary", "Ammo"})
 
 
+def test_fits_gear_slot_unknown_excludes_ammo_and_weapons():
+    """Incomplete wear-slot data must not legalize Ammo / Range / weapons."""
+    from inventory_parser.slot2_augs.raidloot import (
+        GENERAL_TYPE78_SLOT_EXCL,
+        AugCandidate,
+        with_slot_restrictions,
+    )
+
+    thin = AugCandidate(
+        item_id=1,
+        name="Thin",
+        profile="dex",
+        focus_heroic=10,
+        aug_types=frozenset({7, 8}),
+    )
+    for slot in GENERAL_TYPE78_SLOT_EXCL:
+        assert not thin.fits_gear_slot(slot)
+    assert thin.fits_gear_slot("Head")
+    assert thin.fits_gear_slot("Fingers-1")
+
+    filled = with_slot_restrictions(thin)
+    assert filled.excluded_bases == GENERAL_TYPE78_SLOT_EXCL
+    assert not filled.fits_gear_slot("Ammo")
+    assert filled.fits_gear_slot("Chest")
+
+
 def test_parse_fits_charm_and_range():
     excluded, allowed, ear_only = parse_slot_restrictions(
         "All except Primary, Secondary, Ammo"

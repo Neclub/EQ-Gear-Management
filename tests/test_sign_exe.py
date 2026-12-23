@@ -68,3 +68,45 @@ def test_inno_installer_script_matches_eqlogparser_layout() -> None:
     assert "desktopicon" in iss
     assert "LaunchProgram" in iss
     assert "69213E35-8BA0-4151-A501-6A71CE54E716" in iss
+
+
+def test_sign_msi_skips_when_not_configured(tmp_path: Path, monkeypatch) -> None:
+    msi = tmp_path / "EQGM-install-1.35.12.msi"
+    msi.write_bytes(b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1")
+    monkeypatch.delenv("IP_SIGN_PFX", raising=False)
+    monkeypatch.delenv("IP_SIGN_THUMBPRINT", raising=False)
+    monkeypatch.delenv("IP_SIGN_REQUIRED", raising=False)
+    assert sign_executable(msi) == 0
+
+
+def test_find_dotnet_honors_ip_dotnet_override(tmp_path: Path, monkeypatch, capsys) -> None:
+    import find_dotnet
+
+    fake_dotnet = tmp_path / "dotnet.exe"
+    fake_dotnet.write_bytes(b"MZ")
+    monkeypatch.setenv("IP_DOTNET", str(fake_dotnet))
+    assert find_dotnet.main() == 0
+    assert Path(capsys.readouterr().out.strip()) == fake_dotnet.resolve()
+
+
+def test_wix_msi_installer_and_dual_release_scripts() -> None:
+    root = Path(__file__).resolve().parents[1]
+    wixproj = (root / "installer" / "EQGM.wixproj").read_text(encoding="utf-8")
+    wxs = (root / "installer" / "EQGM.wxs").read_text(encoding="utf-8")
+    build_bat = (root / "build_exe.bat").read_text(encoding="utf-8")
+    publish_bat = (root / "publish_release.bat").read_text(encoding="utf-8")
+
+    assert "WixToolset.Sdk" in wixproj
+    assert "EQGM-install-$(AppVersion)" in wixproj
+    assert 'UpgradeCode="8C7E24B1-53D9-4F82-A6E4-9D31C72B0815"' in wxs
+    assert "<MajorUpgrade" in wxs
+    assert 'StandardDirectory Id="ProgramFiles64Folder"' in wxs
+    assert '{69213E35-8BA0-4151-A501-6A71CE54E716}_is1' in wxs
+    assert "RemoveLegacyInnoInstall" in wxs
+    assert "CloseRunningEqgm" in wxs
+    assert "LaunchApplication" in wxs
+    assert "EQGM.wixproj" in build_bat
+    assert "EQGM-install-%IP_VER%.msi" in build_bat
+    assert "EQGM-install-%IP_VER%.msi" in publish_bat
+    assert "EQGM-install-%IP_VER%.exe" in publish_bat
+    assert '"%OUT_MSI%" "%OUT_INSTALLER%"' in publish_bat

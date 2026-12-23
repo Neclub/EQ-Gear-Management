@@ -5,6 +5,7 @@ from inventory_parser.app_updates import (
     DOWNLOAD_URL_PREFIX,
     check_for_updates,
     exe_asset_url,
+    installer_asset_url,
     is_allowed_download_url,
     is_newer,
     normalize_tag,
@@ -48,23 +49,65 @@ def test_exe_asset_url_picks_eqgm_installer() -> None:
     )
 
 
+def test_installer_asset_url_prefers_msi_over_exe() -> None:
+    exe_url = f"{DOWNLOAD_URL_PREFIX}releases/download/v1.22.0/EQGM-install-1.22.0.exe"
+    msi_url = f"{DOWNLOAD_URL_PREFIX}releases/download/v1.22.0/EQGM-install-1.22.0.msi"
+    # Even when .exe appears first in the GitHub assets list, .msi wins.
+    payload = {
+        "tag_name": "v1.22.0",
+        "assets": [
+            {"name": "EQGM-install-1.22.0.exe", "browser_download_url": exe_url},
+            {"name": "EQGM-install-1.22.0.msi", "browser_download_url": msi_url},
+        ],
+    }
+    assert installer_asset_url(payload) == msi_url
+    assert exe_asset_url(payload) == msi_url
+
+
+def test_installer_asset_url_falls_back_to_exe_when_msi_invalid_or_missing() -> None:
+    exe_url = f"{DOWNLOAD_URL_PREFIX}releases/download/v1.22.0/EQGM-install-1.22.0.exe"
+    payload = {
+        "tag_name": "v1.22.0",
+        "assets": [
+            {
+                "name": "EQGM-install-1.22.0.msi",
+                "browser_download_url": "https://example.com/EQGM-install-1.22.0.msi",
+            },
+            {"name": "EQGM-install-1.22.0.exe", "browser_download_url": exe_url},
+        ],
+    }
+    assert installer_asset_url(payload) == exe_url
+
+
 def test_allowed_download_url_rejects_lookalikes() -> None:
     good = f"{DOWNLOAD_URL_PREFIX}releases/download/v1.22.0/EQGM-install-1.22.0.exe"
+    good_msi = f"{DOWNLOAD_URL_PREFIX}releases/download/v1.22.0/EQGM-install-1.22.0.msi"
     assert is_allowed_download_url(good)
+    assert is_allowed_download_url(good_msi)
     assert is_allowed_download_url(
         f"{DOWNLOAD_URL_PREFIX}releases/download/1.22.0/EQGM-install-1.22.0.exe"
     )
+    assert is_allowed_download_url(
+        f"{DOWNLOAD_URL_PREFIX}releases/download/1.22.0/EQGM-install-1.22.0.msi"
+    )
     rejected = [
         "https://example.com/EQGM-install-1.22.0.exe",
+        "https://example.com/EQGM-install-1.22.0.msi",
         "http://github.com/Neclub/EQ-Gear-Management/releases/download/v1.22.0/EQGM-install-1.22.0.exe",
+        "http://github.com/Neclub/EQ-Gear-Management/releases/download/v1.22.0/EQGM-install-1.22.0.msi",
         "https://github.com.evil.example/Neclub/EQ-Gear-Management/releases/download/v1.22.0/EQGM-install-1.22.0.exe",
         "https://github.com/Neclub/EQ-Gear-Management.evil/releases/download/v1.22.0/EQGM-install-1.22.0.exe",
         "https://github.com/Neclub/EQ-Gear-Management/../../evil/releases/download/v1.22.0/EQGM-install-1.22.0.exe",
         "https://github.com/Neclub/EQ-Gear-Management/wiki/EQGM-install-1.22.0.exe",
         "https://github.com/Neclub/EQ-Gear-Management/releases/download/v1.22.0/other.exe",
+        "https://github.com/Neclub/EQ-Gear-Management/releases/download/v1.22.0/other.msi",
         "https://github.com/Neclub/EQ-Gear-Management/releases/download/v1.22.0/EQGM-1.22.0.exe",
+        "https://github.com/Neclub/EQ-Gear-Management/releases/download/v1.22.0/EQGM-1.22.0.msi",
         "https://github.com/Neclub/EQ-Gear-Management/releases/download/v1.22.0/EQGM-install-9.9.9.exe",
+        "https://github.com/Neclub/EQ-Gear-Management/releases/download/v1.22.0/EQGM-install-9.9.9.msi",
+        "https://github.com/Neclub/EQ-Gear-Management/releases/download/v1.22.0/EQGM-install-1.22.0.zip",
         "https://github.com/Neclub/EQ-Gear-Management/releases/download/v1.22.0/EQGM-install-1.22.0.exe?next=https://evil.example",
+        "https://github.com/Neclub/EQ-Gear-Management/releases/download/v1.22.0/EQGM-install-1.22.0.msi?next=https://evil.example",
         "https://evil.example@github.com/Neclub/EQ-Gear-Management/releases/download/v1.22.0/EQGM-install-1.22.0.exe",
         "https://github.com/Neclub/EQ-Gear-Management/releases/download/v1.22.0/EQGM-install-1.22.0.exe\nhttps://evil.example",
         None,
@@ -218,6 +261,102 @@ def test_download_rejects_non_mz(tmp_path, monkeypatch) -> None:
 
         def read(self, n: int = -1) -> bytes:
             return b"XXXX"[:n] if n >= 0 else b"XXXX"
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args) -> None:
+            return None
+
+    class FakeOpener:
+        def open(self, req, timeout=None):
+            return FakeResp()
+
+    monkeypatch.setattr("inventory_parser.app_updates.updates_dir", lambda: tmp_path)
+    monkeypatch.setattr(
+        "inventory_parser.app_updates.urllib.request.build_opener",
+        lambda *args, **kwargs: FakeOpener(),
+    )
+    with patch("inventory_parser.app_updates._launch_installer") as launch:
+        result = download_and_launch_installer(url)
+    assert result["ok"] is False
+    assert "not a Windows installer" in result["error"]
+    launch.assert_not_called()
+
+
+def test_apply_update_downloads_and_launches_msi(tmp_path, monkeypatch) -> None:
+    from io import BytesIO
+
+    url = f"{DOWNLOAD_URL_PREFIX}releases/download/v1.22.0/EQGM-install-1.22.0.msi"
+    payload = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1" + b"\0" * 64
+
+    class FakeResp:
+        def __init__(self) -> None:
+            self.headers = {"Content-Length": str(len(payload))}
+            self._buf = BytesIO(payload)
+
+        def geturl(self) -> str:
+            return url
+
+        def read(self, n: int = -1) -> bytes:
+            return self._buf.read() if n < 0 else self._buf.read(n)
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args) -> None:
+            return None
+
+    class FakeOpener:
+        def open(self, req, timeout=None):
+            return FakeResp()
+
+    monkeypatch.setattr("inventory_parser.app_updates.updates_dir", lambda: tmp_path)
+    monkeypatch.setattr(
+        "inventory_parser.app_updates.urllib.request.build_opener",
+        lambda *args, **kwargs: FakeOpener(),
+    )
+    launched: list[str] = []
+    monkeypatch.setattr(
+        "inventory_parser.app_updates._launch_installer",
+        lambda path: launched.append(str(path)),
+    )
+
+    class FakeWindow:
+        destroyed = False
+
+        def destroy(self) -> None:
+            self.destroyed = True
+
+    api = WebApi()
+    window = FakeWindow()
+    api.bind_window(window)
+    result = api.apply_update(url)
+    assert result["ok"] is True
+    assert launched and launched[0].endswith("EQGM-install-1.22.0.msi")
+    assert (tmp_path / "EQGM-install-1.22.0.msi").is_file()
+    assert window.destroyed is True
+
+
+def test_download_msi_rejects_exe_or_garbage_magic(tmp_path, monkeypatch) -> None:
+    from io import BytesIO
+
+    from inventory_parser.app_updates import download_and_launch_installer
+
+    url = f"{DOWNLOAD_URL_PREFIX}releases/download/v1.22.0/EQGM-install-1.22.0.msi"
+    bad_payload = b"MZ" + b"\0" * 32
+
+    class FakeResp:
+        headers = {"Content-Length": str(len(bad_payload))}
+
+        def __init__(self) -> None:
+            self._buf = BytesIO(bad_payload)
+
+        def geturl(self) -> str:
+            return url
+
+        def read(self, n: int = -1) -> bytes:
+            return self._buf.read() if n < 0 else self._buf.read(n)
 
         def __enter__(self):
             return self

@@ -47,7 +47,7 @@ Your last choice is saved under `%LOCALAPPDATA%\EQGM\` with the other setup pref
 
 ## Gear tier colors
 
-Click a swatch to change the five Team Gear / Gear T-Level bucket colors (color wheel). Your choices are saved under `%LOCALAPPDATA%\EQGM\` and apply the next time you open the app and when you generate Excel or HTML reports. **Reset to default** restores the built-in palette. **Help → Gear tier colors** shows the same palette (including your custom colors) with more detail.
+Click a swatch to change the five Team Gear / Gear T-Level bucket colors (color wheel). Your choices are saved under `%LOCALAPPDATA%\EQGM\` and apply the next time you open the app and when you generate Excel or HTML reports. **Reset to default** restores the built-in palette. **Help → Gear tier colors** shows the same palette (including your custom colors) with more detail. Which tiers land in each bucket follows **Gear options**: Raid is unchanged; Group colors by group tiers (G3 / G2 / G1); F2P colors any current-expansion tier green. Panel labels update as soon as you change the dropdown. Details: [[Gear]].
 
 When inventories are loaded **and Gear-up-to is Laurion’s Song or later**, **Aug options** appears here:
 

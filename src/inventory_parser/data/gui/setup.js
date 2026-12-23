@@ -388,6 +388,7 @@ async function setGearMode(mode, { persist = true } = {}) {
     }
   }
   refreshUI();
+  void loadTierColorPanel();
 }
 
 let eventsBound = false;
@@ -1553,7 +1554,8 @@ async function showAbout() {
 }
 
 async function showHelpTiers() {
-  const data = await api("tier_legend", state.targetExpansion);
+  const data = await api("tier_legend", state.targetExpansion, state.gearMode);
+  const modeLabel = { raid: "Raid", group: "Group", f2p: "F2P" }[normalizeGearMode(state.gearMode)];
   const rows = (data.rows || []).map((r) => `
     <div class="legend-row">
       <div class="legend-swatch" style="background:#${escapeHtml(String(r.color || ""))}"></div>
@@ -1564,7 +1566,7 @@ async function showHelpTiers() {
     <div class="modal wide">
       <div class="modal-header"><h2>Gear tier colors</h2></div>
       <div class="modal-body">
-        <p style="color:var(--muted);font-size:12px;margin-top:0">Semantic tier buckets for <strong>${escapeHtml(state.targetExpansion)}</strong> as current. Team Gear and Gear T-Level use the same cell colors.${data.isCustom ? " Showing your custom palette." : ""}</p>
+        <p style="color:var(--muted);font-size:12px;margin-top:0">Semantic tier buckets for <strong>${escapeHtml(state.targetExpansion)}</strong> as current (<strong>${escapeHtml(modeLabel)}</strong> BiS catalog). Team Gear and Gear T-Level use the same cell colors.${data.isCustom ? " Showing your custom palette." : ""}</p>
         ${rows}
         <p style="margin-top:12px;font-size:12px;color:var(--muted)">
           Evolver: equipped items whose inventory file includes the final augment row. Tier is resolved first;
@@ -1586,7 +1588,7 @@ async function loadTierColorPanel() {
   if (!grid) return;
   let data;
   try {
-    data = await api("tier_legend", state.targetExpansion);
+    data = await api("tier_legend", state.targetExpansion, state.gearMode);
   } catch (_) {
     return;
   }
@@ -1615,7 +1617,9 @@ function renderTierColorPanel(data) {
       const key = input.getAttribute("data-tier-key");
       if (!key) return;
       try {
-        const result = await api("set_tier_color", key, input.value, state.targetExpansion);
+        const result = await api(
+          "set_tier_color", key, input.value, state.targetExpansion, state.gearMode
+        );
         applyTierColorPanelResult(result);
       } catch (err) {
         showToast(err && err.message ? err.message : String(err), true);
@@ -1631,7 +1635,7 @@ function applyTierColorPanelResult(result) {
 
 async function resetTierColorsFromPanel() {
   try {
-    const result = await api("reset_tier_colors", state.targetExpansion);
+    const result = await api("reset_tier_colors", state.targetExpansion, state.gearMode);
     applyTierColorPanelResult(result);
   } catch (err) {
     showToast(err && err.message ? err.message : String(err), true);

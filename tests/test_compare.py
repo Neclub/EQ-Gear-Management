@@ -6,6 +6,7 @@ from pathlib import Path
 
 from inventory_parser.slot2_augs.compare import (
     Slot2Comparison,
+    _aug_rank_tuple,
     _finalize_comparison,
     assign_slot_recommendations,
     build_ideal_loadout,
@@ -792,6 +793,32 @@ def test_slot_stat_deltas_and_summary_rollup():
     assert totals["clairvoyance"] == 4
 
 
+def test_peer_rank_keeps_spell_damage_weight_for_wiz():
+    """Upgrade vs current must not drop Spell Damage when only one side has it."""
+    current = AugCandidate(
+        item_id=1,
+        name="Current No SD Parsed",
+        profile="int",
+        focus_heroic=60,
+        hp=2000,
+        ac=120,
+        stats={"hint": 60, "hp": 2000, "ac": 120},
+    )
+    upgrade = AugCandidate(
+        item_id=2,
+        name="Upgrade With SD",
+        profile="int",
+        focus_heroic=50,
+        hp=1500,
+        ac=100,
+        stats={"hint": 50, "hp": 1500, "ac": 100, "spell_damage": 120},
+    )
+    # Without SD weight, current would win on HP/HInt; with WIZ weights, upgrade wins.
+    assert _aug_rank_tuple(
+        upgrade, "Head", "WIZ", profile="int", peer=current
+    ) < _aug_rank_tuple(current, "Head", "WIZ", profile="int", peer=upgrade)
+
+
 def test_upgrade_stat_delta_note_hint_label():
     weaker = AugCandidate(
         item_id=1,
@@ -800,7 +827,7 @@ def test_upgrade_stat_delta_note_hint_label():
         focus_heroic=40,
         ac=90,
         hp=1000,
-        stats={"hint": 40, "ac": 90, "hp": 1000, "spell_damage": 100},
+        stats={"hp": 1000, "hint": 40, "ac": 90, "spell_damage": 100},
     )
     stronger = AugCandidate(
         item_id=2,

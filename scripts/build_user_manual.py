@@ -220,7 +220,7 @@ def build() -> Path:
         doc,
         [
             "Open Releases on GitHub: https://github.com/Neclub/EQ-Gear-Management/releases",
-            "Download EQGM-install-x.y.z.exe from the latest release.",
+            "Download EQGM-install-x.y.z.msi from the latest release.",
             "Run the installer. Windows may ask for administrator permission.",
             "The app installs under Program Files (default: C:\\Program Files\\EQ Gear Management\\), "
             "adds a Start Menu shortcut, and can optionally create a Desktop icon.",
@@ -563,7 +563,7 @@ def build() -> Path:
             ["Green", "FOF-R2 (current raid)", "That expansion’s *-R2"],
             ["Yellow", "FOF-R1", "That expansion’s *-R1 (plus ANI27 for Shattering of Ro)"],
             ["Orange", "All previous-expansion tiers (SOR-*)", "All tiers from the expansion before the selection"],
-            ["Red", "Group tiers, older codes, ???, other", "Group tiers, older/newer-than-selected codes, ???"],
+            ["Red", "Lower tier / unknown (???)", "Lower tier / unknown (???)"],
             ["Purple", "Evolver", "Evolver"],
         ],
     )
@@ -572,6 +572,23 @@ def build() -> Path:
         "Example: Gear up to The Outer Brood → green TOB-R2, yellow TOB-R1, orange all LS-*, "
         "red includes SOR-* and TOB-G*. The Secondary row only appears if someone had a secondary "
         "weapon on the gear sheet.",
+    )
+    add_para(
+        doc,
+        "The table above is for Raid under Gear options. Group and F2P change the buckets "
+        "(examples with Gear up to Favors of Fortune):",
+        bold=True,
+    )
+    add_table(
+        doc,
+        ["Default color", "Group", "F2P"],
+        [
+            ["Green", "FOF-G3 or any FOF raid tier", "Any FOF-* tier (F2P cannot go past it)"],
+            ["Yellow", "FOF-G2", "SOR-G3"],
+            ["Orange", "FOF-G1", "Other SOR-* tiers"],
+            ["Red", "Older gear / unknown (???)", "Older gear / unknown (???)"],
+            ["Purple", "Evolver", "Evolver"],
+        ],
     )
 
     add_heading(doc, "6.3 Unmade Gear", 2)

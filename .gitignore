@@ -5,6 +5,8 @@ __pycache__/
 venv/
 dist/
 build/
+installer/bin/
+installer/obj/
 *.egg-info/
 ~$*.xlsx
 codesign.local.bat
@@ -24,6 +26,9 @@ docs/img/EQGM_icon.png
 
 # Local scrape cache for Heroic AA EQ Resource id lookup
 scripts/_eqr_achievement_index.json
+
+# Local EQ Traders page cache for build_unmade_containers.py
+scripts/_eqtraders_cache/
 
 # Local EQGM-Web cache/ staging (if any; scrapes live in EQ Item Scraper)
 cache_export/

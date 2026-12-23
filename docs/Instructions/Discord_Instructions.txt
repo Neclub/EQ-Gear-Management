@@ -24,7 +24,7 @@ You do **not** need Python. Download the installer, run it, and follow the How t
 📖 **User manual:** https://neclub.github.io/EQ-Gear-Management/manual.html
 📖 **Wiki:** https://github.com/Neclub/EQ-Gear-Management/wiki
 
-Get the file named `EQGM-install-x.y.z.exe`
+Get the file named `EQGM-install-x.y.z.msi`
 -# The numbers change with each version. Works on Windows 10 and 11.
 -# Windows may ask for administrator permission (installs to Program Files).
 
@@ -45,7 +45,7 @@ A grid of everyone on the team. Each row is a gear slot. Item names are color-co
 Same layout, but shows the tier name instead of the item name (for example `SOR-R2`). Codes link to EQ Resource. In the web report, hover a name or T-code for an inspect card; in Excel, hover a cell to see the item name.
 
 ### ⚒️ Unmade Gear
-Craft materials and T1 containers still sitting in bags — listed so you know they are there, even if that slot is already geared. Personas that share a name are listed once, without a class. Two of the same mat in that inventory stay as separate rows.
+Craft materials and T1 containers still sitting in bags — listed so you know they are there, even if that slot is already geared. Personas that share a name are listed once, without a class. Two of the same mat in that inventory stay as separate rows. **Recommended Container** links to the EQ Traders page for the container each raid drop goes in.
 
 ### 📘 Missing Runes / Spells / Useful Spells
 Who still needs spell runes, which spells they are missing (including spells that were never purchased), and which of those spells are the most useful ones. Useful spells show **Current Rank**, the rank already owned (the log lists the next rank to buy). Spell names link to EQ Resource.
@@ -104,7 +104,7 @@ That’s all you do in-game.
 # How to use — Part 2
 ### The program
 
-**1.** Download `EQGM-install-x.y.z.exe` from:
+**1.** Download `EQGM-install-x.y.z.msi` from:
 🔗 https://github.com/Neclub/EQ-Gear-Management/releases
 
 **2.** Run the installer (Windows may ask for administrator permission), then open **EQ Gear Management** from the Start Menu.
@@ -122,7 +122,7 @@ That’s all you do in-game.
 
 Optional:
 > 🎨 **Theme** (top right) — restyles the setup window; the choice is saved for next launch. In the HTML report, use the sidebar **Theme** menu for that file.
-> 🟢 **Gear tier colors** — click a swatch to change Team Gear / Gear T-Level colors. Saved for next launch. **Reset to default** undoes it.
+> 🟢 **Gear tier colors** — click a swatch to change Team Gear / Gear T-Level colors. Which tiers get each color follows **Gear options**. Saved for next launch. **Reset to default** undoes it.
 > 💎 **Include Anniversary augs** / **Advanced weights** — appear under Gear tier colors when inventories are loaded and Gear-up-to is Laurion’s Song or later.
 
 **7.** Choose **Excel**, **HTML** (web page), or **Both**.

@@ -17,7 +17,7 @@ EQ writes those files to the root of your **EverQuest** folder (not the Logs sub
 
 ## 2. Install and run the app
 
-1. Download **`EQGM-install-x.y.z.exe`** from [Releases](https://github.com/Neclub/EQ-Gear-Management/releases).
+1. Download **`EQGM-install-x.y.z.msi`** from [Releases](https://github.com/Neclub/EQ-Gear-Management/releases).
 2. Run the installer. Windows may ask for administrator permission. Default install location is `C:\Program Files\EQ Gear Management\`. Choose a Desktop icon if you want one.
 3. Open **EQ Gear Management** from the Start Menu (or Desktop shortcut).
 

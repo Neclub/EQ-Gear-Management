@@ -61,7 +61,11 @@ from inventory_parser.excel_theme import GEAR_SET_FILLS
 from inventory_parser.gear_tiers import SOR_GAP_LEGEND_ROWS, UNKNOWN_TIER_LABEL
 from inventory_parser.sor_tier import equipped_tier_label
 from inventory_parser.rune_inventory import RuneInventoryReport
-from inventory_parser.unmade_gear import UnmadeGearEntry, build_unmade_gear_report
+from inventory_parser.unmade_gear import (
+    UnmadeGearEntry,
+    attach_unmade_containers,
+    build_unmade_gear_report,
+)
 
 _ALIGN = Alignment(horizontal="left", vertical="center", wrap_text=True)
 _ALIGN_HEADER = Alignment(horizontal="center", vertical="center")
@@ -126,12 +130,17 @@ def write_team_workbook(
     gear_mode: str | None = None,
 ) -> Path:
     """Write team gear workbook with item sheet and SOR gap tracking sheet."""
-    from inventory_parser.excel_theme import set_active_target_expansion
-    from inventory_parser.gear_mode import uses_rank1_spells_only
+    from inventory_parser.excel_theme import (
+        set_active_gear_mode,
+        set_active_target_expansion,
+    )
+    from inventory_parser.gear_mode import normalize_gear_mode, uses_rank1_spells_only
     from inventory_parser.target_expansion import normalize_target_expansion
 
     if target_expansion is not None:
         set_active_target_expansion(normalize_target_expansion(target_expansion))
+    if gear_mode is not None:
+        set_active_gear_mode(normalize_gear_mode(gear_mode))
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -166,7 +175,7 @@ def write_team_workbook(
     entries = (
         unmade_entries
         if unmade_entries is not None
-        else build_unmade_gear_report(report)
+        else attach_unmade_containers(build_unmade_gear_report(report))
     )
     if entries:
         ws_unmade = wb.create_sheet(UNMADE_GEAR_SHEET_NAME)
@@ -989,6 +998,7 @@ def _write_unmade_gear_sheet(ws: Worksheet, entries: list[UnmadeGearEntry]) -> N
         "Expansion",
         "Material",
         "Target Slot",
+        "Recommended Container",
         "Equipped Tier",
         "Notes",
     )
@@ -1007,6 +1017,7 @@ def _write_unmade_gear_sheet(ws: Worksheet, entries: list[UnmadeGearEntry]) -> N
             format_expansion_label(entry.expansion),
             entry.material,
             entry.target_slot or "",
+            entry.container_name,
             entry.equipped_tier,
             entry.notes,
         )
@@ -1026,12 +1037,19 @@ def _write_unmade_gear_sheet(ws: Worksheet, entries: list[UnmadeGearEntry]) -> N
             item_cell.font = FONT_LINK
             item_cell.hyperlink = Hyperlink(ref=item_cell.coordinate, target=url)
 
-        tier_cell = ws.cell(row_idx, 8)
+        if entry.container_url:
+            container_cell = ws.cell(row_idx, 8)
+            container_cell.font = FONT_LINK
+            container_cell.hyperlink = Hyperlink(
+                ref=container_cell.coordinate, target=entry.container_url
+            )
+
+        tier_cell = ws.cell(row_idx, 9)
         if entry.equipped_tier:
             tier_cell.fill = _fill_for_tier_code(entry.equipped_tier)
 
     if entries:
-        ws.auto_filter.ref = f"A1:I{1 + len(entries)}"
+        ws.auto_filter.ref = f"A1:J{1 + len(entries)}"
         ws.freeze_panes = ws.cell(2, 1).coordinate
 
     ws.column_dimensions["A"].width = _COL_SPELL_CHAR
@@ -1041,8 +1059,9 @@ def _write_unmade_gear_sheet(ws: Worksheet, entries: list[UnmadeGearEntry]) -> N
     ws.column_dimensions["E"].width = 10.0
     ws.column_dimensions["F"].width = 10.0
     ws.column_dimensions["G"].width = 14.0
-    ws.column_dimensions["H"].width = 14.0
-    ws.column_dimensions["I"].width = 24.0
+    ws.column_dimensions["H"].width = 34.0
+    ws.column_dimensions["I"].width = 14.0
+    ws.column_dimensions["J"].width = 24.0
     _fill_sheet_padding(
         ws,
         content_last_row=last_row,

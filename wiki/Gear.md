@@ -39,12 +39,22 @@ See the legend on the Gear T-Level sheet for the full code list. Items whose nam
 | Green | `FOF-R2` (current raid) | That expansion’s `*-R2` |
 | Yellow | `FOF-R1` | That expansion’s `*-R1` (plus `ANI27` for Shattering of Ro) |
 | Orange | All previous-expansion tiers (`SOR-*`) | All tiers from the expansion before the selection |
-| Red | Group tiers, older codes, `???`, other | Group tiers, older/newer-than-selected codes, `???` |
+| Red | Lower tier / unknown (`???`) | Lower tier / unknown (`???`) |
 | Purple | `Evolver` | `Evolver` |
 
 Example: **Gear up to The Outer Brood** → green `TOB-R2`, yellow `TOB-R1`, orange all `LS-*`, red includes `SOR-*` and `TOB-G*`.
 
-Defaults are muted so tier code text stays easy to read. Change any bucket in the **Gear tier colors** panel; the new colors persist the next time you open the app and are used in new Excel and HTML reports. Panel labels update when you change **Gear up to**.
+The table above is for **Raid** under **Gear options**. The buckets change with the BiS catalog (examples with Gear up to Favors of Fortune):
+
+| Default color | Group | F2P |
+|---------------|-------|-----|
+| Green | `FOF-G3` or any `FOF` raid tier | Any `FOF-*` tier (F2P cannot go past it) |
+| Yellow | `FOF-G2` | `SOR-G3` |
+| Orange | `FOF-G1` | Other `SOR-*` tiers |
+| Red | Older gear / unknown (`???`) | Older gear / unknown (`???`) |
+| Purple | `Evolver` | `Evolver` |
+
+Defaults are muted so tier code text stays easy to read. Change any bucket in the **Gear tier colors** panel; the new colors persist the next time you open the app and are used in new Excel and HTML reports. Panel labels update when you change **Gear up to** or **Gear options** (Raid / Group / F2P).
 
 The **Secondary** row only appears if someone had a secondary weapon on the gear sheet.
 
@@ -52,7 +62,9 @@ The **Secondary** row only appears if someone had a secondary weapon on the gear
 
 ## Unmade Gear
 
-Craft materials and T1 containers sitting in **General** bags (FoF / SoR / ToB). Favors of Fortune T1 containers are the **Forlorn … Armor of Veiled Whispers** bags; T2 mats are the **Gilded** tradeskill items. Every recognized unmade raid item is listed so you can see it is still in inventory; Equipped Tier is shown for context and does not hide rows. Two of the same mat in one inventory stay as separate rows. Personas (same character name, different class) share bags, so that character is listed once, without a class, from the first persona’s inventory. Rows follow the same character order as Team Gear.
+Craft materials and T1 containers sitting in **General** bags (FoF / SoR / ToB). Favors of Fortune T1 containers are the **Forlorn … Armor of Veiled Whispers** bags; T2 mats are the **Gilded** tradeskill items. Every recognized unmade raid item is listed so you can see it is still in inventory; Equipped Tier is shown for context and does not hide rows. Two of the same mat in one inventory stay as separate rows. Personas (same character name, different class) share bags, so that character is listed once, without a class, from the first persona’s inventory. Rows follow the same character order as Team Gear. Night of Shadows Apparitional and Laurion’s Song Valiant raid drops are listed too.
+
+**Recommended Container** (after Target Slot) links to the EQ Traders page for the container that raid drop goes in (Night of Shadows through Favors of Fortune). Armor linings use their slot’s armor container. Gear and weapon drops use the container that makes the character’s Raid BiS item for that slot; a weapon drop with only one class-fitting container uses that one. Otherwise the cell is blank. T1 containers are already the container, so their cell stays blank.
 
 ---
 

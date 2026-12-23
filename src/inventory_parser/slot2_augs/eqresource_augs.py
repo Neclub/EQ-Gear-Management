@@ -27,6 +27,7 @@ from inventory_parser.slot2_augs.raidloot import (
     AugCandidate,
     parse_aug_slot_types,
     parse_slot_restrictions,
+    with_slot_restrictions,
 )
 from inventory_parser.http_fetch import http_get_text
 from inventory_parser.slot2_augs.paths import appdata_dir
@@ -505,15 +506,20 @@ def parse_eqresource_aug_html(
     slot_m = _SLOT_RE.search(html)
     slot_text = slot_m.group(1).strip() if slot_m else ""
     slot_text = re.sub(r"\s+", " ", slot_text)
-    allowed = _allowed_from_eqr_slot_text(slot_text)
-    excluded: frozenset[str] = frozenset()
-    ear_only = allowed == frozenset({"Ear"})
+    if re.search(r"\ball\s+except\b", slot_text, re.IGNORECASE):
+        # Keep excluded_bases (Ammo, Range, …); allow-list helper alone drops them.
+        excluded, allowed, ear_only = parse_slot_restrictions(slot_text)
+    else:
+        allowed = _allowed_from_eqr_slot_text(slot_text)
+        excluded = frozenset()
+        ear_only = allowed == frozenset({"Ear"})
 
     restr_m = _RESTRICTIONS_RE.search(html)
     restrictions = restr_m.group(1).strip() if restr_m else ""
     shield_only = bool(re.search(r"shield\s*only", restrictions, re.IGNORECASE))
     if shield_only:
         allowed = frozenset({"Secondary"})
+        excluded = frozenset()
         ear_only = False
 
     aug_types = parse_aug_slot_types(html)
@@ -524,25 +530,27 @@ def parse_eqresource_aug_html(
     if not stats and not (aug_types & TYPE78_AUG_TYPES):
         return None
 
-    return AugCandidate(
-        item_id=item_id,
-        name=name,
-        profile=profile,
-        focus_heroic=focus,
-        ac=ac,
-        hp=hp,
-        atk=atk,
-        slot_text=slot_text,
-        excluded_bases=excluded,
-        allowed_bases=allowed,
-        ear_only=ear_only,
-        lore=parse_eqresource_lore_flag(html),
-        lore_group=parse_eqresource_lore_group(html),
-        shield_only=shield_only,
-        source="EQ Resource",
-        stats=stats,
-        aug_types=aug_types,
-        prestige=parse_eqresource_prestige_flag(html),
+    return with_slot_restrictions(
+        AugCandidate(
+            item_id=item_id,
+            name=name,
+            profile=profile,
+            focus_heroic=focus,
+            ac=ac,
+            hp=hp,
+            atk=atk,
+            slot_text=slot_text,
+            excluded_bases=excluded,
+            allowed_bases=allowed,
+            ear_only=ear_only,
+            lore=parse_eqresource_lore_flag(html),
+            lore_group=parse_eqresource_lore_group(html),
+            shield_only=shield_only,
+            source="EQ Resource",
+            stats=stats,
+            aug_types=aug_types,
+            prestige=parse_eqresource_prestige_flag(html),
+        )
     )
 
 
@@ -566,28 +574,30 @@ def _aug_from_cache_entry(
     if not stats and not (types & TYPE78_AUG_TYPES):
         return None
     focus, ac, hp, atk = legacy_from_stats(stats, profile)
-    return AugCandidate(
-        item_id=item_id,
-        name=str(entry.get("name") or name_hint or f"Item {item_id}"),
-        profile=profile,
-        focus_heroic=focus or int(entry.get("focus_heroic", 0)),
-        ac=ac or int(entry.get("ac", 0)),
-        hp=hp or int(entry.get("hp", 0)),
-        atk=atk or int(entry.get("atk", 0)),
-        slot_text=str(entry.get("slot_text", "")),
-        excluded_bases=frozenset(entry.get("excluded_bases") or ()),
-        allowed_bases=frozenset(entry.get("allowed_bases") or ()),
-        ear_only=bool(entry.get("ear_only", False)),
-        lore=bool(entry.get("lore", False)),
-        lore_group=(
-            str(entry["lore_group"]).strip() if entry.get("lore_group") else None
+    return with_slot_restrictions(
+        AugCandidate(
+            item_id=item_id,
+            name=str(entry.get("name") or name_hint or f"Item {item_id}"),
+            profile=profile,
+            focus_heroic=focus or int(entry.get("focus_heroic", 0)),
+            ac=ac or int(entry.get("ac", 0)),
+            hp=hp or int(entry.get("hp", 0)),
+            atk=atk or int(entry.get("atk", 0)),
+            slot_text=str(entry.get("slot_text", "")),
+            excluded_bases=frozenset(entry.get("excluded_bases") or ()),
+            allowed_bases=frozenset(entry.get("allowed_bases") or ()),
+            ear_only=bool(entry.get("ear_only", False)),
+            lore=bool(entry.get("lore", False)),
+            lore_group=(
+                str(entry["lore_group"]).strip() if entry.get("lore_group") else None
+            )
+            or None,
+            shield_only=bool(entry.get("shield_only", False)),
+            source="EQ Resource",
+            stats=stats,
+            aug_types=types,
+            prestige=bool(entry.get("prestige", False)),
         )
-        or None,
-        shield_only=bool(entry.get("shield_only", False)),
-        source="EQ Resource",
-        stats=stats,
-        aug_types=types,
-        prestige=bool(entry.get("prestige", False)),
     )
 
 

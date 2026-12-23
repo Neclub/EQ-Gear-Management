@@ -20,7 +20,13 @@ from inventory_parser.slot2_augs.fof_type7 import (
     fetch_fof_type7_augs,
     is_fof_target,
 )
-from inventory_parser.slot2_augs.raidloot import AugCandidate, CatalogResult
+from inventory_parser.slot2_augs.raidloot import (
+    AugCandidate,
+    CatalogResult,
+    enrich_aug_from_donor,
+    with_slot_restrictions,
+)
+from inventory_parser.slot2_augs.weights import rank_key, score_aug, resolve_weights
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
 _GENERAL_EXCL = frozenset({"Charm", "Range", "Primary", "Secondary", "Ammo"})
@@ -223,6 +229,171 @@ def test_fof_slot_restrictions_still_apply() -> None:
     assert assigned["Head"] is not None and assigned["Head"].item_id == 11
     ear_ids = [a.item_id for s, a in assigned.items() if a is not None and s.startswith("Ear")]
     assert ear_ids == [5]
+
+
+def test_incomplete_fof_row_does_not_fit_ammo() -> None:
+    """Thin catalog rows with no wear slots must not recommend into Ammo."""
+    thin = AugCandidate(
+        item_id=171572,
+        name="Brilliant Gem of Perpetual Reverie",
+        profile="int",
+        focus_heroic=49,
+        ac=65,
+        hp=1135,
+        stats={"hp": 1135, "hint": 49, "ac": 65},
+        aug_types=frozenset({7, 8}),
+        lore=True,
+    )
+    # fits_gear_slot itself refuses Charm/Range/weapons/Ammo when slots unknown.
+    assert not thin.fits_gear_slot("Ammo")
+    assert not thin.fits_gear_slot("Range")
+    assert thin.fits_gear_slot("Head")
+
+    fixed = with_slot_restrictions(thin)
+    assert fixed.excluded_bases == _GENERAL_EXCL
+    assert not fixed.fits_gear_slot("Ammo")
+    assert not fixed.fits_gear_slot("Primary")
+    assert fixed.fits_gear_slot("Head")
+
+    donor = AugCandidate(
+        item_id=171572,
+        name="Brilliant Gem of Perpetual Reverie",
+        profile="int",
+        focus_heroic=49,
+        allowed_bases=frozenset(
+            {
+                "Arms",
+                "Back",
+                "Chest",
+                "Ear",
+                "Face",
+                "Feet",
+                "Fingers",
+                "Hands",
+                "Head",
+                "Legs",
+                "Neck",
+                "Shoulders",
+                "Waist",
+                "Wrist",
+            }
+        ),
+        aug_types=frozenset({7, 8}),
+    )
+    from_donor = with_slot_restrictions(thin, donor=donor)
+    assert from_donor.allowed_bases == donor.allowed_bases
+    assert not from_donor.fits_gear_slot("Ammo")
+    assert from_donor.fits_gear_slot("Head")
+
+
+def test_enrich_fof_row_applies_spell_damage_weights() -> None:
+    """Thin FoF rows without Spell Damage must pick up donor stats for WIZ scoring."""
+    thin = AugCandidate(
+        item_id=171572,
+        name="Brilliant Gem of Perpetual Reverie",
+        profile="int",
+        focus_heroic=49,
+        ac=65,
+        hp=1135,
+        stats={"hp": 1135, "hint": 49, "ac": 65},
+        aug_types=frozenset({7, 8}),
+        lore=True,
+    )
+    donor = AugCandidate(
+        item_id=171572,
+        name="Brilliant Gem of Perpetual Reverie",
+        profile="int",
+        focus_heroic=49,
+        ac=65,
+        hp=1135,
+        stats={
+            "ac": 65,
+            "hp": 1135,
+            "hint": 49,
+            "spell_damage": 86,
+            "heal_amount": 106,
+            "clairvoyance": 121,
+        },
+        allowed_bases=frozenset({"Head", "Arms", "Chest"}),
+        aug_types=frozenset({7, 8}),
+    )
+    weights = resolve_weights("WIZ", "Head", profile="int")
+    thin_score = score_aug(thin, weights)
+    enriched = enrich_aug_from_donor(thin, donor, "int")
+    rich_score = score_aug(enriched, weights)
+    assert enriched.effective_stats().get("spell_damage") == 86
+    assert rich_score > thin_score + 500
+    assert not enriched.fits_gear_slot("Ammo")
+
+    # High-SD gem must beat high-HInt / no-SD gem for WIZ.
+    high_hint = AugCandidate(
+        item_id=2,
+        name="Hint Only",
+        profile="int",
+        focus_heroic=90,
+        hp=2000,
+        stats={"hp": 2000, "hint": 90, "ac": 100},
+        allowed_bases=frozenset({"Head"}),
+        aug_types=frozenset({7, 8}),
+    )
+    assert rank_key(enriched, "WIZ", "Head", profile="int") < rank_key(
+        high_hint, "WIZ", "Head", profile="int"
+    )
+
+
+def test_incomplete_fof_aug_not_assigned_to_ammo() -> None:
+    thin = with_slot_restrictions(
+        AugCandidate(
+            item_id=171572,
+            name="Brilliant Gem of Perpetual Reverie",
+            profile="int",
+            focus_heroic=49,
+            hp=1135,
+            stats={"hp": 1135, "hint": 49},
+            aug_types=frozenset({7, 8}),
+            lore=True,
+        )
+    )
+    assigned = assign_slot_recommendations(
+        ["Ammo", "Head"],
+        [thin],
+        artisans_prize_owned=False,
+        class_abbr="WIZ",
+        current_by_slot={
+            s: Slot2Aug(gear_slot=s, name=None, item_id=None) for s in ("Ammo", "Head")
+        },
+    )
+    assert assigned.get("Ammo") is None
+    assert assigned.get("Head") is not None
+    assert assigned["Head"].item_id == 171572
+
+
+def test_ammo_never_gets_type78_recommendation() -> None:
+    """Even an allow-listed Ammo stick is not suggested (Primary/Ammo ignored)."""
+    ammo_ok = AugCandidate(
+        item_id=99,
+        name="Hypothetical Ammo Aug",
+        profile="int",
+        focus_heroic=90,
+        hp=2000,
+        stats={"hp": 2000, "hint": 90},
+        allowed_bases=frozenset({"Ammo", "Range"}),
+        aug_types=frozenset({7, 8}),
+        lore=True,
+    )
+    assert ammo_ok.fits_gear_slot("Ammo")
+    assigned = assign_slot_recommendations(
+        ["Ammo", "Range"],
+        [ammo_ok],
+        artisans_prize_owned=False,
+        class_abbr="WIZ",
+        current_by_slot={
+            s: Slot2Aug(gear_slot=s, name=None, item_id=None) for s in ("Ammo", "Range")
+        },
+    )
+    assert assigned.get("Ammo") is None
+    assert assigned.get("Range") is not None
+    assert assigned["Range"].item_id == 99
 
 
 def test_compare_character_uses_fof_list_when_given() -> None:

@@ -13,7 +13,7 @@ Built for **EverQuest Live** only (not TLP or progression). **Gear up to** cover
 ## Download
 
 1. Open **[Releases](https://github.com/Neclub/EQ-Gear-Management/releases)** on GitHub.
-2. Download **`EQGM-install-x.y.z.exe`** from the latest release.
+2. Download **`EQGM-install-x.y.z.msi`** from the latest release.
 3. Run the installer (Windows may ask for administrator permission). It installs to **Program Files**, adds a Start Menu shortcut, and can optionally create a Desktop icon. No Python install needed.
 
 Product page: [neclub.github.io/EQ-Gear-Management](https://neclub.github.io/EQ-Gear-Management/) · Changelog: [changelog](https://neclub.github.io/EQ-Gear-Management/changelog.html)

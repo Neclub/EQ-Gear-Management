@@ -95,7 +95,7 @@ def build_body() -> str:
             ol(
                 [
                     'Open <a href="https://github.com/Neclub/EQ-Gear-Management/releases">Releases</a> on GitHub.',
-                    "Download <code>EQGM-install-x.y.z.exe</code> from the latest release.",
+                    "Download <code>EQGM-install-x.y.z.msi</code> from the latest release.",
                     "Run the installer. Windows may ask for administrator permission.",
                     "The app installs under Program Files (default: <code>C:\\Program Files\\EQ Gear Management\\</code>), "
                     "adds a Start Menu shortcut, and can optionally create a Desktop icon.",
@@ -307,7 +307,21 @@ def build_body() -> str:
                     ["Green", "FOF-R2 (current raid)", "That expansion’s *-R2"],
                     ["Yellow", "FOF-R1", "That expansion’s *-R1"],
                     ["Orange", "Previous expansion (SOR-*)", "Expansion before the selection"],
-                    ["Red", "Group / older / ???", "Group, older/newer-than-selected, ???"],
+                    ["Red", "Lower tier / unknown (???)", "Lower tier / unknown (???)"],
+                    ["Purple", "Evolver", "Evolver"],
+                ],
+            )
+            + p(
+                "The table above is for <strong>Raid</strong> under Gear options. Group and F2P change "
+                "the buckets (examples with Gear up to FoF):"
+            )
+            + table(
+                ["Default color", "Group", "F2P"],
+                [
+                    ["Green", "FOF-G3 or any FOF raid tier", "Any FOF-* tier (F2P cannot go past it)"],
+                    ["Yellow", "FOF-G2", "SOR-G3"],
+                    ["Orange", "FOF-G1", "Other SOR-* tiers"],
+                    ["Red", "Older gear / unknown (???)", "Older gear / unknown (???)"],
                     ["Purple", "Evolver", "Evolver"],
                 ],
             )

@@ -603,6 +603,7 @@ def serialize_report(bundle: ExportBundle) -> dict:
                         "Expansion",
                         "Material",
                         "Target Slot",
+                        "Recommended Container",
                         "Equipped Tier",
                         "Notes",
                     ],
@@ -615,6 +616,11 @@ def serialize_report(bundle: ExportBundle) -> dict:
                             format_expansion_label(entry.expansion),
                             entry.material,
                             entry.target_slot or "",
+                            (
+                                {"text": entry.container_name, "url": entry.container_url}
+                                if entry.container_url
+                                else entry.container_name
+                            ),
                             entry.equipped_tier,
                             entry.notes,
                         ]
@@ -889,11 +895,16 @@ def serialize_report(bundle: ExportBundle) -> dict:
             }
         )
 
-    from inventory_parser.excel_theme import set_active_target_expansion
+    from inventory_parser.excel_theme import (
+        set_active_gear_mode,
+        set_active_target_expansion,
+    )
 
     target = bundle.target_expansion
     set_active_target_expansion(target)
-    gear_legend = build_gear_legend(target_expansion=target)
+    gear_mode = getattr(bundle, "gear_mode", None)
+    set_active_gear_mode(gear_mode)
+    gear_legend = build_gear_legend(target_expansion=target, gear_mode=gear_mode)
 
     prefix = default_export_prefix_from_report(report)
 
@@ -921,7 +932,9 @@ def serialize_report(bundle: ExportBundle) -> dict:
         },
         "theme": {
             "gearSets": GEAR_SET_FILLS,
-            "tierCodes": build_tier_code_colors(target_expansion=target),
+            "tierCodes": build_tier_code_colors(
+                target_expansion=target, gear_mode=gear_mode
+            ),
             "spellTiers": SPELL_TIER_COLORS,
         },
         "gearLegend": gear_legend,

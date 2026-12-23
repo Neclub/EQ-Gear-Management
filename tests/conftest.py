@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from inventory_parser import character_column_order as _settings_mod
-from inventory_parser.slot2_augs import chest_class, eqresource_gear_tier
+from inventory_parser.slot2_augs import chest_class, eqresource_gear_tier, paths as _paths_mod
 
 _FOF_CATALOG_FIXTURES = Path(__file__).resolve().parent / "fixtures"
 
@@ -25,12 +25,38 @@ def _isolated_settings(
     settings_dir = tmp_path_factory.mktemp("eqgm-settings")
     settings_file = settings_dir / "settings.json"
     monkeypatch.setattr(_settings_mod, "settings_path", lambda: settings_file)
+    # paths.py imported settings_path by name; patch the bound copy too.
+    monkeypatch.setattr(_paths_mod, "settings_path", lambda: settings_file)
+    monkeypatch.setattr(_paths_mod, "appdata_dir", lambda: settings_dir)
     # FoF Type 5/7 catalogs live in AppData (same folder as settings). Seed the
     # isolated folder from test fixtures so offline catalog tests still work.
     for name in ("fof_type5_catalog.json", "fof_type7_catalog.json"):
         src = _FOF_CATALOG_FIXTURES / name
         if src.is_file():
             shutil.copy2(src, settings_dir / name)
+    # Drop LRU catalogs that may have been built against real AppData.
+    try:
+        from inventory_parser.slot2_augs.fof_type7 import (
+            load_cached_fof_type7_augs,
+            load_cached_fof_type7_rows,
+        )
+        from inventory_parser.type5_augs.recommend import load_cached_type5_catalog
+
+        load_cached_fof_type7_rows.cache_clear()
+        load_cached_fof_type7_augs.cache_clear()
+        load_cached_type5_catalog.cache_clear()
+    except Exception:
+        pass
+
+
+@pytest.fixture(autouse=True)
+def _reset_active_gear_mode():
+    """Tier colors default to Raid unless a test (or export) sets another mode."""
+    from inventory_parser.excel_theme import set_active_gear_mode
+
+    set_active_gear_mode(None)
+    yield
+    set_active_gear_mode(None)
 
 
 @pytest.fixture(autouse=True)

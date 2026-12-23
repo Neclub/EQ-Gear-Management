@@ -1,4 +1,4 @@
-"""Sign a Windows executable with Authenticode (optional post-build step)."""
+"""Sign a Windows executable or MSI installer with Authenticode (optional post-build step)."""
 
 from __future__ import annotations
 
@@ -120,8 +120,8 @@ def sign_executable(exe_path: Path, *, required: bool = False) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Sign an EQGM release exe.")
-    parser.add_argument("exe", type=Path, help="Path to the .exe to sign")
+    parser = argparse.ArgumentParser(description="Sign an EQGM release .exe or .msi.")
+    parser.add_argument("exe", type=Path, help="Path to the .exe or .msi to sign")
     parser.add_argument(
         "--require",
         action="store_true",

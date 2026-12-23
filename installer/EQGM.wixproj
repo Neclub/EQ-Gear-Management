@@ -1,0 +1,19 @@
+<Project Sdk="WixToolset.Sdk/6.0.0">
+  <PropertyGroup>
+    <OutputType>Package</OutputType>
+    <InstallerPlatform>x64</InstallerPlatform>
+    <AppVersion Condition="'$(AppVersion)' == ''">0.0.0</AppVersion>
+    <ReleaseDir Condition="'$(ReleaseDir)' == ''">$(MSBuildThisFileDirectory)..\dist\pyinstaller_gui.dist</ReleaseDir>
+    <OutputName>EQGM-install-$(AppVersion)</OutputName>
+    <OutputPath>$(MSBuildThisFileDirectory)..\dist\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <SuppressPdbOutput>true</SuppressPdbOutput>
+    <DefineConstants>AppVersion=$(AppVersion);ReleaseDir=$(ReleaseDir)</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WixToolset.UI.wixext" Version="6.0.0" />
+    <PackageReference Include="WixToolset.Util.wixext" Version="6.0.0" />
+  </ItemGroup>
+</Project>

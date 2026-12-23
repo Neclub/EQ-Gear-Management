@@ -66,6 +66,30 @@ def test_parse_rebellion_tradeskill_mat() -> None:
     assert mat.target_slot == "Neck"
 
 
+def test_parse_apparitional_nos_mat() -> None:
+    mat = parse_unmade_material("Apparitional Belt Buckle")
+    assert mat is not None
+    assert mat.expansion == "NoS"
+    assert mat.material == "T2"
+    assert mat.target_tier == "NoS-R2"
+    assert mat.target_slot == "Waist"
+
+
+def test_parse_valiant_ls_mats() -> None:
+    lining = parse_unmade_material("Valiant Hand Armor Lining")
+    assert lining is not None
+    assert lining.expansion == "LS"
+    assert lining.target_tier == "LS-R2"
+    assert lining.target_slot == "Hands"
+    essence = parse_unmade_material("Valiant Essence of Finesse")
+    assert essence is not None
+    assert essence.target_slot == "Primary"
+
+
+def test_parse_rejects_finished_valiant_gear() -> None:
+    assert parse_unmade_material("Valiant Breastplate") is None
+
+
 def test_parse_rejects_finished_rebellion_gear() -> None:
     assert parse_unmade_material("Defender's Charm of Rebellion") is None
     assert parse_unmade_material("Legionnaire Helm of Rebellion") is None

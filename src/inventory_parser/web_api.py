@@ -49,7 +49,11 @@ from inventory_parser.target_expansion import (
 )
 from inventory_parser.eq_servers import server_display_name
 from inventory_parser.excel_export import write_team_workbook
-from inventory_parser.excel_theme import set_active_target_expansion, tier_legend_entries
+from inventory_parser.excel_theme import (
+    set_active_gear_mode,
+    set_active_target_expansion,
+    tier_legend_entries,
+)
 from inventory_parser.export_bundle import build_export_bundle, release_export_memory
 from inventory_parser.generate_log import (
     fetch_recording,
@@ -495,48 +499,67 @@ class WebApi:
             apply_default_export_filename(current, prefix, default_dir=_downloads_dir())
         )
 
-    def tier_legend(self, target_expansion: str | None = None) -> dict:
+    def tier_legend(
+        self, target_expansion: str | None = None, gear_mode: str | None = None
+    ) -> dict:
         resolved = (
             normalize_target_expansion(target_expansion)
             if target_expansion
             else saved_target_expansion()
         )
+        mode = normalize_gear_mode(gear_mode) if gear_mode else saved_gear_mode()
         set_active_target_expansion(resolved)
-        rows = tier_legend_entries(target_expansion=resolved)
+        set_active_gear_mode(mode)
+        rows = tier_legend_entries(target_expansion=resolved, gear_mode=mode)
         return {
             "rows": rows,
+            "gearMode": mode,
             "isCustom": tier_colors_are_custom(),
             "visibleSlots": list(VISIBLE_SLOTS),
             "nonVisibleSlots": list(NON_VISIBLE_SLOTS),
             "targetExpansion": resolved,
         }
 
-    def set_tier_color(self, key: str, value: str, target_expansion: str | None = None) -> dict:
+    def set_tier_color(
+        self,
+        key: str,
+        value: str,
+        target_expansion: str | None = None,
+        gear_mode: str | None = None,
+    ) -> dict:
         resolved = (
             normalize_target_expansion(target_expansion)
             if target_expansion
             else saved_target_expansion()
         )
+        mode = normalize_gear_mode(gear_mode) if gear_mode else saved_gear_mode()
         set_active_target_expansion(resolved)
+        set_active_gear_mode(mode)
         colors = save_tier_color(key, value)
         return {
             "colors": colors,
             "isCustom": tier_colors_are_custom(colors),
-            "rows": tier_legend_entries(target_expansion=resolved),
+            "gearMode": mode,
+            "rows": tier_legend_entries(target_expansion=resolved, gear_mode=mode),
         }
 
-    def reset_tier_colors(self, target_expansion: str | None = None) -> dict:
+    def reset_tier_colors(
+        self, target_expansion: str | None = None, gear_mode: str | None = None
+    ) -> dict:
         resolved = (
             normalize_target_expansion(target_expansion)
             if target_expansion
             else saved_target_expansion()
         )
+        mode = normalize_gear_mode(gear_mode) if gear_mode else saved_gear_mode()
         set_active_target_expansion(resolved)
+        set_active_gear_mode(mode)
         colors = reset_tier_colors()
         return {
             "colors": colors,
             "isCustom": False,
-            "rows": tier_legend_entries(target_expansion=resolved),
+            "gearMode": mode,
+            "rows": tier_legend_entries(target_expansion=resolved, gear_mode=mode),
         }
 
     def _send_progress(self, payload: dict) -> None:

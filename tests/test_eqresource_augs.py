@@ -67,6 +67,24 @@ def test_parse_eqresource_joy_fits_charm_range():
     assert "Range" in aug.allowed_bases
 
 
+def test_parse_eqresource_all_except_excludes_ammo():
+    """Raidloot-style Slot: All except … must set excluded_bases, not fit everything."""
+    html = """
+    <font size="+1"><b><center>Test Gem<br></center></b></font>
+    Slot: All except Charm, Range, Primary, Secondary, Ammo<br>
+    AC: 10<br>HP: 100<br>
+    This augmentation fits in slot types: 7 (General: Group), 8 (General: Raid)
+    Stamina: 0 + 10
+    """
+    aug = parse_eqresource_aug_html(html, "dex", item_id=999001)
+    assert aug is not None
+    assert "Ammo" in aug.excluded_bases
+    assert "Charm" in aug.excluded_bases
+    assert not aug.fits_gear_slot("Ammo")
+    assert not aug.fits_gear_slot("Range")
+    assert aug.fits_gear_slot("Head")
+
+
 def test_parse_type78_focus_aug_with_no_combat_stats():
     """Weapon/focus Type 7/8 augs often lack AC/HP; still parse for equipped compares."""
     html = (FIXTURES / "eqresource_aug_164647_focus.html").read_text(encoding="utf-8")

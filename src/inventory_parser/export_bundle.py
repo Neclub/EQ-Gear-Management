@@ -17,7 +17,11 @@ from inventory_parser.missing_spells import split_input_paths
 from inventory_parser.slots import SlotFilter
 from inventory_parser.spell_report import SpellRuneReport, build_spell_rune_report
 from inventory_parser.rune_inventory import RuneInventoryReport, build_rune_inventory_report
-from inventory_parser.unmade_gear import UnmadeGearEntry, build_unmade_gear_report
+from inventory_parser.unmade_gear import (
+    UnmadeGearEntry,
+    attach_unmade_containers,
+    build_unmade_gear_report,
+)
 from inventory_parser.useful_spells import (
     MissingUsefulSpellsReport,
     build_missing_useful_spells_report,
@@ -103,9 +107,13 @@ def build_export_bundle(
     """Parse inputs and build reports for Excel/HTML export."""
     target = normalize_target_expansion(target_expansion)
     mode = normalize_gear_mode(gear_mode)
-    from inventory_parser.excel_theme import set_active_target_expansion
+    from inventory_parser.excel_theme import (
+        set_active_gear_mode,
+        set_active_target_expansion,
+    )
 
     set_active_target_expansion(target)
+    set_active_gear_mode(mode)
     inventory_paths, spell_file_paths, achievement_file_paths = split_input_paths(input_paths)
     if not inventory_paths:
         raise ValueError(
@@ -346,6 +354,8 @@ def build_export_bundle(
                 gear_mode=mode,
             )
             warnings.extend(raid_bis.warnings)
+
+    unmade_entries = attach_unmade_containers(unmade_entries, raid_bis)
 
     item_inspect = None
     if include_item_cards:
