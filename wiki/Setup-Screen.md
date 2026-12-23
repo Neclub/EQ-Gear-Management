@@ -1,4 +1,13 @@
+<p align="center">
+  <img src="https://neclub.github.io/EQ-Gear-Management/img/eqgm-title-bar.png" alt="EQ Gear Management" width="100%">
+</p>
+
 # Setup Screen
+
+> [!NOTE]
+> **In short:** load characters on the left, pick **Gear up to** and **Gear options** on the right, choose **Excel** / **HTML** / **Both**, and click **Generate Report**. Every choice here is remembered for next time.
+
+**On this page:** [Layout](#layout) · [Add your files](#add-your-files) · [Manage the roster](#manage-the-roster) · [Expansion](#expansion) · [Gear options](#gear-options) · [Gear tier colors](#gear-tier-colors) · [Output](#output) · [Tips](#tips)
 
 The app uses a **dark HTML interface** with a split-pane setup screen. When HTML export is selected, the saved report opens in your default browser after generation; the setup screen stays open.
 
@@ -78,3 +87,11 @@ If Excel already has the file open, the app saves as `Team Inventory_1.xlsx`, et
 - **Status bar** — shows how many inventory, MissingSpells, and achievement files are loaded.
 - **Warnings** — if a character has inventory but no spell file, you’ll get a message after export; the workbook still builds.
 - **Help** (top right) — **User Manual…** (opens the [online manual](https://neclub.github.io/EQ-Gear-Management/manual.html) in your browser), gear tier colors legend, **Check for Updates** (downloads and runs the installer when you choose Yes; EQGM closes so the upgrade can finish), **Clear Cache** (deletes catalog, item, icon, and saved EQ Resource item-page caches, plus the prebuilt-cache marker; next Generate Report re-seeds from GitHub then fetches only true misses; `last_report.log` is kept), **View last report log…** (opens `%LOCALAPPDATA%\EQGM\last_report.log` in your default editor), and **About EQGM** (shows the app version; **User Manual** and **Website** open the online docs).
+
+---
+
+<p align="center">
+  <a href="https://github.com/Neclub/EQ-Gear-Management/wiki/In-Game-Output-Files">← In-Game Output Files</a>
+  &nbsp;|&nbsp;
+  <b>Next:</b> <a href="https://github.com/Neclub/EQ-Gear-Management/wiki/Gear">Gear →</a>
+</p>

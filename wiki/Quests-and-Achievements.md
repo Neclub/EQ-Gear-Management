@@ -1,4 +1,13 @@
+<p align="center">
+  <img src="https://neclub.github.io/EQ-Gear-Management/img/eqgm-title-bar.png" alt="EQ Gear Management" width="100%">
+</p>
+
 # Quests and Achievements
+
+> [!NOTE]
+> **In short:** checklists of what's left — collection items (and who on the team already has them), zone quests, raid events, hunter kills, Megadeath, tradeskill levels, and Heroic AA ranks.
+
+**On this page:** [Missing Collections](#missing-collections) · [Quests](#quests) · [Raid Achievements](#raid-achievements) · [Hunters](#hunters) · [Slayer](#slayer) · [Tradeskills](#tradeskills) · [Heroic AA](#heroic-aa) · [Achievement Summary](#achievement-summary)
 
 These tabs use **`/outputfile achievements`** files. They are included automatically when matching achievement files are loaded. The report keeps the [[Setup Screen]] **Gear up to** expansion and older content only. CLI users can skip them with `--no-achievements`. File naming and folders: [[In-Game Output Files]].
 
@@ -89,3 +98,11 @@ Ranks of **Hero's Fortitude**, **Hero's Resolution**, and **Hero's Vitality** fr
 Top-level achievement counts per section (expansion or category): completed, incomplete, total, and completion percentage.
 
 See also: [[HTML Report]], [[Troubleshooting]].
+
+---
+
+<p align="center">
+  <a href="https://github.com/Neclub/EQ-Gear-Management/wiki/Augs">← Augs</a>
+  &nbsp;|&nbsp;
+  <b>Next:</b> <a href="https://github.com/Neclub/EQ-Gear-Management/wiki/HTML-Report">HTML Report →</a>
+</p>

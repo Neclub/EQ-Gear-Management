@@ -1,4 +1,13 @@
+<p align="center">
+  <img src="https://neclub.github.io/EQ-Gear-Management/img/eqgm-title-bar.png" alt="EQ Gear Management" width="100%">
+</p>
+
 # Augs
+
+> [!NOTE]
+> **In short:** class-weighted suggestions for every Type 7/8 hole, a recommended aug for every Type 5 hole, and primary / optional / filler Type 18/19 picks per class.
+
+**On this page:** [Type 7/8 Augs](#type-78-augs) · [Type 5 Augs](#type-5-augs) · [Type 18/19 Augs](#type-1819-augs)
 
 Aug sections are included automatically when inventories are loaded. Anniversary augs and Advanced weights live under [[Setup Screen]] Gear tier colors. Type 7/8, Type 5, Type 18/19, and Raid BiS catalogs reuse disk cache under `%LOCALAPPDATA%\EQGM\` after the first fetch.
 
@@ -33,3 +42,11 @@ Per-class **Primary** and **Optional** suggestions from the Zarax Type 18/19 che
 **Excel:** **Type 18-19 Augs** (suggestions per character; columns auto-sized) and **Type 18-19 Catalog**. Dual-slot `18, 19` → **18/19**; `19` only → **19**. Needs a network fetch the first time; later runs reuse `%LOCALAPPDATA%\EQGM\` catalog cache. Included automatically when inventories are loaded.
 
 See also: [[Setup Screen]], [[HTML Report]], [[Troubleshooting]].
+
+---
+
+<p align="center">
+  <a href="https://github.com/Neclub/EQ-Gear-Management/wiki/Spells">← Spells</a>
+  &nbsp;|&nbsp;
+  <b>Next:</b> <a href="https://github.com/Neclub/EQ-Gear-Management/wiki/Quests-and-Achievements">Quests and Achievements →</a>
+</p>

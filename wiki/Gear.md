@@ -1,4 +1,13 @@
+<p align="center">
+  <img src="https://neclub.github.io/EQ-Gear-Management/img/eqgm-title-bar.png" alt="EQ Gear Management" width="100%">
+</p>
+
 # Gear
+
+> [!NOTE]
+> **In short:** see what everyone is wearing and at what tier, what to buy next with raid coins, which vendor ores you still need, and which unmade drops are sitting in bags.
+
+**On this page:** [Team Gear](#team-gear) · [Gear T-Level](#gear-t-level) · [Unmade Gear](#unmade-gear) · [Raid BiS / Group BiS / F2P BiS](#raid-bis--group-bis--f2p-bis) · [Missing Ores](#missing-ores)
 
 Excel uses a **dark theme** on every sheet. Item names and Gear T-Level codes link to [EQ Resource](https://items.eqresource.com/) when the inventory file includes item IDs. In the **HTML** report, hover a Team Gear name or Gear T-Level code for an EQ Resource–style inspect card; Excel still shows the item name on T-code hover.
 
@@ -101,3 +110,11 @@ Bag stock is **not** subtracted — ores and mats already in General bags stay o
 **Excel:** **Missing Ores** sheet immediately after Raid BiS.
 
 See also: [[Setup Screen]], [[HTML Report]].
+
+---
+
+<p align="center">
+  <a href="https://github.com/Neclub/EQ-Gear-Management/wiki/Setup-Screen">← Setup Screen</a>
+  &nbsp;|&nbsp;
+  <b>Next:</b> <a href="https://github.com/Neclub/EQ-Gear-Management/wiki/Spells">Spells →</a>
+</p>

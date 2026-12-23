@@ -1,4 +1,13 @@
+<p align="center">
+  <img src="https://neclub.github.io/EQ-Gear-Management/img/eqgm-title-bar.png" alt="EQ Gear Management" width="100%">
+</p>
+
 # Spells
+
+> [!NOTE]
+> **In short:** which Rk. III spells each character is missing, how many runes of each tier that takes per expansion, which curated "useful" spells are still unbought, and what runes you already have banked.
+
+**On this page:** [Missing Runes](#missing-runes) · [Missing Spells](#missing-spells) · [Missing Useful Spells](#missing-useful-spells) · [Rune Inventory](#rune-inventory)
 
 Spell and rune tabs use **MissingSpells** files. **Rune Inventory** also reads bags from inventory files. Spell names link to [EQ Resource spells](https://spells.eqresource.com).
 
@@ -64,3 +73,11 @@ Five sections (NoS, LS, ToB, SoR, FoF), each with a tier × character matrix. Ce
 | FoF | `{Tier} Artful Strategem` |
 
 See also: [[In-Game Output Files]], [[HTML Report]].
+
+---
+
+<p align="center">
+  <a href="https://github.com/Neclub/EQ-Gear-Management/wiki/Gear">← Gear</a>
+  &nbsp;|&nbsp;
+  <b>Next:</b> <a href="https://github.com/Neclub/EQ-Gear-Management/wiki/Augs">Augs →</a>
+</p>

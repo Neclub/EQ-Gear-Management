@@ -1,4 +1,13 @@
+<p align="center">
+  <img src="https://neclub.github.io/EQ-Gear-Management/img/eqgm-title-bar.png" alt="EQ Gear Management" width="100%">
+</p>
+
 # In-Game Output Files
+
+> [!NOTE]
+> **In short:** every character needs an inventory file. Add a MissingSpells file for spell tabs and an Achievements file for quest/achievement tabs. Point **EQ Folder** at your EverQuest folder and EQGM pairs them up.
+
+**On this page:** [Inventory files](#inventory-files-required) · [Alternate personas](#alternate-personas) · [Missing Spells files](#missing-spells-files-optional) · [Achievement files](#achievement-files-optional)
 
 On each character, run these chat commands in EverQuest:
 
@@ -79,4 +88,12 @@ You can put achievement files:
 
 Achievement files are named by character only (no class segment); with multiple persona inventories, those tabs still list each character once.
 
-See also: [[Getting Started]], [[Quests and Achievements]].
+See also: [[Getting Started]], [[Quests and Achievements]], [[Quick Reference]].
+
+---
+
+<p align="center">
+  <a href="https://github.com/Neclub/EQ-Gear-Management/wiki/Getting-Started">← Getting Started</a>
+  &nbsp;|&nbsp;
+  <b>Next:</b> <a href="https://github.com/Neclub/EQ-Gear-Management/wiki/Setup-Screen">Setup Screen →</a>
+</p>

@@ -1,4 +1,13 @@
+<p align="center">
+  <img src="https://neclub.github.io/EQ-Gear-Management/img/eqgm-title-bar.png" alt="EQ Gear Management" width="100%">
+</p>
+
 # HTML Report
+
+> [!NOTE]
+> **In short:** a single `.html` file that opens in any browser — themed, filterable by character, with hover inspect cards on gear. Nothing to install; share it with your team like any other file.
+
+**On this page:** [Layout](#layout) · [Sections](#sections) · [Filters & tools](#filters--tools)
 
 When **HTML** or **Both** is selected next to **Generate Report** (default **Both**), the app saves `{prefix}_Team_Inventory.html` next to the Excel path stem (e.g. `Bristlebane_Team_Inventory.html`). HTML-only mode writes that file without creating a workbook. The `.html` opens in your default browser when generation finishes; you can also double-click it later in Chrome, Edge, Firefox, etc.
 
@@ -48,3 +57,11 @@ Gear-set and tier colors match the Excel theme. Item names, Gear T-Level codes, 
 Tables are denser than earlier builds. When filters hide every row, the section shows a clearer empty state instead of a blank table. Motion on icons and the title plaque respects reduced-motion settings.
 
 If HTML looks outdated after an app update, regenerate the report.
+
+---
+
+<p align="center">
+  <a href="https://github.com/Neclub/EQ-Gear-Management/wiki/Quests-and-Achievements">← Quests and Achievements</a>
+  &nbsp;|&nbsp;
+  <b>Next:</b> <a href="https://github.com/Neclub/EQ-Gear-Management/wiki/Quick-Reference">Quick Reference →</a>
+</p>
