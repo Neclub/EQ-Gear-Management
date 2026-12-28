@@ -40,7 +40,10 @@ from inventory_parser.raid_bis.build import RaidBisExport, build_raid_bis_export
 from inventory_parser.item_inspect import (
     ItemInspectExport,
     build_item_inspect_export,
+    collect_equipped_aug_item_ids,
     collect_raid_bis_item_ids,
+    collect_slot2_item_ids,
+    collect_type5_item_ids,
 )
 from inventory_parser.slot2_augs.build import Slot2Export, build_slot2_export, report_progress
 from inventory_parser.slot2_augs.chest_class import apply_resolved_classes_to_team
@@ -365,11 +368,21 @@ def build_export_bundle(
         if isinstance(item_inspect_html, dict):
             merged_item_html.update(item_inspect_html)
         allow_cards_network = raid_bis_allow_network if item_inspect_allow_network is None else bool(item_inspect_allow_network)
+        extra_item_ids = collect_raid_bis_item_ids(raid_bis)
+        seen_extra = set(extra_item_ids)
+        for iid in (
+            *collect_slot2_item_ids(slot2),
+            *collect_type5_item_ids(type5),
+            *collect_equipped_aug_item_ids(report),
+        ):
+            if iid not in seen_extra:
+                seen_extra.add(iid)
+                extra_item_ids.append(iid)
         item_inspect = build_item_inspect_export(
             report,
             raid_bis_icons=raid_bis.icon_data_uris if raid_bis is not None else None,
             item_html_by_id=merged_item_html or None,
-            extra_item_ids=collect_raid_bis_item_ids(raid_bis),
+            extra_item_ids=extra_item_ids,
             allow_network=allow_cards_network,
             on_progress=on_progress,
             embed_icons=bool(item_inspect_embed_icons),

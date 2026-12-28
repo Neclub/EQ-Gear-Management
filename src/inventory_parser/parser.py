@@ -66,6 +66,15 @@ class Type5Aug:
     parent_id: int | None = None
 
 
+@dataclass(frozen=True)
+class EquippedSlotAug:
+    """One filled augment hole on an equipped parent item."""
+
+    dump_slot: int
+    item_id: int
+    name: str
+
+
 def parse_inventory_filename(filepath: str | Path) -> tuple[str, str, str | None]:
     """Extract character, server, and optional class from an inventory filename.
 
@@ -401,6 +410,103 @@ def collect_equipped_aug_locations(
         {iid: ", ".join(slots) for iid, slots in by_id.items()},
         {name: ", ".join(slots) for name, slots in by_name.items()},
     )
+
+
+def extract_equipped_slot_augs(
+    data: InventoryData,
+) -> dict[str, list[EquippedSlotAug]]:
+    """Filled equipped augs by team gear slot.
+
+    Walks inventory dump rows with the same Ear/Fingers/Wrist numbering as
+    ``collect_equipped_aug_locations``. Empty holes are omitted. Weapons,
+    Range, and Evolver last slots are included.
+    """
+    by_slot: dict[str, list[EquippedSlotAug]] = {}
+    ear_n = 0
+    finger_n = 0
+    wrist_n = 0
+    current_key_by_base: dict[str, str] = {}
+
+    for item in data.items:
+        loc = item.location
+        if "-Slot" not in loc:
+            base = loc.split("-")[0].strip()
+            if base not in EQUIPMENT_SLOT_BASES:
+                continue
+            key, ear_n, finger_n, wrist_n = _gear_slot_key_for_base(
+                base, ear_n=ear_n, finger_n=finger_n, wrist_n=wrist_n
+            )
+            current_key_by_base[base] = key
+            continue
+
+        parsed = _is_equipped_aug_location(loc)
+        if parsed is None:
+            continue
+        parent, slot_n = parsed
+        base = parent.split("-")[0].strip()
+        gear_slot = current_key_by_base.get(base)
+        if gear_slot is None:
+            gear_slot, ear_n, finger_n, wrist_n = _gear_slot_key_for_base(
+                base, ear_n=ear_n, finger_n=finger_n, wrist_n=wrist_n
+            )
+            current_key_by_base[base] = gear_slot
+
+        name = item.name.strip()
+        if not name or name.casefold() == "empty" or item.item_id <= 0:
+            continue
+        by_slot.setdefault(gear_slot, []).append(
+            EquippedSlotAug(dump_slot=slot_n, item_id=item.item_id, name=name)
+        )
+    return by_slot
+
+
+def collect_equipped_parent_dump_slots(data: InventoryData) -> dict[int, set[int]]:
+    """Dump SlotN numbers present under each equipped parent item id.
+
+    Includes empty holes so ornament and Evolver wells can be matched to
+    leftover dump slots that EQ Resource ``getAugs`` / raidloot maps omit.
+    """
+    by_parent: dict[int, set[int]] = {}
+    ear_n = 0
+    finger_n = 0
+    wrist_n = 0
+    parent_id_by_base: dict[str, int] = {}
+
+    for item in data.items:
+        loc = item.location
+        if "-Slot" not in loc:
+            base = loc.split("-")[0].strip()
+            if base not in EQUIPMENT_SLOT_BASES:
+                continue
+            _key, ear_n, finger_n, wrist_n = _gear_slot_key_for_base(
+                base, ear_n=ear_n, finger_n=finger_n, wrist_n=wrist_n
+            )
+            parent_id_by_base[base] = item.item_id if item.item_id > 0 else 0
+            continue
+
+        parsed = _is_equipped_aug_location(loc)
+        if parsed is None:
+            continue
+        parent, slot_n = parsed
+        base = parent.split("-")[0].strip()
+        parent_id = parent_id_by_base.get(base) or 0
+        if parent_id <= 0:
+            continue
+        by_parent.setdefault(parent_id, set()).add(slot_n)
+    return by_parent
+
+
+def collect_equipped_aug_item_ids(data: InventoryData) -> list[int]:
+    """Unique filled equipped-aug item ids from one inventory dump."""
+    seen: set[int] = set()
+    out: list[int] = []
+    for augs in extract_equipped_slot_augs(data).values():
+        for aug in augs:
+            if aug.item_id in seen:
+                continue
+            seen.add(aug.item_id)
+            out.append(aug.item_id)
+    return out
 
 
 def collect_equipped_parent_ids(data: InventoryData) -> list[int]:

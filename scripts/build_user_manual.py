@@ -522,7 +522,8 @@ def build() -> Path:
         "Gear sections come from inventory files. Excel uses a dark theme on every sheet. "
         "Item names and Gear T-Level codes link to EQ Resource when the inventory includes item IDs. "
         "In HTML, hover a Team Gear name, Gear T-Level code, or Raid BiS equipped/recommended item "
-        "for an EQ Resource–style inspect card; Excel shows the item name on T-code hover.",
+        "for an EQ Resource–style inspect card; Excel shows the item name on T-code hover. "
+        "Team Gear and Gear T-Level cards show the equipped aug icon and name in each socket.",
     )
 
     add_heading(doc, "6.1 Team Gear", 2)
@@ -533,7 +534,7 @@ def build() -> Path:
             "Rows are grouped visible gear first, then non-visible.",
             "Colors show tier bucket — same rules as Gear T-Level.",
             "Evolver bucket (purple by default) = Evolver (special augment slot).",
-            "HTML: hover an item name for an inspect card.",
+            "HTML: hover an item name for an inspect card that shows currently equipped augs in their sockets.",
         ],
     )
 
@@ -650,7 +651,7 @@ def build() -> Path:
         "Excel: a Raid BiS sheet with current item, recommended item, tier, vendor cost/item, and stat changes. "
         "HTML: inventory-window paperdoll (green outline = already BiS, gold = upgrade) plus a table of every "
         "scored slot. Character names use a gold nameplate with a class badge. Hover equipped or recommended "
-        "items for the same inspect card as Team Gear.",
+        "items for an EQ Resource–style inspect card.",
     )
 
     add_heading(doc, "6.5 Missing Ores", 2)
@@ -801,6 +802,14 @@ def build() -> Path:
         "Excel adds Stat Summary, Augs, Need to Farm, Ranked Augs, and Aug Legend. "
         "HTML adds a Type 7/8 Augs section with the same cards.",
     )
+    add_para(
+        doc,
+        "In HTML, hover a Current, Upgrade to, Need to farm, or Ranked reference aug name "
+        "for an EQ Resource–style inspect card (icon, flags, stats, augs, effects). "
+        "Aug cards show Fits sockets: instead of gear socket wells. "
+        "Need/Have craft chips stay links to EQ Resource. Unique Type 7/8 aug pages are "
+        "saved after the first lookup and reused until Help → Clear Cache.",
+    )
 
     add_heading(doc, "8.2 Type 5 Augs", 2)
     add_para(
@@ -821,7 +830,9 @@ def build() -> Path:
     add_para(
         doc,
         "Excel: Type 5 Augs sheet. HTML: one card per character, Character filter, sortable columns, "
-        "and a link to the EQ Resource Type 5 list.",
+        "and a link to the EQ Resource Type 5 list. In HTML, hover an equipped aug name or "
+        "Recommended name for an EQ Resource–style inspect card. Aug cards show Fits sockets: "
+        "instead of gear socket wells.",
     )
 
     add_heading(doc, "8.3 Type 18/19 Augs", 2)
@@ -1029,6 +1040,10 @@ def build() -> Path:
     )
     add_para(
         doc,
+        "Hover a Team Gear name, Gear T-Level code, Raid BiS equipped/recommended item, "
+        "Type 7/8 Current / Upgrade to / Need to farm / Ranked reference aug, or Type 5 "
+        "equipped / Recommended name for an EQ Resource–style inspect card. "
+        "Team Gear and Gear T-Level cards show equipped augs in their sockets. "
         "If HTML looks outdated after an app update, regenerate the report.",
     )
 

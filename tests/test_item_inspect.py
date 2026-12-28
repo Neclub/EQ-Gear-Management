@@ -4,14 +4,22 @@ from types import SimpleNamespace
 
 from inventory_parser.item_inspect import (
     collect_raid_bis_item_ids,
+    collect_slot2_item_ids,
+    collect_type5_item_ids,
     inspect_from_dict,
     inspect_to_dict,
+    overlay_gear_socket_wells,
     parse_item_inspect,
 )
 from inventory_parser.raid_bis.catalog import parse_item_page
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
 CHEST_HTML = (FIXTURES / "eqresource_item_inspect_175821.html").read_text(encoding="utf-8")
+TYPE5_HTML = (FIXTURES / "eqresource_fof_type5_lore_178376.html").read_text(encoding="utf-8")
+TYPE7_HTML = (FIXTURES / "eqresource_fof_type7_lore_178369.html").read_text(encoding="utf-8")
+TYPE7_LORE_EQUIPPED_HTML = (
+    FIXTURES / "eqresource_fof_type7_lore_equipped_178370.html"
+).read_text(encoding="utf-8")
 
 
 def test_parse_item_inspect_chest_fixture() -> None:
@@ -49,6 +57,40 @@ def test_parse_item_inspect_chest_fixture() -> None:
     assert "Rousing Zeal" in card.effect
     assert "Deflection Discipline Duration" in card.focus
     assert card.lore == "Exarch Breastplate of Resonant Fracture"
+
+
+def test_overlay_gear_socket_wells_maps_dump_slots_and_ornament() -> None:
+    parsed = parse_item_inspect(CHEST_HTML, 175821)
+    assert parsed is not None
+    card = overlay_gear_socket_wells(
+        inspect_to_dict(parsed),
+        item_id=175821,
+        item_html=CHEST_HTML,
+        dump_slots={1, 2, 3, 4},
+    )
+    top = card["augSocketsTop"]
+    bottom = card["augSocketsBottom"]
+    assert top[0]["label"] == "Type 21 (Armor Ornamentation)"
+    assert top[0]["dumpSlot"] == 4
+    by_dump = {well["dumpSlot"]: well for well in bottom}
+    assert by_dump[1]["augType"] == 5
+    assert by_dump[2]["augType"] == 8
+    assert by_dump[3]["augType"] == 14
+    assert "Power Source" not in card["augSlotsBottom"]
+
+
+def test_overlay_skips_augmentation_cards() -> None:
+    parsed = parse_item_inspect(TYPE5_HTML, 178376)
+    assert parsed is not None
+    raw = inspect_to_dict(parsed)
+    overlaid = overlay_gear_socket_wells(
+        dict(raw),
+        item_id=178376,
+        item_html=TYPE5_HTML,
+        dump_slots={1},
+    )
+    assert "augSocketsTop" not in overlaid
+    assert overlaid["augSlotsBottom"] == raw["augSlotsBottom"]
 
 
 def test_inspect_dict_roundtrip_drops_power_source() -> None:
@@ -101,6 +143,74 @@ def test_parse_item_page_still_uses_scoring_stats() -> None:
     assert "purity" not in item.stats
     assert item.fits_class("PAL")
     assert not item.fits_class("WAR")
+
+
+def test_parse_item_inspect_type5_aug_fixture() -> None:
+    card = parse_item_inspect(TYPE5_HTML, 178376)
+    assert card is not None
+    assert card.name == "Mark of Undying Cruelty"
+    assert card.icon_id == "2100"
+    assert card.expansion_code == "fof"
+    assert card.flags == ["Magic", "Lore", "No Trade", "Augmentation", "Prestige"]
+    assert card.classes == "All"
+    assert "Type 5 (General: Multiple Stat)" in card.aug_slots_bottom
+    by_first = {block.labels[0]: block for block in card.stat_blocks}
+    assert "Strength" in by_first
+    assert "75" in by_first["Strength"].values[0] or "0 + 75" in by_first["Strength"].values[0]
+    assert card.lore == "Pulsing with a silent malevolence"
+
+
+def test_parse_item_inspect_type7_aug_fixture() -> None:
+    card = parse_item_inspect(TYPE7_HTML, 178369)
+    assert card is not None
+    assert card.name == "Visage of Dishonor"
+    assert card.flags == ["Magic", "Lore", "No Trade", "Augmentation", "Prestige"]
+    assert "Type 7 (General: Group)" in card.aug_slots_bottom
+    assert "Type 8 (General: Raid)" in card.aug_slots_bottom
+    labels = [block.labels[0] for block in card.stat_blocks]
+    assert "AC" in labels
+    assert "Agility" in labels
+
+
+def test_parse_item_inspect_lore_equipped_flag() -> None:
+    card = parse_item_inspect(TYPE7_LORE_EQUIPPED_HTML, 178370)
+    assert card is not None
+    assert "Lore Equipped" in card.flags
+    assert "Augmentation" in card.flags
+    assert "Lore" not in card.flags
+
+
+def test_collect_slot2_item_ids_includes_current_recommended_farm_and_ranked() -> None:
+    slot2 = SimpleNamespace(
+        characters=[
+            SimpleNamespace(
+                comparisons=[
+                    SimpleNamespace(current_id=100, recommended_id=200),
+                    SimpleNamespace(current_id=100, recommended_id=None),
+                ]
+            )
+        ],
+        farm_list=[SimpleNamespace(item_id=200), SimpleNamespace(item_id=300)],
+        ranked_augs=[SimpleNamespace(item_id=400), SimpleNamespace(item_id=100)],
+    )
+    assert collect_slot2_item_ids(slot2) == [100, 200, 300, 400]
+    assert collect_slot2_item_ids(None) == []
+
+
+def test_collect_type5_item_ids_includes_equipped_and_recommended() -> None:
+    type5 = SimpleNamespace(
+        characters=[
+            SimpleNamespace(
+                slots=[
+                    SimpleNamespace(item_id=10, recommended_id=20),
+                    SimpleNamespace(item_id=None, recommended_id=20),
+                    SimpleNamespace(item_id=30, recommended_id=None),
+                ]
+            )
+        ]
+    )
+    assert collect_type5_item_ids(type5) == [10, 20, 30]
+    assert collect_type5_item_ids(None) == []
 
 
 def test_collect_raid_bis_item_ids_includes_current_recommended_and_choices() -> None:

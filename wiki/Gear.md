@@ -9,7 +9,7 @@
 
 **On this page:** [Team Gear](#team-gear) · [Gear T-Level](#gear-t-level) · [Unmade Gear](#unmade-gear) · [Raid BiS / Group BiS / F2P BiS](#raid-bis--group-bis--f2p-bis) · [Missing Ores](#missing-ores)
 
-Excel uses a **dark theme** on every sheet. Item names and Gear T-Level codes link to [EQ Resource](https://items.eqresource.com/) when the inventory file includes item IDs. In the **HTML** report, hover a Team Gear name or Gear T-Level code for an EQ Resource–style inspect card; Excel still shows the item name on T-code hover.
+Excel uses a **dark theme** on every sheet. Item names and Gear T-Level codes link to [EQ Resource](https://items.eqresource.com/) when the inventory file includes item IDs. In the **HTML** report, hover a Team Gear name or Gear T-Level code for an EQ Resource–style inspect card that shows currently equipped augs in their sockets; Excel still shows the item name on T-code hover.
 
 Sections below come from **inventory files**.
 
@@ -21,13 +21,13 @@ Sections below come from **inventory files**.
 - Rows are grouped **visible** gear first, then **non-visible**
 - **Colors** show tier bucket — same rules as Gear T-Level; see legend on the sheet (rows 26–30), the **Gear tier colors** panel in the app, or **Help** → gear tier colors
 - **Evolver** bucket (purple by default) = Evolver (special augment slot, not the “6” in the Slots column)
-- **HTML:** hover an item name for an EQ Resource–style inspect card
+- **HTML:** hover an item name for an EQ Resource–style inspect card with currently equipped aug icon and name in each filled socket
 
 ---
 
 ## Gear T-Level
 
-Same layout as Team Gear, but cells show **what tier is equipped** in each slot. Tier codes link to [EQ Resource](https://items.eqresource.com/) when the inventory includes item IDs. In HTML, hover a code for the inspect card (same as Team Gear); in Excel, hover a cell to see the item name.
+Same layout as Team Gear, but cells show **what tier is equipped** in each slot. Tier codes link to [EQ Resource](https://items.eqresource.com/) when the inventory includes item IDs. In HTML, hover a code for the inspect card (same as Team Gear, including currently equipped augs); in Excel, hover a cell to see the item name.
 
 | Cell value | Meaning |
 |------------|---------|
@@ -89,7 +89,7 @@ The setup **Gear options** panel chooses which BiS catalog to use (**Raid** defa
 
 **Excel:** a **Raid BiS** sheet with current item, recommended item, tier, vendor cost/item, and stat changes.
 
-**HTML:** an inventory-window paperdoll (green outline = already BiS, gold = upgrade) plus a table of every scored slot. Character names use a gold nameplate with a class badge. Hover **Raid BiS** for scoring notes. Hover an equipped or recommended item (paperdoll or table) for the same EQ Resource–style inspect card as Team Gear. A **Character** dropdown filters to one persona (`Name ( CLASS )`). Stat changes list HP, the class’s primary HStat, AC for tanks (WAR/PAL/SHD), Mana except for WAR/ROG/MNK/BER, and Spell Damage for casters. Armor icons use the real item name and EQ Resource icon (not a `PAL Chest` stub).
+**HTML:** an inventory-window paperdoll (green outline = already BiS, gold = upgrade) plus a table of every scored slot. Character names use a gold nameplate with a class badge. Hover **Raid BiS** for scoring notes. Hover an equipped or recommended item (paperdoll or table) for an EQ Resource–style inspect card (icon, flags, stats, socket wells, effects). Equipped augs appear on Team Gear and Gear T-Level cards. A **Character** dropdown filters to one persona (`Name ( CLASS )`). Stat changes list HP, the class’s primary HStat, AC for tanks (WAR/PAL/SHD), Mana except for WAR/ROG/MNK/BER, and Spell Damage for casters. Armor icons use the real item name and EQ Resource icon (not a `PAL Chest` stub).
 
 Needs a network connection the first time (seeds catalogs/icons from the shared GitHub cache, then EQ Resource only for true misses; raidloot.com is no longer used for Raid BiS); later runs reuse the `%LOCALAPPDATA%\EQGM\` catalog cache. That cache stores each item’s usable class list (`Class: All` is stored as every class). After updating to **1.35.5** or newer, regenerate once so class lists stay current and cached armor stubs get real names and icons. Item icons are cached at generate time. Included automatically when inventories are loaded (CLI `--no-raid-bis` skips it).
 

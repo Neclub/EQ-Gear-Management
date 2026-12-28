@@ -5,6 +5,21 @@ All notable changes to EQ Gear Management (EQGM) are documented here. Version nu
 
 ## [Unreleased]
 
+## [1.35.25] - 2026-12-28
+
+### Added
+
+- **Type 7/8 and Type 5 HTML inspect cards:** hover Current, Upgrade to, Need to farm, and Ranked reference aug names on Type 7/8, and equipped or Recommended names on Type 5, for the same EQ Resource–style inspect card as Team Gear. Unique aug IDs hydrate into the existing item cache; names without a card stay EQ Resource links. Aug cards show **Fits sockets:** (for example `7 and 8`) instead of gear socket wells.
+- **Equipped augs on gear inspect cards:** HTML Team Gear and Gear T-Level inspect cards show the equipped aug icon and name in the matching socket. Empty sockets keep the type label. Change advice stays in the Augs sections.
+
+### Changed
+
+- **R1 vendor lists:** packaged LS / NoS / SoR / ToB vendor JSON drops non-gear rows (currency, crates, emblems, and similar) and stores `Commander's Mask` without a double space so Gear T-Level name matches stay accurate.
+
+### Docs
+
+- **README / wiki / product page / User Manual / Discord:** HTML Team Gear and Gear T-Level inspect cards show currently equipped augs; Type 7/8 and Type 5 inspect cards documented.
+
 ## [1.35.24] - 2026-12-23
 
 ### Added

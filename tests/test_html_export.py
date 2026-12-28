@@ -671,7 +671,181 @@ def test_html_item_cards_are_shared_lookup(tmp_path: Path) -> None:
     assert "item-inspect-heroic" in text
     assert "function inspectStatColHtml" in text
     assert "function bindItemInspectIn" in text
+    assert "Fits sockets:" in text
+    assert "function inspectFitsSocketsHtml" in text
     assert "data-item-id=" in text
     assert "var(--panel)" in text
     assert "var(--gold)" in text
     assert "var(--heroic)" in text
+
+
+def _gear_cell(section: dict, slot: str, character: str) -> dict | None:
+    chars = section["data"]["characters"]
+    idx = chars.index(character)
+    row = next(r for r in section["data"]["rows"] if r["slot"] == slot)
+    return row["cells"][idx]
+
+
+def test_html_gear_inspect_cards_include_equipped_augs(tmp_path: Path) -> None:
+    inv = EXAMPLES / "Deflub_bristle-Inventory.txt"
+    fixture = (
+        Path(__file__).resolve().parent / "fixtures" / "eqresource_item_inspect_175821.html"
+    ).read_text(encoding="utf-8")
+    bundle = build_export_bundle(
+        [inv],
+        include_spells=False,
+        include_achievements=False,
+        include_slot2=False,
+        include_raid_bis=False,
+        include_item_cards=True,
+        item_inspect_html_by_id={175807: fixture},
+        item_inspect_allow_network=False,
+        item_inspect_embed_icons=False,
+        fetch_chest_class=False,
+        fetch_eqr_gear_tiers=False,
+    )
+    out = tmp_path / "equipped_augs.html"
+    write_team_html(bundle, out)
+    text = out.read_text(encoding="utf-8")
+    report = extract_report_json(text)
+    gear = next(s for s in report["sections"] if s["id"] == "team_gear")
+    tlevel = next(s for s in report["sections"] if s["id"] == "gear_t_level")
+    character = gear["data"]["characters"][0]
+    chest = _gear_cell(gear, "Chest", character)
+    t_chest = _gear_cell(tlevel, "Chest", character)
+    assert chest is not None and t_chest is not None
+    chest_augs = [(a["dumpSlot"], a["name"]) for a in chest["equippedAugs"]]
+    assert chest_augs == [
+        (1, "Rift-Touched Cereous Bar"),
+        (2, "Gleaming Emblem of the Overseer"),
+        (3, "Extra Planar Potential Shard"),
+        (4, "Di`Zok Plate Chest Ornament"),
+    ]
+    assert t_chest["equippedAugs"] == chest["equippedAugs"]
+    card = report["itemCards"]["175807"]
+    top = card["augSocketsTop"]
+    bottom = {well["dumpSlot"]: well["augType"] for well in card["augSocketsBottom"]}
+    assert top[0]["dumpSlot"] == 4
+    assert bottom[1] == 5
+    assert bottom[2] == 8
+    assert bottom[3] == 14
+    assert "function inspectAugHtml" in text
+    assert "function inspectSocketWells" in text
+    assert "bindItemInspectCard(a, cell.itemId, cell.equippedAugs)" in text
+    assert "function raidBisBindInspectCards" not in text
+
+
+def test_html_same_item_id_keeps_per_character_equipped_augs(tmp_path: Path) -> None:
+    left = tmp_path / "Left_bristle-Inventory.txt"
+    right = tmp_path / "Right_bristle-Inventory.txt"
+    header = "Location\tName\tID\tCount\tSlots\n"
+    left.write_text(
+        header
+        + "Chest\tShared Chest\t175807\t1\t6\n"
+        + "Chest-Slot1\tLeft Slot One Aug\t111\t1\t0\n"
+        + "Chest-Slot2\tEmpty\t0\t0\t0\n",
+        encoding="utf-8",
+    )
+    right.write_text(
+        header
+        + "Chest\tShared Chest\t175807\t1\t6\n"
+        + "Chest-Slot1\tRight Slot One Aug\t222\t1\t0\n"
+        + "Chest-Slot2\tEmpty\t0\t0\t0\n",
+        encoding="utf-8",
+    )
+    fixture = (
+        Path(__file__).resolve().parent / "fixtures" / "eqresource_item_inspect_175821.html"
+    ).read_text(encoding="utf-8")
+    bundle = build_export_bundle(
+        [left, right],
+        include_spells=False,
+        include_achievements=False,
+        include_slot2=False,
+        include_raid_bis=False,
+        include_item_cards=True,
+        item_inspect_html_by_id={175807: fixture},
+        item_inspect_allow_network=False,
+        item_inspect_embed_icons=False,
+        fetch_chest_class=False,
+        fetch_eqr_gear_tiers=False,
+    )
+    out = tmp_path / "two_chests.html"
+    write_team_html(bundle, out)
+    report = extract_report_json(out.read_text(encoding="utf-8"))
+    gear = next(s for s in report["sections"] if s["id"] == "team_gear")
+    names = gear["data"]["characters"]
+    left_name = next(n for n in names if n.startswith("Left"))
+    right_name = next(n for n in names if n.startswith("Right"))
+    left_chest = _gear_cell(gear, "Chest", left_name)
+    right_chest = _gear_cell(gear, "Chest", right_name)
+    assert left_chest is not None and right_chest is not None
+    assert left_chest["itemId"] == right_chest["itemId"] == 175807
+    assert left_chest["equippedAugs"][0]["name"] == "Left Slot One Aug"
+    assert right_chest["equippedAugs"][0]["name"] == "Right Slot One Aug"
+
+
+def test_html_aug_item_cards_include_type5_and_slot2_ids(tmp_path: Path) -> None:
+    from inventory_parser.item_inspect import collect_slot2_item_ids, collect_type5_item_ids
+
+    inv = EXAMPLES / "Deflub_bristle-Inventory.txt"
+    fixtures = Path(__file__).resolve().parent / "fixtures"
+    type5_html = (fixtures / "eqresource_aug_173378.html").read_text(encoding="utf-8")
+    inspect_html = (fixtures / "eqresource_fof_type5_lore_178376.html").read_text(
+        encoding="utf-8"
+    )
+    slot2_html = (fixtures / "raidloot_dex_sample.html").read_text(encoding="utf-8")
+    probe = build_export_bundle(
+        [inv],
+        include_spells=False,
+        include_achievements=False,
+        include_slot2=True,
+        include_type5=True,
+        catalog_html=slot2_html,
+        fetch_eqr_augs=False,
+        fetch_chest_class=False,
+        fetch_expansions=False,
+        type78_slot_by_parent_id={},
+        type5_slot_by_parent_id={175860: 1, 175914: 2},
+        type5_fetch_eqr_augs=False,
+        type5_eqr_aug_html_by_id={173378: type5_html},
+        fetch_eqr_gear_tiers=False,
+    )
+    aug_ids = [
+        *collect_slot2_item_ids(probe.slot2),
+        *collect_type5_item_ids(probe.type5),
+    ]
+    assert aug_ids
+    bundle = build_export_bundle(
+        [inv],
+        include_spells=False,
+        include_achievements=False,
+        include_slot2=True,
+        include_type5=True,
+        include_raid_bis=False,
+        include_item_cards=True,
+        catalog_html=slot2_html,
+        fetch_eqr_augs=False,
+        fetch_chest_class=False,
+        fetch_expansions=False,
+        type78_slot_by_parent_id={},
+        type5_slot_by_parent_id={175860: 1, 175914: 2},
+        type5_fetch_eqr_augs=False,
+        type5_eqr_aug_html_by_id={173378: type5_html},
+        fetch_eqr_gear_tiers=False,
+        item_inspect_html_by_id={iid: inspect_html for iid in aug_ids},
+        item_inspect_allow_network=False,
+        item_inspect_embed_icons=False,
+    )
+    out = tmp_path / "aug_cards.html"
+    write_team_html(bundle, out)
+    text = out.read_text(encoding="utf-8")
+    report = extract_report_json(text)
+    cards = report["itemCards"]
+    for item_id in aug_ids:
+        assert str(item_id) in cards
+        assert cards[str(item_id)]["name"] == "Mark of Undying Cruelty"
+    assert "bindItemInspectIn(root)" in text
+    slot2 = next(s for s in report["sections"] if s["id"] == "slot2_augs")
+    type5 = next(s for s in report["sections"] if s["id"] == "type5_augs")
+    assert slot2["data"]["upgrades"] or slot2["data"]["rankedAugs"]
+    assert type5["data"]["rows"]

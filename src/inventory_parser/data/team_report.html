@@ -1877,6 +1877,13 @@ th.copy-col-head {
   border-radius: 4px;
   background: var(--input);
   box-shadow: inset 0 0 0 1px var(--gold-soft);
+  overflow: hidden;
+}
+.item-inspect-aug-well img {
+  display: block;
+  width: 28px;
+  height: 28px;
+  image-rendering: pixelated;
 }
 .item-inspect-stats {
   display: grid;
@@ -2983,8 +2990,60 @@ function inspectStatsRowHtml(cols) {
   return `<div class="item-inspect-stats" style="grid-template-columns:repeat(${parts.length}, minmax(0, 1fr))">${parts.join("")}</div>`;
 }
 
-function inspectAugHtml(label) {
+function inspectSocketWells(card, which) {
+  const structured = which === "top" ? card.augSocketsTop : card.augSocketsBottom;
+  if (Array.isArray(structured) && structured.length) return structured;
+  const labels = which === "top" ? card.augSlotsTop : card.augSlotsBottom;
+  return (labels || []).map((label) => ({ label: String(label || "") }));
+}
+
+function inspectEquippedAugByDumpSlot(equippedAugs) {
+  const bySlot = {};
+  (equippedAugs || []).forEach((aug) => {
+    const dump = Number(aug && aug.dumpSlot) || 0;
+    if (dump > 0) bySlot[dump] = aug;
+  });
+  return bySlot;
+}
+
+function inspectAugHtml(well, equippedBySlot) {
+  const label = typeof well === "string" ? well : String((well && well.label) || "");
+  const dump = typeof well === "object" && well ? Number(well.dumpSlot) || 0 : 0;
+  const equipped = dump > 0 && equippedBySlot ? equippedBySlot[dump] : null;
+  if (equipped && equipped.name) {
+    const iconUri = itemInspectIconUri(equipped.iconId);
+    const wellHtml = iconUri
+      ? `<span class="item-inspect-aug-well"><img alt="" src="${escHtml(iconUri)}"></span>`
+      : `<span class="item-inspect-aug-well"></span>`;
+    return `<div class="item-inspect-aug">${wellHtml}<span>${escHtml(equipped.name)}</span></div>`;
+  }
   return `<div class="item-inspect-aug"><span class="item-inspect-aug-well"></span><span>${escHtml(label)}</span></div>`;
+}
+
+function inspectIsAugmentation(card) {
+  return (card.flags || []).some((flag) => String(flag).toLowerCase() === "augmentation");
+}
+
+function inspectFitSocketNumbers(card) {
+  const labels = [...(card.augSlotsTop || []), ...(card.augSlotsBottom || [])];
+  const nums = [];
+  const seen = new Set();
+  labels.forEach((label) => {
+    const match = String(label).match(/Type\s+(\d+)/i);
+    if (!match || seen.has(match[1])) return;
+    seen.add(match[1]);
+    nums.push(match[1]);
+  });
+  return nums;
+}
+
+function inspectFitsSocketsHtml(card) {
+  const nums = inspectFitSocketNumbers(card);
+  if (!nums.length) return "";
+  let text = nums[0];
+  if (nums.length === 2) text = `${nums[0]} and ${nums[1]}`;
+  else if (nums.length > 2) text = `${nums.slice(0, -1).join(", ")}, and ${nums[nums.length - 1]}`;
+  return `<div class="item-inspect-line"><span class="item-inspect-k">Fits sockets:</span> ${escHtml(text)}</div>`;
 }
 
 function inspectMetaHtml(card) {
@@ -3001,7 +3060,7 @@ function inspectMetaHtml(card) {
   });
 }
 
-function showItemInspectCard(anchor, itemId) {
+function showItemInspectCard(anchor, itemId, equippedAugs) {
   hideItemInspectCard();
   const card = itemInspectCard(itemId);
   if (!anchor || !card) return;
@@ -3015,6 +3074,7 @@ function showItemInspectCard(anchor, itemId) {
     const blocks = (card.statBlocks || []).map(normalizeInspectStatBlock);
     const vitals = blocks[0] && String(blocks[0].labels[0] || "").toUpperCase() === "AC" ? blocks[0] : null;
     const rest = vitals ? blocks.slice(1) : blocks;
+    const equippedBySlot = inspectEquippedAugByDumpSlot(equippedAugs);
     let html = `<div class="item-inspect-head"><div class="item-inspect-name">${escHtml(card.name)}</div><div class="item-inspect-expac">`;
     if (expacUri) html += `<img alt="" src="${escHtml(expacUri)}">`;
     if (card.tier) html += `<div class="item-inspect-tier">${escHtml(card.tier)}</div>`;
@@ -3028,10 +3088,16 @@ function showItemInspectCard(anchor, itemId) {
     if (card.races) html += `<div class="item-inspect-line"><span class="item-inspect-k">Race:</span> ${escHtml(card.races)}</div>`;
     if (card.slot) html += `<div class="item-inspect-line"><span class="item-inspect-k">Slot:</span> ${escHtml(card.slot)}</div>`;
     html += `</div></div>`;
-    (card.augSlotsTop || []).forEach((aug) => {
-      if (String(aug).toLowerCase().includes("power source")) return;
-      html += inspectAugHtml(aug);
-    });
+    const isAug = inspectIsAugmentation(card);
+    if (isAug) {
+      html += inspectFitsSocketsHtml(card);
+    } else {
+      inspectSocketWells(card, "top").forEach((aug) => {
+        const label = String((aug && aug.label) || aug || "");
+        if (label.toLowerCase().includes("power source")) return;
+        html += inspectAugHtml(aug, equippedBySlot);
+      });
+    }
     html += inspectStatsRowHtml([inspectMetaHtml(card), vitals ? inspectStatColHtml(vitals) : ""]);
     html += inspectStatsRowHtml(rest.map((block) => inspectStatColHtml(block)));
     if (card.effect || card.focus) {
@@ -3040,10 +3106,13 @@ function showItemInspectCard(anchor, itemId) {
       if (card.focus) html += `<div><span class="item-inspect-k">Focus:</span> ${escHtml(card.focus)}</div>`;
       html += `</div>`;
     }
-    (card.augSlotsBottom || []).forEach((aug) => {
-      if (String(aug).toLowerCase().includes("power source")) return;
-      html += inspectAugHtml(aug);
-    });
+    if (!isAug) {
+      inspectSocketWells(card, "bottom").forEach((aug) => {
+        const label = String((aug && aug.label) || aug || "");
+        if (label.toLowerCase().includes("power source")) return;
+        html += inspectAugHtml(aug, equippedBySlot);
+      });
+    }
     if (card.lore) html += `<div class="item-inspect-lore">Item Lore: ${escHtml(card.lore)}</div>`;
     balloon.innerHTML = html;
     document.body.appendChild(balloon);
@@ -3059,12 +3128,12 @@ function showItemInspectCard(anchor, itemId) {
   }, 200);
 }
 
-function bindItemInspectCard(node, itemId) {
+function bindItemInspectCard(node, itemId, equippedAugs) {
   const id = Number(itemId) || 0;
   if (!node || id <= 0 || !itemInspectCard(id)) return;
-  node.addEventListener("mouseenter", () => showItemInspectCard(node, id));
+  node.addEventListener("mouseenter", () => showItemInspectCard(node, id, equippedAugs));
   node.addEventListener("mouseleave", hideItemInspectCard);
-  node.addEventListener("focus", () => showItemInspectCard(node, id));
+  node.addEventListener("focus", () => showItemInspectCard(node, id, equippedAugs));
   node.addEventListener("blur", hideItemInspectCard);
 }
 
@@ -3130,11 +3199,11 @@ function updateGearMatrixContent(content, section, tierMode) {
           a.textContent = label;
           if (cell.name && !itemInspectCard(cell.itemId)) a.title = cell.name;
           td.appendChild(a);
-          bindItemInspectCard(a, cell.itemId);
+          bindItemInspectCard(a, cell.itemId, cell.equippedAugs);
         } else {
           td.textContent = label;
           if (cell.name && !itemInspectCard(cell.itemId)) td.title = cell.name;
-          bindItemInspectCard(td, cell.itemId);
+          bindItemInspectCard(td, cell.itemId, cell.equippedAugs);
         }
         const style = gearStyle(cell);
         if (style) td.setAttribute("style", style);
@@ -3146,10 +3215,10 @@ function updateGearMatrixContent(content, section, tierMode) {
           a.rel = "noopener";
           a.textContent = cell.name;
           td.appendChild(a);
-          bindItemInspectCard(a, cell.itemId);
+          bindItemInspectCard(a, cell.itemId, cell.equippedAugs);
         } else {
           td.textContent = cell.name;
-          bindItemInspectCard(td, cell.itemId);
+          bindItemInspectCard(td, cell.itemId, cell.equippedAugs);
         }
         const style = gearStyle(cell);
         if (style) td.setAttribute("style", style);
@@ -4207,6 +4276,7 @@ function updateSlot2AugsContent(panel, section) {
   }
   root.appendChild(card("Ranked reference augs", rankedHtml, true, extra));
   raidBisBindTipBalloons(root);
+  bindItemInspectIn(root);
   panel.appendChild(root);
 }
 
@@ -4424,6 +4494,7 @@ function updateType5AugsContent(panel, section) {
   });
 
   applyType5SortAll();
+  bindItemInspectIn(root);
   panel.appendChild(root);
 }
 

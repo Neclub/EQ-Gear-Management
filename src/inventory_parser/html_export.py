@@ -166,42 +166,89 @@ def _spell_name_cell(
     return cell
 
 
-def _gear_item_cell(item: EquippedItem | None) -> dict | None:
+def _equipped_aug_payloads(
+    report: TeamGearReport, cards: dict[str, dict] | None = None
+) -> dict[str, dict[str, list[dict]]]:
+    """persona_key → gear slot → equipped aug payloads for inspect cards."""
+    from inventory_parser.parser import extract_equipped_slot_augs
+
+    cards = cards or {}
+    by_persona: dict[str, dict[str, list[dict]]] = {}
+    for character in report.characters:
+        slot_map: dict[str, list[dict]] = {}
+        if character.inventory_data is not None:
+            for slot, augs in extract_equipped_slot_augs(character.inventory_data).items():
+                slot_map[slot] = [
+                    {
+                        "dumpSlot": aug.dump_slot,
+                        "itemId": aug.item_id,
+                        "name": aug.name,
+                        "iconId": str(
+                            (cards.get(str(aug.item_id)) or {}).get("iconId") or ""
+                        ),
+                    }
+                    for aug in augs
+                ]
+        by_persona[character.persona_key] = slot_map
+    return by_persona
+
+
+def _gear_item_cell(
+    item: EquippedItem | None, equipped_augs: list[dict] | None = None
+) -> dict | None:
     if item is None:
         return None
     tier_code = equipped_tier_label(item)
-    return {
+    cell = {
         "name": item.name,
         "itemId": item.item_id,
         "url": _item_url(item.item_id),
         "tierCode": tier_code,
         "isEvolver": item.is_evolver,
     }
+    if equipped_augs:
+        cell["equippedAugs"] = equipped_augs
+    return cell
 
 
-def _tier_cell(item: EquippedItem | None) -> dict | None:
+def _tier_cell(
+    item: EquippedItem | None, equipped_augs: list[dict] | None = None
+) -> dict | None:
     if item is None:
         return None
     label = equipped_tier_label(item)
     if not label:
         return None
-    return {
+    cell = {
         "label": label,
         "tierCode": label,
         "name": item.name,
         "itemId": item.item_id,
         "url": _item_url(item.item_id),
     }
+    if equipped_augs:
+        cell["equippedAugs"] = equipped_augs
+    return cell
 
 
-def _gear_matrix(report: TeamGearReport, slots: tuple[str, ...], *, tier_mode: bool) -> dict:
+def _gear_matrix(
+    report: TeamGearReport,
+    slots: tuple[str, ...],
+    *,
+    tier_mode: bool,
+    equipped_augs_by_persona: dict[str, dict[str, list[dict]]] | None = None,
+) -> dict:
     characters = [c.display_name for c in report.characters]
+    augs_by_persona = equipped_augs_by_persona or {}
     rows: list[dict] = []
     for slot in slots:
         cells: list[dict | None] = []
         for character in report.characters:
             item = character.slots.get(slot)
-            cells.append(_tier_cell(item) if tier_mode else _gear_item_cell(item))
+            equipped = (augs_by_persona.get(character.persona_key) or {}).get(slot) or []
+            cells.append(
+                _tier_cell(item, equipped) if tier_mode else _gear_item_cell(item, equipped)
+            )
         rows.append(
             {
                 "slot": slot,
@@ -494,6 +541,8 @@ def serialize_report(bundle: ExportBundle) -> dict:
     report = bundle.team
     base_slots = slots_for_export(bundle.slot_filter)
     tier_slots = _slots_for_tier_sheet(report, base_slots)
+    cards = (bundle.item_inspect.cards if bundle.item_inspect else {}) or {}
+    equipped_augs_by_persona = _equipped_aug_payloads(report, cards)
     sections: list[dict] = []
 
     sections.append(
@@ -501,7 +550,12 @@ def serialize_report(bundle: ExportBundle) -> dict:
             "id": "team_gear",
             "title": "Team Gear",
             "type": "gear_matrix",
-            "data": _gear_matrix(report, base_slots, tier_mode=False),
+            "data": _gear_matrix(
+                report,
+                base_slots,
+                tier_mode=False,
+                equipped_augs_by_persona=equipped_augs_by_persona,
+            ),
         }
     )
     sections.append(
@@ -509,7 +563,12 @@ def serialize_report(bundle: ExportBundle) -> dict:
             "id": "gear_t_level",
             "title": GEAR_T_LEVEL_SHEET_NAME,
             "type": "gear_matrix",
-            "data": _gear_matrix(report, tier_slots, tier_mode=True),
+            "data": _gear_matrix(
+                report,
+                tier_slots,
+                tier_mode=True,
+                equipped_augs_by_persona=equipped_augs_by_persona,
+            ),
         }
     )
 

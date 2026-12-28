@@ -3,9 +3,12 @@ from pathlib import Path
 from inventory_parser.parser import (
     InventoryData,
     InventoryItem,
+    collect_equipped_aug_item_ids,
     collect_equipped_aug_locations,
+    collect_equipped_parent_dump_slots,
     collect_owned_item_ids,
     extract_equipped_items,
+    extract_equipped_slot_augs,
     extract_slot2_augs,
     parent_name_is_shield,
     parse_character_from_filename,
@@ -68,6 +71,56 @@ def test_collect_equipped_aug_locations() -> None:
     assert by_name["ornate attacker of the harbinger"] == "Chest"
     # Bag copy does not override or append as a bag location.
     assert "General" not in by_id[169780]
+
+
+def test_extract_equipped_slot_augs_groups_dump_slots() -> None:
+    data = InventoryData(
+        character="Test",
+        server="bristle",
+        filepath="test.txt",
+        items=[
+            InventoryItem("Chest", "Some Chest", 1, 1, 6),
+            InventoryItem("Chest-Slot1", "Empty", 0, 0, 0),
+            InventoryItem("Chest-Slot3", "Ornate Attacker of the Harbinger", 169780, 1, 0),
+            InventoryItem("Chest-Slot4", "Chest Ornament", 148967, 1, 0),
+            InventoryItem("Ear", "Left Ear", 2, 1, 6),
+            InventoryItem("Ear-Slot1", "Aug In Ear One", 100, 1, 0),
+            InventoryItem("Ear", "Right Ear", 3, 1, 6),
+            InventoryItem("Ear-Slot1", "Empty", 0, 0, 0),
+            InventoryItem("Ear-Slot2", "Aug In Ear Two", 101, 1, 0),
+            InventoryItem("Ear-Slot6", "Evolver Aug", 202, 1, 0),
+            InventoryItem("Primary", "Some Sword", 4, 1, 4),
+            InventoryItem("Primary-Slot1", "Weapon Aug", 303, 1, 0),
+            InventoryItem("General 1-Slot1", "Bag Aug", 999, 1, 0),
+        ],
+    )
+    by_slot = extract_equipped_slot_augs(data)
+    chest = [(a.dump_slot, a.item_id, a.name) for a in by_slot["Chest"]]
+    assert chest == [
+        (3, 169780, "Ornate Attacker of the Harbinger"),
+        (4, 148967, "Chest Ornament"),
+    ]
+    assert [(a.dump_slot, a.item_id) for a in by_slot["Ear-1"]] == [(1, 100)]
+    assert [(a.dump_slot, a.item_id) for a in by_slot["Ear-2"]] == [(2, 101), (6, 202)]
+    assert [(a.dump_slot, a.item_id) for a in by_slot["Primary"]] == [(1, 303)]
+    assert "General 1" not in by_slot
+    assert collect_equipped_aug_item_ids(data) == [169780, 148967, 100, 101, 202, 303]
+    dumps = collect_equipped_parent_dump_slots(data)
+    assert dumps[1] == {1, 3, 4}
+    assert dumps[2] == {1}
+    assert dumps[3] == {1, 2, 6}
+
+
+def test_extract_equipped_slot_augs_from_deflub_chest() -> None:
+    data = parse_inventory_file(EXAMPLES / "Deflub_bristle-Inventory.txt")
+    assert data is not None
+    chest = extract_equipped_slot_augs(data)["Chest"]
+    assert [(a.dump_slot, a.name) for a in chest] == [
+        (1, "Rift-Touched Cereous Bar"),
+        (2, "Gleaming Emblem of the Overseer"),
+        (3, "Extra Planar Potential Shard"),
+        (4, "Di`Zok Plate Chest Ornament"),
+    ]
 
 
 def test_parse_inventory_file_stores_class_abbr() -> None:

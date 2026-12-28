@@ -134,7 +134,7 @@ Grouped like the HTML sidebar / Excel sheets.
 
 ### HTML-only polish
 
-- **Item inspect cards** — `item_inspect.py` (hover cards for Team Gear / T-Level / Raid BiS when HTML is requested).
+- **Item inspect cards** — `item_inspect.py` (hover cards for Team Gear / T-Level / Raid BiS, plus Type 7/8 Current / Upgrade to / Need to farm / Ranked reference augs and Type 5 equipped / Recommended names when HTML is requested). Extra IDs from those aug sections and from equipped augs merge into `REPORT.itemCards`. Team Gear and Gear T-Level cards for a currently worn item fill socket wells with the equipped aug icon and name (`dumpSlot` from `getAugs` / item-socket cache, plus leftover dump slots for ornament and Evolver holes). Raid BiS cards keep empty catalog sockets. Aug pages parse `Augmentation`, `Lore Equipped`, and `fits in slot types`. Aug inspect cards show **Fits sockets:** instead of gear socket wells.
 - Template: `data/team_report.html` with embedded JSON (`/*__REPORT_JSON__*/`).
 
 ---

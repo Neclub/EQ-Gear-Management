@@ -69,11 +69,11 @@
   <img src="https://neclub.github.io/EQ-Gear-Management/img/eqgm-setup.png" alt="EQ Gear Management setup screen" width="720">
 </p>
 
-## What's new in 1.35.24
+## What's new in 1.35.25
 
-- **Unmade Gear → Recommended Container** — a new column links to the EQ Traders page for the container each raid drop goes in (Night of Shadows through Favors of Fortune). Unmade Gear now lists NoS Apparitional and LS Valiant drops too. → [Unmade Gear](https://github.com/Neclub/EQ-Gear-Management/wiki/Gear#unmade-gear)
-- **MSI installer** — releases now ship `EQGM-install-x.y.z.msi`. **Help → Check for Updates** prefers it and cleans up the old installer entry so only one EQGM shows in Installed Apps.
-- **Gear tier colors follow Gear options** — Group and F2P now color tiers by their own ladder (G3 / G2 / G1 for Group; any current-expansion tier is green for F2P). → [Gear T-Level](https://github.com/Neclub/EQ-Gear-Management/wiki/Gear#gear-t-level)
+- **Equipped augs on gear inspect cards** — HTML Team Gear and Gear T-Level hover cards show the equipped aug icon and name in the matching socket. Raid BiS cards keep empty catalog sockets. Change advice stays in the Augs sections. → [HTML Report](https://github.com/Neclub/EQ-Gear-Management/wiki/HTML-Report)
+- **Type 7/8 and Type 5 inspect cards** — hover Current, Upgrade to, Need to farm, Ranked reference, equipped, or Recommended aug names for an inspect card. Aug cards show **Fits sockets:** instead of gear socket wells. → [Augs](https://github.com/Neclub/EQ-Gear-Management/wiki/Augs)
+- **R1 vendor lists** — packaged LS / NoS / SoR / ToB vendor JSON drops non-gear rows and matches `Commander's Mask` without a double space.
 
 Full history: [changelog](https://neclub.github.io/EQ-Gear-Management/changelog.html).
 

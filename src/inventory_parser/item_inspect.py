@@ -32,11 +32,12 @@ _FOCUS_RE = re.compile(
     re.IGNORECASE,
 )
 
+_FLAG_TOKEN = (
+    r"Magic|Lore Equipped|Lore|No Trade|No Drop|Prestige|Artifact|Quest|"
+    r"Temporary|Attuneable|Heirloom|Evolving|Placeable|Tradeskills|Augmentation"
+)
 _FLAG_LINE_RE = re.compile(
-    r"((?:Magic|Lore|No Trade|No Drop|Prestige|Artifact|Quest|Temporary|"
-    r"Attuneable|Heirloom|Evolving|Placeable|Tradeskills)"
-    r"(?:\s*,\s*(?:Magic|Lore|No Trade|No Drop|Prestige|Artifact|Quest|"
-    r"Temporary|Attuneable|Heirloom|Evolving|Placeable|Tradeskills))*)"
+    rf"(({_FLAG_TOKEN})(?:\s*,\s*(?:{_FLAG_TOKEN}))*)"
     r"\s*<br>\s*Class:",
     re.IGNORECASE,
 )
@@ -47,6 +48,15 @@ _TIER_CAPTION_RE = re.compile(
     re.IGNORECASE,
 )
 _AUG_TYPE_RE = re.compile(r"Type\s+(\d+)\s*\(([^)]+)\)", re.IGNORECASE)
+_AUG_TYPE_NUM_RE = re.compile(r"Type\s+(\d+)", re.IGNORECASE)
+_AUG_FIT_LINE_RE = re.compile(
+    r"fits in slot types:\s*(.+?)(?:<br\s*/?>|$)",
+    re.IGNORECASE | re.DOTALL,
+)
+_AUG_FIT_TYPE_RE = re.compile(
+    r"(?:<b>\s*)?(\d+)(?:\s*</b>)?\s*\(([^)]+)\)",
+    re.IGNORECASE,
+)
 _ITEM_LORE_RE = re.compile(
     r"<b>\s*Item Lore\s*</b>\s*:\s*([^<]+)",
     re.IGNORECASE,
@@ -59,7 +69,7 @@ _ATTR_LABELS = frozenset(n.casefold() for n in _ATTR_NAMES)
 _RESIST_LABELS = frozenset(
     {"magic", "fire", "cold", "disease", "poison", "corruption"}
 )
-_ORNAMENT_TYPES = frozenset({"21"})
+_ORNAMENT_TYPES = frozenset({"18", "19", "20", "21"})
 
 EXPAC_IMAGE_URL = "https://items.eqresource.com/expacimages/{code}.jpg"
 
@@ -219,6 +229,46 @@ def collect_equipped_item_ids(team: TeamGearReport) -> list[int]:
     return out
 
 
+def collect_equipped_aug_item_ids(team: TeamGearReport) -> list[int]:
+    """Unique filled equipped-aug item ids across the team."""
+    from inventory_parser.parser import collect_equipped_aug_item_ids as _ids_for_dump
+
+    seen: set[int] = set()
+    out: list[int] = []
+    for character in team.characters:
+        data = character.inventory_data
+        if data is None:
+            continue
+        for iid in _ids_for_dump(data):
+            _add_positive_id(iid, seen, out)
+    return out
+
+
+def collect_team_parent_dump_slots(team: TeamGearReport) -> dict[int, set[int]]:
+    """Dump SlotN numbers seen on each equipped parent item id."""
+    from inventory_parser.parser import collect_equipped_parent_dump_slots
+
+    out: dict[int, set[int]] = {}
+    for character in team.characters:
+        data = character.inventory_data
+        if data is None:
+            continue
+        for iid, slots in collect_equipped_parent_dump_slots(data).items():
+            out.setdefault(iid, set()).update(slots)
+    return out
+
+
+def _add_positive_id(raw: object, seen: set[int], out: list[int]) -> None:
+    try:
+        iid = int(raw or 0)
+    except (TypeError, ValueError):
+        return
+    if iid <= 0 or iid in seen:
+        return
+    seen.add(iid)
+    out.append(iid)
+
+
 def collect_raid_bis_item_ids(raid_bis: object | None) -> list[int]:
     """Unique current / recommended / waist-choice item ids from a Raid BiS export."""
     if raid_bis is None:
@@ -226,22 +276,42 @@ def collect_raid_bis_item_ids(raid_bis: object | None) -> list[int]:
     seen: set[int] = set()
     out: list[int] = []
 
-    def _add(raw: object) -> None:
-        try:
-            iid = int(raw or 0)
-        except (TypeError, ValueError):
-            return
-        if iid <= 0 or iid in seen:
-            return
-        seen.add(iid)
-        out.append(iid)
-
     for character in getattr(raid_bis, "characters", ()) or ():
         for slot in getattr(character, "slots", ()) or ():
-            _add(getattr(slot, "current_id", None))
-            _add(getattr(slot, "recommended_id", None))
+            _add_positive_id(getattr(slot, "current_id", None), seen, out)
+            _add_positive_id(getattr(slot, "recommended_id", None), seen, out)
             for choice in getattr(slot, "choices", ()) or ():
-                _add(getattr(choice, "item_id", None))
+                _add_positive_id(getattr(choice, "item_id", None), seen, out)
+    return out
+
+
+def collect_slot2_item_ids(slot2: object | None) -> list[int]:
+    """Unique Type 7/8 current / recommended / farm / ranked item ids."""
+    if slot2 is None:
+        return []
+    seen: set[int] = set()
+    out: list[int] = []
+    for character in getattr(slot2, "characters", ()) or ():
+        for cmp_ in getattr(character, "comparisons", ()) or ():
+            _add_positive_id(getattr(cmp_, "current_id", None), seen, out)
+            _add_positive_id(getattr(cmp_, "recommended_id", None), seen, out)
+    for entry in getattr(slot2, "farm_list", ()) or ():
+        _add_positive_id(getattr(entry, "item_id", None), seen, out)
+    for aug in getattr(slot2, "ranked_augs", ()) or ():
+        _add_positive_id(getattr(aug, "item_id", None), seen, out)
+    return out
+
+
+def collect_type5_item_ids(type5: object | None) -> list[int]:
+    """Unique Type 5 equipped / recommended item ids."""
+    if type5 is None:
+        return []
+    seen: set[int] = set()
+    out: list[int] = []
+    for character in getattr(type5, "characters", ()) or ():
+        for slot in getattr(character, "slots", ()) or ():
+            _add_positive_id(getattr(slot, "item_id", None), seen, out)
+            _add_positive_id(getattr(slot, "recommended_id", None), seen, out)
     return out
 
 
@@ -271,6 +341,10 @@ def parse_item_inspect(
         ]
     meta, vitals, attributes, resists, combat = _parse_stat_tables(html)
     top_augs, bottom_augs = _parse_aug_slots(html)
+    fit_top, fit_bottom = _parse_aug_fit_slots(html)
+    if fit_top or fit_bottom:
+        top_augs = fit_top
+        bottom_augs = fit_bottom
     effect, focus = _parse_effect_focus(html)
     lore_m = _ITEM_LORE_RE.search(html)
     return ItemInspect(
@@ -395,6 +469,155 @@ def _aug_slots_without_power_source(slots: list[str]) -> list[str]:
     return [slot for slot in slots if "power source" not in slot.casefold()]
 
 
+def _aug_type_number(label: str) -> int:
+    match = _AUG_TYPE_NUM_RE.search(label or "")
+    if not match:
+        return 0
+    try:
+        return int(match.group(1))
+    except ValueError:
+        return 0
+
+
+def _is_ornament_label(label: str) -> bool:
+    number = str(_aug_type_number(label) or "")
+    return number in _ORNAMENT_TYPES or "ornament" in (label or "").casefold()
+
+
+def _is_augmentation_card(card: dict) -> bool:
+    return any(str(flag).casefold() == "augmentation" for flag in (card.get("flags") or []))
+
+
+def _item_html_for_sockets(item_id: int, item_html_by_id: dict[int, str]) -> str:
+    html = item_html_by_id.get(item_id) or ""
+    if html:
+        return html
+    from inventory_parser.eqresource_item_page import cached_item_page_html
+
+    return cached_item_page_html(item_id) or ""
+
+
+def _cached_parent_sockets(item_id: int) -> list:
+    from inventory_parser.slot2_augs.item_sockets import (
+        _load_cache,
+        _map_from_cache_entry,
+    )
+
+    cache = _load_cache()
+    entry = cache.get(str(item_id))
+    if not isinstance(entry, dict) or entry.get("sockets") is None:
+        return []
+    return list(_map_from_cache_entry(item_id, entry).sockets)
+
+
+def _socket_well(label: str, *, dump_slot: int = 0, aug_type: int = 0) -> dict:
+    well = {"label": label, "dumpSlot": int(dump_slot or 0), "augType": int(aug_type or 0)}
+    return well
+
+
+def overlay_gear_socket_wells(
+    card: dict,
+    *,
+    item_id: int,
+    item_html: str = "",
+    dump_slots: set[int] | None = None,
+) -> dict:
+    """Attach dump SlotN to gear inspect wells.
+
+    EQ Resource ``getAugs`` and the item-socket cache cover most holes.
+    Armor/weapon ornament sockets and Evolver last slots are often omitted
+    there, so leftover dump slots from inventory files fill those wells.
+    """
+    if not isinstance(card, dict) or _is_augmentation_card(card):
+        return card
+
+    from inventory_parser.evolver import evolver_augment_slot_number
+    from inventory_parser.slot2_augs.item_sockets import parse_eqresource_item_html
+
+    labels_top = [str(x) for x in (card.get("augSlotsTop") or []) if str(x).strip()]
+    labels_bottom = [str(x) for x in (card.get("augSlotsBottom") or []) if str(x).strip()]
+    labels = _aug_slots_without_power_source(labels_top + labels_bottom)
+    label_by_type: dict[int, str] = {}
+    for label in labels:
+        number = _aug_type_number(label)
+        if number > 0 and number not in label_by_type:
+            label_by_type[number] = label
+
+    sockets = parse_eqresource_item_html(item_html) if item_html else []
+    if not sockets:
+        sockets = _cached_parent_sockets(item_id)
+
+    wells: list[dict] = []
+    used_dump: set[int] = set()
+    used_types: set[int] = set()
+    if sockets:
+        for sock in sockets:
+            label = label_by_type.get(sock.aug_type) or f"Type {sock.aug_type}"
+            wells.append(
+                _socket_well(label, dump_slot=sock.slot, aug_type=sock.aug_type)
+            )
+            used_dump.add(int(sock.slot))
+            used_types.add(int(sock.aug_type))
+        for label in labels:
+            number = _aug_type_number(label)
+            if number > 0 and number in used_types:
+                continue
+            if _is_ornament_label(label):
+                continue
+            wells.append(_socket_well(label, aug_type=number))
+            if number > 0:
+                used_types.add(number)
+    else:
+        for label in labels:
+            wells.append(_socket_well(label, aug_type=_aug_type_number(label)))
+
+    leftover = sorted(int(s) for s in (dump_slots or set()) if int(s) not in used_dump)
+    unmatched_ornaments = [
+        label
+        for label in labels
+        if _is_ornament_label(label) and _aug_type_number(label) not in used_types
+    ]
+    if sockets:
+        for label in unmatched_ornaments:
+            dump = leftover.pop(0) if leftover else 0
+            number = _aug_type_number(label)
+            wells.append(_socket_well(label, dump_slot=dump, aug_type=number))
+            if dump:
+                used_dump.add(dump)
+            if number > 0:
+                used_types.add(number)
+
+        slot_name = str(card.get("slot") or "").strip()
+        base = slot_name.split()[0] if slot_name else ""
+        evolver_n = evolver_augment_slot_number(base) if base else 6
+        for dump in leftover:
+            well_label = "Evolver" if dump == evolver_n else f"Slot {dump}"
+            wells.append(_socket_well(well_label, dump_slot=dump))
+    else:
+        for label in unmatched_ornaments:
+            wells.append(
+                _socket_well(label, aug_type=_aug_type_number(label))
+            )
+
+    def _sort_key(well: dict) -> tuple[int, int]:
+        dump = int(well.get("dumpSlot") or 0)
+        return (0 if dump > 0 else 1, dump)
+
+    top = sorted(
+        [well for well in wells if _is_ornament_label(str(well.get("label") or ""))],
+        key=_sort_key,
+    )
+    bottom = sorted(
+        [well for well in wells if not _is_ornament_label(str(well.get("label") or ""))],
+        key=_sort_key,
+    )
+    card["augSocketsTop"] = top
+    card["augSocketsBottom"] = bottom
+    card["augSlotsTop"] = [str(well.get("label") or "") for well in top]
+    card["augSlotsBottom"] = [str(well.get("label") or "") for well in bottom]
+    return card
+
+
 def _parse_aug_slots(html: str) -> tuple[list[str], list[str]]:
     top: list[str] = []
     bottom: list[str] = []
@@ -402,6 +625,29 @@ def _parse_aug_slots(html: str) -> tuple[list[str], list[str]]:
     for match in _AUG_TYPE_RE.finditer(html or ""):
         number = match.group(1)
         kind = re.sub(r"\s+", " ", match.group(2)).strip()
+        label = f"Type {number} ({kind})"
+        key = label.casefold()
+        if key in seen:
+            continue
+        seen.add(key)
+        if number in _ORNAMENT_TYPES or "ornament" in kind.casefold():
+            top.append(label)
+        else:
+            bottom.append(label)
+    return top, bottom
+
+
+def _parse_aug_fit_slots(html: str) -> tuple[list[str], list[str]]:
+    """Aug pages list fit types as ``7 (General: Group)`` instead of ``Type 7``."""
+    match = _AUG_FIT_LINE_RE.search(html or "")
+    if not match:
+        return [], []
+    top: list[str] = []
+    bottom: list[str] = []
+    seen: set[str] = set()
+    for fit in _AUG_FIT_TYPE_RE.finditer(match.group(1)):
+        number = fit.group(1)
+        kind = re.sub(r"\s+", " ", fit.group(2)).strip()
         label = f"Type {number} ({kind})"
         key = label.casefold()
         if key in seen:
@@ -483,7 +729,10 @@ def build_item_inspect_export(
     item_html_by_id = item_html_by_id or {}
     ids = collect_equipped_item_ids(team)
     seen = set(ids)
-    for raw in extra_item_ids or []:
+    extra_ids = list(extra_item_ids or [])
+    extra_ids.extend(collect_equipped_aug_item_ids(team))
+    dump_slots_by_parent = collect_team_parent_dump_slots(team)
+    for raw in extra_ids:
         try:
             iid = int(raw or 0)
         except (TypeError, ValueError):
@@ -532,7 +781,14 @@ def build_item_inspect_export(
                 inspect = parse_item_inspect(html, iid)
         if inspect is None:
             continue
-        cards[str(iid)] = inspect_to_dict(inspect)
+        payload = inspect_to_dict(inspect)
+        overlay_gear_socket_wells(
+            payload,
+            item_id=iid,
+            item_html=_item_html_for_sockets(iid, item_html_by_id),
+            dump_slots=dump_slots_by_parent.get(iid),
+        )
+        cards[str(iid)] = payload
         if inspect.icon_id:
             icon_ids.add(str(inspect.icon_id))
         if inspect.expansion_code:

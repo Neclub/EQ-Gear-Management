@@ -277,7 +277,8 @@ def build_body() -> str:
             "6. Gear",
             p(
                 "From inventory files. Item names and T-codes link to EQ Resource when IDs are present. "
-                "In HTML, hover a Team Gear name, T-code, or Raid BiS equipped/recommended item for an inspect card."
+                "In HTML, hover a Team Gear name, T-code, or Raid BiS equipped/recommended item for an inspect card. "
+                "Team Gear and Gear T-Level cards show the equipped aug icon and name in each socket."
             )
             + h(3, "6.1 Team Gear")
             + ul(
@@ -285,6 +286,7 @@ def build_body() -> str:
                     "One column per character, one row per equipped slot (visible first, then non-visible).",
                     "Colors show tier bucket — same rules as Gear T-Level.",
                     "Evolver bucket (purple by default) = Evolver special augment slot.",
+                    "HTML inspect cards show currently equipped aug icon and name in each filled socket.",
                 ]
             )
             + h(3, "6.2 Gear T-Level")
@@ -409,13 +411,16 @@ def build_body() -> str:
                 "Velium Empowered Gem of Freezing is kept if equipped. Velium Infused Gem of Striking in Range "
                 "is left alone with a remove-if-wanted note. Slot recommendations compare Current "
                 "to Upgrade to; Move from badges show when an aug should relocate. FoF Type 7 list is merged "
-                "with lore-safe rules (AppData catalog snapshots preferred at generate time)."
+                "with lore-safe rules (AppData catalog snapshots preferred at generate time). "
+                "In HTML, hover Current, Upgrade to, Need to farm, or Ranked reference aug names "
+                "for an inspect card. Aug cards show Fits sockets: instead of gear socket wells."
             )
             + h(3, "8.2 Type 5 Augs")
             + p(
                 "Equipped type 5 augs and Empty holes; expansion + heroic stats. Vanquisher rewards use short "
                 "labels (Vanq ToL, Vanq FoF, …). Recommended column uses focus stat (HDex / HInt / HWis) "
-                "with Lore-once rules. No upgrade suggestions for Vanquisher holes."
+                "with Lore-once rules. No upgrade suggestions for Vanquisher holes. "
+                "In HTML, hover an equipped or Recommended name for an inspect card. Aug cards show Fits sockets instead of gear socket wells."
             )
             + h(3, "8.3 Type 18/19 Augs")
             + p(
@@ -491,6 +496,7 @@ def build_body() -> str:
                     "<strong>Toolbar:</strong> Search, Visible slots, Character / Expansion / Zone / Event / "
                     "Rune type / Sort filters as appropriate per section.",
                     "Empty sections are omitted (same rules as Excel). Filtered-empty views show a clearer empty state.",
+                    "Hover a Team Gear name, T-code, Raid BiS item, Type 7/8 Current / Upgrade to / Need to farm / Ranked reference aug, or Type 5 equipped / Recommended name for an inspect card. Team Gear and Gear T-Level cards show equipped augs in their sockets.",
                     "If HTML looks outdated after an app update, regenerate the report.",
                 ]
             ),
