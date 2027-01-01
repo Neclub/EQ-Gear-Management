@@ -230,3 +230,42 @@ def test_collect_raid_bis_item_ids_includes_current_recommended_and_choices() ->
     )
     assert collect_raid_bis_item_ids(raid_bis) == [100, 200, 300]
     assert collect_raid_bis_item_ids(None) == []
+
+
+def test_collect_expansion_data_uris_fetches_missing_in_parallel(
+    tmp_path, monkeypatch
+) -> None:
+    import threading
+    import time
+
+    from inventory_parser.item_inspect import collect_expansion_data_uris
+
+    monkeypatch.setattr(
+        "inventory_parser.raid_bis.icons.icon_cache_dir",
+        lambda: tmp_path,
+    )
+    jpeg = b"\xff\xd8\xff" + b"\x00" * 32
+    lock = threading.Lock()
+    active = 0
+    max_active = 0
+
+    def fake_load(code: str, *, allow_network: bool):
+        nonlocal active, max_active
+        if not allow_network:
+            return None, ""
+        with lock:
+            active += 1
+            max_active = max(max_active, active)
+        time.sleep(0.05)
+        with lock:
+            active -= 1
+        return jpeg, "image/jpeg"
+
+    monkeypatch.setattr(
+        "inventory_parser.item_inspect._load_expansion_image",
+        fake_load,
+    )
+    out = collect_expansion_data_uris(["sor", "fof"], allow_network=True)
+    assert list(out) == ["fof", "sor"]
+    assert out["sor"].startswith("data:image/jpeg;base64,")
+    assert max_active >= 2

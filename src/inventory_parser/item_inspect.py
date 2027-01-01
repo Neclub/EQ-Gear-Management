@@ -848,11 +848,25 @@ def collect_expansion_data_uris(
     ]
     if missing and allow_network and on_status is not None:
         on_status("Fetching item icons from EQ Resource…", 0, len(missing))
-    fetched = 0
-    for code in wanted:
-        data, mime = _load_expansion_image(code, allow_network=allow_network)
-        if not data:
-            if code in missing and allow_network:
+    loaded: dict[str, tuple[bytes, str]] = {}
+    cached_codes = [code for code in wanted if code not in missing]
+    for code in cached_codes:
+        data, mime = _load_expansion_image(code, allow_network=False)
+        if data:
+            loaded[code] = (data, mime)
+
+    if missing and allow_network:
+        from concurrent.futures import ThreadPoolExecutor, as_completed
+
+        from inventory_parser.generate_log import submit_with_context
+
+        fetched = 0
+        workers = min(6, len(missing))
+        if workers <= 1:
+            for code in missing:
+                data, mime = _load_expansion_image(code, allow_network=True)
+                if data:
+                    loaded[code] = (data, mime)
                 fetched += 1
                 if on_status is not None:
                     on_status(
@@ -860,17 +874,34 @@ def collect_expansion_data_uris(
                         fetched,
                         len(missing),
                     )
+        else:
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                futures = {
+                    submit_with_context(
+                        pool, _load_expansion_image, code, allow_network=True
+                    ): code
+                    for code in missing
+                }
+                for fut in as_completed(futures):
+                    code = futures[fut]
+                    data, mime = fut.result()
+                    if data:
+                        loaded[code] = (data, mime)
+                    fetched += 1
+                    if on_status is not None:
+                        on_status(
+                            f"Fetching item icons from EQ Resource… ({fetched}/{len(missing)})",
+                            fetched,
+                            len(missing),
+                        )
+
+    for code in wanted:
+        pair = loaded.get(code)
+        if not pair:
             continue
+        data, mime = pair
         b64 = base64.b64encode(data).decode("ascii")
         out[code] = f"data:{mime};base64,{b64}"
-        if code in missing and allow_network:
-            fetched += 1
-            if on_status is not None:
-                on_status(
-                    f"Fetching item icons from EQ Resource… ({fetched}/{len(missing)})",
-                    fetched,
-                    len(missing),
-                )
     return out
 
 

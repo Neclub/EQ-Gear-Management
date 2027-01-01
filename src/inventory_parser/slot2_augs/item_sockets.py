@@ -260,9 +260,12 @@ def _resolve_socket_maps(
                 if on_progress is not None:
                     on_progress(done, total)
         else:
+            from inventory_parser.generate_log import submit_with_context
+
             with ThreadPoolExecutor(max_workers=workers) as pool:
                 futures = {
-                    pool.submit(
+                    submit_with_context(
+                        pool,
                         fetch_item_sockets,
                         item_id,
                         force_refresh=force_refresh,

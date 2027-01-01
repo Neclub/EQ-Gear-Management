@@ -2,8 +2,12 @@
 
 from __future__ import annotations
 
+import contextvars
 import threading
+import time
 from collections import defaultdict
+from collections.abc import Callable
+from concurrent.futures import Future, ThreadPoolExecutor
 from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass, field
@@ -79,6 +83,7 @@ class FetchSnapshot:
     cache_details: dict[str, list[str]] = field(default_factory=dict)
     website_urls: list[str] = field(default_factory=list)
     problems: list[str] = field(default_factory=list)
+    timings: dict[str, float] = field(default_factory=dict)
 
 
 class FetchRecorder:
@@ -92,6 +97,7 @@ class FetchRecorder:
         self._website_seen: set[str] = set()
         self._problems: list[str] = []
         self._problem_seen: set[str] = set()
+        self._timings: dict[str, float] = {}
 
     def record_cache(self, category: str, detail: str | None = None) -> None:
         cat = (category or "").strip()
@@ -114,6 +120,17 @@ class FetchRecorder:
             self._website_seen.add(text)
             self._website_urls.append(text)
 
+    def record_timing(self, stage: str, seconds: float) -> None:
+        name = (stage or "").strip()
+        if not name:
+            return
+        try:
+            value = float(seconds)
+        except (TypeError, ValueError):
+            return
+        with self._lock:
+            self._timings[name] = round(max(0.0, value), 3)
+
     def record_problem(self, message: str) -> None:
         text = (message or "").strip()
         if not text:
@@ -131,6 +148,7 @@ class FetchRecorder:
                 cache_details={k: list(v) for k, v in self._cache_details.items()},
                 website_urls=list(self._website_urls),
                 problems=list(self._problems),
+                timings=dict(self._timings),
             )
 
 
@@ -170,6 +188,38 @@ def record_problem(message: str) -> None:
     recorder = current_fetch_recorder()
     if recorder is not None:
         recorder.record_problem(message)
+
+
+def record_timing(stage: str, seconds: float) -> None:
+    recorder = current_fetch_recorder()
+    if recorder is not None:
+        recorder.record_timing(stage, seconds)
+
+
+@contextmanager
+def timed_stage(name: str) -> Iterator[None]:
+    """Record wall-clock seconds for ``name`` when a generate recorder is active."""
+    started = time.perf_counter()
+    try:
+        yield
+    finally:
+        record_timing(name, time.perf_counter() - started)
+
+
+def submit_with_context(
+    pool: ThreadPoolExecutor,
+    fn: Callable,
+    /,
+    *args,
+    **kwargs,
+) -> Future:
+    """Submit ``fn`` so ContextVars (fetch recorder, theme, weights) reach the worker."""
+    ctx = contextvars.copy_context()
+
+    def _run():
+        return fn(*args, **kwargs)
+
+    return pool.submit(ctx.run, _run)
 
 
 def last_report_log_path() -> Path:
@@ -240,6 +290,8 @@ def format_last_report_log(
         f"Status: {status}",
         f"Elapsed: {elapsed_s}",
         f"Characters: {characters}",
+        f"Target expansion: {config.get('targetExpansion') or '—'}",
+        f"Gear mode: {config.get('gearMode') or '—'}",
         "",
         "Output",
         "------",
@@ -272,6 +324,8 @@ def format_last_report_log(
         "",
         *_format_fetches_section(fetch_snapshot),
         "",
+        *_format_timings_section(fetch_snapshot),
+        "",
         "Problems",
         "--------",
         *_format_problems_section(fetch_snapshot, warnings),
@@ -284,6 +338,16 @@ def format_last_report_log(
         lines.extend(["", "Traceback", "---------", traceback_text.strip()])
     lines.append("")
     return "\n".join(lines)
+
+
+def _format_timings_section(snapshot: FetchSnapshot | None) -> list[str]:
+    lines = ["Timings", "-------"]
+    if snapshot is None or not snapshot.timings:
+        lines.append("  (none)")
+        return lines
+    for stage, seconds in snapshot.timings.items():
+        lines.append(f"  {stage}: {seconds:.3f}s")
+    return lines
 
 
 def _format_fetches_section(snapshot: FetchSnapshot | None) -> list[str]:

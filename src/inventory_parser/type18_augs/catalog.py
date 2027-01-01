@@ -322,8 +322,10 @@ def fetch_type19_search_rows(
 
     queries = ("", *_TYPE19_SUPPLEMENTAL_QUERIES)
     workers = min(_TYPE19_SEARCH_WORKERS, len(queries))
+    from inventory_parser.generate_log import submit_with_context
+
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        futures = [pool.submit(collect_from_payload, name) for name in queries]
+        futures = [submit_with_context(pool, collect_from_payload, name) for name in queries]
         for fut in as_completed(futures):
             try:
                 for row in fut.result():
@@ -483,8 +485,10 @@ def resolve_item_meta(
 
     if need_fetch:
         workers = min(_ITEM_META_WORKERS, len(need_fetch))
+        from inventory_parser.generate_log import submit_with_context
+
         with ThreadPoolExecutor(max_workers=workers) as pool:
-            futures = [pool.submit(fetch_one, item_id) for item_id in need_fetch]
+            futures = [submit_with_context(pool, fetch_one, item_id) for item_id in need_fetch]
             for fut in as_completed(futures):
                 item_id, meta, entry = fut.result()
                 if meta is not None:

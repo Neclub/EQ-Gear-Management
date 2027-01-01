@@ -11,7 +11,10 @@ from inventory_parser.generate_log import (
     last_report_log_path,
     record_cache,
     record_problem,
+    record_timing,
     record_website,
+    submit_with_context,
+    timed_stage,
     write_last_report_log,
 )
 from inventory_parser.web_api import WebApi
@@ -143,53 +146,100 @@ def test_http_bytes_records_website_and_problems(monkeypatch) -> None:
     from inventory_parser import http_fetch
 
     class _Resp:
-        def geturl(self):
-            return "https://items.eqresource.com/items.php?id=1"
+        status = 200
+        reason = "OK"
+        headers = {}
+
+        def getheader(self, _name, default=None):
+            return default
 
         def read(self, _n):
-            return b"ok"
+            data = getattr(self, "_left", b"ok")
+            self._left = b""
+            return data
 
-        def __enter__(self):
-            return self
+    class _Conn:
+        timeout = 1
 
-        def __exit__(self, *args):
-            return False
+        def request(self, *_a, **_k):
+            return None
 
-    class _Opener:
-        def open(self, req, timeout=0):
+        def getresponse(self):
             return _Resp()
 
-    monkeypatch.setattr(
-        http_fetch.urllib.request, "build_opener", lambda *_a, **_k: _Opener()
-    )
+        def close(self):
+            return None
+
+    monkeypatch.setattr(http_fetch, "_get_connection", lambda *_a, **_k: _Conn())
     with fetch_recording() as recorder:
         data = http_fetch.http_get_bytes(
             "https://items.eqresource.com/items.php?id=1",
             timeout=1,
             user_agent="test",
+            backoff_s=0,
         )
         assert data == b"ok"
         snap = recorder.snapshot()
     assert snap.website_urls == ["https://items.eqresource.com/items.php?id=1"]
     assert snap.problems == []
 
-    class _FailOpener:
-        def open(self, req, timeout=0):
-            raise urllib.error.URLError("timed out")
+    def _fail(*_a, **_k):
+        raise urllib.error.URLError("timed out")
 
-    monkeypatch.setattr(
-        http_fetch.urllib.request, "build_opener", lambda *_a, **_k: _FailOpener()
-    )
+    monkeypatch.setattr(http_fetch, "_http_bytes_once", _fail)
     with fetch_recording() as recorder:
         with pytest.raises(urllib.error.URLError):
             http_fetch.http_get_bytes(
                 "https://items.eqresource.com/items.php?id=2",
                 timeout=1,
                 user_agent="test",
+                backoff_s=0,
             )
         snap = recorder.snapshot()
     assert snap.website_urls == []
     assert any("items.php?id=2" in p and "timed out" in p for p in snap.problems)
+
+
+def test_format_last_report_log_includes_expansion_gear_mode_and_timings() -> None:
+    snap = FetchSnapshot(timings={"parse_team": 0.12, "excel_write": 1.5})
+    text = format_last_report_log(
+        source="gui",
+        config={
+            "targetExpansion": "Shattering of Ro",
+            "gearMode": "group",
+            "outputFormat": "html",
+        },
+        result={"ok": True},
+        traceback_text=None,
+        elapsed_seconds=2.0,
+        fetch_snapshot=snap,
+    )
+    assert "Target expansion: Shattering of Ro" in text
+    assert "Gear mode: group" in text
+    assert "Timings" in text
+    assert "parse_team: 0.120s" in text
+    assert "excel_write: 1.500s" in text
+
+
+def test_submit_with_context_records_from_worker_thread() -> None:
+    from concurrent.futures import ThreadPoolExecutor
+
+    with fetch_recording() as recorder:
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            fut = submit_with_context(pool, record_cache, "Gear T-levels")
+            fut.result()
+        snap = recorder.snapshot()
+    assert snap.cache_counts.get("Gear T-levels") == 1
+
+
+def test_timed_stage_records_on_active_recorder() -> None:
+    with fetch_recording() as recorder:
+        with timed_stage("parse_team"):
+            pass
+        record_timing("html_write", 0.25)
+        snap = recorder.snapshot()
+    assert "parse_team" in snap.timings
+    assert snap.timings["html_write"] == 0.25
 
 
 def test_generate_report_writes_last_report_log(tmp_path: Path) -> None:
@@ -214,6 +264,9 @@ def test_generate_report_writes_last_report_log(tmp_path: Path) -> None:
     assert "Status: ok" in text
     assert "Source: gui" in text
     assert "Format: html" in text
+    assert "Target expansion:" in text
+    assert "Gear mode:" in text
+    assert "Timings" in text
     assert str(inv) in text
     assert result["html"] in text
     assert "Fetches" in text

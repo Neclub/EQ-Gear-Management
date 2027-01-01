@@ -121,12 +121,25 @@ def collect_icon_data_uris(
     elif ids and on_status is not None:
         on_status("Using cached item icons...", 1, 1)
 
-    out: dict[str, str] = {}
-    fetched = 0
-    for icon_id in ids:
-        png = _load_icon_png(icon_id, allow_network=allow_network)
-        if not png:
-            if icon_id in missing and allow_network:
+    loaded: dict[str, bytes] = {}
+    cached_ids = [icon_id for icon_id in ids if icon_id not in missing]
+    for icon_id in cached_ids:
+        png = _load_icon_png(icon_id, allow_network=False)
+        if png:
+            loaded[icon_id] = png
+
+    if missing and allow_network:
+        from concurrent.futures import ThreadPoolExecutor, as_completed
+
+        from inventory_parser.generate_log import submit_with_context
+
+        fetched = 0
+        workers = min(6, len(missing))
+        if workers <= 1:
+            for icon_id in missing:
+                png = _load_icon_png(icon_id, allow_network=True)
+                if png:
+                    loaded[icon_id] = png
                 fetched += 1
                 if on_status is not None:
                     on_status(
@@ -134,17 +147,37 @@ def collect_icon_data_uris(
                         fetched,
                         len(missing),
                     )
+        else:
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                futures = {
+                    submit_with_context(pool, _load_icon_png, icon_id, allow_network=True): icon_id
+                    for icon_id in missing
+                }
+                for fut in as_completed(futures):
+                    icon_id = futures[fut]
+                    png = fut.result()
+                    if png:
+                        loaded[icon_id] = png
+                    fetched += 1
+                    if on_status is not None:
+                        on_status(
+                            f"Fetching item icons from EQ Resource... ({fetched}/{len(missing)})",
+                            fetched,
+                            len(missing),
+                        )
+    elif missing:
+        for icon_id in missing:
+            png = _load_icon_png(icon_id, allow_network=False)
+            if png:
+                loaded[icon_id] = png
+
+    out: dict[str, str] = {}
+    for icon_id in ids:
+        png = loaded.get(icon_id)
+        if not png:
             continue
         b64 = base64.b64encode(png).decode("ascii")
         out[icon_id] = f"data:image/png;base64,{b64}"
-        if icon_id in missing and allow_network:
-            fetched += 1
-            if on_status is not None:
-                on_status(
-                    f"Fetching item icons from EQ Resource... ({fetched}/{len(missing)})",
-                    fetched,
-                    len(missing),
-                )
     return out
 
 

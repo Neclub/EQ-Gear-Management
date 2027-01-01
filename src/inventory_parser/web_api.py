@@ -48,13 +48,16 @@ from inventory_parser.target_expansion import (
     saved_target_expansion,
 )
 from inventory_parser.eq_servers import server_display_name
-from inventory_parser.excel_export import write_team_workbook
 from inventory_parser.excel_theme import (
     set_active_gear_mode,
     set_active_target_expansion,
     tier_legend_entries,
 )
-from inventory_parser.export_bundle import build_export_bundle, release_export_memory
+from inventory_parser.export_bundle import (
+    build_export_bundle,
+    release_export_memory,
+    write_bundle_reports,
+)
 from inventory_parser.generate_log import (
     fetch_recording,
     last_report_log_path,
@@ -62,7 +65,6 @@ from inventory_parser.generate_log import (
 )
 from inventory_parser.slot2_augs.build import report_progress
 from inventory_parser.slot2_augs.weights import default_class_weights, sanitize_weight_map
-from inventory_parser.html_export import write_team_html
 from inventory_parser.missing_spells import (
     bindings_include_personas,
     discover_persona_bindings,
@@ -730,33 +732,21 @@ class WebApi:
         html_saved = None
         if include_slot2 or include_type5 or include_type18 or include_raid_bis:
             report_progress(on_progress, "Writing Excel/HTML…", 0.95, 1.0, 0, 1)
-        if write_excel:
-            saved = write_team_workbook(
-                bundle.team,
-                output_path,
-                slot_filter=bundle.slot_filter,
-                spell_report=bundle.spell_report,
-                missing_useful_report=bundle.missing_useful_report,
-                rune_inventory_report=bundle.rune_inventory_report,
-                achievement_report=bundle.achievement_report,
-                unmade_entries=bundle.unmade_entries,
-                slot2=bundle.slot2,
-                type5=bundle.type5,
-                type18=bundle.type18,
-                raid_bis=bundle.raid_bis,
-                target_expansion=bundle.target_expansion,
-                gear_mode=bundle.gear_mode,
-            )
-            if write_html:
-                html_saved = write_team_html(bundle, html_path_for_workbook(saved))
-        elif write_html:
+        html_target = None
+        if write_html and not write_excel:
             if output_path.suffix.lower() == ".xlsx":
                 html_target = html_path_for_workbook(output_path)
             elif output_path.suffix.lower() == ".html":
                 html_target = output_path
             else:
                 html_target = html_path_for_workbook(output_path.with_suffix(".xlsx"))
-            html_saved = write_team_html(bundle, html_target)
+        saved, html_saved = write_bundle_reports(
+            bundle,
+            output_path,
+            write_excel=write_excel,
+            write_html=write_html,
+            html_target=html_target,
+        )
         if include_slot2 or include_type5 or include_type18 or include_raid_bis:
             report_progress(on_progress, "Done", 0.95, 1.0, 1, 1)
 

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import gc
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -158,6 +159,8 @@ def _build_export_bundle_with_theme(
             "No inventory files were provided. Add *-Inventory.txt files."
         )
 
+    from inventory_parser.generate_log import submit_with_context, timed_stage
+
     skip_prebuilt = bool(slot2_kwargs.pop("skip_prebuilt_cache", False))
     if not skip_prebuilt:
         from inventory_parser.prebuilt_cache import seed_prebuilt_cache
@@ -165,11 +168,8 @@ def _build_export_bundle_with_theme(
         def _seed_status(message: str) -> None:
             report_progress(on_progress, message, 0.0, 0.02, 1, 1)
 
-        seed_prebuilt_cache(on_status=_seed_status if on_progress else None)
-
-    report = build_team_report(inventory_paths, spell_paths=spell_file_paths)
-    if not report.characters:
-        raise ValueError("No inventory files were parsed successfully.")
+        with timed_stage("prebuilt_cache"):
+            seed_prebuilt_cache(on_status=_seed_status if on_progress else None)
 
     fetch_chest_class = slot2_kwargs.get("fetch_chest_class", True)
     chest_class_overrides = slot2_kwargs.get("chest_class_overrides")
@@ -184,73 +184,99 @@ def _build_export_bundle_with_theme(
 
         return _cb
 
-    apply_resolved_classes_to_team(
-        report,
-        overrides=chest_class_overrides,
-        allow_network=bool(fetch_chest_class),
-        on_progress=_item_progress("Resolving character classes…", 0.0, 0.04),
-    )
+    with timed_stage("parse_team"):
+        report = build_team_report(inventory_paths, spell_paths=spell_file_paths)
+        if not report.characters:
+            raise ValueError("No inventory files were parsed successfully.")
+        apply_resolved_classes_to_team(
+            report,
+            overrides=chest_class_overrides,
+            allow_network=bool(fetch_chest_class),
+            on_progress=_item_progress("Resolving character classes…", 0.0, 0.04),
+        )
 
     fetch_eqr_gear_tiers = slot2_kwargs.pop("fetch_eqr_gear_tiers", True)
     eqr_gear_tier_html = slot2_kwargs.pop("eqr_gear_tier_html", None)
-    apply_resolved_gear_tiers_to_team(
-        report,
-        html_overrides=eqr_gear_tier_html,
-        allow_network=bool(fetch_eqr_gear_tiers),
-        on_progress=_item_progress("Fetching gear T-levels from EQ Resource…", 0.04, 0.16),
-    )
+    with timed_stage("gear_tiers"):
+        apply_resolved_gear_tiers_to_team(
+            report,
+            html_overrides=eqr_gear_tier_html,
+            allow_network=bool(fetch_eqr_gear_tiers),
+            on_progress=_item_progress("Fetching gear T-levels from EQ Resource…", 0.04, 0.16),
+        )
 
     apply_character_column_order(report, character_column_order)
 
     warnings = list(report.warnings)
-    spell_report = None
-    missing_useful_report = None
-    if include_spells:
-        spell_report = cap_spell_report(
-            build_spell_rune_report(
-                report,
-                inventory_paths=inventory_paths,
-                extra_spell_paths=spell_file_paths,
-                gear_mode=mode,
-            ),
-            target,
-        )
-        if spell_report is not None:
-            warnings.extend(spell_report.warnings)
-        missing_useful_report = cap_useful_spells_report(
-            build_missing_useful_spells_report(
-                report,
-                inventory_paths=inventory_paths,
-                extra_spell_paths=spell_file_paths,
-                gear_mode=mode,
-            ),
-            target,
-        )
-        if missing_useful_report is not None:
-            warnings.extend(missing_useful_report.warnings)
 
-    achievement_report = None
-    if include_achievements:
-        achievement_report = cap_achievement_report(
-            build_achievement_report(
-                report,
-                inventory_paths=inventory_paths,
-                extra_achievement_paths=achievement_file_paths,
-            ),
+    def _build_spells():
+        with timed_stage("spells"):
+            spell_report = None
+            missing_useful_report = None
+            spell_warnings: list[str] = []
+            if include_spells:
+                spell_report = cap_spell_report(
+                    build_spell_rune_report(
+                        report,
+                        inventory_paths=inventory_paths,
+                        extra_spell_paths=spell_file_paths,
+                        gear_mode=mode,
+                    ),
+                    target,
+                )
+                if spell_report is not None:
+                    spell_warnings.extend(spell_report.warnings)
+                missing_useful_report = cap_useful_spells_report(
+                    build_missing_useful_spells_report(
+                        report,
+                        inventory_paths=inventory_paths,
+                        extra_spell_paths=spell_file_paths,
+                        gear_mode=mode,
+                    ),
+                    target,
+                )
+                if missing_useful_report is not None:
+                    spell_warnings.extend(missing_useful_report.warnings)
+            return spell_report, missing_useful_report, spell_warnings
+
+    def _build_achievements():
+        with timed_stage("achievements"):
+            achievement_report = None
+            ach_warnings: list[str] = []
+            if include_achievements:
+                achievement_report = cap_achievement_report(
+                    build_achievement_report(
+                        report,
+                        inventory_paths=inventory_paths,
+                        extra_achievement_paths=achievement_file_paths,
+                    ),
+                    target,
+                )
+                if achievement_report is not None:
+                    ach_warnings.extend(achievement_report.warnings)
+            return achievement_report, ach_warnings
+
+    def _build_unmade_and_runes():
+        unmade_entries = reorder_unmade_entries(
+            cap_unmade_entries(build_unmade_gear_report(report), target),
+            report,
+            character_column_order,
+        )
+        rune_inventory_report = cap_rune_inventory_report(
+            build_rune_inventory_report(report),
             target,
         )
-        if achievement_report is not None:
-            warnings.extend(achievement_report.warnings)
+        return unmade_entries, rune_inventory_report
 
-    unmade_entries = reorder_unmade_entries(
-        cap_unmade_entries(build_unmade_gear_report(report), target),
-        report,
-        character_column_order,
-    )
-    rune_inventory_report = cap_rune_inventory_report(
-        build_rune_inventory_report(report),
-        target,
-    )
+    with ThreadPoolExecutor(max_workers=3) as local_pool:
+        spells_fut = submit_with_context(local_pool, _build_spells)
+        ach_fut = submit_with_context(local_pool, _build_achievements)
+        unmade_fut = submit_with_context(local_pool, _build_unmade_and_runes)
+        spell_report, missing_useful_report, spell_warnings = spells_fut.result()
+        achievement_report, ach_warnings = ach_fut.result()
+        unmade_entries, rune_inventory_report = unmade_fut.result()
+    warnings.extend(spell_warnings)
+    warnings.extend(ach_warnings)
 
     raid_bis_overrides = slot2_kwargs.pop("raid_bis_html_overrides", None)
     raid_bis_item_html = slot2_kwargs.pop("raid_bis_item_html", None)
@@ -277,40 +303,42 @@ def _build_export_bundle_with_theme(
 
     slot2 = None
     if include_slot2:
-        slot2 = cap_slot2_export(
-            build_slot2_export(
-                report,
-                include_anniversary=include_anniversary,
-                session_weights=session_weights,
-                target_expansion=target,
-                gear_mode=mode,
-                on_progress=on_progress,
-                **slot2_kwargs,
-            ),
-            target,
-        )
+        with timed_stage("slot2"):
+            slot2 = cap_slot2_export(
+                build_slot2_export(
+                    report,
+                    include_anniversary=include_anniversary,
+                    session_weights=session_weights,
+                    target_expansion=target,
+                    gear_mode=mode,
+                    on_progress=on_progress,
+                    **slot2_kwargs,
+                ),
+                target,
+            )
         if slot2 is not None:
             warnings.extend(slot2.warnings)
 
     type5 = None
     if include_type5:
-        type5 = cap_type5_export(
-            build_type5_export(
-                report,
-                socket_overrides=type5_socket_overrides
-                or slot2_kwargs.get("socket_overrides"),
-                type5_slot_by_parent_id=type5_slot_by_parent_id,
-                eqr_aug_html_by_id=type5_eqr_aug_html_by_id
-                or slot2_kwargs.get("eqr_aug_html_by_id"),
-                fetch_eqr_augs=bool(type5_fetch_eqr_augs),
-                catalog=type5_catalog,
-                catalog_html_by_page=type5_catalog_html_by_page,
-                catalog_item_html_by_id=type5_catalog_item_html_by_id,
-                gear_mode=mode,
-                on_progress=on_progress,
-            ),
-            target,
-        )
+        with timed_stage("type5"):
+            type5 = cap_type5_export(
+                build_type5_export(
+                    report,
+                    socket_overrides=type5_socket_overrides
+                    or slot2_kwargs.get("socket_overrides"),
+                    type5_slot_by_parent_id=type5_slot_by_parent_id,
+                    eqr_aug_html_by_id=type5_eqr_aug_html_by_id
+                    or slot2_kwargs.get("eqr_aug_html_by_id"),
+                    fetch_eqr_augs=bool(type5_fetch_eqr_augs),
+                    catalog=type5_catalog,
+                    catalog_html_by_page=type5_catalog_html_by_page,
+                    catalog_item_html_by_id=type5_catalog_item_html_by_id,
+                    gear_mode=mode,
+                    on_progress=on_progress,
+                ),
+                target,
+            )
         if type5 is not None:
             warnings.extend(type5.warnings)
 
@@ -352,21 +380,22 @@ def _build_export_bundle_with_theme(
                     equipped_locations_by_name=equipped_by_name,
                 )
             )
-        type18 = cap_type18_export(
-            build_type18_export(
-                allow_network=bool(type18_allow_network),
-                type18_html_by_page=type18_html_by_page,
-                type19_html_overrides=type19_html_overrides,
-                item_html_by_id=type18_item_html_by_id,
-                catalog=type18_catalog,
-                class_abbrs=type18_class_abbrs,
-                characters=type18_characters,
-                target_expansion=target,
-                gear_mode=mode,
-                on_progress=on_progress,
-            ),
-            target,
-        )
+        with timed_stage("type18"):
+            type18 = cap_type18_export(
+                build_type18_export(
+                    allow_network=bool(type18_allow_network),
+                    type18_html_by_page=type18_html_by_page,
+                    type19_html_overrides=type19_html_overrides,
+                    item_html_by_id=type18_item_html_by_id,
+                    catalog=type18_catalog,
+                    class_abbrs=type18_class_abbrs,
+                    characters=type18_characters,
+                    target_expansion=target,
+                    gear_mode=mode,
+                    on_progress=on_progress,
+                ),
+                target,
+            )
         warnings.extend(type18.warnings)
 
     raid_bis = None
@@ -380,17 +409,18 @@ def _build_export_bundle_with_theme(
             else:
                 warnings.append(f"{section} is not available for {label}.")
         else:
-            raid_bis = build_raid_bis_export(
-                report,
-                on_progress=on_progress,
-                allow_network=bool(raid_bis_allow_network),
-                html_overrides=raid_bis_overrides,
-                item_html_by_id=raid_bis_item_html,
-                hydrate=bool(raid_bis_hydrate),
-                embed_icons=bool(raid_bis_embed_icons),
-                expansion=target,
-                gear_mode=mode,
-            )
+            with timed_stage("raid_bis"):
+                raid_bis = build_raid_bis_export(
+                    report,
+                    on_progress=on_progress,
+                    allow_network=bool(raid_bis_allow_network),
+                    html_overrides=raid_bis_overrides,
+                    item_html_by_id=raid_bis_item_html,
+                    hydrate=bool(raid_bis_hydrate),
+                    embed_icons=bool(raid_bis_embed_icons),
+                    expansion=target,
+                    gear_mode=mode,
+                )
             warnings.extend(raid_bis.warnings)
 
     unmade_entries = attach_unmade_containers(unmade_entries, raid_bis)
@@ -413,15 +443,16 @@ def _build_export_bundle_with_theme(
             if iid not in seen_extra:
                 seen_extra.add(iid)
                 extra_item_ids.append(iid)
-        item_inspect = build_item_inspect_export(
-            report,
-            raid_bis_icons=raid_bis.icon_data_uris if raid_bis is not None else None,
-            item_html_by_id=merged_item_html or None,
-            extra_item_ids=extra_item_ids,
-            allow_network=allow_cards_network,
-            on_progress=on_progress,
-            embed_icons=bool(item_inspect_embed_icons),
-        )
+        with timed_stage("item_inspect"):
+            item_inspect = build_item_inspect_export(
+                report,
+                raid_bis_icons=raid_bis.icon_data_uris if raid_bis is not None else None,
+                item_html_by_id=merged_item_html or None,
+                extra_item_ids=extra_item_ids,
+                allow_network=allow_cards_network,
+                on_progress=on_progress,
+                embed_icons=bool(item_inspect_embed_icons),
+            )
 
     return ExportBundle(
         team=report,
@@ -440,3 +471,77 @@ def _build_export_bundle_with_theme(
         target_expansion=target,
         gear_mode=mode,
     )
+
+
+def write_bundle_reports(
+    bundle: ExportBundle,
+    output_path: Path,
+    *,
+    write_excel: bool,
+    write_html: bool,
+    html_target: Path | None = None,
+) -> tuple[Path | None, Path | None]:
+    """Write Excel and/or HTML for a completed bundle.
+
+    When both formats are requested, the writers run concurrently. HTML is
+    paired to the Excel path computed up front; if Excel falls back to an
+    alternate filename, HTML is moved to keep the pair together.
+    """
+    from inventory_parser.excel_export import write_team_workbook
+    from inventory_parser.generate_log import submit_with_context, timed_stage
+    from inventory_parser.html_export import write_team_html
+    from inventory_parser.output_paths import html_path_for_workbook
+
+    output_path = Path(output_path)
+    saved: Path | None = None
+    html_saved: Path | None = None
+
+    def _write_excel() -> Path:
+        with timed_stage("excel_write"):
+            return write_team_workbook(
+                bundle.team,
+                output_path,
+                slot_filter=bundle.slot_filter,
+                spell_report=bundle.spell_report,
+                missing_useful_report=bundle.missing_useful_report,
+                rune_inventory_report=bundle.rune_inventory_report,
+                achievement_report=bundle.achievement_report,
+                unmade_entries=bundle.unmade_entries,
+                slot2=bundle.slot2,
+                type5=bundle.type5,
+                type18=bundle.type18,
+                raid_bis=bundle.raid_bis,
+                target_expansion=bundle.target_expansion,
+                gear_mode=bundle.gear_mode,
+            )
+
+    def _write_html(target: Path) -> Path:
+        with timed_stage("html_write"):
+            return write_team_html(bundle, target)
+
+    if write_excel and write_html:
+        planned_html = html_path_for_workbook(output_path)
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            excel_fut = submit_with_context(pool, _write_excel)
+            html_fut = submit_with_context(pool, _write_html, planned_html)
+            saved = excel_fut.result()
+            html_saved = html_fut.result()
+        paired_html = html_path_for_workbook(saved)
+        if html_saved is not None and html_saved.resolve() != paired_html.resolve():
+            paired_html.parent.mkdir(parents=True, exist_ok=True)
+            if paired_html.exists():
+                paired_html.unlink()
+            html_saved.replace(paired_html)
+            html_saved = paired_html
+        return saved, html_saved
+
+    if write_excel:
+        saved = _write_excel()
+        return saved, None
+
+    if write_html:
+        target = Path(html_target) if html_target is not None else html_path_for_workbook(output_path)
+        html_saved = _write_html(target)
+        return None, html_saved
+
+    return None, None

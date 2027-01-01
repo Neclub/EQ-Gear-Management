@@ -33,6 +33,18 @@ def _isolated_settings(
         invalidate_settings_cache()
     except Exception:
         pass
+    try:
+        from inventory_parser.raid_bis.catalog import invalidate_item_cache_memory
+
+        invalidate_item_cache_memory()
+    except Exception:
+        pass
+    try:
+        from inventory_parser.http_fetch import close_pooled_connections
+
+        close_pooled_connections()
+    except Exception:
+        pass
     monkeypatch.setattr(_paths_mod, "appdata_dir", lambda: settings_dir)
     # FoF Type 5/7 catalogs live in AppData (same folder as settings). Seed the
     # isolated folder from test fixtures so offline catalog tests still work.

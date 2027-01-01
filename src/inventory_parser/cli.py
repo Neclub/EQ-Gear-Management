@@ -11,10 +11,11 @@ from inventory_parser.generate_log import fetch_recording, write_last_report_log
 from inventory_parser.team_report import (
     discover_input_files,
 )
-from inventory_parser.excel_export import write_team_workbook
-from inventory_parser.export_bundle import build_export_bundle, release_export_memory
-from inventory_parser.html_export import write_team_html
-from inventory_parser.output_paths import html_path_for_workbook
+from inventory_parser.export_bundle import (
+    build_export_bundle,
+    release_export_memory,
+    write_bundle_reports,
+)
 from inventory_parser.slots import SlotFilter
 from inventory_parser.gear_mode import normalize_gear_mode, saved_gear_mode
 from inventory_parser.target_expansion import (
@@ -87,25 +88,14 @@ def generate_workbook(
             )
             warnings = list(bundle.warnings)
             try:
-                saved = write_team_workbook(
-                    bundle.team,
+                saved, html_saved = write_bundle_reports(
+                    bundle,
                     output_path,
-                    slot_filter=bundle.slot_filter,
-                    spell_report=bundle.spell_report,
-                    missing_useful_report=bundle.missing_useful_report,
-                    rune_inventory_report=bundle.rune_inventory_report,
-                    achievement_report=bundle.achievement_report,
-                    unmade_entries=bundle.unmade_entries,
-                    slot2=bundle.slot2,
-                    type5=bundle.type5,
-                    type18=bundle.type18,
-                    raid_bis=bundle.raid_bis,
-                    target_expansion=bundle.target_expansion,
-                    gear_mode=bundle.gear_mode,
+                    write_excel=True,
+                    write_html=also_html,
                 )
-                html_saved = None
-                if also_html:
-                    html_saved = write_team_html(bundle, html_path_for_workbook(saved))
+                if saved is None:
+                    raise RuntimeError("Excel export did not write a workbook.")
                 result = {
                     "ok": True,
                     "xlsx": str(saved),

@@ -105,6 +105,52 @@ def test_generate_report_writes_html(tmp_path: Path) -> None:
     assert Path(result["html"]).is_file()
 
 
+def test_both_format_writes_excel_and_html_concurrently(tmp_path: Path, monkeypatch) -> None:
+    import threading
+    import time
+
+    from inventory_parser import excel_export, html_export
+
+    root = Path(__file__).resolve().parents[1]
+    inv = root / "Examples" / "Deflub_bristle-Inventory.txt"
+    out = tmp_path / "solo.xlsx"
+    excel_entered = threading.Event()
+    html_entered = threading.Event()
+    original_excel = excel_export.write_team_workbook
+    original_html = html_export.write_team_html
+
+    def slow_excel(*args, **kwargs):
+        excel_entered.set()
+        assert html_entered.wait(2), "HTML writer did not start while Excel was running"
+        time.sleep(0.01)
+        return original_excel(*args, **kwargs)
+
+    def slow_html(*args, **kwargs):
+        html_entered.set()
+        assert excel_entered.wait(2), "Excel writer did not start while HTML was running"
+        time.sleep(0.01)
+        return original_html(*args, **kwargs)
+
+    monkeypatch.setattr(excel_export, "write_team_workbook", slow_excel)
+    monkeypatch.setattr(html_export, "write_team_html", slow_html)
+
+    api = WebApi()
+    result = api._generate_report_sync(
+        {
+            "paths": [str(inv)],
+            "outputPath": str(out),
+            "slotFilter": "all",
+            "includeSpells": False,
+            "includeAchievements": False,
+            "includeSlot2": False,
+            "outputFormat": "both",
+        }
+    )
+    assert result["ok"] is True
+    assert Path(result["xlsx"]).is_file()
+    assert Path(result["html"]).is_file()
+
+
 def test_generate_report_folder_gets_default_filename(tmp_path: Path) -> None:
     root = Path(__file__).resolve().parents[1]
     inv = root / "Examples" / "Deflub_bristle-Inventory.txt"

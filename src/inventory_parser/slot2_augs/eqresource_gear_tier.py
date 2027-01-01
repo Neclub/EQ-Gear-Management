@@ -200,9 +200,11 @@ def resolve_item_gear_tiers(
                 if on_progress is not None:
                     on_progress(done, total)
         else:
+            from inventory_parser.generate_log import submit_with_context
+
             with ThreadPoolExecutor(max_workers=workers) as pool:
                 futures = {
-                    pool.submit(_fetch_live_gear_tier, item_id): item_id
+                    submit_with_context(pool, _fetch_live_gear_tier, item_id): item_id
                     for item_id in need_fetch
                 }
                 for fut in as_completed(futures):

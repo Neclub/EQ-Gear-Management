@@ -330,3 +330,53 @@ def test_type5_equipped_is_not_recommended_to_other_slots():
     head = next(c for c in report.comparisons if c.gear_slot == "Head")
     assert head.current_id == 173378
     assert head.recommended_id != 173378
+
+
+def test_resolve_eqresource_augs_fetches_missing_pages_in_parallel(monkeypatch) -> None:
+    import threading
+    import time
+
+    from inventory_parser.slot2_augs.eqresource_augs import resolve_eqresource_augs
+
+    html = (FIXTURES / "eqresource_aug_175572.html").read_text(encoding="utf-8")
+    pages = {175572: html, 175573: html}
+    lock = threading.Lock()
+    active = 0
+    max_active = 0
+
+    def fake_get(item_id: int) -> str:
+        nonlocal active, max_active
+        with lock:
+            active += 1
+            max_active = max(max_active, active)
+        time.sleep(0.05)
+        with lock:
+            active -= 1
+        return pages[item_id]
+
+    monkeypatch.setattr(
+        "inventory_parser.slot2_augs.eqresource_augs.get_eqresource_item_html",
+        fake_get,
+    )
+    monkeypatch.setattr(
+        "inventory_parser.slot2_augs.eqresource_augs._load_cache",
+        lambda: {},
+    )
+    saved = {}
+
+    def fake_save(data):
+        saved.update(data)
+
+    monkeypatch.setattr(
+        "inventory_parser.slot2_augs.eqresource_augs._save_cache",
+        fake_save,
+    )
+    result = resolve_eqresource_augs(
+        [175572, 175573],
+        "dex",
+        polite_delay_s=0,
+        allow_network=True,
+    )
+    assert set(result) == {175572, 175573}
+    assert max_active >= 2
+    assert "dex:175572" in saved

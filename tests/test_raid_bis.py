@@ -2214,3 +2214,117 @@ def test_fetch_catalog_refetches_empty_vendor_stub(tmp_path: Path, monkeypatch):
     assert len(catalog.vendor.items) == 1
     assert catalog.vendor.currency_name == "Sebilisian Coin"
 
+
+def test_item_cache_memory_reuses_parsed_json(tmp_path, monkeypatch) -> None:
+    import json
+
+    from inventory_parser.raid_bis import catalog as catalog_mod
+
+    monkeypatch.setattr(catalog_mod, "appdata_dir", lambda: tmp_path)
+    catalog_mod._save_item_cache({"1": {"ok": True, "item": {"name": "A"}}})
+    catalog_mod.invalidate_item_cache_memory()
+
+    loads = {"n": 0}
+    original = json.loads
+
+    def counted(raw):
+        loads["n"] += 1
+        return original(raw)
+
+    monkeypatch.setattr(catalog_mod.json, "loads", counted)
+    first = catalog_mod._load_item_cache()
+    second = catalog_mod._load_item_cache()
+    assert first["1"]["ok"] is True
+    assert second["1"]["item"]["name"] == "A"
+    assert loads["n"] == 1
+
+
+def test_hydrate_items_fetches_missing_pages_in_parallel(tmp_path, monkeypatch) -> None:
+    import threading
+    import time
+
+    from inventory_parser.raid_bis.catalog import _hydrate_items
+
+    monkeypatch.setattr(
+        "inventory_parser.raid_bis.catalog.appdata_dir",
+        lambda: tmp_path,
+    )
+    html_a = (FIXTURES / "eqresource_item_inspect_175821.html").read_text(encoding="utf-8")
+    html_b = html_a.replace("Exarch Breastplate of Resonant Fracture", "Second Chest of Test")
+    pages = {175821: html_a, 175822: html_b}
+    lock = threading.Lock()
+    active = 0
+    max_active = 0
+
+    def fake_get(item_id: int) -> str:
+        nonlocal active, max_active
+        with lock:
+            active += 1
+            max_active = max(max_active, active)
+        time.sleep(0.05)
+        with lock:
+            active -= 1
+        return pages[item_id]
+
+    monkeypatch.setattr(
+        "inventory_parser.raid_bis.catalog.get_eqresource_item_html",
+        fake_get,
+    )
+    monkeypatch.setattr(
+        "inventory_parser.raid_bis.catalog.cached_item_page_html",
+        lambda _item_id: None,
+    )
+    stubs = [
+        _cand(item_id=175821, name="Item 175821", slots=frozenset({"Chest"})),
+        _cand(item_id=175822, name="Item 175822", slots=frozenset({"Chest"})),
+    ]
+    hydrated = _hydrate_items(
+        stubs,
+        item_html_by_id={},
+        allow_network=True,
+        polite_delay_s=0,
+    )
+    assert set(hydrated) == {175821, 175822}
+    assert max_active >= 2
+
+
+def test_collect_icon_data_uris_fetches_missing_in_parallel(tmp_path, monkeypatch) -> None:
+    import threading
+    import time
+
+    from inventory_parser.raid_bis.icons import collect_icon_data_uris
+
+    monkeypatch.setattr(
+        "inventory_parser.raid_bis.icons.icon_cache_dir",
+        lambda: tmp_path,
+    )
+    monkeypatch.setattr(
+        "inventory_parser.raid_bis.icons.resolve_icon_png_path",
+        lambda *_a, **_k: None,
+    )
+    png = b"\x89PNG\r\n\x1a\n" + b"\x00" * 32
+    lock = threading.Lock()
+    active = 0
+    max_active = 0
+
+    def fake_load(icon_id: str, *, allow_network: bool):
+        nonlocal active, max_active
+        if not allow_network:
+            return None
+        with lock:
+            active += 1
+            max_active = max(max_active, active)
+        time.sleep(0.05)
+        with lock:
+            active -= 1
+        return png
+
+    monkeypatch.setattr(
+        "inventory_parser.raid_bis.icons._load_icon_png",
+        fake_load,
+    )
+    out = collect_icon_data_uris({"12", "34"}, allow_network=True)
+    assert list(out) == ["12", "34"]
+    assert out["12"].startswith("data:image/png;base64,")
+    assert max_active >= 2
+

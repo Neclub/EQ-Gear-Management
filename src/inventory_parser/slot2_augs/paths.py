@@ -106,6 +106,13 @@ def clear_disk_caches() -> dict:
         except OSError as exc:
             errors.append(f"{ITEM_PAGE_DIRNAME}: {exc}")
 
+    try:
+        from inventory_parser.raid_bis.catalog import invalidate_item_cache_memory
+
+        invalidate_item_cache_memory()
+    except Exception:
+        pass
+
     # Force the next Generate Report to re-seed from EQGM-Web.
     from inventory_parser.prebuilt_cache import META_FILENAME, delete_prebuilt_meta
 

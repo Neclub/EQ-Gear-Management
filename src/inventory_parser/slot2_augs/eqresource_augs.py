@@ -7,6 +7,7 @@ import os
 import re
 import time
 import urllib.error
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable, Iterable
@@ -688,8 +689,8 @@ def resolve_eqresource_augs(
     result: dict[int, AugCandidate] = {}
     unique = sorted({int(i) for i in item_ids if int(i) > 0})
     cache = _load_cache()
-    fetched_live = 0
     dirty = False
+    need_fetch: list[int] = []
 
     for item_id in unique:
         override = html_overrides.get(item_id)
@@ -700,60 +701,95 @@ def resolve_eqresource_augs(
                 html_override=override,
                 name_hint=name_hints.get(item_id),
             )
-        else:
-            key = f"{profile}:{item_id}"
-            aug = None
-            if not force_refresh and key in cache:
-                aug = _aug_from_cache_entry(
-                    cache[key],
-                    profile,
-                    item_id,
-                    name_hint=name_hints.get(item_id),
-                )
-                if aug is not None:
-                    record_cache("Type 7/8 aug pages")
-            if aug is None and allow_network:
-                if fetched_live > 0 and polite_delay_s > 0:
-                    time.sleep(polite_delay_s)
-                aug = fetch_eqresource_aug(
-                    item_id,
-                    profile,
-                    force_refresh=True,
-                    name_hint=name_hints.get(item_id),
-                    skip_cache_write=True,
-                )
-                if aug is None:
-                    cache[key] = {
-                        "ok": False,
-                        "fetched_at": datetime.now(timezone.utc).isoformat(),
-                    }
-                else:
-                    cache[key] = {
-                        "ok": True,
-                        "fetched_at": datetime.now(timezone.utc).isoformat(),
-                        "name": aug.name,
-                        "focus_heroic": aug.focus_heroic,
-                        "ac": aug.ac,
-                        "hp": aug.hp,
-                        "atk": aug.atk,
-                        "slot_text": aug.slot_text,
-                        "excluded_bases": sorted(aug.excluded_bases),
-                        "allowed_bases": sorted(aug.allowed_bases),
-                        "ear_only": aug.ear_only,
-                        "lore": aug.lore,
-                        "lore_group": aug.lore_group,
-                        "shield_only": aug.shield_only,
-                        "stats": dict(aug.stats),
-                        "stats_v": CACHE_STATS_VERSION,
-                        "aug_types": sorted(aug.aug_types),
-                        "prestige": bool(aug.prestige),
-                    }
-                dirty = True
-                fetched_live += 1
-            elif aug is None:
-                continue
+            if aug is not None:
+                result[item_id] = aug
+            continue
+        key = f"{profile}:{item_id}"
+        aug = None
+        if not force_refresh and key in cache:
+            aug = _aug_from_cache_entry(
+                cache[key],
+                profile,
+                item_id,
+                name_hint=name_hints.get(item_id),
+            )
+            if aug is not None:
+                record_cache("Type 7/8 aug pages")
         if aug is not None:
             result[item_id] = aug
+        elif allow_network:
+            need_fetch.append(item_id)
+
+    def _cache_entry_for(aug: AugCandidate | None) -> dict:
+        if aug is None:
+            return {
+                "ok": False,
+                "fetched_at": datetime.now(timezone.utc).isoformat(),
+            }
+        return {
+            "ok": True,
+            "fetched_at": datetime.now(timezone.utc).isoformat(),
+            "name": aug.name,
+            "focus_heroic": aug.focus_heroic,
+            "ac": aug.ac,
+            "hp": aug.hp,
+            "atk": aug.atk,
+            "slot_text": aug.slot_text,
+            "excluded_bases": sorted(aug.excluded_bases),
+            "allowed_bases": sorted(aug.allowed_bases),
+            "ear_only": aug.ear_only,
+            "lore": aug.lore,
+            "lore_group": aug.lore_group,
+            "shield_only": aug.shield_only,
+            "stats": dict(aug.stats),
+            "stats_v": CACHE_STATS_VERSION,
+            "aug_types": sorted(aug.aug_types),
+            "prestige": bool(aug.prestige),
+        }
+
+    def _fetch_one(item_id: int) -> tuple[int, AugCandidate | None]:
+        try:
+            html = get_eqresource_item_html(item_id)
+            aug = (
+                parse_eqresource_aug_html(
+                    html, profile, item_id=item_id, name_hint=name_hints.get(item_id)
+                )
+                if html
+                else None
+            )
+        except (urllib.error.URLError, TimeoutError, OSError, ValueError):
+            aug = None
+        return item_id, aug
+
+    fetched: dict[int, AugCandidate | None] = {}
+    if need_fetch:
+        workers = min(6, len(need_fetch))
+        if workers <= 1:
+            live = 0
+            for item_id in need_fetch:
+                if live > 0 and polite_delay_s > 0:
+                    time.sleep(polite_delay_s)
+                _iid, aug = _fetch_one(item_id)
+                fetched[_iid] = aug
+                live += 1
+        else:
+            from inventory_parser.generate_log import submit_with_context
+
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                futures = [
+                    submit_with_context(pool, _fetch_one, item_id) for item_id in need_fetch
+                ]
+                for fut in as_completed(futures):
+                    item_id, aug = fut.result()
+                    fetched[item_id] = aug
+
+        for item_id in need_fetch:
+            aug = fetched.get(item_id)
+            cache[f"{profile}:{item_id}"] = _cache_entry_for(aug)
+            dirty = True
+            if aug is not None:
+                result[item_id] = aug
+
     if dirty:
         _save_cache(cache)
     return result

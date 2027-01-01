@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -159,14 +160,51 @@ def _http_get(url: str, timeout: float = 45.0) -> str:
     return http_get_text(url, timeout=timeout, user_agent=USER_AGENT)
 
 
+_item_cache_lock = threading.Lock()
+_item_cache_mem: dict | None = None
+_item_cache_stat: tuple[str, int, int] | None = None
+
+
+def invalidate_item_cache_memory() -> None:
+    """Drop the in-memory raid_bis_item_cache snapshot."""
+    global _item_cache_mem, _item_cache_stat
+    with _item_cache_lock:
+        _item_cache_mem = None
+        _item_cache_stat = None
+
+
+def _item_cache_stat_key(path: Path) -> tuple[str, int, int] | None:
+    try:
+        st = path.stat()
+    except OSError:
+        return None
+    return str(path.resolve()), int(st.st_mtime_ns), int(st.st_size)
+
+
 def _load_item_cache() -> dict:
-    data = _load_json(item_cache_path())
-    if int(data.get("_version") or 0) != ITEM_CACHE_VERSION:
-        return {}
-    return {k: v for k, v in data.items() if k != "_version"}
+    global _item_cache_mem, _item_cache_stat
+    path = item_cache_path()
+    key = _item_cache_stat_key(path)
+    with _item_cache_lock:
+        if (
+            _item_cache_mem is not None
+            and key is not None
+            and _item_cache_stat == key
+        ):
+            return dict(_item_cache_mem)
+        data = _load_json(path)
+        if int(data.get("_version") or 0) != ITEM_CACHE_VERSION:
+            _item_cache_mem = {}
+            _item_cache_stat = key
+            return {}
+        loaded = {k: v for k, v in data.items() if k != "_version"}
+        _item_cache_mem = dict(loaded)
+        _item_cache_stat = _item_cache_stat_key(path)
+        return dict(loaded)
 
 
 def _save_item_cache(cache: dict) -> None:
+    global _item_cache_mem, _item_cache_stat
     payload = dict(cache)
     payload["_version"] = ITEM_CACHE_VERSION
     path = item_cache_path()
@@ -174,6 +212,9 @@ def _save_item_cache(cache: dict) -> None:
         json.dumps(payload, separators=(",", ":"), ensure_ascii=False),
         encoding="utf-8",
     )
+    with _item_cache_lock:
+        _item_cache_mem = {k: v for k, v in cache.items() if k != "_version"}
+        _item_cache_stat = _item_cache_stat_key(path)
 
 
 def _load_json(path: Path) -> dict:
@@ -1013,9 +1054,13 @@ def fetch_catalog(
                     urls.extend(job_urls)
                     items.extend(parsed)
             else:
+                from inventory_parser.generate_log import submit_with_context
+
                 with ThreadPoolExecutor(max_workers=_CATALOG_FETCH_WORKERS) as pool:
                     futures = [
-                        pool.submit(_gear_job, slot_type, slot_name, stat, source)
+                        submit_with_context(
+                            pool, _gear_job, slot_type, slot_name, stat, source
+                        )
                         for slot_type, slot_name, stat, source in gear_jobs
                     ]
                     for fut in as_completed(futures):
@@ -1263,6 +1308,48 @@ def _hydrate_items(
             )
         elif items:
             _emit_status(on_status, "Using cached item details…", 1, 1)
+
+    prefetched_html: dict[int, str | None] = {}
+    if network_ids and allow_network:
+        def _fetch_page(item_id: int) -> tuple[int, str | None]:
+            try:
+                return item_id, get_eqresource_item_html(item_id)
+            except (urllib.error.URLError, TimeoutError, OSError, ValueError):
+                return item_id, None
+
+        workers = min(6, len(network_ids))
+        if workers <= 1:
+            for item_id in network_ids:
+                if fetched and polite_delay_s > 0:
+                    time.sleep(polite_delay_s)
+                _iid, html = _fetch_page(item_id)
+                prefetched_html[_iid] = html
+                fetched += 1
+                _emit_status(
+                    on_status,
+                    f"Fetching item details from EQ Resource… ({fetched}/{network_total})",
+                    fetched,
+                    max(network_total, 1),
+                )
+        else:
+            from inventory_parser.generate_log import submit_with_context
+
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                futures = [
+                    submit_with_context(pool, _fetch_page, item_id)
+                    for item_id in network_ids
+                ]
+                for fut in as_completed(futures):
+                    item_id, html = fut.result()
+                    prefetched_html[item_id] = html
+                    fetched += 1
+                    _emit_status(
+                        on_status,
+                        f"Fetching item details from EQ Resource… ({fetched}/{network_total})",
+                        fetched,
+                        max(network_total, 1),
+                    )
+
     for item in items:
         key = str(item.item_id)
         html = item_html_by_id.get(item.item_id)
@@ -1294,24 +1381,11 @@ def _hydrate_items(
         if parsed is None and allow_network and not page_was_cached:
             if skip_hydrated and not _item_needs_page_hydrate(item):
                 continue
-            if fetched and polite_delay_s > 0:
-                time.sleep(polite_delay_s)
-            try:
-                html = get_eqresource_item_html(item.item_id)
-                from inventory_parser.item_inspect import parse_item_inspect
+            html = prefetched_html.get(item.item_id)
+            from inventory_parser.item_inspect import parse_item_inspect
 
-                parsed = parse_item_page(html or "", item.item_id, name_hint=item.name)
-                inspect = parse_item_inspect(html or "", item.item_id, name_hint=item.name)
-            except (urllib.error.URLError, TimeoutError, OSError, ValueError):
-                parsed = None
-                inspect = None
-            fetched += 1
-            _emit_status(
-                on_status,
-                f"Fetching item details from EQ Resource… ({fetched}/{network_total})",
-                fetched,
-                max(network_total, 1),
-            )
+            parsed = parse_item_page(html or "", item.item_id, name_hint=item.name)
+            inspect = parse_item_inspect(html or "", item.item_id, name_hint=item.name)
             item_cache[key] = (
                 _item_cache_entry(parsed, inspect=inspect)
                 if parsed is not None
