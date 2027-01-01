@@ -141,9 +141,9 @@ def test_colossus_does_not_award_resolution() -> None:
 
 
 def test_html_heroic_totals_follow_sidebar_character_filter() -> None:
-    from inventory_parser.package_data import read_data_text
+    from inventory_parser.package_data import render_team_report_template
 
-    html = read_data_text("team_report.html")
+    html = render_team_report_template()
     start = html.index("function selectedHeroicTotals")
     end = html.index("function heroicStatCard")
     body = html[start:end]
@@ -152,9 +152,9 @@ def test_html_heroic_totals_follow_sidebar_character_filter() -> None:
 
 
 def test_html_skips_chips_for_unawarded_ranks() -> None:
-    from inventory_parser.package_data import read_data_text
+    from inventory_parser.package_data import render_team_report_template
 
-    html = read_data_text("team_report.html")
+    html = render_team_report_template()
     assert "if (!awarded) return;" in html
     assert 'done ? "heroic-chip on" : "heroic-chip"' in html
     assert 'a.target = "_blank"' in html

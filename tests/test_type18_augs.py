@@ -447,9 +447,9 @@ def test_cheat_sheet_and_anniversary_alternative():
 
 
 def test_type18_html_template_has_filters() -> None:
-    from inventory_parser.package_data import read_data_text
+    from inventory_parser.package_data import render_team_report_template
 
-    html = read_data_text("team_report.html")
+    html = render_team_report_template()
     assert "function updateType18AugsContent" in html
     assert "type18-augs" in html
     assert "type18Filters" in html

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="__HTML_THEME__">
+<head>
+<meta charset="utf-8">
+<script>
+(function () {
+  var allowed = {
+    current: 1, classic: 1, velious: 1, luclin: 1, planes: 1,
+    leather: 1, stone: 1, emerald: 1, crimson: 1, brass: 1
+  };
+  try {
+    var saved = localStorage.getItem("eqgm-report-theme");
+    if (saved === "parchment") saved = "leather";
+    if (saved && allowed[saved]) {
+      document.documentElement.setAttribute("data-theme", saved);
+      localStorage.setItem("eqgm-report-theme", saved);
+    }
+  } catch (e) {}
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team Inventory Report</title>
+<link rel="icon" id="favicon" href="">
+<style>
+/*__REPORT_CSS__*/
+/*__REPORT_THEMES_CSS__*/
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <!-- Lucide-style stroke icons (MIT) -->
+  <symbol id="icon-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+  </symbol>
+  <symbol id="icon-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="18" x2="18" y1="20" y2="10"/>
+    <line x1="12" x2="12" y1="20" y2="4"/>
+    <line x1="6" x2="6" y1="20" y2="14"/>
+  </symbol>
+  <symbol id="icon-rune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"/>
+    <path d="M8 12h8"/>
+    <path d="M12 8v8"/>
+  </symbol>
+  <symbol id="icon-rune-stack" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/>
+    <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/>
+    <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/>
+  </symbol>
+  <symbol id="icon-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 7v14"/>
+    <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>
+  </symbol>
+  <symbol id="icon-anvil" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0.6" stroke-linejoin="round">
+    <path d="M4 6H15.2C17.2 6 19.8 6.9 21.2 8.4C21.7 8.95 21.55 9.75 20.9 10.2C19.2 11.25 17.3 11.55 15.7 11.65C15.4 13.5 14.4 15.25 12.7 16.35H19V17.5L17.7 19.6H14.3C13.35 18.45 12.55 18.2 12 18.2C11.45 18.2 10.65 18.45 9.7 19.6H6.3L5 17.5V16.35H10.5C8.55 15.1 7.55 13.3 7.35 11.5C5.7 11.35 4.1 10.9 3.1 9.95C2.5 9.4 2.55 8.5 3.2 7.95C3.1 7.35 3.25 6.55 4 6Z"/>
+  </symbol>
+  <symbol id="icon-anvil-craft" viewBox="0 0 24 24">
+    <path fill="#8b5cf6" d="M4 6H15.2C17.2 6 19.8 6.9 21.2 8.4C21.7 8.95 21.55 9.75 20.9 10.2C19.2 11.25 17.3 11.55 15.7 11.65C15.4 13.5 14.4 15.25 12.7 16.35H19V17.5L17.7 19.6H14.3C13.35 18.45 12.55 18.2 12 18.2C11.45 18.2 10.65 18.45 9.7 19.6H6.3L5 17.5V16.35H10.5C8.55 15.1 7.55 13.3 7.35 11.5C5.7 11.35 4.1 10.9 3.1 9.95C2.5 9.4 2.55 8.5 3.2 7.95C3.1 7.35 3.25 6.55 4 6Z"/>
+    <path fill="none" stroke="#f5e8ff" stroke-width="1.15" stroke-linecap="round" d="M4.4 7.2h9.8"/>
+    <path fill="none" stroke="#f5e8ff" stroke-width="1.1" stroke-linecap="round" d="M5.8 9.8c.3 2.1 1.3 3.9 3.3 5.1"/>
+    <path fill="none" stroke="#f5e8ff" stroke-width="1.05" stroke-linecap="round" d="M15.7 6.6c1.8.5 3.5 1.2 4.7 2.1"/>
+    <path fill="none" stroke="#f5e8ff" stroke-width="1" stroke-linecap="round" d="M14.7 11.2v1.4"/>
+    <path fill="none" stroke="#f5e8ff" stroke-width="1.05" stroke-linecap="round" d="M6.4 18.4h2.1M15.5 18.4h2.1"/>
+  </symbol>
+  <symbol id="icon-chest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <rect width="20" height="5" x="2" y="3" rx="1"/>
+    <path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/>
+    <path d="M10 12h4"/>
+  </symbol>
+  <symbol id="icon-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 21h8"/>
+    <path d="M12 17v4"/>
+    <path d="M7 4h10"/>
+    <path d="M17 4v4a5 5 0 0 1-10 0V4"/>
+    <path d="M5 5H3a2 2 0 0 0 2 2"/>
+    <path d="M19 5h2a2 2 0 0 1-2 2"/>
+  </symbol>
+  <symbol id="icon-scroll" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M15 12h-5"/>
+    <path d="M15 8h-5"/>
+    <path d="M19 17V5a2 2 0 0 0-2-2H4"/>
+    <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/>
+  </symbol>
+  <symbol id="icon-gem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 3h12l4 6-10 12L2 9z"/>
+    <path d="M2 9h20"/>
+    <path d="M12 21 8 9l4-6 4 6z"/>
+  </symbol>
+  <symbol id="icon-armor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 8l8-5 8 5v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9z"/>
+    <path d="M12 11v8"/>
+  </symbol>
+  <symbol id="icon-coins" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="8" cy="8" r="6"/>
+    <path d="M18.09 10.37A6 6 0 1 1 10.34 18"/>
+    <path d="M7 6h1v4"/>
+  </symbol>
+  <symbol id="icon-evolver" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round">
+    <path fill-opacity="0.35" d="M12 2 5 10l7 12 7-12z"/>
+    <path fill="none" d="M5 10h14"/>
+    <path fill-opacity="0.55" d="M12 2 9 10l3 12 3-12z"/>
+  </symbol>
+  <symbol id="icon-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"/>
+    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+    <path d="M12 17h.01"/>
+  </symbol>
+  <symbol id="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+    <circle cx="11" cy="11" r="7"/><path d="M20 20l-3-3"/>
+  </symbol>
+  <symbol id="icon-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/>
+    <circle cx="12" cy="10" r="3"/>
+  </symbol>
+  <symbol id="icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="6 9 12 15 18 9"/>
+  </symbol>
+  <symbol id="icon-panel-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="3" width="18" height="18" rx="2"/>
+    <path d="M9 3v18"/>
+  </symbol>
+</svg>
+<div id="app">
+  <aside id="sidebar">
+    <div class="sidebar-brand">
+      <img id="logo" alt="EQGM" width="40" height="40">
+      <div class="sidebar-brand-text">
+        <span class="sidebar-brand-title" id="sidebarBrandTitle">Team Inventory Report</span>
+        <div class="sidebar-brand-meta">
+          <span class="sidebar-brand-version" id="sidebarVersion"></span>
+          <span class="sidebar-brand-sep" id="sidebarBrandSep" hidden aria-hidden="true">·</span>
+          <span class="sidebar-brand-chars" id="sidebarCharCount"></span>
+        </div>
+      </div>
+    </div>
+    <div class="report-theme">
+      <label for="reportTheme">Theme</label>
+      <select id="reportTheme" aria-label="Report theme">
+        <option value="current">Default</option>
+        <option value="classic">Classic EQ</option>
+        <option value="velious">Velious</option>
+        <option value="luclin">Luclin</option>
+        <option value="planes">Planes</option>
+        <option value="leather">Leather</option>
+        <option value="stone">Stone</option>
+        <option value="emerald">Emerald</option>
+        <option value="crimson">Crimson</option>
+        <option value="brass">Brass</option>
+      </select>
+    </div>
+    <nav id="navList"></nav>
+    <div class="char-filter-section">
+      <div class="char-filter-label">CHARACTER FILTER</div>
+      <div id="characterFilter"></div>
+    </div>
+  </aside>
+  <div id="main">
+    <header id="pageHeader">
+      <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-controls="sidebar" aria-expanded="true" title="Hide sidebar" aria-label="Hide sidebar"></button>
+      <div class="page-header-row">
+        <h1 id="reportTitle"></h1>
+        <div class="meta" id="reportMeta"></div>
+      </div>
+      <div id="toolbar"></div>
+    </header>
+    <div id="content"></div>
+    <footer id="tierLegend" class="hidden"></footer>
+  </div>
+</div>
+<script>
+const REPORT = /*__REPORT_JSON__*/;
+/*__REPORT_JS__*/
+</script>
+</body>
+</html>

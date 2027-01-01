@@ -38,7 +38,7 @@ from inventory_parser.export_bundle import ExportBundle
 from inventory_parser.items import EQRESOURCE_ITEM_URL, EquippedItem
 from inventory_parser.rune_inventory import RuneInventoryReport
 from inventory_parser.output_paths import default_export_prefix_from_report
-from inventory_parser.package_data import asset_path, read_data_text
+from inventory_parser.package_data import asset_path
 from inventory_parser.slots import slot_visibility, slots_for_export
 from inventory_parser.sor_tier import equipped_tier_label
 from inventory_parser.spell_report import SpellRuneReport
@@ -1024,7 +1024,9 @@ def write_team_html(bundle: ExportBundle, output_path: Path) -> Path:
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
-    template = read_data_text("team_report.html")
+    from inventory_parser.package_data import render_team_report_template
+
+    template = render_team_report_template()
     if _REPORT_JSON_MARKER not in template:
         raise ValueError("HTML template is missing the report JSON marker.")
     if _HTML_THEME_MARKER not in template:

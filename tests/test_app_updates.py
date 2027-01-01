@@ -578,7 +578,16 @@ def test_sample_github_json_roundtrip() -> None:
 def test_gui_prompts_update_on_startup() -> None:
     from inventory_parser.package_data import read_gui_text
 
-    text = read_gui_text("setup.js")
+    text = "".join(
+        read_gui_text(name)
+        for name in (
+            "setup_core.js",
+            "setup_roster.js",
+            "setup_options.js",
+            "setup_generate.js",
+            "setup.js",
+        )
+    )
     assert "checkForUpdatesOnStartup" in text
     assert "void checkForUpdatesOnStartup();" in text
     assert "Current version:" in text
@@ -592,7 +601,16 @@ def test_gui_prompts_update_on_startup() -> None:
 def test_gui_generate_error_uses_persistent_dialog() -> None:
     from inventory_parser.package_data import read_gui_text
 
-    text = read_gui_text("setup.js")
+    text = "".join(
+        read_gui_text(name)
+        for name in (
+            "setup_core.js",
+            "setup_roster.js",
+            "setup_options.js",
+            "setup_generate.js",
+            "setup.js",
+        )
+    )
     assert "function showErrorDialog" in text
     assert 'showErrorDialog(msg, "Export failed")' in text
     assert "showToast(msg.replace" in text

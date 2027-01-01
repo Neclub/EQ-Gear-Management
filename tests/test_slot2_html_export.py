@@ -405,9 +405,9 @@ def test_build_farm_list_one_per_lore_group():
 
 
 def test_slot2_html_template_has_character_filter():
-    from inventory_parser.package_data import read_data_text
+    from inventory_parser.package_data import render_team_report_template
 
-    html = read_data_text("team_report.html")
+    html = render_team_report_template()
     assert 'section.type === "slot2_augs" && (section.data.characters || []).length > 1' in html
     assert "function slot2MatchesChar(row, data)" in html
     assert "state.sorts.slot2_farm" in html

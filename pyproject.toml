@@ -34,11 +34,12 @@ inventory_parser = [
     "data/*.json",
     "data/*.html",
     "data/gui/**",
+    "data/report/**",
     "data/weights/**",
     "data/spell_catalogs/**",
     "assets/*",
 ]
-"inventory_parser.data" = ["*.json", "*.html", "spell_catalogs/**"]
+"inventory_parser.data" = ["*.json", "*.html", "gui/**", "report/**", "spell_catalogs/**"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

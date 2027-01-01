@@ -10,7 +10,7 @@ from inventory_parser.appearance import (
     saved_gui_theme,
     theme_background,
 )
-from inventory_parser.package_data import read_data_text, read_gui_text
+from inventory_parser.package_data import read_gui_text, render_team_report_template
 
 
 def test_normalize_theme_falls_back_to_current() -> None:
@@ -39,7 +39,16 @@ def test_gui_theme_css_lists_each_background() -> None:
     shared = read_gui_text("shared.css")
     themes = read_gui_text("themes.css")
     setup = read_gui_text("setup.html")
-    script = read_gui_text("setup.js")
+    script = "".join(
+        read_gui_text(name)
+        for name in (
+            "setup_core.js",
+            "setup_roster.js",
+            "setup_options.js",
+            "setup_generate.js",
+            "setup.js",
+        )
+    )
     assert 'href="themes.css"' in setup
     assert 'id="guiTheme"' in setup
     assert 'id="htmlTheme"' not in setup
@@ -53,7 +62,7 @@ def test_gui_theme_css_lists_each_background() -> None:
 
 
 def test_report_template_embeds_theme_switcher() -> None:
-    html = read_data_text("team_report.html")
+    html = render_team_report_template()
     assert 'data-theme="__HTML_THEME__"' in html
     assert 'id="reportTheme"' in html
     assert "eqgm-report-theme" in html

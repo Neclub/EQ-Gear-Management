@@ -70,9 +70,9 @@ def test_include_type5_offline_adds_section(tmp_path: Path) -> None:
 
 
 def test_type5_html_template_has_per_character_cards() -> None:
-    from inventory_parser.package_data import read_data_text
+    from inventory_parser.package_data import render_team_report_template
 
-    html = read_data_text("team_report.html")
+    html = render_team_report_template()
     assert "function updateType5AugsContent" in html
     assert "raidBisCharTitle(ch)" in html
     assert "type5PersonaKey" in html
@@ -393,8 +393,8 @@ def test_type5_export_adds_recommendations_to_html_and_excel(tmp_path: Path) -> 
 
 
 def test_type5_html_template_shows_recommended_column() -> None:
-    from inventory_parser.package_data import read_data_text
+    from inventory_parser.package_data import render_team_report_template
 
-    html = read_data_text("team_report.html")
+    html = render_team_report_template()
     assert 'label: "Recommended"' in html
     assert "recommendedName" in html
