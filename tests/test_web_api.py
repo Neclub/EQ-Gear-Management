@@ -27,6 +27,9 @@ def test_build_roster_from_examples() -> None:
     roster = api.build_roster([str(inv)])
     assert len(roster) >= 1
     assert roster[0]["displayName"]
+    assert "ageLabel" in roster[0]
+    assert "isStale" in roster[0]
+    assert "oldestDays" in roster[0]
 
 
 def test_split_paths_inventory_only() -> None:
@@ -429,3 +432,112 @@ def test_public_error_redacts_home_path() -> None:
     payload = _gui_error_payload(RuntimeError(f"failed in {home}"))
     assert payload == {"ok": False, "error": "failed in ~"}
     assert "traceback" not in payload
+
+
+def test_folder_choice_and_roster_mark_stale_dumps(tmp_path: Path) -> None:
+    import os
+    import time
+
+    src = Path(__file__).resolve().parents[1] / "Examples" / "Deflub_bristle-Inventory.txt"
+    stale = tmp_path / "Deflub_bristle-Inventory.txt"
+    stale.write_text(src.read_text(encoding="utf-8", errors="replace"), encoding="utf-8")
+    old = time.time() - (10 * 86400)
+    os.utime(stale, (old, old))
+
+    api = WebApi()
+    data = api.discover_folder_choices(str(tmp_path))
+    assert data["choices"]
+    choice = data["choices"][0]
+    assert choice["isStale"] is True
+    assert choice["oldestDays"] >= 10
+    assert choice["ageLabel"].endswith("d")
+
+    roster = api.build_roster([str(stale)])
+    assert roster[0]["isStale"] is True
+    assert roster[0]["oldestDays"] >= 10
+
+    fresh = tmp_path / "fresh" / "Deflub_bristle-Inventory.txt"
+    fresh.parent.mkdir()
+    fresh.write_text(src.read_text(encoding="utf-8", errors="replace"), encoding="utf-8")
+    fresh_data = api.discover_folder_choices(str(fresh.parent))
+    assert fresh_data["choices"][0]["isStale"] is False
+
+
+class _DummyWindow:
+    def __init__(self) -> None:
+        self.scripts: list[str] = []
+        self.done = None
+
+    def evaluate_js(self, script: str) -> None:
+        self.scripts.append(script)
+        if self.done is not None and "onGenerateComplete" in script:
+            self.done.set()
+
+
+def test_generate_report_rejects_second_start(tmp_path: Path, monkeypatch) -> None:
+    import threading
+    import time
+
+    from inventory_parser import web_api as web_api_mod
+
+    started = threading.Event()
+    release = threading.Event()
+
+    def slow_impl(self, config):
+        started.set()
+        release.wait(2)
+        return {"ok": True, "xlsx": None, "html": None, "warnings": [], "characterCount": 1}
+
+    monkeypatch.setattr(web_api_mod.WebApi, "_generate_report_impl", slow_impl)
+    api = WebApi()
+    window = _DummyWindow()
+    window.done = threading.Event()
+    api.bind_window(window)
+
+    first = api.generate_report({"paths": ["x"], "outputPath": str(tmp_path / "a.xlsx")})
+    assert first.get("started") is True
+    assert started.wait(2)
+    second = api.generate_report({"paths": ["x"], "outputPath": str(tmp_path / "b.xlsx")})
+    assert second["ok"] is False
+    assert "already running" in second["error"]
+    release.set()
+    assert window.done.wait(2)
+
+
+def test_cancel_generate_before_completion(tmp_path: Path, monkeypatch) -> None:
+    import json
+    import threading
+
+    from inventory_parser.export_bundle import ExportCancelled
+    from inventory_parser.generate_log import last_report_log_path
+
+    started = threading.Event()
+
+    def wait_for_cancel(self, config):
+        started.set()
+        for _ in range(50):
+            if self._cancel_event.is_set():
+                raise ExportCancelled("Report generation cancelled.")
+            threading.Event().wait(0.05)
+        return {"ok": True}
+
+    monkeypatch.setattr(
+        "inventory_parser.web_api.WebApi._generate_report_impl",
+        wait_for_cancel,
+    )
+    api = WebApi()
+    window = _DummyWindow()
+    window.done = threading.Event()
+    api.bind_window(window)
+    result = api.generate_report(
+        {"paths": ["x"], "outputPath": str(tmp_path / "a.xlsx")}
+    )
+    assert result.get("started") is True
+    assert started.wait(2)
+    api.cancel_generate()
+    assert window.done.wait(3)
+    complete = next(s for s in window.scripts if "onGenerateComplete" in s)
+    payload = json.loads(complete.split("(", 1)[1].rsplit(")", 1)[0])
+    assert payload["cancelled"] is True
+    log = last_report_log_path().read_text(encoding="utf-8")
+    assert "Status: cancelled" in log

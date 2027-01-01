@@ -47,6 +47,9 @@ def report_progress(
     n: int = 1,
 ) -> None:
     """Emit a progress payload with fraction in ``[start, end]`` for step ``i`` of ``n``."""
+    from inventory_parser.export_bundle import check_export_cancelled
+
+    check_export_cancelled()
     if on_progress is None:
         return
     if n <= 0:

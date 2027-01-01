@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import gc
+import threading
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
+from contextvars import ContextVar
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -65,6 +67,22 @@ from inventory_parser.type5_augs.build import Type5Export, build_type5_export
 from inventory_parser.type18_augs.build import Type18Export, build_type18_export
 
 
+class ExportCancelled(Exception):
+    """Raised when the user cancels an in-progress report generate."""
+
+
+_cancel_event_var: ContextVar[threading.Event | None] = ContextVar(
+    "eqgm_export_cancel", default=None
+)
+
+
+def check_export_cancelled() -> None:
+    """Raise ExportCancelled when the active generate cancel event is set."""
+    event = _cancel_event_var.get()
+    if event is not None and event.is_set():
+        raise ExportCancelled("Report generation cancelled.")
+
+
 @dataclass
 class ExportBundle:
     team: TeamGearReport
@@ -106,6 +124,7 @@ def build_export_bundle(
     session_weights: dict[str, float] | None = None,
     on_progress: Callable[[dict], None] | None = None,
     character_column_order: list[str] | None = None,
+    cancel_event: threading.Event | None = None,
     **slot2_kwargs,
 ) -> ExportBundle:
     """Parse inputs and build reports for Excel/HTML export."""
@@ -113,25 +132,30 @@ def build_export_bundle(
     mode = normalize_gear_mode(gear_mode)
     from inventory_parser.excel_theme import excel_theme_context
 
-    with excel_theme_context(target, mode):
-        return _build_export_bundle_with_theme(
-            input_paths,
-            slot_filter=slot_filter,
-            include_spells=include_spells,
-            include_achievements=include_achievements,
-            include_slot2=include_slot2,
-            include_type5=include_type5,
-            include_type18=include_type18,
-            include_raid_bis=include_raid_bis,
-            include_item_cards=include_item_cards,
-            include_anniversary=include_anniversary,
-            target=target,
-            mode=mode,
-            session_weights=session_weights,
-            on_progress=on_progress,
-            character_column_order=character_column_order,
-            slot2_kwargs=slot2_kwargs,
-        )
+    token = _cancel_event_var.set(cancel_event)
+    try:
+        check_export_cancelled()
+        with excel_theme_context(target, mode):
+            return _build_export_bundle_with_theme(
+                input_paths,
+                slot_filter=slot_filter,
+                include_spells=include_spells,
+                include_achievements=include_achievements,
+                include_slot2=include_slot2,
+                include_type5=include_type5,
+                include_type18=include_type18,
+                include_raid_bis=include_raid_bis,
+                include_item_cards=include_item_cards,
+                include_anniversary=include_anniversary,
+                target=target,
+                mode=mode,
+                session_weights=session_weights,
+                on_progress=on_progress,
+                character_column_order=character_column_order,
+                slot2_kwargs=slot2_kwargs,
+            )
+    finally:
+        _cancel_event_var.reset(token)
 
 
 def _build_export_bundle_with_theme(
@@ -161,6 +185,7 @@ def _build_export_bundle_with_theme(
 
     from inventory_parser.generate_log import submit_with_context, timed_stage
 
+    check_export_cancelled()
     skip_prebuilt = bool(slot2_kwargs.pop("skip_prebuilt_cache", False))
     if not skip_prebuilt:
         from inventory_parser.prebuilt_cache import seed_prebuilt_cache
@@ -170,6 +195,7 @@ def _build_export_bundle_with_theme(
 
         with timed_stage("prebuilt_cache"):
             seed_prebuilt_cache(on_status=_seed_status if on_progress else None)
+        check_export_cancelled()
 
     fetch_chest_class = slot2_kwargs.get("fetch_chest_class", True)
     chest_class_overrides = slot2_kwargs.get("chest_class_overrides")
@@ -194,6 +220,7 @@ def _build_export_bundle_with_theme(
             allow_network=bool(fetch_chest_class),
             on_progress=_item_progress("Resolving character classes…", 0.0, 0.04),
         )
+        check_export_cancelled()
 
     fetch_eqr_gear_tiers = slot2_kwargs.pop("fetch_eqr_gear_tiers", True)
     eqr_gear_tier_html = slot2_kwargs.pop("eqr_gear_tier_html", None)
@@ -204,6 +231,7 @@ def _build_export_bundle_with_theme(
             allow_network=bool(fetch_eqr_gear_tiers),
             on_progress=_item_progress("Fetching gear T-levels from EQ Resource…", 0.04, 0.16),
         )
+        check_export_cancelled()
 
     apply_character_column_order(report, character_column_order)
 
@@ -277,6 +305,7 @@ def _build_export_bundle_with_theme(
         unmade_entries, rune_inventory_report = unmade_fut.result()
     warnings.extend(spell_warnings)
     warnings.extend(ach_warnings)
+    check_export_cancelled()
 
     raid_bis_overrides = slot2_kwargs.pop("raid_bis_html_overrides", None)
     raid_bis_item_html = slot2_kwargs.pop("raid_bis_item_html", None)
@@ -318,6 +347,7 @@ def _build_export_bundle_with_theme(
             )
         if slot2 is not None:
             warnings.extend(slot2.warnings)
+        check_export_cancelled()
 
     type5 = None
     if include_type5:
@@ -341,6 +371,7 @@ def _build_export_bundle_with_theme(
             )
         if type5 is not None:
             warnings.extend(type5.warnings)
+        check_export_cancelled()
 
     type18 = None
     if include_type18:
@@ -397,6 +428,7 @@ def _build_export_bundle_with_theme(
                 target,
             )
         warnings.extend(type18.warnings)
+        check_export_cancelled()
 
     raid_bis = None
     if include_raid_bis:
@@ -422,6 +454,7 @@ def _build_export_bundle_with_theme(
                     gear_mode=mode,
                 )
             warnings.extend(raid_bis.warnings)
+        check_export_cancelled()
 
     unmade_entries = attach_unmade_containers(unmade_entries, raid_bis)
 
@@ -453,6 +486,7 @@ def _build_export_bundle_with_theme(
                 on_progress=on_progress,
                 embed_icons=bool(item_inspect_embed_icons),
             )
+        check_export_cancelled()
 
     return ExportBundle(
         team=report,

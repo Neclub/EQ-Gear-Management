@@ -128,6 +128,23 @@ def _slots_for_tier_sheet(report: TeamGearReport, base_slots: tuple[str, ...]) -
     return tuple(slots)
 
 
+def _character_meta(character: CharacterGear) -> dict:
+    from inventory_parser.team_report import dump_freshness
+
+    payload = {
+        "name": character.display_name,
+        "shortName": character.character,
+        "server": character.server,
+        "classAbbr": character.class_abbr or "",
+    }
+    freshness = dump_freshness([character.filepath]) if character.filepath else dump_freshness([])
+    payload["dumpExportedAt"] = freshness.get("modifiedLabel") or freshness.get("newestIso") or ""
+    payload["dumpAgeDays"] = freshness.get("oldestDays")
+    payload["dumpStale"] = bool(freshness.get("isStale"))
+    payload["dumpAgeLabel"] = freshness.get("ageLabel") or ""
+    return payload
+
+
 def _spell_characters(team: TeamGearReport, spell_report: SpellRuneReport) -> list[CharacterGear]:
     personas = team.spell_characters if team.spell_characters else team.characters
     if spell_report.persona_keys:
@@ -970,13 +987,7 @@ def serialize_report(bundle: ExportBundle) -> dict:
                 "reportTitle": f"{prefix} Team Inventory" if prefix else "Team Inventory",
                 "characterCount": len(report.characters),
                 "characters": [
-                    {
-                        "name": character.display_name,
-                        "shortName": character.character,
-                        "server": character.server,
-                        "classAbbr": character.class_abbr or "",
-                    }
-                    for character in report.characters
+                    _character_meta(character) for character in report.characters
                 ],
                 "logoDataUri": _eq_logo_data_uri(),
                 "titleBarDataUri": _title_bar_data_uri(),

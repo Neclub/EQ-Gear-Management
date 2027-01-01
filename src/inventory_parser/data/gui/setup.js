@@ -551,6 +551,7 @@ function bindEvents() {
   $("btnClear").addEventListener("click", clearAll);
   $("btnBrowse").addEventListener("click", browseOutput);
   $("btnGenerate").addEventListener("click", generateReport);
+  $("btnCancelGenerate").addEventListener("click", cancelGenerate);
   $("btnResetTierColors").addEventListener("click", resetTierColorsFromPanel);
 
   $("targetExpansion").addEventListener("change", () => {
@@ -605,7 +606,7 @@ function showFolderPicker(data) {
       <input type="checkbox" checked data-index="${i}">
       <div class="picker-body">
         <div class="char-card-host" data-choice-index="${i}"></div>
-        ${c.summary ? `<div class="picker-summary">${escapeHtml(c.summary)}</div>` : ""}
+        ${c.summary ? `<div class="picker-summary">${escapeHtml(c.summary)}${agePillHtml(c)}</div>` : agePillHtml(c)}
       </div>
     </label>`).join("");
 
@@ -834,6 +835,15 @@ function moveRosterEntry(entries, from, insertAt) {
   return { next, dest };
 }
 
+function agePillHtml(entry) {
+  if (!entry || !entry.ageLabel) return "";
+  const stale = entry.isStale ? " stale" : "";
+  const title = entry.modifiedLabel
+    ? `Inventory dump modified ${entry.modifiedLabel}`
+    : "Inventory dump age";
+  return `<span class="age-pill${stale}" title="${escapeAttr(title)}">${escapeHtml(entry.ageLabel)}</span>`;
+}
+
 function renderRoster() {
   const list = $("rosterList");
   list.innerHTML = "";
@@ -860,6 +870,15 @@ function renderRoster() {
         server: showServer ? entry.server : null,
       })
     );
+    if (entry.ageLabel) {
+      const pill = document.createElement("span");
+      pill.className = "age-pill" + (entry.isStale ? " stale" : "");
+      pill.textContent = entry.ageLabel;
+      pill.title = entry.modifiedLabel
+        ? `Inventory dump modified ${entry.modifiedLabel}`
+        : "Inventory dump age";
+      li.appendChild(pill);
+    }
     li.addEventListener("click", (e) => {
       if (rosterSuppressClick) {
         rosterSuppressClick = false;
@@ -1027,6 +1046,12 @@ async function updateStatus() {
 function setGenerating(on) {
   state.generating = on;
   $("btnGenerate").disabled = on;
+  const cancelBtn = $("btnCancelGenerate");
+  if (cancelBtn) {
+    cancelBtn.hidden = !on;
+    cancelBtn.disabled = false;
+    cancelBtn.textContent = "Cancel";
+  }
   $("btnFolder").disabled = on;
   $("btnUp").disabled = on;
   $("btnDown").disabled = on;
@@ -1229,6 +1254,21 @@ async function resetWeightDefaults() {
   }, 2200);
 }
 
+async function cancelGenerate() {
+  if (!state.generating) return;
+  const cancelBtn = $("btnCancelGenerate");
+  if (cancelBtn) {
+    cancelBtn.disabled = true;
+    cancelBtn.textContent = "Cancelling…";
+  }
+  $("status").textContent = "Cancelling…";
+  try {
+    await api("cancel_generate");
+  } catch (err) {
+    showToast(errorText(err) || String(err), true);
+  }
+}
+
 async function generateReport() {
   if (state.generating) return;
   const outputPath = $("outputPath").value.trim();
@@ -1314,6 +1354,11 @@ window.onGenerateComplete = async function (result) {
   setGenerating(false);
   hideGenProgress();
   resetUI();
+  if (result.cancelled) {
+    $("status").textContent = result.message || "Report generation cancelled.";
+    showToast(result.message || "Report generation cancelled.");
+    return;
+  }
   if (!result.ok) {
     $("status").textContent = "Export failed.";
     const msg = result.error || "Export failed.";

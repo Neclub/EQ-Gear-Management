@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
 from pathlib import Path
 
 from inventory_parser.items import EquippedItem
@@ -127,6 +129,52 @@ def build_team_report(
 def discover_inventory_files(folder: Path) -> list[Path]:
     """Find ``*-Inventory.txt`` files in a folder (non-recursive)."""
     return sorted(folder.glob("*-Inventory.txt"), key=lambda p: p.name.casefold())
+
+
+STALE_DUMP_DAYS = 7
+
+
+def dump_freshness(
+    paths: Iterable[Path | str],
+    *,
+    now: datetime | None = None,
+    stale_days: int = STALE_DUMP_DAYS,
+) -> dict:
+    """Age metadata for one or more /outputfile dumps."""
+    stamps: list[float] = []
+    for raw in paths:
+        path = Path(raw)
+        try:
+            stamps.append(path.stat().st_mtime)
+        except OSError:
+            continue
+    if not stamps:
+        return {
+            "oldestDays": None,
+            "newestIso": None,
+            "isStale": False,
+            "ageLabel": "",
+            "modifiedLabel": "",
+        }
+    current = now or datetime.now(timezone.utc)
+    oldest = min(stamps)
+    newest = max(stamps)
+    oldest_dt = datetime.fromtimestamp(oldest, tz=timezone.utc)
+    newest_dt = datetime.fromtimestamp(newest, tz=timezone.utc)
+    oldest_days = max(0, int((current - oldest_dt).total_seconds() // 86400))
+    if oldest_days <= 0:
+        age_label = "today"
+    elif oldest_days == 1:
+        age_label = "1d"
+    else:
+        age_label = f"{oldest_days}d"
+    return {
+        "oldestDays": oldest_days,
+        "newestIso": newest_dt.isoformat(),
+        "isStale": oldest_days >= int(stale_days),
+        "ageLabel": age_label,
+        "modifiedLabel": newest_dt.astimezone().strftime("%Y-%m-%d %H:%M"),
+    }
 
 
 @dataclass(frozen=True)

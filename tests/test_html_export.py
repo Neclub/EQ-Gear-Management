@@ -147,6 +147,9 @@ def test_write_team_html_structure(tmp_path: Path) -> None:
     assert MISSING_SPELLS_SHEET_NAME in titles
     assert MISSING_USEFUL_SPELLS_SHEET_NAME in titles
     assert report["meta"]["characters"][0]["classAbbr"]
+    assert "dumpExportedAt" in report["meta"]["characters"][0]
+    assert "dumpStale" in report["meta"]["characters"][0]
+    assert "dumpAgeLabel" in report["meta"]["characters"][0]
     missing_runes = next(s for s in report["sections"] if s["id"] == "missing_runes")
     assert missing_runes["data"]["classAbbrs"]
     assert missing_runes["data"]["expansionOptions"][0] == "Favors of Fortune (2026)"

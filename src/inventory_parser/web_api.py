@@ -180,14 +180,30 @@ def _work_area_for_hwnd(hwnd: int | None) -> tuple[int, int, int, int]:
         return 0, 0, 1920, 1040
 
 
-def _roster_entry_dict(entry: ColumnRosterEntry) -> dict:
+def _freshness_fields(paths: list[Path]) -> dict:
+    from inventory_parser.team_report import dump_freshness
+
+    info = dump_freshness(paths)
     return {
+        "oldestDays": info["oldestDays"],
+        "newestIso": info["newestIso"],
+        "isStale": info["isStale"],
+        "ageLabel": info["ageLabel"],
+        "modifiedLabel": info["modifiedLabel"],
+    }
+
+
+def _roster_entry_dict(entry: ColumnRosterEntry, freshness: dict | None = None) -> dict:
+    payload = {
         "personaKey": entry.persona_key,
         "displayName": entry.display_name,
         "character": entry.character,
         "server": entry.server,
         "classAbbr": entry.class_abbr,
     }
+    if freshness:
+        payload.update(freshness)
+    return payload
 
 
 def _choice_summary(choice: FolderCharacterChoice) -> str:
@@ -226,6 +242,7 @@ def _choice_dict(choice: FolderCharacterChoice) -> dict:
         "achievementCount": len(choice.achievement_paths),
         "summary": _choice_summary(choice),
         "paths": [str(p) for p in choice.paths],
+        **_freshness_fields(list(choice.inventory_paths) or list(choice.paths)),
     }
 
 
@@ -241,6 +258,9 @@ class WebApi:
         self._progress_lock = threading.Lock()
         self._progress_pending: dict | None = None
         self._progress_last_sent = 0.0
+        self._generate_lock = threading.Lock()
+        self._generating = False
+        self._cancel_event = threading.Event()
 
     def bind_window(self, window: webview.Window) -> None:
         self._window = window
@@ -442,8 +462,19 @@ class WebApi:
         }
 
     def build_roster(self, paths: list[str]) -> list[dict]:
+        from inventory_parser.parser import parse_character_from_filename
+
         entries = build_column_roster(paths, saved_character_column_order())
-        return [_roster_entry_dict(e) for e in entries]
+        inv_paths, _, _ = split_input_paths([Path(p) for p in paths])
+        by_char: dict[tuple[str, str], list[Path]] = {}
+        for inv in inv_paths:
+            character, server = parse_character_from_filename(inv)
+            by_char.setdefault((character.casefold(), server.casefold()), []).append(inv)
+        out: list[dict] = []
+        for entry in entries:
+            key = (entry.character.casefold(), entry.server.casefold())
+            out.append(_roster_entry_dict(entry, _freshness_fields(by_char.get(key) or [])))
+        return out
 
     def save_roster_order(self, persona_keys: list[str]) -> None:
         save_character_column_order(persona_keys)
@@ -604,6 +635,15 @@ class WebApi:
         if window is None:
             return {"ok": False, "error": "Window not ready."}
 
+        with self._generate_lock:
+            if self._generating:
+                return {
+                    "ok": False,
+                    "error": "Report generation is already running.",
+                }
+            self._generating = True
+            self._cancel_event = threading.Event()
+
         def work() -> None:
             try:
                 result = self._generate_report_sync(config)
@@ -615,10 +655,17 @@ class WebApi:
                 err = json.dumps(_gui_error_payload(exc), ensure_ascii=False)
                 window.evaluate_js(f"window.onGenerateComplete({err})")
             finally:
+                with self._generate_lock:
+                    self._generating = False
                 release_export_memory()
 
         threading.Thread(target=work, daemon=True).start()
         return {"ok": True, "started": True}
+
+    def cancel_generate(self) -> dict:
+        """Ask the in-progress generate worker to stop at the next checkpoint."""
+        self._cancel_event.set()
+        return {"ok": True}
 
     def _generate_report_sync(self, config: dict) -> dict:
         started = time.perf_counter()
@@ -628,7 +675,16 @@ class WebApi:
             try:
                 result = self._generate_report_impl(config)
                 return result
-            except Exception:
+            except Exception as exc:
+                from inventory_parser.export_bundle import ExportCancelled
+
+                if isinstance(exc, ExportCancelled):
+                    result = {
+                        "ok": False,
+                        "cancelled": True,
+                        "message": "Report generation cancelled.",
+                    }
+                    return result
                 traceback_text = traceback.format_exc()
                 raise
             finally:
@@ -702,6 +758,9 @@ class WebApi:
         started = time.perf_counter()
 
         def on_progress(payload: dict) -> None:
+            from inventory_parser.export_bundle import check_export_cancelled
+
+            check_export_cancelled()
             self._notify_progress(payload)
 
         try:
@@ -721,11 +780,15 @@ class WebApi:
                 on_progress=on_progress,
                 character_column_order=column_order,
                 include_item_cards=write_html,
+                cancel_event=self._cancel_event,
             )
         except ValueError as exc:
             return _gui_error_payload(exc)
 
         warnings = list(bundle.warnings)
+        from inventory_parser.export_bundle import check_export_cancelled
+
+        check_export_cancelled()
 
         output_path = Path(output)
         saved = None

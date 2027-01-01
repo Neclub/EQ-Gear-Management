@@ -358,6 +358,10 @@ th.sticky-col svg {
   gap: 6px;
   align-items: stretch;
 }
+.char-chip.stale {
+  border-color: #d97706;
+  color: #fbbf24;
+}
 .char-chip {
   display: flex;
   align-items: center;
@@ -5865,7 +5869,12 @@ function initCharacterFilter() {
     chip.dataset.key = character.name;
     chip.dataset.idx = String(idx);
     const label = filterChipLabel(character, characters);
-    chip.title = label;
+    const dumpBits = [];
+    if (character.dumpExportedAt) dumpBits.push("Exported " + character.dumpExportedAt);
+    if (character.dumpAgeLabel) dumpBits.push(character.dumpAgeLabel);
+    if (character.dumpStale) dumpBits.push("stale dump");
+    chip.title = dumpBits.length ? label + " · " + dumpBits.join(" · ") : label;
+    if (character.dumpStale) chip.classList.add("stale");
     chip.appendChild(el("span", "char-chip-name", character.shortName || character.name));
     const abbr = String(character.classAbbr || "").trim().toUpperCase();
     if (abbr) chip.appendChild(el("span", "char-chip-class", abbr));

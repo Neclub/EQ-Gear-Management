@@ -270,7 +270,13 @@ def format_last_report_log(
         error = str(result.get("error") or "").strip()
     if traceback_text and not error:
         error = "Export failed."
-    status = "ok" if ok and not traceback_text else "failed"
+    cancelled = bool(result and result.get("cancelled"))
+    if cancelled:
+        status = "cancelled"
+        if not error:
+            error = str(result.get("message") or "Report generation cancelled.")
+    else:
+        status = "ok" if ok and not traceback_text else "failed"
     elapsed = result.get("elapsedSeconds") if result else None
     if elapsed is None:
         elapsed = elapsed_seconds
