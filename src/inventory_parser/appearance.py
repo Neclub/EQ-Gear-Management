@@ -2,9 +2,8 @@
 
 from __future__ import annotations
 
-import json
-
 from inventory_parser import character_column_order as settings_store
+from inventory_parser.settings_store import update_settings
 
 THEME_IDS = (
     "current",
@@ -69,11 +68,11 @@ def theme_background(theme_id: str) -> str:
 
 def _save_theme(key: str, value: object) -> str:
     theme = normalize_theme(value)
-    path = settings_store.settings_path()
-    path.parent.mkdir(parents=True, exist_ok=True)
-    settings = settings_store.load_settings()
-    settings[key] = theme
-    path.write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
+
+    def _mutate(settings: dict) -> None:
+        settings[key] = theme
+
+    update_settings(_mutate)
     return theme
 
 

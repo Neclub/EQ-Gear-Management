@@ -106,3 +106,27 @@ def test_gear_legend_uses_active_mode() -> None:
     set_active_gear_mode("group")
     legend = {row["key"]: row["label"] for row in build_gear_legend()}
     assert legend["yellow"] == "FOF-G2"
+
+
+def test_theme_context_is_isolated_across_threads() -> None:
+    import threading
+
+    from inventory_parser.excel_theme import excel_theme_context, tier_bucket_key
+
+    set_active_target_expansion("Favors of Fortune")
+    set_active_gear_mode("raid")
+    seen: dict[str, str] = {}
+
+    def _worker() -> None:
+        with excel_theme_context("Favors of Fortune", "group"):
+            seen["group"] = tier_bucket_key("FOF-G2")
+
+    thread = threading.Thread(target=_worker)
+    thread.start()
+    thread.join()
+
+    from inventory_parser.excel_theme import active_gear_mode
+
+    assert seen["group"] == "yellow"
+    assert tier_bucket_key("FOF-G2") == "red"
+    assert active_gear_mode() == "raid"

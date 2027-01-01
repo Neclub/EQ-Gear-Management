@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 import re
 from dataclasses import dataclass
 
@@ -346,14 +345,16 @@ def dropdown_payload() -> list[dict]:
 
 
 def save_target_expansion(value: object) -> str:
-    path = settings_store.settings_path()
-    path.parent.mkdir(parents=True, exist_ok=True)
-    settings = settings_store.load_settings()
+    from inventory_parser.settings_store import update_settings
+
     normalized = normalize_target_expansion(value)
     if not is_dropdown_expansion(normalized):
         normalized = default_target_expansion()
-    settings["target_expansion"] = normalized
-    path.write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
+
+    def _mutate(settings: dict) -> None:
+        settings["target_expansion"] = normalized
+
+    update_settings(_mutate)
     return normalized
 
 

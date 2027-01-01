@@ -131,16 +131,57 @@ def write_team_workbook(
 ) -> Path:
     """Write team gear workbook with item sheet and SOR gap tracking sheet."""
     from inventory_parser.excel_theme import (
-        set_active_gear_mode,
-        set_active_target_expansion,
+        active_gear_mode,
+        active_target_expansion,
+        excel_theme_context,
     )
     from inventory_parser.gear_mode import normalize_gear_mode, uses_rank1_spells_only
     from inventory_parser.target_expansion import normalize_target_expansion
 
-    if target_expansion is not None:
-        set_active_target_expansion(normalize_target_expansion(target_expansion))
-    if gear_mode is not None:
-        set_active_gear_mode(normalize_gear_mode(gear_mode))
+    resolved_target = (
+        normalize_target_expansion(target_expansion)
+        if target_expansion is not None
+        else active_target_expansion()
+    )
+    resolved_mode = (
+        normalize_gear_mode(gear_mode) if gear_mode is not None else active_gear_mode()
+    )
+    with excel_theme_context(resolved_target, resolved_mode):
+        return _write_team_workbook_with_theme(
+            report,
+            output_path,
+            slot_filter=slot_filter,
+            spell_report=spell_report,
+            missing_useful_report=missing_useful_report,
+            rune_inventory_report=rune_inventory_report,
+            achievement_report=achievement_report,
+            unmade_entries=unmade_entries,
+            slot2=slot2,
+            type5=type5,
+            type18=type18,
+            raid_bis=raid_bis,
+            gear_mode=gear_mode,
+        )
+
+
+def _write_team_workbook_with_theme(
+    report: TeamGearReport,
+    output_path: Path,
+    *,
+    slot_filter: SlotFilter,
+    spell_report: SpellRuneReport | None,
+    missing_useful_report: MissingUsefulSpellsReport | None,
+    rune_inventory_report: RuneInventoryReport | None,
+    achievement_report: AchievementReport | None,
+    unmade_entries: list[UnmadeGearEntry] | None,
+    slot2,
+    type5,
+    type18,
+    raid_bis,
+    gear_mode: str | None,
+) -> Path:
+    from inventory_parser.gear_mode import uses_rank1_spells_only
+
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
 

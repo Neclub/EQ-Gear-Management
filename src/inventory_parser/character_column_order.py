@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 import os
 import re
 import shutil
@@ -51,22 +50,18 @@ def settings_path() -> Path:
 
 
 def load_settings() -> dict:
-    path = settings_path()
-    if not path.is_file():
-        return {}
-    try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        return {}
-    return data if isinstance(data, dict) else {}
+    from inventory_parser.settings_store import load_settings as _load
+
+    return _load()
 
 
 def save_character_column_order(order: list[str]) -> None:
-    path = settings_path()
-    path.parent.mkdir(parents=True, exist_ok=True)
-    settings = load_settings()
-    settings["character_column_order"] = order
-    path.write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
+    from inventory_parser.settings_store import update_settings
+
+    def _mutate(settings: dict) -> None:
+        settings["character_column_order"] = order
+
+    update_settings(_mutate)
 
 
 def saved_character_column_order() -> list[str]:
@@ -87,12 +82,14 @@ def normalize_output_format(value: object) -> str:
 
 
 def save_output_format(value: str) -> str:
-    path = settings_path()
-    path.parent.mkdir(parents=True, exist_ok=True)
-    settings = load_settings()
+    from inventory_parser.settings_store import update_settings
+
     normalized = normalize_output_format(value)
-    settings["output_format"] = normalized
-    path.write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
+
+    def _mutate(settings: dict) -> None:
+        settings["output_format"] = normalized
+
+    update_settings(_mutate)
     return normalized
 
 
@@ -108,11 +105,12 @@ def save_eq_folder(folder: str | Path) -> str | None:
         return None
     if not path.is_dir():
         return None
-    settings_file = settings_path()
-    settings_file.parent.mkdir(parents=True, exist_ok=True)
-    settings = load_settings()
-    settings["last_eq_folder"] = str(path)
-    settings_file.write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
+    from inventory_parser.settings_store import update_settings
+
+    def _mutate(settings: dict) -> None:
+        settings["last_eq_folder"] = str(path)
+
+    update_settings(_mutate)
     return str(path)
 
 
@@ -183,21 +181,23 @@ def save_tier_color(key: str, value: str) -> dict[str, str]:
         return saved_tier_colors()
     colors = saved_tier_colors()
     colors[key] = hex_val
-    path = settings_path()
-    path.parent.mkdir(parents=True, exist_ok=True)
-    settings = load_settings()
-    settings["tier_colors"] = colors
-    path.write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
+    from inventory_parser.settings_store import update_settings
+
+    def _mutate(settings: dict) -> None:
+        settings["tier_colors"] = colors
+
+    update_settings(_mutate)
     return colors
 
 
 def reset_tier_colors() -> dict[str, str]:
     """Remove custom tier colors so the next load uses built-in defaults."""
-    path = settings_path()
-    path.parent.mkdir(parents=True, exist_ok=True)
-    settings = load_settings()
-    settings.pop("tier_colors", None)
-    path.write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
+    from inventory_parser.settings_store import update_settings
+
+    def _mutate(settings: dict) -> None:
+        settings.pop("tier_colors", None)
+
+    update_settings(_mutate)
     return default_tier_colors()
 
 

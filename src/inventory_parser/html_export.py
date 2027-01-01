@@ -954,59 +954,53 @@ def serialize_report(bundle: ExportBundle) -> dict:
             }
         )
 
-    from inventory_parser.excel_theme import (
-        set_active_gear_mode,
-        set_active_target_expansion,
-    )
+    from inventory_parser.excel_theme import excel_theme_context
 
     target = bundle.target_expansion
-    set_active_target_expansion(target)
     gear_mode = getattr(bundle, "gear_mode", None)
-    set_active_gear_mode(gear_mode)
-    gear_legend = build_gear_legend(target_expansion=target, gear_mode=gear_mode)
-
-    prefix = default_export_prefix_from_report(report)
-
-    return {
-        "meta": {
-            "version": __version__,
-            "appName": APP_NAME,
-            "appNameShort": APP_NAME_SHORT,
-            "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-            "reportTitle": f"{prefix} Team Inventory" if prefix else "Team Inventory",
-            "characterCount": len(report.characters),
-            "characters": [
-                {
-                    "name": character.display_name,
-                    "shortName": character.character,
-                    "server": character.server,
-                    "classAbbr": character.class_abbr or "",
-                }
-                for character in report.characters
-            ],
-            "logoDataUri": _eq_logo_data_uri(),
-            "titleBarDataUri": _title_bar_data_uri(),
-            "projectUrl": f"https://{GITHUB_DOWNLOAD_HOST}/{GITHUB_OWNER}/{GITHUB_REPO}",
-            "currentExpansion": _current_expansion_label(bundle),
-        },
-        "theme": {
-            "gearSets": GEAR_SET_FILLS,
-            "tierCodes": build_tier_code_colors(
-                target_expansion=target, gear_mode=gear_mode
-            ),
-            "spellTiers": SPELL_TIER_COLORS,
-        },
-        "gearLegend": gear_legend,
-        "expansionOrder": _expansion_filter_order(bundle),
-        "navGroups": HTML_NAV_GROUPS,
-        "sections": sections,
-        "itemCards": (bundle.item_inspect.cards if bundle.item_inspect else {}) or {},
-        "itemCardIcons": (bundle.item_inspect.icon_data_uris if bundle.item_inspect else {}) or {},
-        "itemCardExpansions": (
-            bundle.item_inspect.expansion_data_uris if bundle.item_inspect else {}
-        )
-        or {},
-    }
+    with excel_theme_context(target, gear_mode):
+        gear_legend = build_gear_legend(target_expansion=target, gear_mode=gear_mode)
+        prefix = default_export_prefix_from_report(report)
+        return {
+            "meta": {
+                "version": __version__,
+                "appName": APP_NAME,
+                "appNameShort": APP_NAME_SHORT,
+                "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+                "reportTitle": f"{prefix} Team Inventory" if prefix else "Team Inventory",
+                "characterCount": len(report.characters),
+                "characters": [
+                    {
+                        "name": character.display_name,
+                        "shortName": character.character,
+                        "server": character.server,
+                        "classAbbr": character.class_abbr or "",
+                    }
+                    for character in report.characters
+                ],
+                "logoDataUri": _eq_logo_data_uri(),
+                "titleBarDataUri": _title_bar_data_uri(),
+                "projectUrl": f"https://{GITHUB_DOWNLOAD_HOST}/{GITHUB_OWNER}/{GITHUB_REPO}",
+                "currentExpansion": _current_expansion_label(bundle),
+            },
+            "theme": {
+                "gearSets": GEAR_SET_FILLS,
+                "tierCodes": build_tier_code_colors(
+                    target_expansion=target, gear_mode=gear_mode
+                ),
+                "spellTiers": SPELL_TIER_COLORS,
+            },
+            "gearLegend": gear_legend,
+            "expansionOrder": _expansion_filter_order(bundle),
+            "navGroups": HTML_NAV_GROUPS,
+            "sections": sections,
+            "itemCards": (bundle.item_inspect.cards if bundle.item_inspect else {}) or {},
+            "itemCardIcons": (bundle.item_inspect.icon_data_uris if bundle.item_inspect else {}) or {},
+            "itemCardExpansions": (
+                bundle.item_inspect.expansion_data_uris if bundle.item_inspect else {}
+            )
+            or {},
+        }
 
 
 def write_team_html(bundle: ExportBundle, output_path: Path) -> Path:

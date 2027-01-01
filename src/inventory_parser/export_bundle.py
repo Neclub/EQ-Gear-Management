@@ -110,13 +110,48 @@ def build_export_bundle(
     """Parse inputs and build reports for Excel/HTML export."""
     target = normalize_target_expansion(target_expansion)
     mode = normalize_gear_mode(gear_mode)
-    from inventory_parser.excel_theme import (
-        set_active_gear_mode,
-        set_active_target_expansion,
-    )
+    from inventory_parser.excel_theme import excel_theme_context
 
-    set_active_target_expansion(target)
-    set_active_gear_mode(mode)
+    with excel_theme_context(target, mode):
+        return _build_export_bundle_with_theme(
+            input_paths,
+            slot_filter=slot_filter,
+            include_spells=include_spells,
+            include_achievements=include_achievements,
+            include_slot2=include_slot2,
+            include_type5=include_type5,
+            include_type18=include_type18,
+            include_raid_bis=include_raid_bis,
+            include_item_cards=include_item_cards,
+            include_anniversary=include_anniversary,
+            target=target,
+            mode=mode,
+            session_weights=session_weights,
+            on_progress=on_progress,
+            character_column_order=character_column_order,
+            slot2_kwargs=slot2_kwargs,
+        )
+
+
+def _build_export_bundle_with_theme(
+    input_paths: list[Path],
+    *,
+    slot_filter: SlotFilter,
+    include_spells: bool,
+    include_achievements: bool,
+    include_slot2: bool,
+    include_type5: bool,
+    include_type18: bool,
+    include_raid_bis: bool,
+    include_item_cards: bool,
+    include_anniversary: bool,
+    target: str,
+    mode: str,
+    session_weights: dict[str, float] | None,
+    on_progress: Callable[[dict], None] | None,
+    character_column_order: list[str] | None,
+    slot2_kwargs: dict,
+) -> ExportBundle:
     inventory_paths, spell_file_paths, achievement_file_paths = split_input_paths(input_paths)
     if not inventory_paths:
         raise ValueError(

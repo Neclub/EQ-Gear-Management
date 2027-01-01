@@ -27,6 +27,12 @@ def _isolated_settings(
     monkeypatch.setattr(_settings_mod, "settings_path", lambda: settings_file)
     # paths.py imported settings_path by name; patch the bound copy too.
     monkeypatch.setattr(_paths_mod, "settings_path", lambda: settings_file)
+    try:
+        from inventory_parser.settings_store import invalidate_settings_cache
+
+        invalidate_settings_cache()
+    except Exception:
+        pass
     monkeypatch.setattr(_paths_mod, "appdata_dir", lambda: settings_dir)
     # FoF Type 5/7 catalogs live in AppData (same folder as settings). Seed the
     # isolated folder from test fixtures so offline catalog tests still work.
@@ -52,11 +58,16 @@ def _isolated_settings(
 @pytest.fixture(autouse=True)
 def _reset_active_gear_mode():
     """Tier colors default to Raid unless a test (or export) sets another mode."""
-    from inventory_parser.excel_theme import set_active_gear_mode
+    from inventory_parser.excel_theme import (
+        set_active_gear_mode,
+        set_active_target_expansion,
+    )
 
     set_active_gear_mode(None)
+    set_active_target_expansion(None)
     yield
     set_active_gear_mode(None)
+    set_active_target_expansion(None)
 
 
 @pytest.fixture(autouse=True)

@@ -2,35 +2,57 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterator
+from contextlib import contextmanager
+from contextvars import ContextVar
+
 from openpyxl.styles import Font, PatternFill
 from openpyxl.workbook.workbook import Workbook
 from openpyxl.worksheet.worksheet import Worksheet
 
-# Set during export so Team Gear colors follow the selected target expansion.
-_active_target_expansion: str | None = None
+# Per-context (thread-safe) export state so GUI dropdowns and a background
+# generate thread never overwrite each other's Team Gear colors.
+_active_target_expansion: ContextVar[str | None] = ContextVar(
+    "active_target_expansion", default=None
+)
+_active_gear_mode: ContextVar[str | None] = ContextVar(
+    "active_gear_mode", default=None
+)
+_tier_bucket_snapshot: ContextVar[dict[str, str] | None] = ContextVar(
+    "tier_bucket_snapshot", default=None
+)
 
 
 def set_active_target_expansion(name: str | None) -> None:
-    global _active_target_expansion
-    _active_target_expansion = name
+    _active_target_expansion.set(name)
 
 
 def active_target_expansion() -> str | None:
-    return _active_target_expansion
-
-
-# Set during export / GUI calls so tier colors follow the BiS catalog mode
-# (raid, group, or f2p). Defaults to raid when unset.
-_active_gear_mode: str | None = None
+    return _active_target_expansion.get()
 
 
 def set_active_gear_mode(mode: str | None) -> None:
-    global _active_gear_mode
-    _active_gear_mode = mode
+    _active_gear_mode.set(mode)
 
 
 def active_gear_mode() -> str | None:
-    return _active_gear_mode
+    return _active_gear_mode.get()
+
+
+@contextmanager
+def excel_theme_context(
+    target_expansion: str | None, gear_mode: str | None
+) -> Iterator[None]:
+    """Bind expansion/mode for the current context, then restore the previous values."""
+    target_token = _active_target_expansion.set(target_expansion)
+    mode_token = _active_gear_mode.set(gear_mode)
+    snapshot_token = _tier_bucket_snapshot.set(_compute_tier_bucket_colors())
+    try:
+        yield
+    finally:
+        _tier_bucket_snapshot.reset(snapshot_token)
+        _active_gear_mode.reset(mode_token)
+        _active_target_expansion.reset(target_token)
 
 # Base surfaces (sheet background)
 FILL_SHEET = PatternFill("solid", fgColor="000000")
@@ -188,13 +210,20 @@ def spell_tier_fill(tier: str) -> PatternFill:
     return _SPELL_TIER_FILL_CACHE.get(tier) or _SPELL_TIER_FILL_CACHE[_SPELL_TIER_DEFAULT]
 
 
-def resolved_tier_bucket_colors() -> dict[str, str]:
-    """Five semantic bucket hex colors, with optional user overrides from settings."""
+def _compute_tier_bucket_colors() -> dict[str, str]:
     from inventory_parser.character_column_order import load_tier_color_overrides
 
     colors = dict(DEFAULT_TIER_BUCKET_COLORS)
     colors.update(load_tier_color_overrides())
     return colors
+
+
+def resolved_tier_bucket_colors() -> dict[str, str]:
+    """Five semantic bucket hex colors, with optional user overrides from settings."""
+    snapshot = _tier_bucket_snapshot.get()
+    if snapshot is not None:
+        return dict(snapshot)
+    return _compute_tier_bucket_colors()
 
 
 def _pattern_fill_for_hex(hex_color: str) -> PatternFill:
@@ -217,8 +246,9 @@ def _resolve_target_name(explicit: str | None = None) -> str:
 
     if explicit is not None and str(explicit).strip():
         return normalize_target_expansion(explicit)
-    if _active_target_expansion is not None and str(_active_target_expansion).strip():
-        return normalize_target_expansion(_active_target_expansion)
+    active = active_target_expansion()
+    if active is not None and str(active).strip():
+        return normalize_target_expansion(active)
     return normalize_target_expansion(None)
 
 
@@ -247,8 +277,9 @@ def _resolve_gear_mode(explicit: str | None = None) -> str:
 
     if explicit is not None and str(explicit).strip():
         return normalize_gear_mode(explicit)
-    if _active_gear_mode is not None and str(_active_gear_mode).strip():
-        return normalize_gear_mode(_active_gear_mode)
+    active = active_gear_mode()
+    if active is not None and str(active).strip():
+        return normalize_gear_mode(active)
     return DEFAULT_GEAR_MODE
 
 
@@ -385,13 +416,15 @@ def build_tier_code_colors(
     from inventory_parser.evolver import EVOLVER_GAP_LABEL
     from inventory_parser.gear_tiers import GEAR_TIERS_NEWEST_FIRST, UNKNOWN_TIER_LABEL
 
+    bucket_colors = resolved_tier_bucket_colors()
+
     def _color(code: str) -> str:
-        return tier_code_fill_color(
-            code, target_expansion=target_expansion, gear_mode=gear_mode
-        )
+        return bucket_colors[
+            tier_bucket_key(code, target_expansion=target_expansion, gear_mode=gear_mode)
+        ]
 
     colors = {tier.code: _color(tier.code) for tier in GEAR_TIERS_NEWEST_FIRST}
-    colors[EVOLVER_GAP_LABEL] = resolved_tier_bucket_colors()["evolver"]
+    colors[EVOLVER_GAP_LABEL] = bucket_colors["evolver"]
     colors[UNKNOWN_TIER_LABEL] = _color(UNKNOWN_TIER_LABEL)
     # Anniversary stays in the map even when it is not yellow for this target.
     colors["ANI27"] = _color("ANI27")
@@ -510,13 +543,18 @@ def finalize_dark_sheet(
             else:
                 cell.font = FONT_BODY
 
-    for row_idx in range(1, pad_rows + 1):
-        for col_idx in range(1, pad_cols + 1):
-            if row_idx <= content_last_row and col_idx <= content_last_col:
-                continue
-            cell = ws.cell(row_idx, col_idx)
-            if cell.fill is None or cell.fill.fill_type is None:
-                cell.fill = FILL_SHEET
+    if pad_cols > content_last_col:
+        for row_idx in range(1, content_last_row + 1):
+            for col_idx in range(content_last_col + 1, pad_cols + 1):
+                cell = ws.cell(row_idx, col_idx)
+                if cell.fill is None or cell.fill.fill_type is None:
+                    cell.fill = FILL_SHEET
+    if pad_rows > content_last_row:
+        for row_idx in range(content_last_row + 1, pad_rows + 1):
+            for col_idx in range(1, pad_cols + 1):
+                cell = ws.cell(row_idx, col_idx)
+                if cell.fill is None or cell.fill.fill_type is None:
+                    cell.fill = FILL_SHEET
 
 
 def apply_workbook_dark_mode(wb: Workbook) -> None:
