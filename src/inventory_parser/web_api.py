@@ -809,6 +809,7 @@ class WebApi:
             write_excel=write_excel,
             write_html=write_html,
             html_target=html_target,
+            skip_snapshot=bool(config.get("skipSnapshot")),
         )
         if include_slot2 or include_type5 or include_type18 or include_raid_bis:
             report_progress(on_progress, "Done", 0.95, 1.0, 1, 1)

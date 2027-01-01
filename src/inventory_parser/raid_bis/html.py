@@ -35,6 +35,8 @@ def _vendor_payload(
 
 
 def serialize_raid_bis_section(bundle: RaidBisExport) -> dict:
+    mode = getattr(bundle, "gear_mode", "raid") or "raid"
+    show_vendor = mode == "raid"
     characters: list[dict] = []
     for ch in bundle.characters:
         delta_keys = list(display_delta_keys(ch.class_abbr))
@@ -73,13 +75,17 @@ def serialize_raid_bis_section(bundle: RaidBisExport) -> dict:
                         "note": s.note,
                         "petFocus": s.pet_focus,
                         "scored": s.scored,
-                        **_vendor_payload(
-                            s.vendor_cost,
-                            s.vendor_item_name,
-                            s.vendor_item_id,
-                            s.score_gain,
-                            currency_name=s.vendor_currency_name,
-                            currency_icon_id=s.vendor_currency_icon_id,
+                        **(
+                            _vendor_payload(
+                                s.vendor_cost,
+                                s.vendor_item_name,
+                                s.vendor_item_id,
+                                s.score_gain,
+                                currency_name=s.vendor_currency_name,
+                                currency_icon_id=s.vendor_currency_icon_id,
+                            )
+                            if show_vendor
+                            else {"scoreGain": round(float(s.score_gain or 0), 4)}
                         ),
                         **(
                             {
@@ -95,11 +101,19 @@ def serialize_raid_bis_section(bundle: RaidBisExport) -> dict:
                                             c.deltas, class_abbr=ch.class_abbr
                                         ),
                                         "status": c.status,
-                                        **_vendor_payload(
-                                            c.vendor_cost,
-                                            c.vendor_item_name,
-                                            c.vendor_item_id,
-                                            c.score_gain,
+                                        **(
+                                            _vendor_payload(
+                                                c.vendor_cost,
+                                                c.vendor_item_name,
+                                                c.vendor_item_id,
+                                                c.score_gain,
+                                            )
+                                            if show_vendor
+                                            else {
+                                                "scoreGain": round(
+                                                    float(c.score_gain or 0), 4
+                                                )
+                                            }
                                         ),
                                     }
                                     for c in s.choices
@@ -121,9 +135,9 @@ def serialize_raid_bis_section(bundle: RaidBisExport) -> dict:
         if ch.class_abbr:
             title_name = f"{title_name} - {ch.class_abbr}"
 
-    vendor = bundle.catalog.vendor
+    vendor = bundle.catalog.vendor if mode == "raid" else None
     currency_name = (vendor.currency_name if vendor else "") or ""
-    if not currency_name:
+    if mode == "raid" and not currency_name:
         joined = " ".join(bundle.catalog.urls or [])
         if "fof.eqresource.com" in joined:
             currency_name = "Duplicitous Mark"
@@ -134,11 +148,23 @@ def serialize_raid_bis_section(bundle: RaidBisExport) -> dict:
         elif "ls.eqresource.com" in joined:
             currency_name = "Laurion Coin"
 
-    section = bis_section_title(getattr(bundle, "gear_mode", None))
+    section = bis_section_title(mode)
+    guidance = ""
+    if mode == "group":
+        guidance = (
+            "Group BiS uses group-content gear. Raid vendor coins and Missing Ores "
+            "apply only in Raid mode."
+        )
+    elif mode == "f2p":
+        guidance = (
+            "F2P BiS uses group-content gear and skips Prestige items. Raid vendor "
+            "coins and Missing Ores apply only in Raid mode."
+        )
     return {
         "reportTitle": f"{title_name} {section}",
         "sectionTitle": section,
-        "gearMode": getattr(bundle, "gear_mode", "raid"),
+        "gearMode": mode,
+        "modeGuidance": guidance,
         "expansion": bundle.expansion,
         "appVersion": __version__,
         "warnings": bundle.warnings,

@@ -100,6 +100,7 @@ class ExportBundle:
     item_inspect: ItemInspectExport | None = None
     target_expansion: str = field(default_factory=default_target_expansion)
     gear_mode: str = DEFAULT_GEAR_MODE
+    report_diff: object | None = None
 
 
 def release_export_memory() -> None:
@@ -514,6 +515,7 @@ def write_bundle_reports(
     write_excel: bool,
     write_html: bool,
     html_target: Path | None = None,
+    skip_snapshot: bool = False,
 ) -> tuple[Path | None, Path | None]:
     """Write Excel and/or HTML for a completed bundle.
 
@@ -526,9 +528,12 @@ def write_bundle_reports(
     from inventory_parser.html_export import write_team_html
     from inventory_parser.output_paths import html_path_for_workbook
 
+    from inventory_parser.report_diff import finalize_report_snapshot, prepare_report_diff
+
     output_path = Path(output_path)
     saved: Path | None = None
     html_saved: Path | None = None
+    prepare_report_diff(bundle, skip_snapshot=skip_snapshot)
 
     def _write_excel() -> Path:
         with timed_stage("excel_write"):
@@ -567,15 +572,18 @@ def write_bundle_reports(
                 paired_html.unlink()
             html_saved.replace(paired_html)
             html_saved = paired_html
+        finalize_report_snapshot(bundle, skip_snapshot=skip_snapshot)
         return saved, html_saved
 
     if write_excel:
         saved = _write_excel()
+        finalize_report_snapshot(bundle, skip_snapshot=skip_snapshot)
         return saved, None
 
     if write_html:
         target = Path(html_target) if html_target is not None else html_path_for_workbook(output_path)
         html_saved = _write_html(target)
+        finalize_report_snapshot(bundle, skip_snapshot=skip_snapshot)
         return None, html_saved
 
     return None, None

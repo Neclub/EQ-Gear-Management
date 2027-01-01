@@ -1011,6 +1011,11 @@ def serialize_report(bundle: ExportBundle) -> dict:
                 bundle.item_inspect.expansion_data_uris if bundle.item_inspect else {}
             )
             or {},
+            "reportDiff": (
+                bundle.report_diff.to_dict()
+                if getattr(bundle, "report_diff", None) is not None
+                else None
+            ),
         }
 
 

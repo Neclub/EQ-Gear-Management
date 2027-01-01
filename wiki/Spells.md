@@ -13,7 +13,7 @@ Spell and rune tabs use **MissingSpells** files. **Rune Inventory** also reads b
 
 These tabs are included automatically when matching MissingSpells files are loaded. The report keeps the [[Setup Screen]] **Gear up to** expansion and older content only (newer spell expansions are omitted). CLI users can skip spell tabs with `--no-spells`.
 
-**F2P** gear mode (experimental / work in progress under [[Setup Screen]] **Gear options**) lists only never-purchased Rank 1 spells on Missing Spells / Useful Spells and omits Missing Runes.
+**F2P** gear mode (under [[Setup Screen]] **Gear options**) lists only never-purchased Rank 1 spells on Missing Spells / Useful Spells and omits Missing Runes.
 
 ---
 

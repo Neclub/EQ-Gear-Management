@@ -98,6 +98,19 @@ def append_raid_bis_sheet(wb, bundle: RaidBisExport) -> None:
     fetched = format_catalog_fetched_at(bundle.catalog.fetched_at)
     cache_note = " (cache)" if bundle.catalog.from_cache else ""
     ws.cell(row + 1, 1, f"Catalog fetched {fetched}{cache_note}")
+    mode = getattr(bundle, "gear_mode", "raid") or "raid"
+    if mode == "group":
+        ws.cell(
+            row + 2,
+            1,
+            "Group BiS uses group-content gear. Raid vendor coins and Missing Ores apply only in Raid mode.",
+        )
+    elif mode == "f2p":
+        ws.cell(
+            row + 2,
+            1,
+            "F2P BiS uses group-content gear and skips Prestige items. Raid vendor coins and Missing Ores apply only in Raid mode.",
+        )
 
 
 def append_missing_ores_sheet(wb, bundle: RaidBisExport) -> None:

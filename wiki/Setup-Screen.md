@@ -16,7 +16,7 @@ The app uses a **dark HTML interface** with a split-pane setup screen. When HTML
 | Area | Contents |
 |------|----------|
 | **Left** | **Team characters** roster with class icons; **EQ Folder** below the list |
-| **Right (top)** | **Expansion** — **Gear up to** dropdown (defaults to the newest finished expansion); **Gear options** — Raid / Group / F2P BiS catalog (Raid default; Group and F2P experimental) |
+| **Right (top)** | **Expansion** — **Gear up to** dropdown (defaults to the newest finished expansion); **Gear options** — Raid / Group / F2P BiS catalog (Raid default) |
 | **Right (middle)** | **Gear tier colors**; when inventories are loaded and Gear-up-to is Laurion’s Song or later, **Aug options** (Anniversary augs) and **Advanced weights** |
 | **Right (bottom)** | **Output folder** path and **Browse…**; **Up** / **Down** / **Remove** / **Clear** for the roster |
 | **Footer** | Status line; **Excel** / **HTML** / **Both** output chips; **Generate Report** |
@@ -46,11 +46,11 @@ Spells and Achievements tabs are included automatically when matching files are 
 
 ## Gear options
 
-**BiS catalog** — choose **Raid** (default), **Group**, or **F2P** for gear recommendations. **Group** and **F2P** are experimental and a work in progress.
+**BiS catalog** — choose **Raid** (default), **Group**, or **F2P** for gear recommendations.
 
 - **Raid** — current raid armor/jewelry BiS (vendor coins and Missing Ores when available)
-- **Group** — group-content BiS from the shared group catalog (experimental)
-- **F2P** — same group catalog, but only items without the Prestige tag (Prestige is for subscribed accounts). Type 5 / 7/8 / 18/19 recommendations also skip Prestige augs. Spells are Rank 1 only (never-purchased bare names from MissingSpells); Missing Runes is omitted because Rk. III rune turn-ins do not apply. (experimental)
+- **Group** — group-content BiS from the shared group catalog
+- **F2P** — same group catalog, but only items without the Prestige tag (Prestige is for subscribed accounts). Type 5 / 7/8 / 18/19 recommendations also skip Prestige augs. Spells are Rank 1 only (never-purchased bare names from MissingSpells); Missing Runes is omitted because Rk. III rune turn-ins do not apply.
 
 Your last choice is saved under `%LOCALAPPDATA%\EQGM\` with the other setup prefs.
 

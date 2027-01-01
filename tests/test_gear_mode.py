@@ -261,3 +261,150 @@ def test_cli_defaults_to_saved_gear_mode(
 
     assert main([str(inv), "-o", str(out), "--gear-mode", "group"]) == 0
     assert captured.get("gear_mode") == "group"
+
+
+_EXPANSION_SLUGS = {
+    "Favors of Fortune": "fof",
+    "Shattering of Ro": "sor",
+    "The Outer Brood": "tob",
+}
+
+
+def _seed_mode_catalogs(expansion: str) -> None:
+    from inventory_parser.slot2_augs.paths import appdata_dir
+
+    slug = _EXPANSION_SLUGS[expansion]
+    raid_name = "raid_bis_catalog.json" if slug == "sor" else f"raid_bis_catalog_{slug}.json"
+    group_name = "group_bis_catalog.json" if slug == "sor" else f"group_bis_catalog_{slug}.json"
+    items = [
+        {
+            "item_id": 9001,
+            "name": f"{expansion} Group Chest",
+            "stats": {"ac": 40, "hp": 100},
+            "classes": ["PAL"],
+            "slots": ["Chest"],
+            "tier": "T2",
+            "prestige": False,
+        },
+        {
+            "item_id": 9002,
+            "name": f"{expansion} Prestige Chest",
+            "stats": {"ac": 80, "hp": 200},
+            "classes": ["PAL"],
+            "slots": ["Chest"],
+            "tier": "T2",
+            "prestige": True,
+        },
+    ]
+    raid_payload = {
+        "catalog": {
+            "fetched_at": "2026-12-01T00:00:00+00:00",
+            "urls": [],
+            "items": items[:1],
+        },
+        "vendor": {
+            "currencyName": "Test Coin",
+            "currencyId": 1,
+            "items": [
+                {
+                    "itemId": 9100,
+                    "name": "Test Chest Armor Lining",
+                    "cost": 5,
+                    "isOre": True,
+                }
+            ],
+        },
+    }
+    group_payload = {
+        "catalog": {
+            "fetched_at": "2026-12-01T00:00:00+00:00",
+            "urls": [],
+            "items": items,
+            "content": "group",
+            "expansion": slug,
+        }
+    }
+    folder = appdata_dir()
+    (folder / raid_name).write_text(json.dumps(raid_payload), encoding="utf-8")
+    (folder / group_name).write_text(json.dumps(group_payload), encoding="utf-8")
+
+
+@pytest.mark.parametrize("gear_mode", ["raid", "group", "f2p"])
+@pytest.mark.parametrize(
+    "expansion",
+    ["Favors of Fortune", "Shattering of Ro", "The Outer Brood"],
+)
+def test_gear_modes_export_across_expansions(
+    tmp_path: Path, gear_mode: str, expansion: str
+) -> None:
+    from openpyxl import load_workbook
+
+    from inventory_parser.excel_export import write_team_workbook
+    from inventory_parser.export_bundle import build_export_bundle
+    from inventory_parser.gear_mode import bis_section_title
+    from inventory_parser.html_export import extract_report_json, write_team_html
+
+    _seed_mode_catalogs(expansion)
+    inv = Path(__file__).resolve().parents[1] / "Examples" / "Deflub_bristle-Inventory.txt"
+    bundle = build_export_bundle(
+        [inv],
+        include_spells=True,
+        include_achievements=False,
+        include_slot2=False,
+        include_type5=False,
+        include_type18=False,
+        include_raid_bis=True,
+        include_item_cards=False,
+        target_expansion=expansion,
+        gear_mode=gear_mode,
+        fetch_chest_class=False,
+        fetch_eqr_gear_tiers=False,
+        raid_bis_allow_network=False,
+        raid_bis_hydrate=False,
+        raid_bis_embed_icons=False,
+        skip_prebuilt_cache=True,
+    )
+    xlsx = tmp_path / f"{gear_mode}_{expansion.replace(' ', '_')}.xlsx"
+    html = tmp_path / f"{gear_mode}_{expansion.replace(' ', '_')}.html"
+    write_team_workbook(
+        bundle.team,
+        xlsx,
+        spell_report=bundle.spell_report,
+        missing_useful_report=bundle.missing_useful_report,
+        rune_inventory_report=bundle.rune_inventory_report,
+        unmade_entries=bundle.unmade_entries,
+        raid_bis=bundle.raid_bis,
+        target_expansion=bundle.target_expansion,
+        gear_mode=bundle.gear_mode,
+    )
+    write_team_html(bundle, html)
+    wb = load_workbook(xlsx)
+    title = bis_section_title(gear_mode)
+    if bundle.raid_bis is not None:
+        assert title[:31] in wb.sheetnames
+        if gear_mode != "raid":
+            assert "Missing Ores" not in wb.sheetnames
+    assert bundle.raid_bis is not None
+    assert bundle.raid_bis.catalog.items
+    report = extract_report_json(html.read_text(encoding="utf-8"))
+    bis = next((s for s in report["sections"] if s["id"] == "raid_bis"), None)
+    ores = next((s for s in report["sections"] if s["id"] == "missing_ores"), None)
+    assert bis is not None
+    assert bis["data"]["gearMode"] == gear_mode
+    if gear_mode == "raid":
+        assert bis["data"].get("currencyName")
+        assert ores is not None
+        assert "Missing Ores" in wb.sheetnames
+    else:
+        assert ores is None
+        assert "Missing Ores" not in wb.sheetnames
+        assert not bis["data"].get("currencyName")
+        assert bis["data"].get("modeGuidance")
+        for character in bis["data"]["characters"]:
+            for slot in character["slots"]:
+                assert "vendorCost" not in slot
+    if gear_mode == "f2p":
+        assert "Missing Runes" not in wb.sheetnames
+        assert all(s["id"] != "missing_runes" for s in report["sections"])
+        assert all(not item.prestige for item in bundle.raid_bis.catalog.items)
+

@@ -358,6 +358,26 @@ th.sticky-col svg {
   gap: 6px;
   align-items: stretch;
 }
+.report-diff-card {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+}
+.report-diff-card summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.report-diff-body {
+  margin-top: 8px;
+  display: grid;
+  gap: 4px;
+}
+.report-diff-line {
+  font-size: 12px;
+  color: var(--muted);
+}
 .char-chip.stale {
   border-color: #d97706;
   color: #fbbf24;
@@ -3148,10 +3168,38 @@ function bindItemInspectIn(root) {
   });
 }
 
+function renderReportDiffBanner(content, section) {
+  if (!section || section.id !== "team_gear") return;
+  const diff = REPORT.reportDiff;
+  if (!diff || !diff.hasChanges) return;
+  const card = el("details", "report-diff-card");
+  card.open = true;
+  const datePart = String(diff.previousRunAt || "").slice(0, 10) || "previous run";
+  const summary = document.createElement("summary");
+  summary.textContent = "Changes since " + datePart;
+  card.appendChild(summary);
+  const body = el("div", "report-diff-body");
+  (diff.gearChanges || []).forEach((row) => {
+    const line = el("div", "report-diff-line");
+    const upgrade = row.tierUpgrade ? " (tier upgrade)" : "";
+    line.textContent = `${row.character} · ${row.slot}: ${row.oldName || "(empty)"} → ${row.newName || "(empty)"}${upgrade}`;
+    body.appendChild(line);
+  });
+  (diff.countDeltas || []).forEach((row) => {
+    const line = el("div", "report-diff-line");
+    const sign = row.delta > 0 ? "+" : "";
+    line.textContent = `${row.character} · ${row.label}: ${row.old} → ${row.new} (${sign}${row.delta})`;
+    body.appendChild(line);
+  });
+  card.appendChild(body);
+  content.appendChild(card);
+}
+
 function updateGearMatrixContent(content, section, tierMode) {
   const data = section.data;
   const q = (state.searches[section.id] || "").trim().toLowerCase();
   const colIndices = filteredColumnIndices(data.characters);
+  renderReportDiffBanner(content, section);
 
   const wrap = el("div", "table-wrap");
   const table = document.createElement("table");
@@ -5285,7 +5333,18 @@ function hideRaidBisTipBalloon() {
   document.getElementById("raidBisCoinBalloon")?.remove();
 }
 
-function raidBisSectionTips(currencyName) {
+function raidBisSectionTips(currencyName, gearMode) {
+  const mode = String(gearMode || "raid").toLowerCase();
+  if (mode === "group" || mode === "f2p") {
+    const lines = [
+      mode === "f2p"
+        ? "F2P BiS uses group-content gear and skips Prestige items."
+        : "Group BiS uses group-content gear for each slot.",
+      "Raid vendor coins and Missing Ores appear only when Gear options is Raid.",
+      "Waist belts are a personal choice — pick among the listed effect belts in Best in slot.",
+    ];
+    return lines;
+  }
   const lines = [
     "Current raid gear for most slots; ears also compete with the previous expansion when those score higher.",
     "Evolvers are not scored and may still be BiS — vendor cost is still shown, but they are skipped when choosing coin purchases.",
@@ -5564,13 +5623,16 @@ function updateRaidBisContent(panel, section) {
   const bisTitle = data.sectionTitle || section.title || "Raid BiS";
   heading.textContent = bisTitle;
   heading.tabIndex = 0;
-  const sectionTips = raidBisSectionTips(currencyName);
+  const sectionTips = raidBisSectionTips(currencyName, data.gearMode || "raid");
   heading.addEventListener("mouseenter", () => showRaidBisTipBalloon(heading, sectionTips));
   heading.addEventListener("mouseleave", hideRaidBisTipBalloon);
   heading.addEventListener("focus", () => showRaidBisTipBalloon(heading, sectionTips));
   heading.addEventListener("blur", hideRaidBisTipBalloon);
   title.appendChild(heading);
   root.appendChild(title);
+  if (data.modeGuidance) {
+    root.appendChild(el("p", "empty-msg", data.modeGuidance));
+  }
   if (data.warnings && data.warnings.length) {
     data.warnings.forEach((w) => root.appendChild(el("p", "empty-msg", w)));
   }

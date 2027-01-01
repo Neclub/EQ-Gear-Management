@@ -84,7 +84,11 @@ def generate_workbook(
                 gear_mode=mode,
                 character_column_order=character_column_order,
                 include_item_cards=also_html,
-                **bundle_kwargs,
+                **{
+                    key: value
+                    for key, value in bundle_kwargs.items()
+                    if key != "skip_snapshot"
+                },
             )
             warnings = list(bundle.warnings)
             try:
@@ -93,6 +97,7 @@ def generate_workbook(
                     output_path,
                     write_excel=True,
                     write_html=also_html,
+                    skip_snapshot=bool(bundle_kwargs.get("skip_snapshot", False)),
                 )
                 if saved is None:
                     raise RuntimeError("Excel export did not write a workbook.")
