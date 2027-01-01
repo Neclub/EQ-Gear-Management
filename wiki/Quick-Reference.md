@@ -31,6 +31,7 @@ Type these in EverQuest chat on **each** character. → [[In-Game Output Files]]
 | App install | `C:\Program Files\EQ Gear Management\` |
 | Settings, catalogs, item and icon caches | `%LOCALAPPDATA%\EQGM\` (kept across upgrades and uninstall) |
 | Details of the last Generate Report | `%LOCALAPPDATA%\EQGM\last_report.log` (**Help → View last report log…**) |
+| HTML progress snapshots | `%LOCALAPPDATA%\EQGM\report_snapshots\` (used for the Team Gear **Changes since** card) |
 | Excel report | `Downloads\{Server}_Team Inventory.xlsx` by default (**Browse…** to change the folder) |
 | HTML report | `{Server}_Team_Inventory.html`, next to the Excel file |
 | Single-character report | Same names, with the character name in place of the server |

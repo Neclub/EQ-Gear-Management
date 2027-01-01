@@ -352,14 +352,15 @@ def build() -> Path:
         doc,
         [
             "Open EQ Gear Management.",
-            "Click EQ Folder and pick the root of your EverQuest folder; select which characters to import.",
+            "Click EQ Folder and pick the root of your EverQuest folder; select which characters to import. "
+            "Each row shows dump age; ages of 7 days or more are highlighted.",
             "Drag names in Team characters to set column order if you want.",
             "Choose Gear up to under Expansion if you are working on an older expansion "
-            "(defaults to Favors of Fortune).",
+            "(defaults to Favors of Fortune). Under Gear options, pick Raid (default), Group, or F2P BiS.",
             "Optionally customize Gear tier colors and Theme.",
             "Use Browse… under Output folder to pick where to save. The file is always named "
             "{Server}_Team Inventory.xlsx (or {Character}_… for a single character).",
-            "Choose Excel, HTML, or Both, then click Generate Report.",
+            "Choose Excel, HTML, or Both, then click Generate Report. While a report is running you can click Cancel.",
         ],
     )
     add_para(
@@ -396,7 +397,11 @@ def build() -> Path:
         ["Area", "Contents"],
         [
             ["Left", "Team characters roster with class icons; EQ Folder below the list"],
-            ["Right (top)", "Expansion — Gear up to dropdown (defaults to the newest finished expansion)"],
+            [
+                "Right (top)",
+                "Expansion — Gear up to dropdown (defaults to the newest finished expansion); "
+                "Gear options — Raid / Group / F2P BiS catalog (Raid default)",
+            ],
             [
                 "Right (middle)",
                 "Gear tier colors; when inventories are loaded and Gear-up-to is Laurion’s Song or later, "
@@ -408,7 +413,7 @@ def build() -> Path:
             ],
             [
                 "Footer",
-                "Status line; Excel / HTML / Both output chips; Generate Report",
+                "Status line; Excel / HTML / Both output chips; Cancel while generating; Generate Report",
             ],
         ],
     )
@@ -423,7 +428,8 @@ def build() -> Path:
         doc,
         "EQ Folder (under the roster) — pick the root of your EverQuest folder (not Logs); in the picker, "
         "check the characters you want (optional Server filter), then Add selected. Inventory, MissingSpells, "
-        "and Achievements files are grouped per character.",
+        "and Achievements files are grouped per character. Each row shows dump age; ages of 7 days or more "
+        "are highlighted. Hover the age pill for the file’s modified date.",
     )
 
     add_heading(doc, "5.2 Manage the roster", 2)
@@ -460,7 +466,16 @@ def build() -> Path:
         "Type 5 / 7/8 / 18/19 augs and Raid BiS are included whenever inventories are loaded.",
     )
 
-    add_heading(doc, "5.4 Gear tier colors", 2)
+    add_heading(doc, "5.4 Gear options", 2)
+    add_para(
+        doc,
+        "Choose Raid (default), Group, or F2P for BiS recommendations. Raid uses raid T1/T2 armor and "
+        "jewelry, with vendor coins and Missing Ores. Group uses the shared group catalogs. F2P uses those "
+        "catalogs but skips Prestige items, lists Rank 1 spells only, and omits Missing Runes. Group and "
+        "F2P hide raid-coin boxes and omit Missing Ores.",
+    )
+
+    add_heading(doc, "5.5 Gear tier colors", 2)
     add_para(
         doc,
         "Click a swatch to change the five Team Gear / Gear T-Level bucket colors. Your choices are saved "
@@ -469,7 +484,7 @@ def build() -> Path:
         "with more detail. Panel labels update when you change Gear up to.",
     )
 
-    add_heading(doc, "5.5 Aug options", 2)
+    add_heading(doc, "5.6 Aug options", 2)
     add_para(
         doc,
         "When inventories are loaded and Gear-up-to is Laurion’s Song or later:",
@@ -486,7 +501,7 @@ def build() -> Path:
         "For Night of Shadows and older, Aug options stay hidden and Anniversary augs stay off.",
     )
 
-    add_heading(doc, "5.6 Output", 2)
+    add_heading(doc, "5.7 Output", 2)
     add_bullets(
         doc,
         [
@@ -495,12 +510,13 @@ def build() -> Path:
             "A single character uses that character’s name instead of the server slug.",
             "Browse… picks another folder; the file name is always the default pattern above.",
             "Excel / HTML / Both chips next to Generate Report — choice is remembered for next time.",
+            "While a report is running, Cancel appears next to Generate Report; click it to stop the run.",
             "If export fails, an error dialog stays until OK. Details of the last run are in "
             "%LOCALAPPDATA%\\EQGM\\last_report.log.",
         ],
     )
 
-    add_heading(doc, "5.7 Tips", 2)
+    add_heading(doc, "5.8 Tips", 2)
     add_bullets(
         doc,
         [
@@ -535,6 +551,8 @@ def build() -> Path:
             "Colors show tier bucket — same rules as Gear T-Level.",
             "Evolver bucket (purple by default) = Evolver (special augment slot).",
             "HTML: hover an item name for an inspect card that shows currently equipped augs in their sockets.",
+            "After the first generate for a team, HTML Team Gear can show a Changes since YYYY-MM-DD card "
+            "with gear swaps and missing-count deltas.",
         ],
     )
 
@@ -603,13 +621,15 @@ def build() -> Path:
         "so that character is listed once, without a class. Rows follow the same character order as Team Gear.",
     )
 
-    add_heading(doc, "6.4 Raid BiS", 2)
+    add_heading(doc, "6.4 Raid BiS / Group BiS / F2P BiS", 2)
     add_para(
         doc,
-        "Comparison for the selected Gear up to expansion (from EQ Resource raidvendor, raidarmor, "
-        "and raidgear pages, plus FoF Cloak of Fortune's Fool evolver search): that expansion’s raid "
-        "T1 and T2 armor and jewelry vs what each character is wearing, scored with the same class/slot "
-        "weights as Type 7/8 augs. T1 can beat T2. Only items that character’s class can wear are recommended. "
+        "Gear options chooses the catalog. Raid comparison for the selected Gear up to expansion "
+        "(from EQ Resource raidvendor, raidarmor, and raidgear pages, plus FoF Cloak of Fortune's Fool "
+        "evolver search): that expansion’s raid T1 and T2 armor and jewelry vs what each character is "
+        "wearing. Group uses the shared group catalogs. F2P uses those catalogs but skips Prestige items. "
+        "Recommendations are scored with the same class/slot weights as Type 7/8 augs. T1 can beat T2. "
+        "Only items that character’s class can wear are recommended. "
         "Jewelry with no parsed class list is skipped rather than treated as Class: All.",
     )
     add_bullets(
@@ -640,11 +660,12 @@ def build() -> Path:
     add_para(doc, "Raid coins (HTML):", bold=True)
     add_para(
         doc,
-        "Each character card has a coin box labeled with the current expansion’s raid currency "
+        "In Raid mode, each character card has a coin box labeled with the current expansion’s raid currency "
         "(Duplicitous Mark for Favors of Fortune, Forgotten Ruined Coin for Shattering of Ro). "
         "Enter how many coins you have: the report marks the best affordable upgrade with a Best Purchase "
         "bubble. If you can afford more than one, it ranks that set by stats gained per coin as 1st, 2nd, 3rd. "
-        "Evolver slots are not included in purchase picks. Hover the coin after a recommended item for vendor cost.",
+        "Evolver slots are not included in purchase picks. Hover the coin after a recommended item for vendor cost. "
+        "Group and F2P hide raid-coin boxes.",
     )
     add_para(
         doc,
@@ -657,9 +678,9 @@ def build() -> Path:
     add_heading(doc, "6.5 Missing Ores", 2)
     add_para(
         doc,
-        "Shown with Raid BiS when inventories are loaded. Character × ore matrix of the Gear-up-to expansion’s "
-        "raid vendor ores (linings, clasps, fasteners, polishing cloths, etc.) still needed for Raid BiS upgrades — "
-        "same layout idea as Missing Runes.",
+        "Shown in Raid mode when Raid BiS is on and inventories are loaded. Character × ore matrix of the "
+        "Gear-up-to expansion’s raid vendor ores (linings, clasps, fasteners, polishing cloths, etc.) still "
+        "needed for Raid BiS upgrades — same layout idea as Missing Runes.",
     )
     add_bullets(
         doc,
@@ -1044,6 +1065,8 @@ def build() -> Path:
         "Type 7/8 Current / Upgrade to / Need to farm / Ranked reference aug, or Type 5 "
         "equipped / Recommended name for an EQ Resource–style inspect card. "
         "Team Gear and Gear T-Level cards show equipped augs in their sockets. "
+        "Character filter chips include each inventory dump time; dumps 7 days or older are marked stale. "
+        "After the first generate for a team, Team Gear can show a Changes since YYYY-MM-DD card. "
         "If HTML looks outdated after an app update, regenerate the report.",
     )
 
@@ -1130,6 +1153,14 @@ def build() -> Path:
                 "Read the message (stays until OK). Check last_report.log for cache vs fetch details.",
             ],
             [
+                "Generate seems stuck or you started it by mistake",
+                "Click Cancel next to Generate Report.",
+            ],
+            [
+                "Dump age pills are amber",
+                "Those output files are 7 days old or older. Re-run the in-game commands, then generate again.",
+            ],
+            [
                 "Wrong characters in columns",
                 "Each inventory file should be one character; check filenames.",
             ],
@@ -1175,10 +1206,11 @@ def build() -> Path:
     add_bullets(
         doc,
         [
-            "Last Gear up to expansion, Theme, output format, and Gear tier colors",
+            "Last Gear up to expansion, Theme, output format, Gear options, and Gear tier colors",
             "Catalog and item-page caches (Type 7/8, Type 5, Type 18/19, Raid BiS, icons)",
-            "last_report.log — status, files, options, cache vs website fetches, warnings, and errors "
+            "last_report.log — status, files, options, cache vs website fetches, warnings, timings, and errors "
             "from the most recent Generate Report",
+            "report_snapshots\\ — compact team snapshots used for the HTML Changes since card",
         ],
     )
     add_para(

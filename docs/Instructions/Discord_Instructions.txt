@@ -31,10 +31,10 @@ Get the file named `EQGM-install-x.y.z.msi`
 ===== MESSAGE 2: FUNCTIONS =====
 # What the report shows
 
-After you generate a report, you get an **Excel** file, a **web page**, or both. The web page opens in your browser and is easy to search. Character filter chips on the left show each name and class. The sidebar shows the EQGM version and character count (hover **Team Inventory Report** for the generation date); you can hide or show that left pane. In the web report, hover Team Gear, Gear T-Level, Raid BiS, Type 7/8, and Type 5 item names for an inspect card. Team Gear and Gear T-Level cards show the equipped aug icon and name in each socket.
+After you generate a report, you get an **Excel** file, a **web page**, or both. The web page opens in your browser and is easy to search. Character filter chips on the left show each name and class. Hover a chip for the inventory dump time. The sidebar shows the EQGM version and character count (hover **Team Inventory Report** for the generation date); you can hide or show that left pane. In the web report, hover Team Gear, Gear T-Level, Raid BiS, Type 7/8, and Type 5 item names for an inspect card. Team Gear and Gear T-Level cards show the equipped aug icon and name in each socket.
 
 ### 🛡️ Team Gear
-A grid of everyone on the team. Each row is a gear slot. In the web report, hover an item name for an inspect card that shows currently equipped augs in their sockets. Item names are color-coded:
+A grid of everyone on the team. Each row is a gear slot. In the web report, hover an item name for an inspect card that shows currently equipped augs in their sockets. After the first generate for a team, Team Gear can show a **Changes since** card with gear swaps and missing-count deltas. Item names are color-coded:
 > 🟢 **Green** — newest raid gear
 > 🟡 **Yellow** — close
 > 🟠 **Orange** — last expansion
@@ -68,12 +68,12 @@ Per-class suggestions from the Zarax cheat sheet (Primary / Optional / Filler), 
 ### 👑 Raid BiS (or Group / F2P BiS)
 Under **Gear options**, pick **Raid** (default), **Group**, or **F2P**. Raid mode compares what you are wearing to the **Gear up to** expansion’s raid armor and jewelry. Only items that class can wear are recommended. MAG/BST/NEC keep a pet-focus ear ranked by Enhanced Minion level. Ears also compete with the previous expansion when those score higher (vendor tip uses that expansion’s currency). When one finger wears an Evolver, the free finger gets the best ring and the Evolver finger gets the second-best. The paperdoll uses real item icons (not class/slot labels). Catalog reuses disk cache after the first fetch (usable classes are stored per item).
 
-Enter raid coins on each character card to highlight the best vendor upgrade. When coins cover more than one, those rows show **1st**, **2nd**, **3rd** (best stats per coin first). Evolvers still get a Best in slot pick, but that slot is skipped when spending coins. In the web report, hover an equipped or recommended item for an inspect card. Item pages looked up on EQ Resource are saved after the first fetch and reused until **Help → Clear Cache**.
+In **Raid** mode, enter raid coins on each character card to highlight the best vendor upgrade. When coins cover more than one, those rows show **1st**, **2nd**, **3rd** (best stats per coin first). Evolvers still get a Best in slot pick, but that slot is skipped when spending coins. **Group** and **F2P** hide raid-coin boxes. In the web report, hover an equipped or recommended item for an inspect card. Item pages looked up on EQ Resource are saved after the first fetch and reused until **Help → Clear Cache**.
 
 -# Current raid gear for most slots; ears may use the previous expansion. Hover **Raid BiS** in the web report for the scoring notes.
 
 ### 🪨 Missing Ores
-How many raid-vendor ores (linings, clasps, cloths, etc.) each character still needs for Raid BiS upgrades — same character-column matrix as Missing Runes. Evolver slots show the purple crystal and are excluded from counts and Total. Waist ore is omitted when a T2 ore belt is already equipped. Bag stock is not subtracted (see Unmade Gear). Shown when Raid BiS is on.
+How many raid-vendor ores (linings, clasps, cloths, etc.) each character still needs for Raid BiS upgrades — same character-column matrix as Missing Runes. Evolver slots show the purple crystal and are excluded from counts and Total. Waist ore is omitted when a T2 ore belt is already equipped. Bag stock is not subtracted (see Unmade Gear). Shown in **Raid** mode when Raid BiS is on.
 
 Clicking an item, spell, or Heroic AA achievement name opens **EQ Resource** for more info.
 
@@ -114,6 +114,7 @@ That’s all you do in-game.
 
 **4.** Check the characters you want, then click **Add selected**.
 -# If you play on more than one server, use the **Server** dropdown first.
+-# Each row shows dump age. Ages of 7 days or more are highlighted so you can refresh those files first.
 
 **5.** The left side lists who will be in the report. Drag a name to move it; a gap shows where it will land. You can also use **Up** or **Down**.
 -# The first name becomes the first column.
@@ -130,5 +131,5 @@ Optional:
 
 **8.** Click **Generate Report**.
 > 📁 Saved in **Downloads** as `{Server}_Team Inventory.xlsx` by default (or `{Character}_Team Inventory.xlsx` if you exported only one). Use **Browse…** under **Output folder** to pick a different folder; the file name stays the default.
-> ⏳ The status line names what is running (`Fetching from EQ Resource…`, cached catalogs, item details, icons).
+> ⏳ The status line names what is running (`Fetching from EQ Resource…`, cached catalogs, item details, icons). While a report is running, click **Cancel** to stop it.
 > 🌐 If you chose HTML, it should open in your browser automatically.

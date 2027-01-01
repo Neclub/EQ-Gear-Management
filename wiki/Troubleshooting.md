@@ -39,6 +39,8 @@ File naming rules: [[In-Game Output Files]].
 |---------|------------|
 | “Permission denied” / save failed | Close the workbook in Excel and try again. |
 | Generate Report error dialog | Read the message (it stays until **OK**). Common causes: Excel has the file open, no inventory files, or a network/catalog fetch failed. Details of the last run — including what was served from cache vs fetched from EQ Resource/raidloot, and fetch problems — are in `%LOCALAPPDATA%\EQGM\last_report.log`. |
+| Generate seems stuck or you started it by mistake | Click **Cancel** next to Generate Report. The status line reports that generation was cancelled. |
+| Dump age pills are amber | Those `/outputfile` files are 7 days old or older. Re-run the in-game commands, then generate again. |
 | Stale or wrong catalog / aug / Raid BiS / item-page data after an update | **Help → Clear Cache**, then Generate Report (re-seeds from GitHub, then fetches true misses into `%LOCALAPPDATA%\EQGM\`, including saved item pages). |
 | HTML looks outdated after an update | Regenerate the report. |
 

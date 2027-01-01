@@ -634,7 +634,7 @@
           <div class="cards">
             <article class="card">
               <h4>Team Gear</h4>
-              <p>Equipped items by slot for the whole team. Item names are color-coded by gear tier, using the Gear up to expansion as current, so outdated pieces stand out at a glance. In HTML, hover an item name for an inspect card that shows currently equipped augs in their sockets.</p>
+              <p>Equipped items by slot for the whole team. Item names are color-coded by gear tier, using the Gear up to expansion as current, so outdated pieces stand out at a glance. In HTML, hover an item name for an inspect card that shows currently equipped augs in their sockets. After the first generate for a team, Team Gear can show a Changes since date card with gear swaps and missing-count deltas.</p>
             </article>
             <article class="card">
               <h4>Gear T-Level</h4>
@@ -645,12 +645,12 @@
               <p>Raid craft mats and T1 containers still sitting in bags — visible even when that slot is already geared. Personas that share a name are listed once, without a class. Two of the same mat in that inventory stay as separate rows. Recommended Container links to the EQ Traders page for the container each raid drop goes in (Night of Shadows through Favors of Fortune).</p>
             </article>
             <article class="card">
-              <h4>Raid BiS</h4>
-              <p>Gear-up-to expansion raid T1/T2 armor and jewelry vs what you wear. Only items that class can wear are recommended. MAG/BST/NEC keep a pet-focus ear ranked by Enhanced Minion level. Ears also compete with the previous expansion when those score higher (vendor tip uses that expansion’s currency). When one finger wears an Evolver, the free finger gets the best ring and the Evolver finger gets the second-best. Enter raid coins to highlight the best vendor upgrade. When coins cover more than one, those rows show 1st, 2nd, 3rd (best stats per coin first). Evolvers still show a BiS pick but are skipped for coin spending. Gold nameplate and Character filter. In HTML, hover an equipped or recommended item for an inspect card.</p>
+              <h4>Raid BiS / Group BiS / F2P BiS</h4>
+              <p>Gear-up-to expansion BiS armor and jewelry vs what you wear, using Raid (default), Group, or F2P under Gear options. Raid uses raid T1/T2. Group uses group-content gear. F2P uses the group catalog and skips Prestige items. Only items that class can wear are recommended. MAG/BST/NEC keep a pet-focus ear ranked by Enhanced Minion level. In Raid mode, ears also compete with the previous expansion when those score higher (vendor tip uses that expansion’s currency). When one finger wears an Evolver, the free finger gets the best ring and the Evolver finger gets the second-best. In Raid mode, enter raid coins to highlight the best vendor upgrade. When coins cover more than one, those rows show 1st, 2nd, 3rd (best stats per coin first). Evolvers still show a BiS pick but are skipped for coin spending. Group and F2P hide raid-coin boxes. Gold nameplate and Character filter. In HTML, hover an equipped or recommended item for an inspect card.</p>
             </article>
             <article class="card">
               <h4>Missing Ores</h4>
-              <p>How many raid-vendor ores (linings, clasps, cloths, etc.) each character still needs for Raid BiS upgrades. Same character-column matrix as Missing Runes. Evolver slots show the purple crystal and are excluded from counts and Total. Waist ore is omitted when a T2 ore belt is already equipped. Bag stock is not subtracted (see Unmade Gear). Shown when Raid BiS is on.</p>
+              <p>How many raid-vendor ores (linings, clasps, cloths, etc.) each character still needs for Raid BiS upgrades. Same character-column matrix as Missing Runes. Evolver slots show the purple crystal and are excluded from counts and Total. Waist ore is omitted when a T2 ore belt is already equipped. Bag stock is not subtracted (see Unmade Gear). Shown in Raid mode when Raid BiS is on.</p>
             </article>
           </div>
         </section>
@@ -764,12 +764,12 @@
             <h3>2. In EQGM</h3>
             <ol>
               <li>Download <code>EQGM-install-x.y.z.msi</code> from Releases and run the installer (Windows may ask for administrator permission). Open EQ Gear Management from the Start Menu.</li>
-              <li>Click <strong>EQ Folder</strong>, pick the root of your EverQuest folder (not Logs), and select characters.</li>
+              <li>Click <strong>EQ Folder</strong>, pick the root of your EverQuest folder (not Logs), and select characters. Rows show dump age; ages of 7 days or more are highlighted.</li>
               <li>Optional: drag names in <strong>Team characters</strong> to set column order.</li>
               <li>Optional: under <strong>Expansion</strong>, choose <strong>Gear up to</strong> if you are working on an older expansion (defaults to Favors of Fortune). Under <strong>Gear options</strong>, pick Raid (default), Group, or F2P BiS. F2P skips Prestige gear/augs and Rank 1 spells only. Spells and Achievements follow loaded files; augs and Raid BiS run when inventories are loaded.</li>
               <li>Optional: use the window <strong>Theme</strong> menu (top right) to restyle the setup screen; in the HTML report, the sidebar Theme menu changes that file. Under <strong>Gear tier colors</strong>, click a swatch to change Team Gear / Gear T-Level colors (which tiers land in each color follows Gear options). Choices are saved and still apply the next time you open the app.</li>
               <li>Optional: <strong>Browse…</strong> under Output folder to save somewhere other than Downloads. The file name stays <code>{Server}_Team Inventory.xlsx</code> (or the character name for a single character).</li>
-              <li>Choose Excel, HTML, or Both, then click <strong>Generate Report</strong>.</li>
+              <li>Choose Excel, HTML, or Both, then click <strong>Generate Report</strong>. While a report is running you can click <strong>Cancel</strong>.</li>
             </ol>
             <p class="note">Installed copies can check for updates when they open, or via Help → Check for Updates. Choosing Yes downloads and runs the installer (UAC may appear), then closes EQGM.</p>
           </div>

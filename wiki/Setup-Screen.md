@@ -5,7 +5,7 @@
 # Setup Screen
 
 > [!NOTE]
-> **In short:** load characters on the left, pick **Gear up to** and **Gear options** on the right, choose **Excel** / **HTML** / **Both**, and click **Generate Report**. Every choice here is remembered for next time.
+> **In short:** load characters on the left, pick **Gear up to** and **Gear options** on the right, choose **Excel** / **HTML** / **Both**, and click **Generate Report**. While a report is running, **Cancel** stops it. Every choice here is remembered for next time.
 
 **On this page:** [Layout](#layout) · [Add your files](#add-your-files) · [Manage the roster](#manage-the-roster) · [Expansion](#expansion) · [Gear options](#gear-options) · [Gear tier colors](#gear-tier-colors) · [Output](#output) · [Tips](#tips)
 
@@ -19,7 +19,7 @@ The app uses a **dark HTML interface** with a split-pane setup screen. When HTML
 | **Right (top)** | **Expansion** — **Gear up to** dropdown (defaults to the newest finished expansion); **Gear options** — Raid / Group / F2P BiS catalog (Raid default) |
 | **Right (middle)** | **Gear tier colors**; when inventories are loaded and Gear-up-to is Laurion’s Song or later, **Aug options** (Anniversary augs) and **Advanced weights** |
 | **Right (bottom)** | **Output folder** path and **Browse…**; **Up** / **Down** / **Remove** / **Clear** for the roster |
-| **Footer** | Status line; **Excel** / **HTML** / **Both** output chips; **Generate Report** |
+| **Footer** | Status line; **Excel** / **HTML** / **Both** output chips; **Cancel** while generating; **Generate Report** |
 
 **Theme** (top right, next to Help) restyles this screen. The choice is saved for the next launch. Report colors are chosen in the HTML file. Gear tier colors are separate and stay the same in every theme.
 
@@ -29,7 +29,7 @@ The app uses a **dark HTML interface** with a split-pane setup screen. When HTML
 
 ## Add your files
 
-**EQ Folder** (under the roster) — pick the root of your **EverQuest** folder (not `Logs`); in the picker, check the characters you want (optional **Server** filter), then **Add selected**. Inventory, MissingSpells, and Achievements files are grouped per character.
+**EQ Folder** (under the roster) — pick the root of your **EverQuest** folder (not `Logs`); in the picker, check the characters you want (optional **Server** filter), then **Add selected**. Inventory, MissingSpells, and Achievements files are grouped per character. Each row shows dump age; ages of 7 days or more are highlighted in amber. Hover the age pill for the file’s modified date. The roster uses the same age pills.
 
 ## Manage the roster
 
@@ -75,7 +75,7 @@ Details for each report type: [[Gear]], [[Spells]], [[Augs]], [[Quests and Achie
 - Use **Browse…** to pick another folder. The file name is always the default above; it updates if you change which server/characters are loaded.
 - **Excel** / **HTML** / **Both** chips next to **Generate Report** — choose workbook only, HTML only, or both (default **Both**). The choice is remembered for next time.
 
-Click **Generate Report** — when HTML is included, the saved `.html` file opens in your default browser. The setup screen stays open. If export fails, an error dialog stays on screen until you click **OK**. Each run overwrites `%LOCALAPPDATA%\EQGM\last_report.log` with status, files, options, cache vs website fetches, warnings, fetch problems, and errors.
+Click **Generate Report** — when HTML is included, the saved `.html` file opens in your default browser. The setup screen stays open. While a report is running, **Cancel** appears next to Generate Report; click it to stop the run. If export fails, an error dialog stays on screen until you click **OK**. Each run overwrites `%LOCALAPPDATA%\EQGM\last_report.log` with status, files, options, cache vs website fetches, warnings, fetch problems, timings, and errors.
 
 If Excel already has the file open, the app saves as `Team Inventory_1.xlsx`, etc.
 

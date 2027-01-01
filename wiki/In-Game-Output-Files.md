@@ -18,7 +18,7 @@ On each character, run these chat commands in EverQuest:
 | `/outputfile missingspells` | Missing spells file (`*-MissingSpells.txt`) |
 | `/outputfile achievements` | Achievement file (`*-Achievements.txt`) |
 
-EQ writes the files to the root of your **EverQuest** folder (not `Logs`). Point **EQ Folder** at that folder — each character needs their own inventory file; add spell and/or achievement files when you want those tabs.
+EQ writes the files to the root of your **EverQuest** folder (not `Logs`). Point **EQ Folder** at that folder — each character needs their own inventory file; add spell and/or achievement files when you want those tabs. Dump rows show how old each file is; ages of 7 days or more are highlighted so you can refresh before generating.
 
 ---
 

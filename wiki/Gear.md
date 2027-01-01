@@ -98,7 +98,7 @@ Needs a network connection the first time (seeds catalogs/icons from the shared 
 
 ## Missing Ores
 
-*(shown with Raid BiS when inventories are loaded)*
+*(shown in Raid mode when inventories are loaded)*
 
 Character × ore matrix of the Gear-up-to expansion’s **raid vendor ores** (Fractured linings, clasps, fasteners, polishing cloths, etc.) still needed for **Raid BiS** upgrades — same layout idea as Missing Runes. Each upgrade or empty scored slot whose BiS maps to a vendor ore adds 1 to that ore’s count. Paired slots (wrists, ears, fingers) share one ore row and can count up to 2. Already-BiS slots and T1 finished vendor items / Diminished containers are omitted. **Waist:** if a T2 ore belt is already equipped, the belt-buckle ore is omitted (belt effect is a personal choice; the ore is already spent).
 

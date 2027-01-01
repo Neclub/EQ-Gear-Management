@@ -11,7 +11,7 @@
 
 When **HTML** or **Both** is selected next to **Generate Report** (default **Both**), the app saves `{prefix}_Team_Inventory.html` next to the Excel path stem (e.g. `Bristlebane_Team_Inventory.html`). HTML-only mode writes that file without creating a workbook. The `.html` opens in your default browser when generation finishes; you can also double-click it later in Chrome, Edge, Firefox, etc.
 
-HTML reports show the EQGM version and character count under **Team Inventory Report** in the sidebar. Hover **Team Inventory Report** for the generation date (for example `Generated 2026-12-12`).
+HTML reports show the EQGM version and character count under **Team Inventory Report** in the sidebar. Hover **Team Inventory Report** for the generation date (for example `Generated 2026-12-12`). Character filter chips include each inventory dump time; dumps 7 days or older are marked stale. After the first generate for a team, **Team Gear** can show a **Changes since YYYY-MM-DD** card with gear swaps and missing-count deltas.
 
 ---
 
@@ -27,7 +27,7 @@ HTML reports show the EQGM version and character count under **Team Inventory Re
 
 Same sections as Excel (omitted when empty, same rules as the workbook), grouped in the sidebar:
 
-- **Gear** — Team Gear, Gear T-Level, Raid BiS, Missing Ores, Unmade Gear → [[Gear]]
+- **Gear** — Team Gear, Gear T-Level, Raid / Group / F2P BiS, Missing Ores (Raid mode), Unmade Gear → [[Gear]]
 - **Spells** — Missing Spells, Missing Useful Spells, Missing Runes, Rune Inventory → [[Spells]]
 - **Augs** — Type 7/8 Augs, Type 5 Augs, Type 18/19 Augs (included when inventories are loaded) → [[Augs]]
 - **Quests & Achievements** — Missing Collections, Quests, Raid Achievements, Hunters, Slayer, Tradeskills, Heroic AA, Achievement Summary → [[Quests and Achievements]]
@@ -38,7 +38,7 @@ Same sections as Excel (omitted when empty, same rules as the workbook), grouped
 
 | Control | Where | What it does |
 |---------|-------|----------------|
-| **Character filter** (chips) | Sidebar | Multi-select filter for gear columns, table rows, and Heroic AA totals. Toggle any combination of characters/personas; **All** clears the filter. Chips sit in a two-column grid and show the character name and class when known. Unselected chips dim only while a filter is active |
+| **Character filter** (chips) | Sidebar | Multi-select filter for gear columns, table rows, and Heroic AA totals. Toggle any combination of characters/personas; **All** clears the filter. Chips sit in a two-column grid and show the character name and class when known. Hover a chip for the inventory dump time. Unselected chips dim only while a filter is active |
 | **Search** | Toolbar | Filters the active section (keeps keyboard focus while typing) |
 | **Visible slots** | Toolbar (gear tabs) | All / Visible / Non-visible — replaces the old Visibility column in HTML |
 | **Character** dropdown | Toolbar (table tabs, Type 7/8 Augs, Type 5 Augs, and Raid BiS) | Filter Missing Spells, Missing Useful Spells, Raid Achievements, Hunters, Slayer, Tradeskills, Missing Collections, Quests, etc. to one character; on **Type 5 Augs** / **Type 7/8 Augs** / **Raid BiS**, filter to one persona |

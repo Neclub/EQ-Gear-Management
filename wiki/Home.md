@@ -34,7 +34,7 @@
   <tr>
     <td width="50%" valign="top">
       <h3>Gear</h3>
-      Team Gear and Gear T-Level grids color-coded by tier, a <b>Raid BiS</b> paperdoll with upgrade picks and a raid-coin <b>Best Purchase</b> planner, <b>Missing Ores</b>, and <b>Unmade Gear</b> with the right tradeskill container for each drop.
+      Team Gear and Gear T-Level grids color-coded by tier, a <b>Raid / Group / F2P BiS</b> paperdoll with upgrade picks, a raid-coin <b>Best Purchase</b> planner in Raid mode, <b>Missing Ores</b> in Raid mode, and <b>Unmade Gear</b> with the right tradeskill container for each drop.
       <br><br><a href="https://github.com/Neclub/EQ-Gear-Management/wiki/Gear">Read the Gear guide →</a>
     </td>
     <td width="50%" valign="top">
@@ -63,17 +63,18 @@
 |:-:|------|---------|
 | **1** | **Install** | Download **`EQGM-install-x.y.z.msi`** from [Releases](https://github.com/Neclub/EQ-Gear-Management/releases/latest) and run it. It installs to Program Files and adds a Start Menu shortcut (Desktop icon optional). No Python needed. |
 | **2** | **Dump your files** | On each character, type `/outputfile inventory` in EQ chat. Add `/outputfile missingspells` and `/outputfile achievements` for the spell and achievement tabs. → [[In-Game Output Files]] |
-| **3** | **Generate** | Open EQGM, click **EQ Folder**, pick your EverQuest folder, choose your characters, and click **Generate Report**. → [[Getting Started]] |
+| **3** | **Generate** | Open EQGM, click **EQ Folder**, pick your EverQuest folder, choose your characters, and click **Generate Report**. Cancel if you need to stop a run. Dump ages of 7 days or more are highlighted. → [[Getting Started]] |
 
 <p align="center">
   <img src="https://neclub.github.io/EQ-Gear-Management/img/eqgm-setup.png" alt="EQ Gear Management setup screen" width="720">
 </p>
 
-## What's new in 1.35.25
+## What's new in 1.35.26
 
-- **Equipped augs on gear inspect cards** — HTML Team Gear and Gear T-Level hover cards show the equipped aug icon and name in the matching socket. Raid BiS cards keep empty catalog sockets. Change advice stays in the Augs sections. → [HTML Report](https://github.com/Neclub/EQ-Gear-Management/wiki/HTML-Report)
-- **Type 7/8 and Type 5 inspect cards** — hover Current, Upgrade to, Need to farm, Ranked reference, equipped, or Recommended aug names for an inspect card. Aug cards show **Fits sockets:** instead of gear socket wells. → [Augs](https://github.com/Neclub/EQ-Gear-Management/wiki/Augs)
-- **R1 vendor lists** — packaged LS / NoS / SoR / ToB vendor JSON drops non-gear rows and matches `Commander's Mask` without a double space.
+- **Cancel generate** — while a report is running, **Cancel** stops it. A second Generate click is ignored until the current run finishes. → [Setup Screen](https://github.com/Neclub/EQ-Gear-Management/wiki/Setup-Screen)
+- **Stale dump warnings** — the folder picker and roster show how old each `/outputfile` dump is. Ages of 7 days or more are highlighted so you can refresh files before generating. → [Getting Started](https://github.com/Neclub/EQ-Gear-Management/wiki/Getting-Started)
+- **HTML Changes card** — after the first generate for a team, Team Gear can show **Changes since YYYY-MM-DD** with gear swaps and missing-count deltas. → [Gear](https://github.com/Neclub/EQ-Gear-Management/wiki/Gear)
+- **Group / F2P BiS** — Raid, Group, and F2P are supported catalogs. Group and F2P hide raid-coin boxes and omit Missing Ores. → [Gear](https://github.com/Neclub/EQ-Gear-Management/wiki/Gear#raid-bis--group-bis--f2p-bis)
 
 Full history: [changelog](https://neclub.github.io/EQ-Gear-Management/changelog.html).
 
@@ -91,7 +92,7 @@ Installed copies check GitHub Releases when they open. If a newer version is out
 | [[Getting Started]] | Requirements, install, EQ Folder, generate Excel / HTML / Both |
 | [[In-Game Output Files]] | `/outputfile` commands, file naming, personas, SpellData / AchievementData folders |
 | [[Setup Screen]] | Roster, Expansion / Gear up to, Gear options (Raid / Group / F2P), Theme, gear tier colors, output format |
-| [[Gear]] | Team Gear, Gear T-Level, Unmade Gear, Raid BiS, Missing Ores |
+| [[Gear]] | Team Gear, Gear T-Level, Unmade Gear, Raid / Group / F2P BiS, Missing Ores |
 | [[Spells]] | Missing Runes, Missing Spells, Useful Spells, Rune Inventory |
 | [[Augs]] | Type 7/8, Type 5, Type 18/19 |
 | [[Quests and Achievements]] | Collections, Quests, Raid Achievements, Hunters, Slayer, Tradeskills, Heroic AA, Summary |

@@ -5,6 +5,8 @@ All notable changes to EQ Gear Management (EQGM) are documented here. Version nu
 
 ## [Unreleased]
 
+## [1.35.26] - 2027-01-01
+
 ### Added
 
 - **Windows pytest CI:** GitHub Actions runs the unit tests on pushes to `main` and `improvements/**`, and on pull requests. Pushing `main` still does not build installers.
@@ -22,7 +24,7 @@ All notable changes to EQ Gear Management (EQGM) are documented here. Version nu
 
 ### Docs
 
-- **README / wiki / product page / Discord:** Group and F2P gear options are documented as supported catalogs; HTML Team Gear notes the Changes card.
+- **README / wiki / product page / User Manual / Discord:** Cancel during generate, stale dump age warnings, HTML Changes card, and Group / F2P as supported BiS catalogs.
 
 ## [1.35.25] - 2026-12-28
 

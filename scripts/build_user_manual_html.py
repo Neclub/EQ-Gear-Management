@@ -191,15 +191,17 @@ def build_body() -> str:
             ol(
                 [
                     "Open EQ Gear Management.",
-                    "Click <strong>EQ Folder</strong> and pick the root of your EverQuest folder; select characters.",
+                    "Click <strong>EQ Folder</strong> and pick the root of your EverQuest folder; select characters. "
+                    "Each row shows dump age; ages of 7 days or more are highlighted.",
                     "Drag names in <strong>Team characters</strong> to set column order if you want.",
                     "Choose <strong>Gear up to</strong> under Expansion if you are working on an older expansion "
-                    "(defaults to Favors of Fortune).",
+                    "(defaults to Favors of Fortune). Under <strong>Gear options</strong>, pick Raid (default), "
+                    "Group, or F2P BiS.",
                     "Optionally customize <strong>Gear tier colors</strong> and <strong>Theme</strong>.",
                     "Use <strong>Browse…</strong> under Output folder to pick where to save. The file is always "
                     "named <code>{Server}_Team Inventory.xlsx</code> (or <code>{Character}_…</code> for one character).",
                     "Choose <strong>Excel</strong>, <strong>HTML</strong>, or <strong>Both</strong>, then click "
-                    "<strong>Generate Report</strong>.",
+                    "<strong>Generate Report</strong>. While a report is running you can click <strong>Cancel</strong>.",
                 ]
             )
             + p(
@@ -227,7 +229,7 @@ def build_body() -> str:
                 ["Area", "Contents"],
                 [
                     ["Left", "Team characters roster with class icons; EQ Folder below the list"],
-                    ["Right (top)", "Expansion — Gear up to dropdown"],
+                    ["Right (top)", "Expansion — Gear up to dropdown; Gear options — Raid / Group / F2P BiS"],
                     [
                         "Right (middle)",
                         "Gear tier colors; Aug options / Advanced weights when inventories are loaded "
@@ -237,7 +239,7 @@ def build_body() -> str:
                         "Right (bottom)",
                         "Output folder and Browse…; Up / Down / Remove / Clear",
                     ],
-                    ["Footer", "Status line; Excel / HTML / Both chips; Generate Report"],
+                    ["Footer", "Status line; Excel / HTML / Both chips; Cancel while generating; Generate Report"],
                 ],
             )
             + p(
@@ -258,11 +260,20 @@ def build_body() -> str:
                 "<strong>Include Anniversary augs</strong> (off by default) and <strong>Advanced weights</strong> "
                 "(single-character roster)."
             )
-            + h(3, "5.3 Output &amp; tips")
+            + h(3, "5.3 Gear options")
+            + p(
+                "Choose Raid (default), Group, or F2P "
+                "for BiS recommendations. Raid uses raid T1/T2 armor and jewelry. Group uses the shared "
+                "group catalogs. F2P uses those catalogs but skips Prestige items and lists Rank 1 spells only. "
+                "Group and F2P hide raid-coin boxes and omit Missing Ores."
+            )
+            + h(3, "5.4 Output &amp; tips")
             + ul(
                 [
                     "Default save: <code>Downloads\\{Server}_Team Inventory.xlsx</code>.",
                     "Output format choice is remembered.",
+                    "Dump ages of 7 days or more are highlighted in the folder picker and roster.",
+                    "While a report is running, <strong>Cancel</strong> stops it.",
                     "If export fails, details are in <code>%LOCALAPPDATA%\\EQGM\\last_report.log</code>.",
                     "Whole raid in one folder works — everyone copies output files into the same directory.",
                     "SpellData / AchievementData subfolders are found automatically.",
@@ -287,6 +298,8 @@ def build_body() -> str:
                     "Colors show tier bucket — same rules as Gear T-Level.",
                     "Evolver bucket (purple by default) = Evolver special augment slot.",
                     "HTML inspect cards show currently equipped aug icon and name in each filled socket.",
+                    "After the first generate for a team, HTML Team Gear can show a "
+                    "<strong>Changes since YYYY-MM-DD</strong> card with gear swaps and missing-count deltas.",
                 ]
             )
             + h(3, "6.2 Gear T-Level")
@@ -332,9 +345,11 @@ def build_body() -> str:
                 "Craft mats and T1 containers still in General bags. Personas sharing a name are listed once "
                 "without a class. Duplicate mats stay as separate rows. Bag stock is not subtracted from Missing Ores."
             )
-            + h(3, "6.4 Raid BiS")
+            + h(3, "6.4 Raid BiS / Group BiS / F2P BiS")
             + p(
-                "Raid T1/T2 armor and jewelry for the selected Gear up to expansion vs equipped gear, "
+                "Gear options chooses the catalog. Raid uses T1/T2 armor and jewelry for the selected "
+                "Gear up to expansion vs equipped gear. Group uses group-content gear. F2P uses the group "
+                "catalog and skips Prestige items. All catalogs are "
                 "scored with class/slot weights. Only items that class can wear are recommended. "
                 "MAG/BST/NEC keep a pet-focus ear ranked by Enhanced Minion. Ears also compete with the "
                 "previous expansion when those score higher (vendor tip uses that expansion’s currency). "
@@ -346,8 +361,8 @@ def build_body() -> str:
                 [
                     "<strong>Waist:</strong> HTML dropdown of three best raid belts (Overdrive Punch, "
                     "Treaded Boon of Potential, Crippling Slicer). Excel shows the class-weighted default.",
-                    "<strong>Raid coins (HTML):</strong> enter coins to highlight Best Purchase; multiple "
-                    "affordable upgrades rank as 1st / 2nd / 3rd by stats per coin.",
+                    "<strong>Raid coins (HTML, Raid mode):</strong> enter coins to highlight Best Purchase; multiple "
+                    "affordable upgrades rank as 1st / 2nd / 3rd by stats per coin. Group and F2P hide raid-coin boxes.",
                     "<strong>HTML:</strong> paperdoll (green = already BiS, gold = upgrade) plus scored-slot table.",
                     "<strong>Excel:</strong> current item, recommended item, tier, vendor cost, stat changes.",
                 ]
@@ -355,7 +370,8 @@ def build_body() -> str:
             + h(3, "6.5 Missing Ores")
             + p(
                 "Character × ore matrix of raid-vendor ores still needed for Raid BiS upgrades. "
-                "Evolver slots are excluded from counts. Waist ore is omitted when a T2 ore belt is already equipped."
+                "Evolver slots are excluded from counts. Waist ore is omitted when a T2 ore belt is already equipped. "
+                "Shown in Raid mode only."
             ),
         )
     )
@@ -491,12 +507,15 @@ def build_body() -> str:
             + ul(
                 [
                     "<strong>Sidebar:</strong> Theme menu, collapsible Gear / Spells / Augs / Quests &amp; "
-                    "Achievements groups, Character filter chips. Use the panel button left of the title "
+                    "Achievements groups, Character filter chips. Hover a chip for the inventory dump time. "
+                    "Use the panel button left of the title "
                     "banner to hide or show the sidebar (remembered in the browser).",
                     "<strong>Toolbar:</strong> Search, Visible slots, Character / Expansion / Zone / Event / "
                     "Rune type / Sort filters as appropriate per section.",
                     "Empty sections are omitted (same rules as Excel). Filtered-empty views show a clearer empty state.",
                     "Hover a Team Gear name, T-code, Raid BiS item, Type 7/8 Current / Upgrade to / Need to farm / Ranked reference aug, or Type 5 equipped / Recommended name for an inspect card. Team Gear and Gear T-Level cards show equipped augs in their sockets.",
+                    "After the first generate for a team, Team Gear can show a Changes since YYYY-MM-DD card "
+                    "with gear swaps and missing-count deltas.",
                     "If HTML looks outdated after an app update, regenerate the report.",
                 ]
             ),
@@ -572,6 +591,14 @@ def build_body() -> str:
                         "Read the dialog; check <code>last_report.log</code> for details.",
                     ],
                     [
+                        "Generate seems stuck or started by mistake",
+                        "Click Cancel next to Generate Report.",
+                    ],
+                    [
+                        "Dump age pills are amber",
+                        "Those output files are 7 days old or older. Re-run the in-game commands, then generate again.",
+                    ],
+                    [
                         "Stale catalog / aug / Raid BiS data",
                         "Help → Clear Cache, then Generate Report.",
                     ],
@@ -595,9 +622,10 @@ def build_body() -> str:
             p("All user settings and caches live under <code>%LOCALAPPDATA%\\EQGM\\</code>, including:")
             + ul(
                 [
-                    "Last Gear up to, Theme, output format, and Gear tier colors",
+                    "Last Gear up to, Theme, output format, Gear options, and Gear tier colors",
                     "Catalog and item-page caches",
                     "<code>last_report.log</code> from the most recent Generate Report",
+                    "<code>report_snapshots\\</code> used for the HTML Changes since card",
                 ]
             )
             + p("These persist across installs and upgrades. Uninstall does not remove this folder."),

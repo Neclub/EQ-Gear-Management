@@ -45,11 +45,11 @@ If a newer GitHub Release exists, a popup asks whether to install it. **Yes** do
   <img src="https://neclub.github.io/EQ-Gear-Management/img/eqgm-setup.png" alt="EQ Gear Management setup screen" width="720">
 </p>
 
-1. **Load characters** — click **EQ Folder**, pick the root of your EverQuest folder, and select which characters to import.
+1. **Load characters** — click **EQ Folder**, pick the root of your EverQuest folder, and select which characters to import. Each row shows dump age; ages of 7 days or more are highlighted so you can refresh the files first.
 2. **Set the order** — drag names in **Team characters** to set column order if you want.
 3. **Pick your target** — choose **Gear up to** under **Expansion** if you are working on an older expansion (defaults to Favors of Fortune). Under **Gear options**, pick **Raid** (default), **Group**, or **F2P** BiS. F2P skips Prestige items and lists Rank 1 spells only.
 4. **Make it yours** *(optional)* — under **Gear tier colors**, click a swatch to customize Team Gear / Gear T-Level colors; they persist the next time you open the app. **Browse…** under **Output folder** picks where to save; the file is always named `{Server}_Team Inventory.xlsx` (or `{Character}_…` for a single character).
-5. **Generate** — choose **Excel**, **HTML**, or **Both**, then click **Generate Report**.
+5. **Generate** — choose **Excel**, **HTML**, or **Both**, then click **Generate Report**. While a report is running, click **Cancel** to stop it.
 
 The first generate (and the first one after **Clear Cache**) may briefly download the shared catalog cache from GitHub, then only fetches true misses from EQ Resource / raidloot. Item pages are saved after the first lookup, so later runs are faster.
 
