@@ -81,9 +81,9 @@ Discovery: `team_report.discover_*`, `missing_spells.split_input_paths` / `disco
 5. **Resolve class** from chest item / overrides (`slot2_augs.chest_class`) when missing from filename.
 6. **Resolve gear T-levels** from EQ Resource (`slot2_augs.eqresource_gear_tier`).
 7. **Apply column order** from settings / GUI roster.
-8. **Build optional reports** (flags): spells, useful spells, achievements, unmade gear, rune inventory, Type 7/8 (`slot2`), Type 5, Type 18/19, Raid BiS, HTML item-inspect cards.
+8. **Build optional reports** (flags): spells, useful spells, achievements, unmade gear, rune inventory, Type 7/8 (`slot2`), Type 5, Type 18/19, Raid BiS, HTML item-inspect cards. Independent local builders run concurrently.
 9. **Cap** each report to target expansion and older (`expansion_cap.py`).
-10. Return `ExportBundle` → writers → optional `release_export_memory()` (GC).
+10. Return `ExportBundle` → writers → optional `release_export_memory()` (GC). GUI generate can be cancelled; a second generate while one is running is rejected.
 
 ### 3.3 Outputs
 
@@ -92,7 +92,7 @@ Discovery: `team_report.discover_*`, `missing_spells.split_input_paths` / `disco
 | Excel | `excel_export.write_team_workbook` | `{Server}_Team Inventory.xlsx` |
 | HTML | `html_export.write_team_html` | `{Server}_Team_Inventory.html` (paired via `output_paths.html_path_for_workbook`) |
 
-Last-run diagnostics: `%LOCALAPPDATA%\EQGM\` generate log (`generate_log.py`).
+Last-run diagnostics: `%LOCALAPPDATA%\EQGM\` generate log (`generate_log.py`), including target expansion, gear mode, and per-stage **Timings**. HTML writers also compare the new team snapshot with the previous run (`report_diff.py`) and, when something changed, embed a **Changes since** card in Team Gear.
 
 ---
 
@@ -135,7 +135,8 @@ Grouped like the HTML sidebar / Excel sheets.
 ### HTML-only polish
 
 - **Item inspect cards** — `item_inspect.py` (hover cards for Team Gear / T-Level / Raid BiS, plus Type 7/8 Current / Upgrade to / Need to farm / Ranked reference augs and Type 5 equipped / Recommended names when HTML is requested). Extra IDs from those aug sections and from equipped augs merge into `REPORT.itemCards`. Team Gear and Gear T-Level cards for a currently worn item fill socket wells with the equipped aug icon and name (`dumpSlot` from `getAugs` / item-socket cache, plus leftover dump slots for ornament and Evolver holes). Raid BiS cards keep empty catalog sockets. Aug pages parse `Augmentation`, `Lore Equipped`, and `fits in slot types`. Aug inspect cards show **Fits sockets:** instead of gear socket wells.
-- Template: `data/team_report.html` with embedded JSON (`/*__REPORT_JSON__*/`).
+- Template: `package_data.render_team_report_template()` stitches `data/report/` (`shell.html`, `base.css`, `themes.css`, `js/*.js`) into one self-contained file with embedded JSON (`/*__REPORT_JSON__*/`).
+- Dump freshness: inventory files older than `STALE_DUMP_DAYS` (7) show amber age pills in the folder picker / roster and a stale chip in the HTML character tooltip.
 
 ---
 
@@ -148,9 +149,9 @@ Grouped like the HTML sidebar / Excel sheets.
 | `__main__.py` | Delegates to CLI |
 | `cli.py` | Argparse; `generate_workbook` → bundle → Excel/HTML |
 | `web_gui.py` | Creates PyWebView window, binds `WebApi` |
-| `web_api.py` | JS↔Python API: folder pick, generate, themes, updates, clear cache, weights |
+| `web_api.py` | JS↔Python API: folder pick, generate, cancel, themes, updates, clear cache, weights |
 | `web_bridge.py` | `setup.html` file URL, window defaults, logo data URI |
-| `data/gui/` | `setup.html`, `setup.js`, `shared.css`, `themes.css`, `class_visuals.js` |
+| `data/gui/` | `setup.html`, `setup_core.js`, `setup_roster.js`, `setup_options.js`, `setup_generate.js`, `setup.js`, `shared.css`, `themes.css`, `class_visuals.js` |
 
 ### Core parse & team model
 
@@ -170,9 +171,11 @@ Grouped like the HTML sidebar / Excel sheets.
 | `export_bundle.py` | **Central orchestrator** + `ExportBundle` |
 | `excel_export.py` | Workbook sheet order and writers |
 | `html_export.py` | Single-file HTML + nav groups |
-| `excel_theme.py` | Dark workbook styling, tier colors, expansion-aware fills |
+| `report_diff.py` | Team snapshot + HTML progress diff against the previous matching run |
+| `excel_theme.py` | Dark workbook styling, tier colors, expansion-aware fills (ContextVar per export) |
 | `output_paths.py` | Default filenames / HTML sibling path |
-| `character_column_order.py` | **Settings store** (`settings.json`) + column roster |
+| `settings_store.py` | Atomic, lock-guarded `settings.json` reads/writes with mtime cache |
+| `character_column_order.py` | Column roster stored in `settings.json` |
 
 ### Expansions & caps
 
@@ -187,7 +190,7 @@ Grouped like the HTML sidebar / Excel sheets.
 
 | Module | Role |
 |--------|------|
-| `http_fetch.py` | HTTPS allowlist: `*.eqresource.com`, `raidloot.com` |
+| `http_fetch.py` | HTTPS allowlist (`*.eqresource.com`, `raidloot.com`), keep-alive pooling, and bounded retries for transient failures |
 | `eqresource_item_page.py` | Item page fetch + AppData `item_pages/` |
 | `prebuilt_cache.py` | Seed/merge from **EQGM-Web** GitHub Release `eqgm-cache.zip` (published by EQ Item Scraper) |
 | `slot2_augs/paths.py` | AppData root, cache filename allowlist, clear caches |
@@ -212,7 +215,7 @@ Notable files under `src/inventory_parser/data/`:
 - Spells: `spell_rune_*.json`, `spell_expansions_121_130.json`, `spell_catalogs/*.json`, `useful_spells.json`
 - Augs: `weights/*.json`, `type18_cheat_sheet.json`
 - Achievements: `collection_drops.json`, `heroic_aas.json`
-- HTML shell: `team_report.html`
+- HTML report partials: `report/shell.html`, `report/base.css`, `report/themes.css`, `report/js/*.js`
 - GUI: `gui/*`
 
 Assets: `src/inventory_parser/assets/` (icons, etc.).
@@ -233,6 +236,7 @@ Assets: `src/inventory_parser/assets/` (icons, etc.).
 | `item_pages/` | Cached EQ Resource item HTML |
 | `prebuilt_cache_meta.json` | Last EQGM-Web seed metadata |
 | `group_bis_catalog.json` / `group_bis_catalog_{slug}.json` | Per-expansion Group BiS catalogs (F2P filters out Prestige) |
+| `report_snapshots/` | Compact per-team snapshots (capped at 20) used for the HTML Changes card |
 | Generate log | Written by `generate_log.py` after CLI/GUI runs |
 
 **Clear Cache** (GUI) deletes catalog/icon/item-page caches; it does **not** wipe `settings.json` or weight overrides.
@@ -298,7 +302,7 @@ Both share `build_export_bundle` and the same writers. Prefer fixing bugs in the
 | `installer/EQGM.wixproj` + `installer/EQGM.wxs` | WiX v6 (via `.NET SDK` `dotnet build`) → `EQGM-install-x.y.z.msi` (preferred by in-app updater; silently removes legacy Inno install before copying files; keep 3-part `x.y.z` within MSI `ProductVersion` bounds) |
 | `installer/EQGM.iss` | Inno Setup 6 → `EQGM-install-x.y.z.exe` (transitional fallback for older `1.35.x` clients) |
 | `publish_release.bat` | After clean tree + pushed source: build installers, `gh release create` with both `.msi` and `.exe` |
-| `.github/workflows/` | Discord notify on release / test notify — **not** installer CI on push to `main` |
+| `.github/workflows/` | Discord notify on release / test notify, plus `ci.yml` pytest on Windows for pushes and pull requests — **not** installer CI on push to `main` |
 
 **Publish sequence** (also in `.cursor/rules/publish-new-build.mdc`): bump `__version__` → changelog → docs/wiki/Pages → tests → push `main` (+ wiki repo if needed) → **then** `publish_release.bat`. Do not commit `dist/`. Do not treat `git push` alone as a release.
 
@@ -347,8 +351,9 @@ Maintainer tooling in this repo: `scripts/` convert helpers and user-manual buil
 | Change Type 7/8 scoring | `slot2_augs/weights.py`, `data/weights/`, `slot2_augs/compare.py` |
 | Change Raid BiS scoring / slots | `raid_bis/compare.py`, `raid_bis/models.py`, `raid_bis/catalog.py` |
 | Add Gear-up-to expansion | `Expansion Update Plan/` + EQ Item Scraper + `target_expansion.py` + bundled JSON copy |
-| Change setup UI | `data/gui/setup.html` + `setup.js` + `web_api.py` |
-| Change themes | `appearance.py`, `data/gui/themes.css` |
+| Change setup UI | `data/gui/setup.html` + split `setup_*.js` / `setup.js` + `web_api.py` |
+| Change HTML report UI | `data/report/` partials assembled by `render_team_report_template()` |
+| Change themes | `appearance.py`, `data/gui/themes.css`, `data/report/themes.css` |
 | Change AppData cache names | `slot2_augs/paths.py` **and** EQGM-Web `cache/` allowlist |
 | Bump version / ship | Publish-new-build rule → `publish_release.bat` |
 

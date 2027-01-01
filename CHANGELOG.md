@@ -5,6 +5,25 @@ All notable changes to EQ Gear Management (EQGM) are documented here. Version nu
 
 ## [Unreleased]
 
+### Added
+
+- **Windows pytest CI:** GitHub Actions runs the unit tests on pushes to `main` and `improvements/**`, and on pull requests. Pushing `main` still does not build installers.
+- **Cancelable generate:** the GUI **Cancel** button stops a running report. A second Generate click while one is running is rejected.
+- **Stale dump warnings:** folder-picker and roster rows show dump age, with amber highlighting after 7 days. HTML character chips include the inventory dump time.
+- **HTML progress diff:** after the first generate for a team, Team Gear can show a **Changes since YYYY-MM-DD** card with gear swaps and missing-count deltas. Snapshots live under `%LOCALAPPDATA%\EQGM\report_snapshots\` (capped at 20).
+- **Generate timings:** `last_report.log` records target expansion, gear mode, and per-stage timings.
+
+### Changed
+
+- **Settings store:** `settings.json` is written atomically behind a lock and reused from an mtime cache. Excel theme/expansion state is isolated per export thread.
+- **Report speed:** HTTPS keep-alive and transient retries, in-memory item-cache reuse, parallel item/aug/icon hydration, concurrent local report builders, and concurrent Excel+HTML writers in Both mode.
+- **Group / F2P BiS:** Raid vendor coins and Missing Ores stay Raid-only. Group and F2P reports show guidance instead of raid-coin controls.
+- **Frontend modules:** the HTML report is assembled from `data/report/` partials; the setup GUI loads split `setup_*.js` files. The exported HTML remains a single self-contained file.
+
+### Docs
+
+- **README / wiki / product page / Discord:** Group and F2P gear options are documented as supported catalogs; HTML Team Gear notes the Changes card.
+
 ## [1.35.25] - 2026-12-28
 
 ### Added
