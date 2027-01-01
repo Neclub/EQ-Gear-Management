@@ -431,6 +431,26 @@ def build_tier_code_colors(
     return colors
 
 
+def build_tier_code_buckets(
+    *, target_expansion: str | None = None, gear_mode: str | None = None
+) -> dict[str, str]:
+    """Map every known tier code (plus Evolver / ???) to semantic bucket keys."""
+    from inventory_parser.evolver import EVOLVER_GAP_LABEL
+    from inventory_parser.gear_tiers import GEAR_TIERS_NEWEST_FIRST, UNKNOWN_TIER_LABEL
+
+    def _bucket(code: str) -> str:
+        return tier_bucket_key(
+            code, target_expansion=target_expansion, gear_mode=gear_mode
+        )
+
+    buckets = {tier.code: _bucket(tier.code) for tier in GEAR_TIERS_NEWEST_FIRST}
+    buckets[EVOLVER_GAP_LABEL] = "evolver"
+    buckets[UNKNOWN_TIER_LABEL] = _bucket(UNKNOWN_TIER_LABEL)
+    # Anniversary stays in the map even when it is not yellow for this target.
+    buckets["ANI27"] = _bucket("ANI27")
+    return buckets
+
+
 def tier_bucket_legend_rows(
     *, target_expansion: str | None = None, gear_mode: str | None = None
 ) -> tuple[tuple[PatternFill, str], ...]:

@@ -928,7 +928,6 @@ def test_html_section_present(tmp_path: Path):
         for slot in ch.get("slots") or []
     )
     assert "Forgotten Ruined Coin" in html
-    assert "Most upgrades" not in html
 
 
 def test_parse_item_page_effect():

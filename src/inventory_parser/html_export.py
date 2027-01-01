@@ -33,7 +33,13 @@ from inventory_parser.excel_export import (
     RUNE_INVENTORY_SHEET_NAME,
     UNMADE_GEAR_SHEET_NAME,
 )
-from inventory_parser.excel_theme import GEAR_SET_FILLS, SPELL_TIER_COLORS, build_gear_legend, build_tier_code_colors
+from inventory_parser.excel_theme import (
+    GEAR_SET_FILLS,
+    SPELL_TIER_COLORS,
+    build_gear_legend,
+    build_tier_code_buckets,
+    build_tier_code_colors,
+)
 from inventory_parser.export_bundle import ExportBundle
 from inventory_parser.items import EQRESOURCE_ITEM_URL, EquippedItem
 from inventory_parser.rune_inventory import RuneInventoryReport
@@ -997,6 +1003,9 @@ def serialize_report(bundle: ExportBundle) -> dict:
             "theme": {
                 "gearSets": GEAR_SET_FILLS,
                 "tierCodes": build_tier_code_colors(
+                    target_expansion=target, gear_mode=gear_mode
+                ),
+                "tierBuckets": build_tier_code_buckets(
                     target_expansion=target, gear_mode=gear_mode
                 ),
                 "spellTiers": SPELL_TIER_COLORS,

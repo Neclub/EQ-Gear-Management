@@ -14,6 +14,7 @@ from inventory_parser.excel_theme import (
     TIER_COLOR_ORANGE,
     TIER_COLOR_RED,
     TIER_COLOR_YELLOW,
+    build_tier_code_buckets,
     build_tier_code_colors,
     spell_tier_fill,
     tier_code_fill,
@@ -170,3 +171,98 @@ def test_fof_target_color_buckets() -> None:
         assert colors["FOF-R1"] == TIER_COLOR_YELLOW
     finally:
         set_active_target_expansion("Shattering of Ro")
+
+
+def test_build_tier_code_buckets_raid() -> None:
+    from inventory_parser.excel_theme import set_active_target_expansion
+
+    set_active_target_expansion("Shattering of Ro")
+    buckets = build_tier_code_buckets()
+    assert buckets["SOR-R2"] == "green"
+    assert buckets["SOR-R1"] == "yellow"
+    assert buckets["ANI27"] == "yellow"
+    assert buckets["TOB-R1"] == "orange"
+    assert buckets["LS-R1"] == "red"
+    assert buckets[EVOLVER_GAP_LABEL] == "evolver"
+    assert buckets[UNKNOWN_TIER_LABEL] == "red"
+
+
+def test_html_theme_tier_buckets_match_raid_mode(tmp_path: Path) -> None:
+    inv = EXAMPLES / "Deflub_bristle-Inventory.txt"
+    bundle = build_export_bundle(
+        [inv],
+        include_spells=False,
+        include_achievements=False,
+        include_slot2=False,
+        target_expansion="Favors of Fortune",
+        gear_mode="raid",
+    )
+    out = tmp_path / "tier_buckets.html"
+    write_team_html(bundle, out)
+    report = extract_report_json(out.read_text(encoding="utf-8"))
+    buckets = report["theme"]["tierBuckets"]
+    assert buckets["FOF-R2"] == "green"
+    assert buckets["FOF-R1"] == "yellow"
+    assert buckets["SOR-R2"] == "orange"
+    assert buckets["TOB-R2"] == "red"
+    assert buckets[EVOLVER_GAP_LABEL] == "evolver"
+    assert buckets[UNKNOWN_TIER_LABEL] == "red"
+
+
+def test_html_theme_tier_buckets_ignore_duplicate_custom_colors(tmp_path: Path) -> None:
+    from inventory_parser.character_column_order import save_tier_color
+
+    save_tier_color("green", "112233")
+    save_tier_color("yellow", "112233")
+    inv = EXAMPLES / "Deflub_bristle-Inventory.txt"
+    bundle = build_export_bundle(
+        [inv],
+        include_spells=False,
+        include_achievements=False,
+        include_slot2=False,
+        target_expansion="Shattering of Ro",
+        gear_mode="raid",
+    )
+    out = tmp_path / "dup_colors.html"
+    write_team_html(bundle, out)
+    payload = extract_report_json(out.read_text(encoding="utf-8"))
+    assert payload["theme"]["tierCodes"]["SOR-R2"] == payload["theme"]["tierCodes"]["SOR-R1"]
+    assert payload["theme"]["tierBuckets"]["SOR-R2"] == "green"
+    assert payload["theme"]["tierBuckets"]["SOR-R1"] == "yellow"
+
+
+def test_html_theme_tier_buckets_follow_group_and_f2p(tmp_path: Path) -> None:
+    inv = EXAMPLES / "Deflub_bristle-Inventory.txt"
+    group_bundle = build_export_bundle(
+        [inv],
+        include_spells=False,
+        include_achievements=False,
+        include_slot2=False,
+        target_expansion="Favors of Fortune",
+        gear_mode="group",
+    )
+    group_html = tmp_path / "group_buckets.html"
+    write_team_html(group_bundle, group_html)
+    group = extract_report_json(group_html.read_text(encoding="utf-8"))["theme"]["tierBuckets"]
+    assert group["FOF-G3"] == "green"
+    assert group["FOF-R2"] == "green"
+    assert group["FOF-G2"] == "yellow"
+    assert group["FOF-G1"] == "orange"
+    assert group["SOR-G3"] == "red"
+
+    f2p_bundle = build_export_bundle(
+        [inv],
+        include_spells=False,
+        include_achievements=False,
+        include_slot2=False,
+        target_expansion="Favors of Fortune",
+        gear_mode="f2p",
+    )
+    f2p_html = tmp_path / "f2p_buckets.html"
+    write_team_html(f2p_bundle, f2p_html)
+    f2p = extract_report_json(f2p_html.read_text(encoding="utf-8"))["theme"]["tierBuckets"]
+    assert f2p["FOF-G1"] == "green"
+    assert f2p["FOF-G3"] == "green"
+    assert f2p["SOR-G3"] == "yellow"
+    assert f2p["SOR-R2"] == "orange"
+    assert f2p["TOB-G3"] == "red"

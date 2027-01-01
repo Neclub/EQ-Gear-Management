@@ -237,6 +237,31 @@ def test_html_includes_item_link(tmp_path: Path) -> None:
     assert "items.eqresource.com/items.php?id=175940" in text
 
 
+def test_html_team_gear_and_t_level_ui_hooks(tmp_path: Path) -> None:
+    inv = EXAMPLES / "Deflub_bristle-Inventory.txt"
+    bundle = build_export_bundle([inv], include_spells=False, include_achievements=False, include_slot2=False)
+    out = tmp_path / "crew.html"
+    write_team_html(bundle, out)
+    text = out.read_text(encoding="utf-8")
+    report = extract_report_json(text)
+    assert report["theme"]["tierBuckets"]
+    assert 'section.type !== "gear_matrix"' in text
+    assert "legend-btn" in text
+    assert "gearFocus" in text
+    assert "function gearSortedColumnIndices" in text
+    assert "function gearLegendCounts" in text
+    assert "function renderEmptyState" in text
+    assert "gear-table--items" in text
+    assert "gear-table--tiers" in text
+    assert "gear-needs-col" in text
+    assert "gear-char-bar" in text
+    assert "gear-stale-badge" in text
+    assert "gear-group-row" in text
+    assert "Click a tier to focus it; click again to clear." in text
+    assert "Most upgrades needed" in text
+    assert "bindItemInspectCard(a, cell.itemId, cell.equippedAugs)" in text
+
+
 def test_html_gear_t_level_item_link_and_name(tmp_path: Path) -> None:
     inv = EXAMPLES / "Deflub_bristle-Inventory.txt"
     bundle = build_export_bundle([inv], include_spells=False, include_achievements=False, include_slot2=False)

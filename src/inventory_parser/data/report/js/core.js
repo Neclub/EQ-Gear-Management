@@ -61,6 +61,7 @@ const state = {
   status: {},
   raidBisWaist: {},
   raidBisCoins: {},
+  gearFocus: {},
   copyBalloonTimer: 0,
   inspectCardTimer: 0,
 };
@@ -318,7 +319,7 @@ function updateToolbar() {
   const search = document.createElement("input");
   search.type = "search";
   if (section.type === "gear_matrix") {
-    search.placeholder = "Filter items…";
+    search.placeholder = section.id === "gear_t_level" ? "Filter items or tiers…" : "Filter items…";
   } else if (section.type === "missing_runes") {
     search.placeholder = "Search rune tiers…";
   } else if (section.type === "missing_ores") {
@@ -370,6 +371,45 @@ function updateToolbar() {
     });
     toolbar.appendChild(label);
     toolbar.appendChild(sel);
+
+    const focusSel = document.createElement("select");
+    const focusOptions = [
+      ["", "All tiers"],
+      ["upgrades", "Below current"],
+    ];
+    (REPORT.gearLegend || []).forEach((entry) => {
+      if (entry && entry.key) focusOptions.push([entry.key, entry.label]);
+    });
+    focusSel.innerHTML = focusOptions.map(([value, text]) => optionHtml(value, text)).join("");
+    focusSel.value = (state.gearFocus && state.gearFocus[section.id]) || "";
+    if (focusSel.value !== ((state.gearFocus && state.gearFocus[section.id]) || "")) {
+      state.gearFocus[section.id] = "";
+      focusSel.value = "";
+    }
+    focusSel.addEventListener("change", () => {
+      state.gearFocus[section.id] = focusSel.value;
+      refreshContent();
+    });
+    toolbar.appendChild(el("label", null, "Focus"));
+    toolbar.appendChild(focusSel);
+
+    if ((section.data.characters || []).length > 1) {
+      const sortSel = document.createElement("select");
+      const sortOptions = [
+        ["roster", "Roster order"],
+        ["upgrades", "Most upgrades needed"],
+        ["name", "Name"],
+        ["class", "Class"],
+      ];
+      sortSel.innerHTML = sortOptions.map(([value, text]) => optionHtml(value, text)).join("");
+      sortSel.value = state.colSorts[section.id] || "roster";
+      sortSel.addEventListener("change", () => {
+        state.colSorts[section.id] = sortSel.value;
+        refreshContent();
+      });
+      toolbar.appendChild(el("label", null, "Sort"));
+      toolbar.appendChild(sortSel);
+    }
   }
 
   if (section.type === "slot2_augs" && (section.data.characters || []).length > 1) {
@@ -677,7 +717,7 @@ function updateToolbar() {
 function updateTierLegend() {
   const footer = document.getElementById("tierLegend");
   const section = activeSection();
-  if (!section || section.id !== "team_gear" || !REPORT.gearLegend) {
+  if (!section || section.type !== "gear_matrix" || !REPORT.gearLegend) {
     footer.classList.add("hidden");
     footer.innerHTML = "";
     return;
@@ -686,15 +726,37 @@ function updateTierLegend() {
   footer.innerHTML = "";
   footer.appendChild(el("h3", null, "Gear tier legend"));
   const row = el("div", "legend-items");
+  const focus = (state.gearFocus && state.gearFocus[section.id]) || "";
+  const counts = typeof gearLegendCounts === "function" ? gearLegendCounts(section) : {};
   REPORT.gearLegend.forEach((entry) => {
-    const item = el("span", "legend-item");
+    const item = el("button", "legend-item legend-btn");
+    item.type = "button";
+    item.dataset.bucket = entry.key;
+    const active = focus === entry.key;
+    item.classList.toggle("active", active);
+    item.setAttribute("aria-pressed", active ? "true" : "false");
     const sw = el("span", "legend-swatch");
     sw.style.background = "#" + entry.color;
     item.appendChild(sw);
     item.appendChild(document.createTextNode(entry.label));
+    item.appendChild(el("span", "legend-count", String(counts[entry.key] || 0)));
+    item.addEventListener("click", () => {
+      const current = (state.gearFocus && state.gearFocus[section.id]) || "";
+      state.gearFocus[section.id] = current === entry.key ? "" : entry.key;
+      renderActivePanel();
+    });
     row.appendChild(item);
   });
-  const note = el("span", "legend-note", "Legend shows highest tier color present for quick reference.");
+  if (focus) {
+    const clear = el("button", "legend-clear", "Clear focus");
+    clear.type = "button";
+    clear.addEventListener("click", () => {
+      state.gearFocus[section.id] = "";
+      renderActivePanel();
+    });
+    row.appendChild(clear);
+  }
+  const note = el("span", "legend-note", "Click a tier to focus it; click again to clear.");
   row.appendChild(note);
   footer.appendChild(row);
 }

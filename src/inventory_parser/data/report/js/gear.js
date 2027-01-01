@@ -25,50 +25,327 @@ function renderReportDiffBanner(content, section) {
   content.appendChild(card);
 }
 
+const GEAR_BUCKET_KEYS = ["green", "yellow", "orange", "red", "evolver"];
+const GEAR_UPGRADE_BUCKETS = { yellow: 1, orange: 1, red: 1 };
+
+function gearFocusValue(sectionId) {
+  return (state.gearFocus && state.gearFocus[sectionId]) || "";
+}
+
+function gearBucket(cell) {
+  if (!cell) return "empty";
+  const code = cell.tierCode || "";
+  const buckets = (REPORT.theme && REPORT.theme.tierBuckets) || {};
+  if (code && buckets[code]) return buckets[code];
+  const color = String(((REPORT.theme && REPORT.theme.tierCodes) || {})[code] || "")
+    .replace(/^#/, "")
+    .toUpperCase();
+  if (!color) return "red";
+  const match = (REPORT.gearLegend || []).find(
+    (entry) => String(entry.color || "").replace(/^#/, "").toUpperCase() === color
+  );
+  return (match && match.key) || "red";
+}
+
+function gearNeedsUpgrade(cell) {
+  return Boolean(GEAR_UPGRADE_BUCKETS[gearBucket(cell)]);
+}
+
+function gearCellMatchesFocus(cell, focus) {
+  if (!focus) return true;
+  if (focus === "upgrades") return gearNeedsUpgrade(cell);
+  return gearBucket(cell) === focus;
+}
+
+function gearCellSearchText(cell, slot) {
+  const bits = [slot || ""];
+  if (cell) {
+    bits.push(cell.name || "", cell.label || "", cell.tierCode || "");
+  }
+  return bits.join(" ").toLowerCase();
+}
+
+function gearCharacterMeta(displayName) {
+  return (REPORT.meta.characters || []).find((c) => c.name === displayName) || null;
+}
+
+function gearLegendColor(key) {
+  const entry = (REPORT.gearLegend || []).find((item) => item.key === key);
+  return entry && entry.color ? "#" + String(entry.color).replace(/^#/, "") : "var(--muted)";
+}
+
+function gearSlotFilteredRows(data) {
+  return (data.rows || []).filter((row) => rowPassesSlotFilter(row));
+}
+
+function gearCharacterStats(rows, idx) {
+  const stats = {
+    green: 0,
+    yellow: 0,
+    orange: 0,
+    red: 0,
+    evolver: 0,
+    empty: 0,
+    equipped: 0,
+    lagging: 0,
+    caughtUp: 0,
+    pct: 0,
+  };
+  (rows || []).forEach((row) => {
+    const cell = row.cells[idx];
+    const bucket = gearBucket(cell);
+    if (bucket === "empty") {
+      stats.empty += 1;
+      return;
+    }
+    stats[bucket] = (stats[bucket] || 0) + 1;
+    stats.equipped += 1;
+    if (gearNeedsUpgrade(cell)) stats.lagging += 1;
+    else stats.caughtUp += 1;
+  });
+  stats.pct = stats.equipped ? Math.round((stats.caughtUp / stats.equipped) * 100) : 0;
+  return stats;
+}
+
+function gearSortedColumnIndices(section, rows) {
+  const data = section.data;
+  const indices = filteredColumnIndices(data.characters);
+  const mode = state.colSorts[section.id] || "roster";
+  if (mode === "roster" || indices.length < 2) return indices;
+  const nameOf = (idx) => data.characters[idx] || "";
+  const sorted = indices.slice();
+  sorted.sort((a, b) => {
+    if (mode === "name") return compareValues(nameOf(a), nameOf(b));
+    if (mode === "class") {
+      const byClass = compareValues(classAbbrForColumn(data, a), classAbbrForColumn(data, b));
+      return byClass || compareValues(nameOf(a), nameOf(b));
+    }
+    if (mode === "upgrades") {
+      const sa = gearCharacterStats(rows, a);
+      const sb = gearCharacterStats(rows, b);
+      if (sb.lagging !== sa.lagging) return sb.lagging - sa.lagging;
+      if (sb.red !== sa.red) return sb.red - sa.red;
+      if (sb.orange !== sa.orange) return sb.orange - sa.orange;
+      return compareValues(nameOf(a), nameOf(b));
+    }
+    return 0;
+  });
+  return sorted;
+}
+
+function gearLegendCounts(section) {
+  const counts = { green: 0, yellow: 0, orange: 0, red: 0, evolver: 0 };
+  if (!section || !section.data) return counts;
+  const data = section.data;
+  const colIndices = filteredColumnIndices(data.characters);
+  gearSlotFilteredRows(data).forEach((row) => {
+    colIndices.forEach((idx) => {
+      const bucket = gearBucket(row.cells[idx]);
+      if (Object.prototype.hasOwnProperty.call(counts, bucket)) counts[bucket] += 1;
+    });
+  });
+  return counts;
+}
+
+function gearRowMatchesSearch(row, colIndices, q) {
+  if (!q) return true;
+  const bits = [row.slot];
+  colIndices.forEach((idx) => {
+    const cell = row.cells[idx];
+    if (!cell) return;
+    bits.push(cell.name || "", cell.label || "", cell.tierCode || "");
+  });
+  return bits.join(" ").toLowerCase().includes(q);
+}
+
+function gearRowMatchesFocus(row, colIndices, focus) {
+  if (!focus) return true;
+  return colIndices.some((idx) => gearCellMatchesFocus(row.cells[idx], focus));
+}
+
+function gearSlotNeeds(row, colIndices) {
+  const breakdown = { yellow: 0, orange: 0, red: 0, lagging: 0, equipped: 0 };
+  colIndices.forEach((idx) => {
+    const cell = row.cells[idx];
+    if (!cell) return;
+    breakdown.equipped += 1;
+    const bucket = gearBucket(cell);
+    if (!GEAR_UPGRADE_BUCKETS[bucket]) return;
+    breakdown[bucket] += 1;
+    breakdown.lagging += 1;
+  });
+  return breakdown;
+}
+
+function gearApplyCellState(td, cell, q, focus, slot) {
+  const searchText = gearCellSearchText(cell, slot);
+  if (q) {
+    const hit = searchText.includes(q);
+    td.classList.add(hit ? "gear-search-hit" : "gear-search-dim");
+  }
+  if (focus) {
+    const hit = gearCellMatchesFocus(cell, focus);
+    td.classList.add(hit ? "gear-focus-hit" : "gear-dim");
+  }
+}
+
+function gearApplyTierFill(td, cell) {
+  const style = gearStyle(cell);
+  if (style && style !== "empty") {
+    td.setAttribute("style", style);
+    td.classList.add("gear-colored");
+  }
+}
+
+function gearItemIcon(cell) {
+  const card = cell ? itemInspectCard(cell.itemId) : null;
+  const uri = card ? itemInspectIconUri(card.iconId) : "";
+  if (!uri) return null;
+  const img = document.createElement("img");
+  img.className = "gear-item-icon";
+  img.src = uri;
+  img.alt = "";
+  img.width = 18;
+  img.height = 18;
+  return img;
+}
+
+function gearCharBar(stats) {
+  const bar = el("span", "gear-char-bar");
+  const total = GEAR_BUCKET_KEYS.reduce((sum, key) => sum + (stats[key] || 0), 0);
+  if (!total) return bar;
+  GEAR_BUCKET_KEYS.forEach((key) => {
+    const n = stats[key] || 0;
+    if (!n) return;
+    const seg = el("span", "gear-char-bar-seg");
+    seg.style.width = ((n / total) * 100).toFixed(1) + "%";
+    seg.style.background = gearLegendColor(key);
+    bar.appendChild(seg);
+  });
+  return bar;
+}
+
+function gearStaleBadge(meta) {
+  if (!meta || !meta.dumpStale) return null;
+  const badge = el("span", "gear-stale-badge", meta.dumpAgeLabel || "stale");
+  const bits = [];
+  if (meta.dumpExportedAt) bits.push("Exported " + meta.dumpExportedAt);
+  bits.push("stale dump");
+  badge.title = bits.join(" · ");
+  return badge;
+}
+
+function gearColumnHeader(data, idx, rows) {
+  const th = el("th");
+  const name = data.characters[idx];
+  const stats = gearCharacterStats(rows, idx);
+  const wrap = el("div", "gear-col-head");
+  const head = el("span", "char-head");
+  const dot = el("span", "char-dot");
+  const color = charColor(idx);
+  dot.style.background = color.dot;
+  head.appendChild(dot);
+  head.appendChild(document.createTextNode(name));
+  const stale = gearStaleBadge(gearCharacterMeta(name));
+  if (stale) head.appendChild(stale);
+  wrap.appendChild(head);
+  const meta = el(
+    "div",
+    "gear-char-meta",
+    stats.caughtUp + "/" + stats.equipped + (stats.lagging ? " · " + stats.lagging + " need" : "")
+  );
+  wrap.appendChild(meta);
+  wrap.appendChild(gearCharBar(stats));
+  th.appendChild(wrap);
+  return th;
+}
+
+function gearGroupRow(label, colSpan) {
+  const tr = el("tr", "gear-group-row");
+  const td = el("td", null, label);
+  td.colSpan = colSpan;
+  tr.appendChild(td);
+  return tr;
+}
+
+function bindGearCrosshair(table) {
+  table.addEventListener("mouseover", (ev) => {
+    const cell = ev.target.closest("[data-col-idx]");
+    if (!cell || !table.contains(cell)) return;
+    const idx = cell.getAttribute("data-col-idx");
+    table.querySelectorAll("[data-col-idx]").forEach((node) => {
+      node.classList.toggle("col-hover", node.getAttribute("data-col-idx") === idx);
+    });
+  });
+  table.addEventListener("mouseleave", () => {
+    table.querySelectorAll(".col-hover").forEach((node) => node.classList.remove("col-hover"));
+  });
+}
+
 function updateGearMatrixContent(content, section, tierMode) {
   const data = section.data;
   const q = (state.searches[section.id] || "").trim().toLowerCase();
-  const colIndices = filteredColumnIndices(data.characters);
+  const focus = gearFocusValue(section.id);
+  const slotRows = gearSlotFilteredRows(data);
+  const colIndices = gearSortedColumnIndices(section, slotRows);
   renderReportDiffBanner(content, section);
+
+  const visibleRows = slotRows.filter(
+    (row) => gearRowMatchesSearch(row, colIndices, q) && gearRowMatchesFocus(row, colIndices, focus)
+  );
+  if (!colIndices.length || !visibleRows.length) {
+    renderEmptyState(content, {
+      title: "No rows match the current filters.",
+      hint: "Clear Search, Focus, Visible slots, or Character filters to see more.",
+    });
+    return;
+  }
 
   const wrap = el("div", "table-wrap");
   const table = document.createElement("table");
-  table.className = "gear-table";
+  table.className = tierMode ? "gear-table gear-table--tiers" : "gear-table gear-table--items";
+  const extraCols = (tierMode ? 1 : 0) + 1;
+  const colSpan = colIndices.length + extraCols;
+
   const thead = document.createElement("thead");
   const headRow = document.createElement("tr");
-
   const slotTh = el("th", "sticky-col");
   slotTh.appendChild(icon("icon-pin"));
   slotTh.appendChild(document.createTextNode(" Slot"));
   headRow.appendChild(slotTh);
-
   colIndices.forEach((idx) => {
-    const th = el("th");
-    const head = el("span", "char-head");
-    const dot = el("span", "char-dot");
-    const color = charColor(idx);
-    dot.style.background = color.dot;
-    head.appendChild(dot);
-    head.appendChild(document.createTextNode(data.characters[idx]));
-    th.appendChild(head);
+    const th = gearColumnHeader(data, idx, slotRows);
+    if (tierMode) th.setAttribute("data-col-idx", String(idx));
     headRow.appendChild(th);
   });
+  if (tierMode) {
+    const needsTh = el("th", "gear-needs-col", "Needs");
+    needsTh.title = "Characters below current tier in this slot";
+    headRow.appendChild(needsTh);
+  }
   thead.appendChild(headRow);
   table.appendChild(thead);
 
+  const showGroups =
+    state.slotFilter === "all" &&
+    visibleRows.some((row) => row.visibility === "Visible") &&
+    visibleRows.some((row) => row.visibility === "Non-visible");
+  let lastVisibility = "";
+
   const tbody = document.createElement("tbody");
-  data.rows.forEach((row) => {
-    if (!rowPassesSlotFilter(row)) return;
-    const rowText = [row.slot, ...row.cells.map((c) => (c ? (c.name || c.label || "") : ""))]
-      .join(" ")
-      .toLowerCase();
-    if (q && !rowText.includes(q)) return;
+  visibleRows.forEach((row) => {
+    if (showGroups && row.visibility !== lastVisibility) {
+      const label = row.visibility === "Visible" ? "Visible Slots" : "Non-visible Slots";
+      tbody.appendChild(gearGroupRow(label, colSpan));
+      lastVisibility = row.visibility;
+    }
 
     const tr = document.createElement("tr");
     tr.appendChild(el("td", "sticky-col", row.slot));
     colIndices.forEach((idx) => {
       const cell = row.cells[idx];
       const td = document.createElement("td");
+      if (tierMode) td.setAttribute("data-col-idx", String(idx));
       if (!cell) {
         td.className = "empty";
       } else if (tierMode) {
@@ -87,29 +364,66 @@ function updateGearMatrixContent(content, section, tierMode) {
           if (cell.name && !itemInspectCard(cell.itemId)) td.title = cell.name;
           bindItemInspectCard(td, cell.itemId, cell.equippedAugs);
         }
-        const style = gearStyle(cell);
-        if (style) td.setAttribute("style", style);
+        gearApplyTierFill(td, cell);
       } else {
+        const inner = el("div", "gear-item-cell");
+        const iconImg = gearItemIcon(cell);
+        if (iconImg) inner.appendChild(iconImg);
+        const body = el("div", "gear-item-body");
         if (cell.url) {
           const a = document.createElement("a");
+          a.className = "gear-item-link";
           a.href = cell.url;
           a.target = "_blank";
           a.rel = "noopener";
           a.textContent = cell.name;
-          td.appendChild(a);
+          body.appendChild(a);
           bindItemInspectCard(a, cell.itemId, cell.equippedAugs);
         } else {
-          td.textContent = cell.name;
+          const name = el("span", "gear-item-link", cell.name);
+          body.appendChild(name);
           bindItemInspectCard(td, cell.itemId, cell.equippedAugs);
         }
-        const style = gearStyle(cell);
-        if (style) td.setAttribute("style", style);
+        if (cell.tierCode) body.appendChild(el("span", "gear-tier-tag", cell.tierCode));
+        inner.appendChild(body);
+        td.appendChild(inner);
+        gearApplyTierFill(td, cell);
       }
+      gearApplyCellState(td, cell, q, focus, row.slot);
       tr.appendChild(td);
     });
+    if (tierMode) {
+      const needs = gearSlotNeeds(row, colIndices);
+      const td = el("td", "gear-needs-col");
+      td.textContent = needs.lagging + "/" + colIndices.length;
+      if (!needs.lagging) td.classList.add("gear-needs-zero");
+      td.title = needs.yellow + " yellow · " + needs.orange + " orange · " + needs.red + " red";
+      tr.appendChild(td);
+    }
     tbody.appendChild(tr);
   });
   table.appendChild(tbody);
+
+  if (tierMode) {
+    const tfoot = document.createElement("tfoot");
+    const footRow = el("tr", "gear-tfoot-row");
+    footRow.appendChild(el("td", "sticky-col", "Needs"));
+    let teamLag = 0;
+    colIndices.forEach((idx) => {
+      const stats = gearCharacterStats(visibleRows, idx);
+      const td = document.createElement("td");
+      td.setAttribute("data-col-idx", String(idx));
+      td.textContent = String(stats.lagging);
+      if (!stats.lagging) td.classList.add("gear-needs-zero");
+      footRow.appendChild(td);
+      teamLag += stats.lagging;
+    });
+    footRow.appendChild(el("td", "gear-needs-col", String(teamLag)));
+    tfoot.appendChild(footRow);
+    table.appendChild(tfoot);
+    bindGearCrosshair(table);
+  }
+
   wrap.appendChild(table);
   content.appendChild(wrap);
 }
