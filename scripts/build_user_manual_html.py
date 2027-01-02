@@ -289,7 +289,7 @@ def build_body() -> str:
             p(
                 "From inventory files. Item names and T-codes link to EQ Resource when IDs are present. "
                 "In HTML, hover a Team Gear name, T-code, or Raid BiS equipped/recommended item for an inspect card. "
-                "Team Gear and Gear T-Level cards show the equipped aug icon and name in each socket."
+                "Team Gear, Gear T-Level, and equipped Raid BiS cards show the equipped aug icon and name in each socket."
             )
             + h(3, "6.1 Team Gear")
             + ul(
@@ -297,13 +297,19 @@ def build_body() -> str:
                     "One column per character, one row per equipped slot (visible first, then non-visible).",
                     "Colors show tier bucket — same rules as Gear T-Level.",
                     "Evolver bucket (purple by default) = Evolver special augment slot.",
+                    "HTML cells show the item icon, wrapping name, and a T-code tag. Column headers show dump age, caught-up / equipped counts, and a color bar.",
+                    "HTML Focus, Sort, and the footer legend can dim slots that already match.",
                     "HTML inspect cards show currently equipped aug icon and name in each filled socket.",
                     "After the first generate for a team, HTML Team Gear can show a "
                     "<strong>Changes since YYYY-MM-DD</strong> card with gear swaps and missing-count deltas.",
                 ]
             )
             + h(3, "6.2 Gear T-Level")
-            + p("Same layout as Team Gear; cells show equipped tier codes.")
+            + p(
+                "Same layout as Team Gear; cells show equipped tier codes. In HTML, Focus, Sort, dump-age headers, "
+                "and the clickable legend apply. Search matches item names or T-codes. A Needs column plus footer "
+                "totals show who is still below current tier."
+            )
             + table(
                 ["Cell value", "Meaning"],
                 [
@@ -353,9 +359,10 @@ def build_body() -> str:
                 "scored with class/slot weights. Only items that class can wear are recommended. "
                 "MAG/BST/NEC keep a pet-focus ear ranked by Enhanced Minion. Ears also compete with the "
                 "previous expansion when those score higher (vendor tip uses that expansion’s currency). "
-                "When one finger wears an Evolver, the free finger gets the best ring and the Evolver finger "
-                "gets the second-best. Evolvers get a BiS pick but are skipped for coin purchases "
-                "(magenta gem on hover)."
+                "A catalog Evolver for a slot outranks current-expansion T2. A worn Evolver stays until a newer "
+                "same-slot Evolver is available (magenta gem on hover). When a finger wears an Evolver and no "
+                "catalog Evolver ring exists, the other finger gets the best ring and the Evolver finger is left as-is. "
+                "Evolver slots are skipped for coin purchases."
             )
             + ul(
                 [
@@ -363,7 +370,8 @@ def build_body() -> str:
                     "Treaded Boon of Potential, Crippling Slicer). Excel shows the class-weighted default.",
                     "<strong>Raid coins (HTML, Raid mode):</strong> enter coins to highlight Best Purchase; multiple "
                     "affordable upgrades rank as 1st / 2nd / 3rd by stats per coin. Group and F2P hide raid-coin boxes.",
-                    "<strong>HTML:</strong> paperdoll (green = already BiS, gold = upgrade) plus scored-slot table.",
+                    "<strong>HTML:</strong> paperdoll (green = already BiS, gold = upgrade, purple = Evolver kept) plus scored-slot table. "
+                    "Equipped inspect cards show currently equipped augs in their sockets. T1/T2 badges, colored stat changes, and coin amounts appear on the table.",
                     "<strong>Excel:</strong> current item, recommended item, tier, vendor cost, stat changes.",
                 ]
             )
@@ -394,23 +402,28 @@ def build_body() -> str:
                 ],
             )
             + p(
-                "Minor / Lesser / Median / Greater / Glowing per expansion. HTML Sort reorders columns; "
-                "Expansion filter narrows the view."
+                "Minor / Lesser / Median / Greater / Glowing per expansion. HTML KPI cards summarize runes needed "
+                "and bag coverage. Expansion cards collapse. Sort reorders columns; Expansion filter narrows the view. "
+                "Hover a need-count pill to see the missing spells behind that number. A bag chip next to each needed "
+                "count shows how many matching runes that character already has."
             )
             + h(3, "7.2 Missing Spells")
             + p(
                 "Missing Rk. III at levels 121–130 (including never purchased). Columns: Character · Level · "
-                "Rune · Expansion · Spell. Never-purchased spells show a Not Purchased label."
+                "Rune · Expansion · Spell. Never-purchased spells show a Not Purchased label. HTML KPI cards and "
+                "a Not Purchased only filter sit above the table."
             )
             + h(3, "7.3 Missing Useful Spells")
             + p(
                 "Raccoo’s useful list still in the MissingSpells file (all levels). "
-                "<strong>Current Rank</strong> is the rank already owned; the log lists the next rank to buy."
+                "<strong>Current Rank</strong> is the rank already owned; the log lists the next rank to buy. "
+                "HTML KPI cards and rank pills can filter the table."
             )
             + h(3, "7.4 Rune Inventory")
             + p(
                 "Raid runes on hand in General, Bank, and Shared Bank (NoS / LS / ToB / SoR / FoF). "
-                "No MissingSpells file required. Inert/Covariant Engrams are not counted."
+                "No MissingSpells file required. HTML KPI cards summarize stock; Sort can put the character "
+                "with the most runes first. Inert/Covariant Engrams are not counted."
             ),
         )
     )
@@ -507,13 +520,15 @@ def build_body() -> str:
             + ul(
                 [
                     "<strong>Sidebar:</strong> Theme menu, collapsible Gear / Spells / Augs / Quests &amp; "
-                    "Achievements groups, Character filter chips. Hover a chip for the inventory dump time. "
+                    "Achievements groups, Character filter chips with dump age. Hover a chip for the inventory dump time. "
                     "Use the panel button left of the title "
                     "banner to hide or show the sidebar (remembered in the browser).",
-                    "<strong>Toolbar:</strong> Search, Visible slots, Character / Expansion / Zone / Event / "
-                    "Rune type / Sort filters as appropriate per section.",
+                    "<strong>Toolbar:</strong> Search, Visible slots, Focus on gear tabs, Character / Expansion / Zone / Event / "
+                    "Rune type / Sort filters as appropriate per section. The footer legend on Team Gear and Gear T-Level "
+                    "can focus one tier bucket.",
                     "Empty sections are omitted (same rules as Excel). Filtered-empty views show a clearer empty state.",
-                    "Hover a Team Gear name, T-code, Raid BiS item, Type 7/8 Current / Upgrade to / Need to farm / Ranked reference aug, or Type 5 equipped / Recommended name for an inspect card. Team Gear and Gear T-Level cards show equipped augs in their sockets.",
+                    "Hover a Team Gear name, T-code, Raid BiS item, Type 7/8 Current / Upgrade to / Need to farm / Ranked reference aug, or Type 5 equipped / Recommended name for an inspect card. Team Gear, Gear T-Level, and equipped Raid BiS cards show equipped augs in their sockets.",
+                    "Missing Runes, Missing Spells, Missing Useful Spells, and Rune Inventory show KPI cards. Hover a Missing Runes need-count pill to see the spells behind that number.",
                     "After the first generate for a team, Team Gear can show a Changes since YYYY-MM-DD card "
                     "with gear swaps and missing-count deltas.",
                     "If HTML looks outdated after an app update, regenerate the report.",

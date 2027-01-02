@@ -6,6 +6,7 @@ import re
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from html import unescape
+from pathlib import Path
 
 from inventory_parser.generate_log import record_cache, record_problem
 from inventory_parser.raid_bis.icons import collect_icon_data_uris
@@ -488,22 +489,13 @@ def _is_augmentation_card(card: dict) -> bool:
     return any(str(flag).casefold() == "augmentation" for flag in (card.get("flags") or []))
 
 
-def _item_html_for_sockets(item_id: int, item_html_by_id: dict[int, str]) -> str:
-    html = item_html_by_id.get(item_id) or ""
-    if html:
-        return html
-    from inventory_parser.eqresource_item_page import cached_item_page_html
-
-    return cached_item_page_html(item_id) or ""
-
-
-def _cached_parent_sockets(item_id: int) -> list:
+def _cached_parent_sockets(item_id: int, sockets_cache: dict | None = None) -> list:
     from inventory_parser.slot2_augs.item_sockets import (
-        _load_cache,
+        _get_cache_readonly,
         _map_from_cache_entry,
     )
 
-    cache = _load_cache()
+    cache = sockets_cache if sockets_cache is not None else _get_cache_readonly()
     entry = cache.get(str(item_id))
     if not isinstance(entry, dict) or entry.get("sockets") is None:
         return []
@@ -521,6 +513,7 @@ def overlay_gear_socket_wells(
     item_id: int,
     item_html: str = "",
     dump_slots: set[int] | None = None,
+    sockets_cache: dict | None = None,
 ) -> dict:
     """Attach dump SlotN to gear inspect wells.
 
@@ -545,7 +538,13 @@ def overlay_gear_socket_wells(
 
     sockets = parse_eqresource_item_html(item_html) if item_html else []
     if not sockets:
-        sockets = _cached_parent_sockets(item_id)
+        sockets = _cached_parent_sockets(item_id, sockets_cache)
+    if not sockets and not item_html:
+        from inventory_parser.eqresource_item_page import cached_item_page_html
+
+        page_html = cached_item_page_html(item_id) or ""
+        if page_html:
+            sockets = parse_eqresource_item_html(page_html)
 
     wells: list[dict] = []
     used_dump: set[int] = set()
@@ -698,17 +697,36 @@ def _parse_effect_focus(html: str) -> tuple[str, str]:
     return effect, "; ".join(focuses)
 
 
-def cached_inspect_map() -> dict[int, ItemInspect]:
+def _inspect_from_cache_entry(key: str, entry: object) -> ItemInspect | None:
+    if not str(key).isdigit():
+        return None
+    if not isinstance(entry, dict) or not entry.get("ok"):
+        return None
+    return inspect_from_dict(entry.get("inspect") or {}, item_id=int(key))
+
+
+def cached_inspect_map(item_ids: Iterable[int] | None = None) -> dict[int, ItemInspect]:
     from inventory_parser.raid_bis import catalog as raid_catalog
 
     out: dict[int, ItemInspect] = {}
-    cache = raid_catalog._load_item_cache()
-    for key, entry in cache.items():
-        if not str(key).isdigit():
+    cache = raid_catalog._get_item_cache_readonly()
+    if item_ids is None:
+        for key, entry in cache.items():
+            inspect = _inspect_from_cache_entry(str(key), entry)
+            if inspect is None:
+                continue
+            out[inspect.item_id] = inspect
+        return out
+    seen: set[int] = set()
+    for raw in item_ids:
+        try:
+            iid = int(raw or 0)
+        except (TypeError, ValueError):
             continue
-        if not isinstance(entry, dict) or not entry.get("ok"):
+        if iid <= 0 or iid in seen:
             continue
-        inspect = inspect_from_dict(entry.get("inspect") or {}, item_id=int(key))
+        seen.add(iid)
+        inspect = _inspect_from_cache_entry(str(iid), cache.get(str(iid)))
         if inspect is None:
             continue
         out[inspect.item_id] = inspect
@@ -747,7 +765,7 @@ def build_item_inspect_export(
     def _status(message: str, done: int = 0, total: int = 1) -> None:
         report_progress(on_progress, message, 0.88, 0.95, done, max(total, 1))
 
-    cached = cached_inspect_map()
+    cached = cached_inspect_map(ids)
     overrides: dict[int, ItemInspect] = {}
     for iid, html in item_html_by_id.items():
         parsed = parse_item_inspect(html, iid)
@@ -767,12 +785,15 @@ def build_item_inspect_export(
             allow_network=allow_network,
             on_status=_status if on_progress else None,
         )
-        cached.update(cached_inspect_map())
+        cached.update(cached_inspect_map(still_missing))
         cached.update(overrides)
 
     cards: dict[str, dict] = {}
     icon_ids: set[str] = set()
     expansion_codes: set[str] = set()
+    from inventory_parser.slot2_augs.item_sockets import _get_cache_readonly
+
+    sockets_cache = _get_cache_readonly()
     for iid in ids:
         inspect = cached.get(iid)
         if inspect is None:
@@ -782,12 +803,14 @@ def build_item_inspect_export(
         if inspect is None:
             continue
         payload = inspect_to_dict(inspect)
-        overlay_gear_socket_wells(
-            payload,
-            item_id=iid,
-            item_html=_item_html_for_sockets(iid, item_html_by_id),
-            dump_slots=dump_slots_by_parent.get(iid),
-        )
+        if not _is_augmentation_card(payload):
+            overlay_gear_socket_wells(
+                payload,
+                item_id=iid,
+                item_html=item_html_by_id.get(iid) or "",
+                dump_slots=dump_slots_by_parent.get(iid),
+                sockets_cache=sockets_cache,
+            )
         cards[str(iid)] = payload
         if inspect.icon_id:
             icon_ids.add(str(inspect.icon_id))
@@ -851,7 +874,9 @@ def collect_expansion_data_uris(
     loaded: dict[str, tuple[bytes, str]] = {}
     cached_codes = [code for code in wanted if code not in missing]
     for code in cached_codes:
-        data, mime = _load_expansion_image(code, allow_network=False)
+        data, mime = _load_expansion_image(
+            code, allow_network=False, cache_dir=cache_dir
+        )
         if data:
             loaded[code] = (data, mime)
 
@@ -864,7 +889,9 @@ def collect_expansion_data_uris(
         workers = min(6, len(missing))
         if workers <= 1:
             for code in missing:
-                data, mime = _load_expansion_image(code, allow_network=True)
+                data, mime = _load_expansion_image(
+                    code, allow_network=True, cache_dir=cache_dir
+                )
                 if data:
                     loaded[code] = (data, mime)
                 fetched += 1
@@ -878,7 +905,11 @@ def collect_expansion_data_uris(
             with ThreadPoolExecutor(max_workers=workers) as pool:
                 futures = {
                     submit_with_context(
-                        pool, _load_expansion_image, code, allow_network=True
+                        pool,
+                        _load_expansion_image,
+                        code,
+                        allow_network=True,
+                        cache_dir=cache_dir,
                     ): code
                     for code in missing
                 }
@@ -905,12 +936,15 @@ def collect_expansion_data_uris(
     return out
 
 
-def _load_expansion_image(code: str, *, allow_network: bool) -> tuple[bytes | None, str]:
+def _load_expansion_image(
+    code: str, *, allow_network: bool, cache_dir: Path | None = None
+) -> tuple[bytes | None, str]:
     from inventory_parser.http_fetch import MAX_ICON_BYTES, http_get_bytes, is_jpeg, is_png
     from inventory_parser.raid_bis.icons import icon_cache_dir
     import urllib.error
 
-    cache_dir = icon_cache_dir()
+    if cache_dir is None:
+        cache_dir = icon_cache_dir()
     for name, mime in (("jpg", "image/jpeg"), ("png", "image/png")):
         path = cache_dir / f"expac-{code}.{name}"
         if not path.is_file():

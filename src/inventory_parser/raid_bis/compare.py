@@ -172,8 +172,37 @@ def _best_waist(
 _FINGER_SLOTS: tuple[str, ...] = ("Fingers-1", "Fingers-2")
 
 
+CATALOG_EVOLVER_SOURCE = "eq resource evolver"
+
+
+def is_catalog_evolver(item: RaidGearCandidate | None) -> bool:
+    """True for catalog rows scraped from an expansion's Evolver search."""
+    if item is None:
+        return False
+    return (item.source or "").strip().casefold() == CATALOG_EVOLVER_SOURCE
+
+
+def _slot_wears_evolver(equipped: dict[str, EquippedItem], slot: str) -> bool:
+    worn = equipped.get(slot)
+    return bool(worn is not None and worn.is_evolver)
+
+
+def _block_worn_item(
+    used: set[str],
+    worn: EquippedItem | None,
+    by_id: dict[int, RaidGearCandidate],
+) -> None:
+    """Keep a worn item's id/lore from being assigned to another slot."""
+    if worn is None or worn.item_id <= 0:
+        return
+    used.add(str(worn.item_id))
+    known = by_id.get(worn.item_id)
+    if known is not None:
+        used.update(_block_keys(known))
+
+
 def _finger_fill_order(equipped: dict[str, EquippedItem]) -> tuple[str, ...]:
-    """Non-evolver finger first so it gets the best ring; evolver finger gets 2nd best."""
+    """Non-evolver finger first so it gets the best remaining ring."""
     evolver = [
         slot
         for slot in _FINGER_SLOTS
@@ -206,20 +235,29 @@ def build_ideal_loadout(
 ) -> dict[str, RaidGearCandidate]:
     """Best unique item per scored slot, with MAG/BST/NEC pet-focus ear pinned.
 
-    When a finger wears an Evolver, the other finger gets the best ring and the
-    Evolver finger gets the 2nd-best (replace-evolver reference only).
+    A catalog Evolver for the slot beats current-expansion T2. A worn Evolver
+    stays in the slot unless a same-slot catalog Evolver exists. When a finger
+    wears an Evolver and no catalog Evolver ring exists, the other finger gets
+    the best ring and the Evolver finger is left as-is.
     """
     equipped = equipped or {}
     used: set[str] = set()
     loadout: dict[str, RaidGearCandidate] = {}
     class_key = (class_abbr or "").strip().upper() or None
     by_id = {c.item_id: c for c in catalog if c.item_id > 0}
+    evolver_catalog = [c for c in catalog if is_catalog_evolver(c)]
 
     if class_key in PET_FOCUS_CLASSES:
         pin_slot, pin_item = _choose_pet_focus_ear(
             catalog, class_abbr=class_key, equipped=equipped
         )
-        if pin_slot and pin_item:
+        if pin_slot and pin_item and _slot_wears_evolver(equipped, pin_slot):
+            other = "Ear-2" if pin_slot == "Ear-1" else "Ear-1"
+            if _slot_wears_evolver(equipped, other):
+                pin_slot = None
+            else:
+                pin_slot = other
+        if pin_slot and pin_item and not _slot_wears_evolver(equipped, pin_slot):
             loadout[pin_slot] = pin_item
             used.update(_block_keys(pin_item))
 
@@ -231,9 +269,23 @@ def build_ideal_loadout(
             if slot in NON_LORE_SLOTS
             else used | _equipped_elsewhere_keys(slot, equipped, by_id)
         )
-        if slot == "Waist":
+        worn = equipped.get(slot)
+        worn_evolver = bool(worn is not None and worn.is_evolver)
+        pick = None
+        if evolver_catalog:
+            pick = _best(
+                evolver_catalog,
+                class_abbr=class_key,
+                gear_slot=slot,
+                used=slot_used,
+            )
+        if pick is None and worn_evolver:
+            if slot not in NON_LORE_SLOTS:
+                _block_worn_item(used, worn, by_id)
+            continue
+        if pick is None and slot == "Waist":
             pick = _best_waist(catalog, class_abbr=class_key, used=slot_used)
-        else:
+        elif pick is None:
             pick = _best(catalog, class_abbr=class_key, gear_slot=slot, used=slot_used)
         if pick is None:
             continue
@@ -366,6 +418,7 @@ class SlotComparison:
     recommended_tier: str = ""
     recommended_icon_id: str | None = None
     current_icon_id: str | None = None
+    current_tier: str = ""
     deltas: dict[str, int] = field(default_factory=dict)
     note: str = ""
     # MAG/BST/NEC pet-focus ear: ranked by Enhanced Minion level, not stats.
@@ -625,10 +678,12 @@ def compare_character(
                 else "Weapons are not scored yet."
             )
             current_icon = None
+            current_tier = ""
             if current and current.item_id > 0:
                 known = by_id.get(current.item_id) or equipped_stats.get(current.item_id)
                 if known:
                     current_icon = known.icon_id
+                    current_tier = known.tier
             rows.append(
                 SlotComparison(
                     gear_slot=slot,
@@ -636,6 +691,7 @@ def compare_character(
                     current_name=current.name if current else None,
                     current_id=current.item_id if current else None,
                     current_icon_id=current_icon,
+                    current_tier=current_tier,
                     note=note,
                     scored=False,
                     current_is_evolver=bool(current and current.is_evolver),
@@ -646,6 +702,7 @@ def compare_character(
         recommended = loadout.get(slot)
         current_stats: dict[str, int] = {}
         current_icon = None
+        current_tier = ""
         current_known: RaidGearCandidate | None = None
         if current and current.item_id > 0:
             known = by_id.get(current.item_id) or equipped_stats.get(current.item_id)
@@ -653,6 +710,30 @@ def compare_character(
                 current_known = known
                 current_stats = dict(known.stats)
                 current_icon = known.icon_id
+                current_tier = known.tier
+
+        is_evolver = bool(current and current.is_evolver)
+        rec_is_evolver = is_catalog_evolver(recommended)
+        keep_worn_evolver = bool(
+            is_evolver
+            and current is not None
+            and current.item_id > 0
+            and (
+                recommended is None
+                or not rec_is_evolver
+                or recommended.item_id == current.item_id
+            )
+        )
+        if keep_worn_evolver:
+            recommended = current_known or RaidGearCandidate(
+                item_id=current.item_id,
+                name=current.name,
+                stats=current_stats,
+                icon_id=current_icon,
+                tier=current_tier,
+                source="EQ Resource evolver",
+            )
+            rec_is_evolver = True
 
         rec_stats = dict(recommended.stats) if recommended else {}
         deltas = stat_deltas(current_stats, rec_stats) if recommended else {}
@@ -664,7 +745,7 @@ def compare_character(
         )
 
         waist_rows: list[WaistChoice] = []
-        if slot == "Waist":
+        if slot == "Waist" and not is_evolver:
             waist_used = _equipped_elsewhere_keys(slot, character.slots, by_id)
             waist_rows = _waist_choice_rows(
                 catalog,
@@ -676,7 +757,12 @@ def compare_character(
                 vendor=vendor,
             )
 
-        if recommended is None:
+        if keep_worn_evolver:
+            status = "bis"
+            note = "Evolver kept; only a newer same-slot Evolver replaces it."
+            deltas = {}
+            gain = 0.0
+        elif recommended is None:
             status: SlotStatus = "unknown"
             note = f"No current-expansion {section} item found for this slot/class."
             gain = 0.0
@@ -699,11 +785,16 @@ def compare_character(
                 )
         elif current.item_id == recommended.item_id:
             status = "bis"
-            note = "Already best in slot."
+            note = (
+                "Evolver kept; only a newer same-slot Evolver replaces it."
+                if is_evolver
+                else "Already best in slot."
+            )
             deltas = {}
             gain = 0.0
         else:
             # Score first: only call it an upgrade when the catalog pick is better.
+            # A catalog Evolver still replaces T2 even when weighted stats are lower.
             if pet_focus:
                 gain = _pet_focus_score_gain(
                     current_known, recommended, status="upgrade"
@@ -716,9 +807,13 @@ def compare_character(
                     gear_slot=slot,
                     status="upgrade",
                 )
-            if gain > 0:
+            if rec_is_evolver or gain > 0:
                 status = "upgrade"
-                note = ""
+                note = (
+                    "Newer Evolver for this slot."
+                    if rec_is_evolver
+                    else ""
+                )
                 changed += 1
                 delta_rows.append(deltas)
             else:
@@ -758,6 +853,7 @@ def compare_character(
                 recommended_tier=recommended.tier if recommended else "",
                 recommended_icon_id=recommended.icon_id if recommended else None,
                 current_icon_id=current_icon,
+                current_tier=current_tier,
                 deltas=deltas,
                 note=note.strip(),
                 pet_focus=pet_focus,

@@ -28,13 +28,13 @@ How many Minor / Lesser / Median / Greater / Glowing runes each character still 
 | Shattering of Ro (SoR) | `{Tier} Mirrorshard of Relic` |
 | Favors of Fortune (FoF) | `{Tier} Artful Strategem` |
 
-`{Tier}` = Minor, Lesser, Median, Greater, or Glowing (one per spell level). Each expansion gets its own matrix on the **Missing Runes** sheet and HTML tab — a character missing both LS and ToB spells at level 123 shows separate LS and ToB rune counts. In HTML, **Sort** reorders character columns (roster, name, class, or most missing); **Expansion** narrows to one expansion.
+`{Tier}` = Minor, Lesser, Median, Greater, or Glowing (one per spell level). Each expansion gets its own matrix on the **Missing Runes** sheet and HTML tab — a character missing both LS and ToB spells at level 123 shows separate LS and ToB rune counts. In HTML, KPI cards summarize total runes needed, characters needing runes, the top needed tier, and how many needed runes that character already has in bags. Expansion cards collapse. **Sort** reorders character columns (roster, name, class, or most missing); **Expansion** narrows to one expansion. Hover a need-count pill to see the missing spells behind that number. Next to each needed count, a bag chip shows how many matching runes that character already has. Runes are no-drop, so bag stock is counted per character rather than as a team total.
 
 ---
 
 ## Missing Spells
 
-Every missing **Rk. III** spell at levels 121–130, including missing **Rk. II** and spells that were **never purchased**, displayed as Rk. III. Columns: character, level, rune tier, **expansion**, and spell name. Never-purchased spells show a **Not Purchased** chip in HTML, or the same label after the name in Excel. Spell names link to [EQ Resource](https://spells.eqresource.com) (direct spell page when the catalog has an id; otherwise a name search).
+Every missing **Rk. III** spell at levels 121–130, including missing **Rk. II** and spells that were **never purchased**, displayed as Rk. III. Columns: character, level, rune tier, **expansion**, and spell name. Never-purchased spells show a **Not Purchased** chip in HTML, or the same label after the name in Excel. HTML KPI cards count missing spells, never-purchased spells, characters affected, and the top rune tier. Click a rune-tier pill or **Not Purchased only** to narrow the table. Spell names link to [EQ Resource](https://spells.eqresource.com) (direct spell page when the catalog has an id; otherwise a name search).
 
 **Columns:** Character · Level · Rune · Expansion · Spell
 
@@ -54,7 +54,7 @@ Useful spells from [Raccoo’s curated list](https://docs.google.com/spreadsheet
 
 **Current Rank** is the rank already owned. The MissingSpells file lists the next rank to buy. A spell listed by name only, with no rank, is **Missing**. **Rk. II** in the log means the current rank is **Rk. I**. **Rk. III** in the log means the current rank is **Rk. II**. Rank III is the maximum, so a finished spell is not in the file.
 
-Matching is by class (worn Chest when known, otherwise the MissingSpells filename) against the bundled useful-spell catalog. The spell name in the report is the one from the MissingSpells log, including when the curated list is off by a typo, punctuation, or line numeral. Spell names link to EQ Resource the same way as **Missing Spells**. Use Excel auto-filter or the HTML **Character** / **Expansion** dropdowns to focus on one persona. The sheet includes a credit link: **Based on "SOR - Raccoo's list of useful spells"**.
+Matching is by class (worn Chest when known, otherwise the MissingSpells filename) against the bundled useful-spell catalog. The spell name in the report is the one from the MissingSpells log, including when the curated list is off by a typo, punctuation, or line numeral. Spell names link to EQ Resource the same way as **Missing Spells**. Use Excel auto-filter or the HTML **Character** / **Expansion** dropdowns to focus on one persona. HTML KPI cards count missing useful spells, spells not owned, Rank 1 owned, and Rank 2 owned; click a rank pill to filter. Comments wrap in the HTML table. The sheet includes a credit link: **Based on "SOR - Raccoo's list of useful spells"**.
 
 ---
 
@@ -62,7 +62,7 @@ Matching is by class (worn Chest when known, otherwise the MissingSpells filenam
 
 On-hand raid spell rune items in **General**, **Bank**, and **Shared Bank** — no MissingSpells file required.
 
-Five sections (NoS, LS, ToB, SoR, FoF), each with a tier × character matrix. Cells show the stack count when > 0; otherwise blank. Inert and Covariant Engrams are not counted (ToB uses **Energized** engrams only).
+Five sections (NoS, LS, ToB, SoR, FoF), each with a tier × character matrix. Cells show the stack count when > 0; otherwise blank. In HTML, KPI cards count runes on hand, stocked expansions, the top holder, and matches to team needs. Expansion cards collapse. **Sort** reorders character columns (roster, name, class, or most on hand); **Expansion** narrows to one family. A **need Y** badge appears when that character still needs the same rune. Inert and Covariant Engrams are not counted (ToB uses **Energized** engrams only).
 
 | Family | Item pattern |
 |--------|----------------|

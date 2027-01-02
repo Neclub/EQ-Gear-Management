@@ -8,6 +8,10 @@ function updatePanelContent(panel, section) {
     updateAchievementGroupsContent(panel, section);
   } else if (section.type === "heroic_aas") {
     updateHeroicAasContent(panel, section);
+  } else if (section.id === "spell_list") {
+    updateMissingSpellsContent(panel, section);
+  } else if (section.id === "missing_useful_spells") {
+    updateMissingUsefulSpellsContent(panel, section);
   } else if (section.type === "table") {
     updateTableContent(panel, section);
   } else if (section.type === "missing_runes") {
@@ -29,6 +33,7 @@ function updatePanelContent(panel, section) {
 
 function refreshContent() {
   hideItemInspectCard();
+  if (typeof hideRuneNeedTooltip === "function") hideRuneNeedTooltip();
   const section = activeSection();
   const panel = document.getElementById("panel-" + state.activeTab);
   if (section && panel) updatePanelContent(panel, section);
@@ -134,8 +139,15 @@ function initCharacterFilter() {
     chip.title = dumpBits.length ? label + " · " + dumpBits.join(" · ") : label;
     if (character.dumpStale) chip.classList.add("stale");
     chip.appendChild(el("span", "char-chip-name", character.shortName || character.name));
+    const meta = el("span", "char-chip-meta");
     const abbr = String(character.classAbbr || "").trim().toUpperCase();
-    if (abbr) chip.appendChild(el("span", "char-chip-class", abbr));
+    if (abbr) meta.appendChild(el("span", "char-chip-class", abbr));
+    if (character.dumpAgeLabel) {
+      const age = el("span", "char-chip-age", character.dumpAgeLabel);
+      if (character.dumpStale) age.classList.add("stale");
+      meta.appendChild(age);
+    }
+    if (meta.childNodes.length) chip.appendChild(meta);
     const color = charColor(idx);
     chip.style.borderColor = color.border;
     chip.addEventListener("click", () => setCharacterFilter(character.name));

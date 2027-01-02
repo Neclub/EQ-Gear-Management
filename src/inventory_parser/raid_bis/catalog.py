@@ -181,7 +181,8 @@ def _item_cache_stat_key(path: Path) -> tuple[str, int, int] | None:
     return str(path.resolve()), int(st.st_mtime_ns), int(st.st_size)
 
 
-def _load_item_cache() -> dict:
+def _get_item_cache_readonly() -> dict:
+    """Return the item cache without copying. Callers must not mutate it."""
     global _item_cache_mem, _item_cache_stat
     path = item_cache_path()
     key = _item_cache_stat_key(path)
@@ -191,16 +192,20 @@ def _load_item_cache() -> dict:
             and key is not None
             and _item_cache_stat == key
         ):
-            return dict(_item_cache_mem)
+            return _item_cache_mem
         data = _load_json(path)
         if int(data.get("_version") or 0) != ITEM_CACHE_VERSION:
             _item_cache_mem = {}
             _item_cache_stat = key
-            return {}
+            return _item_cache_mem
         loaded = {k: v for k, v in data.items() if k != "_version"}
-        _item_cache_mem = dict(loaded)
+        _item_cache_mem = loaded
         _item_cache_stat = _item_cache_stat_key(path)
-        return dict(loaded)
+        return _item_cache_mem
+
+
+def _load_item_cache() -> dict:
+    return dict(_get_item_cache_readonly())
 
 
 def _save_item_cache(cache: dict) -> None:

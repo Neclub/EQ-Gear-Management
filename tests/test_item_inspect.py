@@ -3,6 +3,8 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from inventory_parser.item_inspect import (
+    build_item_inspect_export,
+    cached_inspect_map,
     collect_raid_bis_item_ids,
     collect_slot2_item_ids,
     collect_type5_item_ids,
@@ -249,8 +251,9 @@ def test_collect_expansion_data_uris_fetches_missing_in_parallel(
     active = 0
     max_active = 0
 
-    def fake_load(code: str, *, allow_network: bool):
+    def fake_load(code: str, *, allow_network: bool, cache_dir=None):
         nonlocal active, max_active
+        del cache_dir
         if not allow_network:
             return None, ""
         with lock:
@@ -269,3 +272,212 @@ def test_collect_expansion_data_uris_fetches_missing_in_parallel(
     assert list(out) == ["fof", "sor"]
     assert out["sor"].startswith("data:image/jpeg;base64,")
     assert max_active >= 2
+
+
+def _write_item_cache(entries: dict) -> None:
+    from inventory_parser.raid_bis import catalog as catalog_mod
+
+    catalog_mod.invalidate_item_cache_memory()
+    catalog_mod._save_item_cache(entries)
+
+
+def _inspect_cache_entry(item_id: int, html: str) -> dict:
+    parsed = parse_item_inspect(html, item_id)
+    assert parsed is not None
+    stored = inspect_to_dict(parsed)
+    stored["itemId"] = item_id
+    return {"ok": True, "inspect": stored}
+
+
+def test_cached_inspect_map_deserializes_only_requested_ids(monkeypatch) -> None:
+    from inventory_parser import item_inspect as inspect_mod
+
+    _write_item_cache(
+        {
+            "175821": _inspect_cache_entry(175821, CHEST_HTML),
+            "178376": _inspect_cache_entry(178376, TYPE5_HTML),
+        }
+    )
+    parsed_ids: list[int] = []
+    original = inspect_mod.inspect_from_dict
+
+    def counted(raw, *, item_id: int = 0):
+        parsed_ids.append(int(item_id or 0))
+        return original(raw, item_id=item_id)
+
+    monkeypatch.setattr(inspect_mod, "inspect_from_dict", counted)
+    scoped = cached_inspect_map([175821])
+    assert list(scoped) == [175821]
+    assert parsed_ids == [175821]
+
+    parsed_ids.clear()
+    full = cached_inspect_map()
+    assert set(full) == {175821, 178376}
+    assert set(parsed_ids) == {175821, 178376}
+
+
+def test_overlay_prefers_explicit_html_over_sockets_cache() -> None:
+    from inventory_parser.slot2_augs import item_sockets as sockets_mod
+
+    parsed = parse_item_inspect(CHEST_HTML, 175821)
+    assert parsed is not None
+    sockets_mod._save_cache(
+        {
+            "175821": {
+                "sockets": [{"slot": 9, "type": 5}],
+                "source": "cache",
+                "fetched_at": "t",
+            }
+        }
+    )
+    card = overlay_gear_socket_wells(
+        inspect_to_dict(parsed),
+        item_id=175821,
+        item_html=CHEST_HTML,
+        dump_slots={1, 2, 3, 4},
+        sockets_cache=sockets_mod._get_cache_readonly(),
+    )
+    by_dump = {well["dumpSlot"]: well for well in card["augSocketsBottom"]}
+    assert by_dump[1]["augType"] == 5
+    assert 9 not in by_dump
+
+
+def test_overlay_uses_sockets_cache_before_item_pages(monkeypatch) -> None:
+    from inventory_parser.slot2_augs import item_sockets as sockets_mod
+
+    parsed = parse_item_inspect(CHEST_HTML, 175821)
+    assert parsed is not None
+    page_reads: list[int] = []
+
+    def fake_page(item_id: int):
+        page_reads.append(item_id)
+        return CHEST_HTML
+
+    monkeypatch.setattr(
+        "inventory_parser.eqresource_item_page.cached_item_page_html",
+        fake_page,
+    )
+    sockets_mod._save_cache(
+        {
+            "175821": {
+                "sockets": [
+                    {"slot": 1, "type": 5},
+                    {"slot": 2, "type": 8},
+                    {"slot": 3, "type": 14},
+                ],
+                "source": "cache",
+                "fetched_at": "t",
+            }
+        }
+    )
+    card = overlay_gear_socket_wells(
+        inspect_to_dict(parsed),
+        item_id=175821,
+        dump_slots={1, 2, 3, 4},
+        sockets_cache=sockets_mod._get_cache_readonly(),
+    )
+    assert page_reads == []
+    by_dump = {well["dumpSlot"]: well for well in card["augSocketsBottom"]}
+    assert by_dump[1]["augType"] == 5
+    assert by_dump[2]["augType"] == 8
+
+
+def test_overlay_falls_back_to_item_page_on_socket_cache_miss(monkeypatch) -> None:
+    parsed = parse_item_inspect(CHEST_HTML, 175821)
+    assert parsed is not None
+    monkeypatch.setattr(
+        "inventory_parser.eqresource_item_page.cached_item_page_html",
+        lambda item_id: CHEST_HTML if item_id == 175821 else None,
+    )
+    card = overlay_gear_socket_wells(
+        inspect_to_dict(parsed),
+        item_id=175821,
+        dump_slots={1, 2, 3, 4},
+        sockets_cache={},
+    )
+    by_dump = {well["dumpSlot"]: well for well in card["augSocketsBottom"]}
+    assert by_dump[1]["augType"] == 5
+    assert by_dump[2]["augType"] == 8
+    assert by_dump[3]["augType"] == 14
+
+
+def test_build_item_inspect_export_loads_sockets_cache_once(monkeypatch) -> None:
+    from inventory_parser.items import EquippedItem
+    from inventory_parser.slot2_augs import item_sockets as sockets_mod
+    from inventory_parser.team_report import CharacterGear, TeamGearReport
+
+    chest_b = CHEST_HTML.replace(
+        "Exarch Breastplate of Resonant Fracture", "Second Chest of Test"
+    )
+    _write_item_cache(
+        {
+            "175821": _inspect_cache_entry(175821, CHEST_HTML),
+            "175822": _inspect_cache_entry(175822, chest_b),
+            "178376": _inspect_cache_entry(178376, TYPE5_HTML),
+        }
+    )
+    sockets_mod._save_cache(
+        {
+            "175821": {
+                "sockets": [
+                    {"slot": 1, "type": 5},
+                    {"slot": 2, "type": 8},
+                    {"slot": 3, "type": 14},
+                ],
+                "source": "cache",
+                "fetched_at": "t",
+            },
+            "175822": {
+                "sockets": [
+                    {"slot": 1, "type": 5},
+                    {"slot": 2, "type": 8},
+                    {"slot": 3, "type": 14},
+                ],
+                "source": "cache",
+                "fetched_at": "t",
+            },
+        }
+    )
+    sockets_mod.invalidate_item_sockets_cache_memory()
+
+    loads = {"n": 0}
+    original = sockets_mod._parse_sockets_cache_file
+
+    def counted(path):
+        loads["n"] += 1
+        return original(path)
+
+    monkeypatch.setattr(sockets_mod, "_parse_sockets_cache_file", counted)
+    page_reads: list[int] = []
+    monkeypatch.setattr(
+        "inventory_parser.eqresource_item_page.cached_item_page_html",
+        lambda item_id: page_reads.append(item_id) or None,
+    )
+
+    team = TeamGearReport(
+        characters=[
+            CharacterGear(
+                "Alpha",
+                "s",
+                "a.txt",
+                slots={"Chest": EquippedItem("Chest A", 175821)},
+            ),
+            CharacterGear(
+                "Beta",
+                "s",
+                "b.txt",
+                slots={"Chest": EquippedItem("Chest B", 175822)},
+            ),
+        ]
+    )
+    export = build_item_inspect_export(
+        team,
+        extra_item_ids=[178376],
+        allow_network=False,
+        embed_icons=False,
+    )
+    assert set(export.cards) == {"175821", "175822", "178376"}
+    assert "augSocketsBottom" in export.cards["175821"]
+    assert "augSocketsBottom" not in export.cards["178376"]
+    assert loads["n"] == 1
+    assert page_reads == []

@@ -217,6 +217,23 @@ def test_html_rune_inventory_present(tmp_path: Path) -> None:
     deflub_idx = section["data"]["characters"].index("Deflub ( PAL )")
     minor_row = next(r for r in tob["rows"] if r["tier"] == "Minor")
     assert minor_row["counts"][deflub_idx] == 1
+    assert section["data"]["classAbbrs"]
+    assert section["data"]["classAbbrs"][deflub_idx] == "PAL"
+    assert "Most on hand" in text
+    assert "function updateMissingSpellsContent" in text
+    assert "function updateMissingUsefulSpellsContent" in text
+    assert "function updateMissingRunesContent" in text
+    assert "function updateRuneInventoryContent" in text
+    assert "spell-kpi-grid" in text
+    assert "rune-tier-pill" in text
+    assert "rank-missing" in text
+    assert "function usefulRankClass" in text
+    assert "function showRuneNeedTooltip" in text
+    assert "rune-need-tip" in text
+    assert "function characterBagCount" in text
+    assert "function runeBagChip" in text
+    assert "col-hover" not in text
+    assert "bindGearCrosshair" not in text
 
 
 def test_html_rune_inventory_omitted_without_runes(tmp_path: Path) -> None:
@@ -256,6 +273,9 @@ def test_html_team_gear_and_t_level_ui_hooks(tmp_path: Path) -> None:
     assert "gear-needs-col" in text
     assert "gear-char-bar" in text
     assert "gear-stale-badge" in text
+    assert "function gearDumpAgeBadge" in text
+    assert "if (!meta || !meta.dumpAgeLabel) return null;" in text
+    assert "char-chip-age" in text
     assert "gear-group-row" in text
     assert "Click a tier to focus it; click again to clear." in text
     assert "Most upgrades needed" in text
@@ -504,6 +524,9 @@ def test_html_spell_list_has_character_filter(tmp_path: Path) -> None:
     assert "cell-chip" in text
     assert "spells.eqresource.com/spells.php?id=" in text
     assert "val.url" in text
+    assert spell_section["type"] == "table"
+    assert "Not Purchased only" in text
+    assert "function characterFilteredTableRows" in text
 
 
 def test_cli_also_html_flag(tmp_path: Path) -> None:
@@ -760,6 +783,53 @@ def test_html_gear_inspect_cards_include_equipped_augs(tmp_path: Path) -> None:
     assert "function inspectAugHtml" in text
     assert "function inspectSocketWells" in text
     assert "bindItemInspectCard(a, cell.itemId, cell.equippedAugs)" in text
+    assert "function raidBisBindInspectCards" not in text
+
+
+def test_html_raid_bis_inspect_cards_include_equipped_augs(tmp_path: Path) -> None:
+    inv = EXAMPLES / "Deflub_bristle-Inventory.txt"
+    fixtures = Path(__file__).resolve().parent / "fixtures"
+    fixture = (fixtures / "eqresource_item_inspect_175821.html").read_text(encoding="utf-8")
+    bundle = build_export_bundle(
+        [inv],
+        include_spells=False,
+        include_achievements=False,
+        include_slot2=False,
+        include_raid_bis=True,
+        include_item_cards=True,
+        item_inspect_html_by_id={175807: fixture},
+        item_inspect_allow_network=False,
+        item_inspect_embed_icons=False,
+        fetch_chest_class=False,
+        fetch_eqr_gear_tiers=False,
+        raid_bis_html_overrides={
+            "raidarmor": (fixtures / "eqresource_raidarmor_sor.html").read_text(encoding="utf-8"),
+            "raidgear:back": (fixtures / "eqresource_raidgear_sor.html").read_text(encoding="utf-8"),
+            "raidvendor": (fixtures / "eqresource_raidvendor_sor.html").read_text(encoding="utf-8"),
+        },
+        raid_bis_allow_network=False,
+        raid_bis_hydrate=False,
+        raid_bis_embed_icons=False,
+    )
+    out = tmp_path / "raid_bis_equipped_augs.html"
+    write_team_html(bundle, out)
+    text = out.read_text(encoding="utf-8")
+    report = extract_report_json(text)
+    raid = next(s for s in report["sections"] if s["id"] == "raid_bis")
+    chest = next(
+        s
+        for ch in raid["data"]["characters"]
+        for s in ch["slots"]
+        if s["gearSlot"] == "Chest" and s.get("currentId") == 175807
+    )
+    chest_augs = [(a["dumpSlot"], a["name"]) for a in chest["equippedAugs"]]
+    assert chest_augs == [
+        (1, "Rift-Touched Cereous Bar"),
+        (2, "Gleaming Emblem of the Overseer"),
+        (3, "Extra Planar Potential Shard"),
+        (4, "Di`Zok Plate Chest Ornament"),
+    ]
+    assert "data-equipped-slot" in text
     assert "function raidBisBindInspectCards" not in text
 
 

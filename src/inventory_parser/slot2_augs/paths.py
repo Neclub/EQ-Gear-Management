@@ -112,6 +112,14 @@ def clear_disk_caches() -> dict:
         invalidate_item_cache_memory()
     except Exception:
         pass
+    try:
+        from inventory_parser.slot2_augs.item_sockets import (
+            invalidate_item_sockets_cache_memory,
+        )
+
+        invalidate_item_sockets_cache_memory()
+    except Exception:
+        pass
 
     # Force the next Generate Report to re-seed from EQGM-Web.
     from inventory_parser.prebuilt_cache import META_FILENAME, delete_prebuilt_meta

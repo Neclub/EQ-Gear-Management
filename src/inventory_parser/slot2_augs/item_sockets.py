@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import threading
 import time
 import urllib.error
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -92,19 +93,70 @@ def _http_get(url: str, timeout: float = 30.0) -> str:
     return http_get_text(url, timeout=timeout, user_agent=USER_AGENT)
 
 
-def _load_cache() -> dict:
-    path = cache_path()
+_sockets_cache_lock = threading.Lock()
+_sockets_cache_mem: dict | None = None
+_sockets_cache_stat: tuple[str, int, int] | None = None
+
+
+def invalidate_item_sockets_cache_memory() -> None:
+    """Drop the in-memory item_sockets_cache snapshot."""
+    global _sockets_cache_mem, _sockets_cache_stat
+    with _sockets_cache_lock:
+        _sockets_cache_mem = None
+        _sockets_cache_stat = None
+
+
+def _sockets_cache_stat_key(path: Path) -> tuple[str, int, int] | None:
+    try:
+        st = path.stat()
+    except OSError:
+        return None
+    return str(path.resolve()), int(st.st_mtime_ns), int(st.st_size)
+
+
+def _parse_sockets_cache_file(path: Path) -> dict:
     if not path.is_file():
         return {}
     try:
-        return json.loads(path.read_text(encoding="utf-8"))
+        data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return {}
+    return data if isinstance(data, dict) else {}
+
+
+def _get_cache_readonly() -> dict:
+    """Return the sockets cache without copying. Callers must not mutate it."""
+    global _sockets_cache_mem, _sockets_cache_stat
+    path = cache_path()
+    key = _sockets_cache_stat_key(path)
+    with _sockets_cache_lock:
+        if (
+            _sockets_cache_mem is not None
+            and key is not None
+            and _sockets_cache_stat == key
+        ):
+            return _sockets_cache_mem
+        loaded = _parse_sockets_cache_file(path)
+        _sockets_cache_mem = loaded
+        _sockets_cache_stat = _sockets_cache_stat_key(path)
+        return _sockets_cache_mem
+
+
+def _load_cache() -> dict:
+    return dict(_get_cache_readonly())
 
 
 def _save_cache(data: dict) -> None:
+    global _sockets_cache_mem, _sockets_cache_stat
     path = cache_path()
-    path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(data, separators=(",", ":"), ensure_ascii=False)
+    tmp = path.with_name(f"{path.name}.tmp")
+    tmp.write_text(text, encoding="utf-8")
+    tmp.replace(path)
+    with _sockets_cache_lock:
+        _sockets_cache_mem = dict(data)
+        _sockets_cache_stat = _sockets_cache_stat_key(path)
 
 
 def _map_from_cache_entry(item_id: int, entry: dict) -> ItemSocketMap:

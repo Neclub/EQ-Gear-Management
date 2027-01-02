@@ -103,6 +103,19 @@ def export_icons_sharded(icons_src: Path, icons_dest: Path) -> int:
     return written
 
 
+def _read_cached_icon_png(path: Path | None) -> bytes | None:
+    if path is None:
+        return None
+    try:
+        data = path.read_bytes()
+    except OSError:
+        return None
+    if not is_png(data):
+        return None
+    record_cache("Item icons")
+    return data
+
+
 def collect_icon_data_uris(
     icon_ids: set[str],
     *,
@@ -111,11 +124,11 @@ def collect_icon_data_uris(
 ) -> dict[str, str]:
     """Return icon_id → data URI. Missing icons are omitted (name links still work)."""
     ids = [str(icon_id) for icon_id in sorted(icon_ids) if icon_id and str(icon_id).isdigit()]
-    missing = [
-        icon_id
-        for icon_id in ids
-        if resolve_icon_png_path(icon_id) is None
-    ]
+    cache_dir = icon_cache_dir()
+    resolved = {
+        icon_id: resolve_icon_png_path(icon_id, cache_dir=cache_dir) for icon_id in ids
+    }
+    missing = [icon_id for icon_id in ids if resolved.get(icon_id) is None]
     if missing and allow_network and on_status is not None:
         on_status("Fetching item icons from EQ Resource...", 0, len(missing))
     elif ids and on_status is not None:
@@ -124,7 +137,7 @@ def collect_icon_data_uris(
     loaded: dict[str, bytes] = {}
     cached_ids = [icon_id for icon_id in ids if icon_id not in missing]
     for icon_id in cached_ids:
-        png = _load_icon_png(icon_id, allow_network=False)
+        png = _read_cached_icon_png(resolved.get(icon_id))
         if png:
             loaded[icon_id] = png
 
@@ -167,7 +180,7 @@ def collect_icon_data_uris(
                         )
     elif missing:
         for icon_id in missing:
-            png = _load_icon_png(icon_id, allow_network=False)
+            png = _read_cached_icon_png(resolved.get(icon_id))
             if png:
                 loaded[icon_id] = png
 
@@ -185,14 +198,9 @@ def _load_icon_png(icon_id: str, *, allow_network: bool) -> bytes | None:
     if not icon_id.isdigit():
         return None
     existing = resolve_icon_png_path(icon_id)
-    if existing is not None:
-        try:
-            data = existing.read_bytes()
-        except OSError:
-            data = b""
-        if is_png(data):
-            record_cache("Item icons")
-            return data
+    png = _read_cached_icon_png(existing)
+    if png:
+        return png
     if not allow_network:
         return None
     url = ICON_URL.format(icon_id=icon_id)

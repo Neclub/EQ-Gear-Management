@@ -34,12 +34,91 @@ def _vendor_payload(
     return payload
 
 
-def serialize_raid_bis_section(bundle: RaidBisExport) -> dict:
+def serialize_raid_bis_section(
+    bundle: RaidBisExport,
+    *,
+    equipped_augs_by_persona: dict[str, dict[str, list[dict]]] | None = None,
+) -> dict:
     mode = getattr(bundle, "gear_mode", "raid") or "raid"
     show_vendor = mode == "raid"
+    augs_by_persona = equipped_augs_by_persona or {}
     characters: list[dict] = []
     for ch in bundle.characters:
         delta_keys = list(display_delta_keys(ch.class_abbr))
+        persona_augs = augs_by_persona.get(ch.persona_key) or {}
+        slots: list[dict] = []
+        for s in ch.slots:
+            slot_payload = {
+                "gearSlot": s.gear_slot,
+                "status": s.status,
+                "currentName": s.current_name,
+                "currentId": s.current_id,
+                "recommendedName": s.recommended_name,
+                "recommendedId": s.recommended_id,
+                "recommendedTier": s.recommended_tier,
+                "recommendedIconId": s.recommended_icon_id,
+                "currentIconId": s.current_icon_id,
+                "currentTier": s.current_tier,
+                "currentIsEvolver": bool(s.current_is_evolver),
+                "deltas": dict(s.deltas),
+                "deltaText": format_stat_deltas(
+                    s.deltas, class_abbr=ch.class_abbr
+                ),
+                "note": s.note,
+                "petFocus": s.pet_focus,
+                "scored": s.scored,
+                **(
+                    _vendor_payload(
+                        s.vendor_cost,
+                        s.vendor_item_name,
+                        s.vendor_item_id,
+                        s.score_gain,
+                        currency_name=s.vendor_currency_name,
+                        currency_icon_id=s.vendor_currency_icon_id,
+                    )
+                    if show_vendor
+                    else {"scoreGain": round(float(s.score_gain or 0), 4)}
+                ),
+                **(
+                    {
+                        "choices": [
+                            {
+                                "effectLabel": c.effect_label,
+                                "itemId": c.item_id,
+                                "name": c.name,
+                                "tier": c.tier,
+                                "iconId": c.icon_id,
+                                "deltas": dict(c.deltas),
+                                "deltaText": format_stat_deltas(
+                                    c.deltas, class_abbr=ch.class_abbr
+                                ),
+                                "status": c.status,
+                                **(
+                                    _vendor_payload(
+                                        c.vendor_cost,
+                                        c.vendor_item_name,
+                                        c.vendor_item_id,
+                                        c.score_gain,
+                                    )
+                                    if show_vendor
+                                    else {
+                                        "scoreGain": round(
+                                            float(c.score_gain or 0), 4
+                                        )
+                                    }
+                                ),
+                            }
+                            for c in s.choices
+                        ]
+                    }
+                    if s.choices
+                    else {}
+                ),
+            }
+            slot_augs = persona_augs.get(s.gear_slot)
+            if slot_augs:
+                slot_payload["equippedAugs"] = slot_augs
+            slots.append(slot_payload)
         characters.append(
             {
                 "character": ch.character,
@@ -56,75 +135,7 @@ def serialize_raid_bis_section(bundle: RaidBisExport) -> dict:
                 "statLabels": {
                     k: STAT_DISPLAY.get(k, k) for k in delta_keys
                 },
-                "slots": [
-                    {
-                        "gearSlot": s.gear_slot,
-                        "status": s.status,
-                        "currentName": s.current_name,
-                        "currentId": s.current_id,
-                        "recommendedName": s.recommended_name,
-                        "recommendedId": s.recommended_id,
-                        "recommendedTier": s.recommended_tier,
-                        "recommendedIconId": s.recommended_icon_id,
-                        "currentIconId": s.current_icon_id,
-                        "currentIsEvolver": bool(s.current_is_evolver),
-                        "deltas": dict(s.deltas),
-                        "deltaText": format_stat_deltas(
-                            s.deltas, class_abbr=ch.class_abbr
-                        ),
-                        "note": s.note,
-                        "petFocus": s.pet_focus,
-                        "scored": s.scored,
-                        **(
-                            _vendor_payload(
-                                s.vendor_cost,
-                                s.vendor_item_name,
-                                s.vendor_item_id,
-                                s.score_gain,
-                                currency_name=s.vendor_currency_name,
-                                currency_icon_id=s.vendor_currency_icon_id,
-                            )
-                            if show_vendor
-                            else {"scoreGain": round(float(s.score_gain or 0), 4)}
-                        ),
-                        **(
-                            {
-                                "choices": [
-                                    {
-                                        "effectLabel": c.effect_label,
-                                        "itemId": c.item_id,
-                                        "name": c.name,
-                                        "tier": c.tier,
-                                        "iconId": c.icon_id,
-                                        "deltas": dict(c.deltas),
-                                        "deltaText": format_stat_deltas(
-                                            c.deltas, class_abbr=ch.class_abbr
-                                        ),
-                                        "status": c.status,
-                                        **(
-                                            _vendor_payload(
-                                                c.vendor_cost,
-                                                c.vendor_item_name,
-                                                c.vendor_item_id,
-                                                c.score_gain,
-                                            )
-                                            if show_vendor
-                                            else {
-                                                "scoreGain": round(
-                                                    float(c.score_gain or 0), 4
-                                                )
-                                            }
-                                        ),
-                                    }
-                                    for c in s.choices
-                                ]
-                            }
-                            if s.choices
-                            else {}
-                        ),
-                    }
-                    for s in ch.slots
-                ],
+                "slots": slots,
             }
         )
 

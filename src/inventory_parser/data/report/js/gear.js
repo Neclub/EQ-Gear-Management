@@ -225,12 +225,14 @@ function gearCharBar(stats) {
   return bar;
 }
 
-function gearStaleBadge(meta) {
-  if (!meta || !meta.dumpStale) return null;
-  const badge = el("span", "gear-stale-badge", meta.dumpAgeLabel || "stale");
+function gearDumpAgeBadge(meta) {
+  if (!meta || !meta.dumpAgeLabel) return null;
+  const cls = meta.dumpStale ? "gear-stale-badge stale" : "gear-stale-badge";
+  const badge = el("span", cls, meta.dumpAgeLabel);
   const bits = [];
   if (meta.dumpExportedAt) bits.push("Exported " + meta.dumpExportedAt);
-  bits.push("stale dump");
+  bits.push(meta.dumpAgeLabel);
+  if (meta.dumpStale) bits.push("stale dump");
   badge.title = bits.join(" · ");
   return badge;
 }
@@ -246,8 +248,8 @@ function gearColumnHeader(data, idx, rows) {
   dot.style.background = color.dot;
   head.appendChild(dot);
   head.appendChild(document.createTextNode(name));
-  const stale = gearStaleBadge(gearCharacterMeta(name));
-  if (stale) head.appendChild(stale);
+  const dumpAge = gearDumpAgeBadge(gearCharacterMeta(name));
+  if (dumpAge) head.appendChild(dumpAge);
   wrap.appendChild(head);
   const meta = el(
     "div",
@@ -266,20 +268,6 @@ function gearGroupRow(label, colSpan) {
   td.colSpan = colSpan;
   tr.appendChild(td);
   return tr;
-}
-
-function bindGearCrosshair(table) {
-  table.addEventListener("mouseover", (ev) => {
-    const cell = ev.target.closest("[data-col-idx]");
-    if (!cell || !table.contains(cell)) return;
-    const idx = cell.getAttribute("data-col-idx");
-    table.querySelectorAll("[data-col-idx]").forEach((node) => {
-      node.classList.toggle("col-hover", node.getAttribute("data-col-idx") === idx);
-    });
-  });
-  table.addEventListener("mouseleave", () => {
-    table.querySelectorAll(".col-hover").forEach((node) => node.classList.remove("col-hover"));
-  });
 }
 
 function updateGearMatrixContent(content, section, tierMode) {
@@ -421,7 +409,6 @@ function updateGearMatrixContent(content, section, tierMode) {
     footRow.appendChild(el("td", "gear-needs-col", String(teamLag)));
     tfoot.appendChild(footRow);
     table.appendChild(tfoot);
-    bindGearCrosshair(table);
   }
 
   wrap.appendChild(table);
@@ -570,6 +557,26 @@ function raidBisFormatDeltas(deltas, keys, labels) {
   return parts.join(", ");
 }
 
+function raidBisFormatDeltasHtml(deltas, keys, labels) {
+  const parts = [];
+  (keys || []).forEach((k) => {
+    if (!deltas || deltas[k] == null || !Number(deltas[k])) return;
+    const label = (labels && labels[k]) || k;
+    const n = Number(deltas[k]);
+    const token = `${n > 0 ? "+" : ""}${n} ${label}`;
+    const cls = n > 0 ? "raid-bis-delta-pos" : "raid-bis-delta-neg";
+    parts.push(`<span class="${cls}">${slot2Esc(token)}</span>`);
+  });
+  return parts.join(", ");
+}
+
+function raidBisTierBadgeHtml(tier) {
+  const t = String(tier || "").trim().toUpperCase();
+  if (!t) return "";
+  const extra = t === "T1" ? " raid-bis-tier-t1" : t === "T2" ? " raid-bis-tier-t2" : "";
+  return `<span class="raid-bis-tier${extra}">${slot2Esc(t)}</span>`;
+}
+
 function raidBisSumDeltas(rows) {
   const totals = {};
   rows.forEach((r) => {
@@ -620,7 +627,7 @@ function raidBisWaistSelectHtml(url, slot) {
   const choices = slot.choices || [];
   if (!choices.length) {
     return slot.recommendedName
-      ? slot2ItemLink(url, slot.recommendedName, slot.recommendedId)
+      ? slot2ItemLink(url, slot.recommendedName, slot.recommendedId) + raidBisTierBadgeHtml(slot.recommendedTier)
       : '<span class="muted-cell">—</span>';
   }
   const selected = slot._waistChoiceId || slot.recommendedId;
@@ -637,7 +644,7 @@ function raidBisWaistSelectHtml(url, slot) {
     ? ` data-item-id="${slot2Esc(String(slot.recommendedId))}"`
     : "";
   const link = href
-    ? `<a class="waist-link" href="${slot2Esc(href)}" target="_blank" rel="noopener"${idAttr}>${slot2Esc(slot.recommendedName || "EQ Resource")}</a>`
+    ? `<a class="waist-link" href="${slot2Esc(href)}" target="_blank" rel="noopener"${idAttr}>${slot2Esc(slot.recommendedName || "EQ Resource")}</a>${raidBisTierBadgeHtml(slot.recommendedTier)}`
     : "";
   return `<div class="raid-bis-waist-pick"><select data-raid-bis-waist="1">${opts}</select>${link}</div>`;
 }
@@ -669,7 +676,10 @@ function raidBisCoinHtml(slot, currencyName, icons, currencyIconId) {
   if (iconId && icons && icons[iconId]) {
     inner = `<img src="${slot2Esc(icons[iconId])}" alt="">`;
   }
-  return `<span class="raid-bis-coin raid-bis-tip" data-tip="${slot2Esc(tip)}" tabindex="0">${inner}</span>`;
+  const alt = slot.vendorCurrencyName && currencyName && slot.vendorCurrencyName !== currencyName
+    ? " raid-bis-coin-alt"
+    : "";
+  return `<span class="raid-bis-coin raid-bis-tip${alt}" data-tip="${slot2Esc(tip)}" tabindex="0">${inner}<span class="raid-bis-coin-amt">${slot2Esc(String(slot.vendorCost))}</span></span>`;
 }
 
 const RAID_BIS_WAIST_HINT = "Waist is a personal choice among Overdrive Punch, Treaded Boon of Potential, and Crippling Slicer.";
@@ -692,7 +702,7 @@ function raidBisSectionTips(currencyName, gearMode) {
   }
   const lines = [
     "Current raid gear for most slots; ears also compete with the previous expansion when those score higher.",
-    "Evolvers are not scored and may still be BiS — vendor cost is still shown, but they are skipped when choosing coin purchases.",
+    "Evolvers outrank current-expansion T2. A worn Evolver stays until a newer Evolver for the same slot is available.",
     "Waist belts are a personal choice — pick among the three effect belts in Best in slot.",
   ];
   if (currencyName) {
@@ -761,21 +771,24 @@ function raidBisHelpHtml(slot) {
   return `<span class="raid-bis-help raid-bis-tip" data-tip="${slot2Esc(RAID_BIS_WAIST_HINT)}" tabindex="0" aria-label="Waist note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-help"></use></svg></span>`;
 }
 
-function raidBisDeltaCellHtml(slot) {
+function raidBisDeltaCellHtml(slot, ch) {
   let note = slot.note || "";
   if ((slot.choices || []).length && note.includes(RAID_BIS_WAIST_HINT)) {
     note = note.replace(RAID_BIS_WAIST_HINT, "").trim();
   }
   const showNote = note && (slot.status !== "bis" || slot.petFocus);
   const noteHtml = showNote ? `<div class="muted-cell">${slot2Esc(note)}</div>` : "";
-  return `<span class="raid-bis-delta-main">${slot2Esc(slot.deltaText || "—")}${raidBisHelpHtml(slot)}</span>${noteHtml}`;
+  const deltaHtml = (slot.deltas && Object.keys(slot.deltas).length)
+    ? (raidBisFormatDeltasHtml(slot.deltas, ch && ch.displayDeltaKeys, ch && ch.statLabels) || "—")
+    : slot2Esc(slot.deltaText || "—");
+  return `<span class="raid-bis-delta-main">${deltaHtml}${raidBisHelpHtml(slot)}</span>${noteHtml}`;
 }
 
 function raidBisRecCellHtml(url, slot, currencyName, icons, currencyIconId) {
   const rec = slot.gearSlot === "Waist" && (slot.choices || []).length
     ? raidBisWaistSelectHtml(url, slot)
     : (slot.recommendedName
-      ? slot2ItemLink(url, slot.recommendedName, slot.recommendedId)
+      ? slot2ItemLink(url, slot.recommendedName, slot.recommendedId) + raidBisTierBadgeHtml(slot.recommendedTier)
       : '<span class="muted-cell">—</span>');
   return `<div class="raid-bis-rec">${rec}${raidBisCoinHtml(slot, currencyName, icons, currencyIconId)}<span class="raid-bis-best-buy" data-best-purchase="1" hidden>Best Purchase</span></div>`;
 }
@@ -786,11 +799,18 @@ function raidBisEvolverHtml(slot) {
 }
 
 function raidBisEquippedHtml(url, slot) {
-  const name = slot.currentName
+  let name = slot.currentName
     ? slot2ItemLink(url, slot.currentName, slot.currentId)
     : '<span class="muted-cell">(empty)</span>';
+  if (slot.currentName && slot.currentId) {
+    name = name.replace(
+      'data-item-id="',
+      `data-equipped-slot="${slot2Esc(slot.gearSlot)}" data-item-id="`
+    );
+  }
+  name += raidBisTierBadgeHtml(slot.currentTier);
   const gem = raidBisEvolverHtml(slot);
-  if (!gem) return name;
+  if (!gem && !slot.currentTier) return name;
   return `<div class="raid-bis-equipped">${name}${gem}</div>`;
 }
 
@@ -993,16 +1013,18 @@ function updateRaidBisContent(panel, section) {
   chars.forEach((ch) => {
     const resolved = raidBisResolvedSlots(ch);
     const scored = resolved.filter((s) => s.scored !== false);
-    const deltaParts = scored
+    const counted = scored;
+    const deltaParts = counted
       .filter((s) => s.status === "upgrade" || s.status === "empty")
       .map((s) => s.deltas || {});
     const totalDeltas = raidBisSumDeltas(deltaParts);
-    const totalText = raidBisFormatDeltas(
+    const totalHtml = raidBisFormatDeltasHtml(
       totalDeltas,
       ch.displayDeltaKeys,
       ch.statLabels
     ) || "No scored stat changes";
-    const slotsChanged = scored.filter((s) => s.status === "upgrade" || s.status === "empty").length;
+    const slotsChanged = counted.filter((s) => s.status === "upgrade" || s.status === "empty").length;
+    const keptEvolvers = scored.filter((s) => s.currentIsEvolver && s.status === "bis").length;
 
     const card = el("div", "card");
     card.dataset.personaKey = ch.personaKey || ch.displayName || ch.character || "";
@@ -1013,13 +1035,14 @@ function updateRaidBisContent(panel, section) {
     const titleEl = raidBisCharTitle(ch);
     titleRow.appendChild(titleEl);
     const legend = el("div", "raid-bis-legend");
-    legend.innerHTML = '<span><i class="swatch bis"></i> Green: already BiS</span><span><i class="swatch upgrade"></i> Gold: upgrade</span><span><i class="swatch lower"></i> Gray: equipped better</span>';
+    legend.innerHTML = '<span><i class="swatch bis"></i> Green: already BiS</span><span><i class="swatch upgrade"></i> Gold: upgrade</span><span><i class="swatch lower"></i> Gray: equipped better</span><span><i class="swatch evolver"></i> Purple: evolver</span>';
     titleRow.appendChild(legend);
     headMain.appendChild(titleRow);
     const sub = el("div", "card-sub");
     sub.className = "card-sub raid-bis-total";
-    sub.textContent = totalText +
-      (slotsChanged ? ` • ${slotsChanged} slot(s) to upgrade` : " • already BiS");
+    sub.innerHTML = totalHtml +
+      (slotsChanged ? ` • ${slotsChanged} slot(s) to upgrade` : " • already BiS") +
+      (keptEvolvers ? ` · ${keptEvolvers} evolver(s) kept` : "");
     headMain.appendChild(sub);
     head.appendChild(headMain);
     const buySummary = el("p", "raid-bis-buy-summary");
@@ -1083,6 +1106,11 @@ function updateRaidBisContent(panel, section) {
       box.title = `${slotName}: ${showName || "empty"}${recBit}${costBit}`;
       const wrap = el("div", "slot-name");
       wrap.innerHTML = raidBisItemHtml(url, showName, showId, icons, iconId);
+      if (keepEquipped && showId) {
+        wrap.querySelectorAll("[data-item-id]").forEach((node) => {
+          node.setAttribute("data-equipped-slot", slotName);
+        });
+      }
       box.appendChild(wrap);
       if (slot.petFocus) box.appendChild(el("div", "pet-focus", "✦"));
       if (slot.currentIsEvolver) {
@@ -1113,8 +1141,9 @@ function updateRaidBisContent(panel, section) {
       rows.forEach((s) => {
         const cur = raidBisEquippedHtml(url, s);
         const rec = raidBisRecCellHtml(url, s, currencyName, icons, currencyIconId);
-        bodyRows += `<tr class="status-${slot2Esc(s.status || "")}" data-gear-slot="${slot2Esc(s.gearSlot)}"><td>${slot2Esc(s.gearSlot)}</td><td>${cur}</td><td>${rec}</td>` +
-          `<td class="num raid-bis-delta-cell">${raidBisDeltaCellHtml(s)}</td></tr>`;
+        const evoCls = s.currentIsEvolver ? " is-evolver" : "";
+        bodyRows += `<tr class="status-${slot2Esc(s.status || "")}${evoCls}" data-gear-slot="${slot2Esc(s.gearSlot)}"><td>${slot2Esc(s.gearSlot)}</td><td>${cur}</td><td>${rec}</td>` +
+          `<td class="num raid-bis-delta-cell">${raidBisDeltaCellHtml(s, ch)}</td></tr>`;
       });
     }
     deltas.innerHTML = `<table><thead><tr><th>Slot</th><th>Equipped</th><th>Best in slot</th><th>Stat changes</th></tr></thead><tbody>${bodyRows}</tbody></table>`;
@@ -1131,7 +1160,11 @@ function updateRaidBisContent(panel, section) {
       });
     });
     raidBisBindTipBalloons(card);
-    bindItemInspectIn(card);
+    card.querySelectorAll("[data-item-id]").forEach((node) => {
+      const eqSlot = node.getAttribute("data-equipped-slot");
+      const augs = eqSlot && bySlot[eqSlot] ? bySlot[eqSlot].equippedAugs : null;
+      bindItemInspectCard(node, node.getAttribute("data-item-id"), augs);
+    });
     const coinsInput = card.querySelector("input[data-raid-bis-coins]");
     if (coinsInput) {
       const applyCoins = () => {

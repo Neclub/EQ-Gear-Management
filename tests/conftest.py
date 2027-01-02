@@ -40,6 +40,14 @@ def _isolated_settings(
     except Exception:
         pass
     try:
+        from inventory_parser.slot2_augs.item_sockets import (
+            invalidate_item_sockets_cache_memory,
+        )
+
+        invalidate_item_sockets_cache_memory()
+    except Exception:
+        pass
+    try:
         from inventory_parser.http_fetch import close_pooled_connections
 
         close_pooled_connections()

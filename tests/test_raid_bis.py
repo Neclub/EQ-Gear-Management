@@ -516,8 +516,8 @@ def test_equipped_ring_is_not_recommended_for_the_other_finger() -> None:
     assert loadout["Fingers-1"].item_id == 31
 
 
-def test_evolver_finger_gets_second_best_ring() -> None:
-    """Best ring goes on the free finger; evolver finger only gets 2nd best."""
+def test_evolver_finger_keeps_evolver_and_other_finger_gets_best_ring() -> None:
+    """Best ring goes on the free finger; the evolver finger keeps the evolver."""
     best = _cand(
         item_id=40,
         name="Best Ring",
@@ -541,28 +541,30 @@ def test_evolver_finger_gets_second_best_ring() -> None:
     )
     catalog = [best, second, third]
 
-    # Evolver on Fingers-1 → best on Fingers-2, 2nd on Fingers-1
+    # Evolver on Fingers-1 → best on Fingers-2, keep evolver on Fingers-1
     equipped_left = {
         "Fingers-1": EquippedItem(name="Evolver Ring", item_id=99, is_evolver=True),
     }
     loadout = build_ideal_loadout(catalog, class_abbr="WAR", equipped=equipped_left)
     assert loadout["Fingers-2"].item_id == 40
-    assert loadout["Fingers-1"].item_id == 41
+    assert "Fingers-1" not in loadout
 
-    # Evolver on Fingers-2 → best on Fingers-1, 2nd on Fingers-2
+    # Evolver on Fingers-2 → best on Fingers-1, keep evolver on Fingers-2
     equipped_right = {
         "Fingers-2": EquippedItem(name="Evolver Ring", item_id=99, is_evolver=True),
     }
     loadout = build_ideal_loadout(catalog, class_abbr="WAR", equipped=equipped_right)
     assert loadout["Fingers-1"].item_id == 40
-    assert loadout["Fingers-2"].item_id == 41
+    assert "Fingers-2" not in loadout
 
     ch = CharacterGear(character="Warlub", server="test", filepath="x", class_abbr="WAR")
     ch.slots["Fingers-1"] = EquippedItem(name="Evolver Ring", item_id=99, is_evolver=True)
     report = compare_character(ch, catalog)
     by_slot = {row.gear_slot: row for row in report.slots}
     assert by_slot["Fingers-2"].recommended_id == 40
-    assert by_slot["Fingers-1"].recommended_id == 41
+    assert by_slot["Fingers-1"].recommended_id == 99
+    assert by_slot["Fingers-1"].recommended_name == "Evolver Ring"
+    assert by_slot["Fingers-1"].status == "bis"
     assert by_slot["Fingers-1"].current_is_evolver is True
 
 
@@ -878,7 +880,7 @@ def test_html_section_present(tmp_path: Path):
     assert "raid-bis-heading" in html
     assert "raidBisSectionTips" in html
     assert "Current raid gear for most slots; ears also compete with the previous expansion when those score higher." in html
-    assert "Evolvers are not scored and may still be BiS — vendor cost is still shown, but they are skipped when choosing coin purchases." in html
+    assert "Evolvers outrank current-expansion T2. A worn Evolver stays until a newer Evolver for the same slot is available." in html
     assert "vendorCurrencyName" in html
     assert "s.vendorCurrencyName !== currencyName" in html
     assert "Waist belts are a personal choice — pick among the three effect belts in Best in slot." in html
@@ -915,6 +917,18 @@ def test_html_section_present(tmp_path: Path):
     assert "currentIsEvolver" in html
     assert "raidBisEvolverHtml" in html
     assert "raidBisCoinHtml" in html
+    assert "raidBisFormatDeltasHtml" in html
+    assert "raidBisTierBadgeHtml" in html
+    assert "raid-bis-delta-pos" in html
+    assert "raid-bis-delta-neg" in html
+    assert "raid-bis-coin-amt" in html
+    assert "raid-bis-tier" in html
+    assert "data-equipped-slot" in html
+    assert "currentTier" in html
+    assert "evolver(s) kept" in html
+    assert ".raid-bis-deltas tbody tr.status-upgrade" in html
+    assert ".raid-bis-deltas tbody tr.is-evolver" in html
+    assert "Purple: evolver" in html
     assert "if (s.currentIsEvolver) return false;" in html
     assert "if (slot.currentIsEvolver) return \"\";" not in html
     assert 'data-tip="Evolver"' in html
@@ -1338,7 +1352,7 @@ def test_compare_character_attaches_vendor_cost_and_score_gain():
     assert chest.current_is_evolver is False
 
 
-def test_evolver_equipped_still_recommends_bis_but_is_not_a_purchase():
+def test_evolver_equipped_is_kept_instead_of_current_expansion_t2():
     from inventory_parser.raid_bis.vendor import parse_raidvendor_html
 
     vendor = parse_raidvendor_html(VENDOR_HTML.read_text(encoding="utf-8"))
@@ -1371,11 +1385,208 @@ def test_evolver_equipped_still_recommends_bis_but_is_not_a_purchase():
         vendor=vendor,
     )
     chest = next(s for s in report.slots if s.gear_slot == "Chest")
-    assert chest.status == "upgrade"
-    assert chest.recommended_name == "BiS Chest of Resonant Fracture"
+    assert chest.status == "bis"
+    assert chest.recommended_name == "Evolver Chest"
+    assert chest.recommended_id == 1
     assert chest.current_is_evolver is True
-    assert chest.vendor_cost == 786
-    assert chest.score_gain > 0
+    assert chest.vendor_cost is None
+    assert chest.score_gain == 0
+    assert report.slots_changed == 0
+    assert report.total_deltas == {}
+
+
+def test_newer_same_slot_evolver_replaces_older_evolver():
+    """NoS-style back evolver is replaced by the current expansion's FoF evolver."""
+    older = _cand(
+        item_id=10,
+        name="NoS Back Evolver",
+        stats={"ac": 400, "hdex": 20, "hp": 8000},
+        classes=frozenset({"WAR"}),
+        slots=frozenset({"Back"}),
+    )
+    t2 = _cand(
+        item_id=11,
+        name="BiS Cloak of Resonant Fracture",
+        stats={"ac": 900, "hdex": 40, "hp": 20000},
+        classes=frozenset({"WAR"}),
+        slots=frozenset({"Back"}),
+        tier="T2",
+    )
+    newer = _cand(
+        item_id=12,
+        name="Glinting Cloak of Fortune's Fool",
+        stats={"ac": 700, "hdex": 30, "hp": 18000},
+        classes=frozenset({"WAR"}),
+        slots=frozenset({"Back"}),
+        source="EQ Resource evolver",
+        lore_group="Cloak of Fortune's Fool",
+    )
+    ch = CharacterGear(
+        character="Warlub",
+        server="test",
+        filepath="x",
+        class_abbr="WAR",
+    )
+    ch.slots["Back"] = EquippedItem(name="NoS Back Evolver", item_id=10, is_evolver=True)
+    report = compare_character(
+        ch,
+        [t2, newer],
+        equipped_stats={10: older},
+    )
+    back = next(s for s in report.slots if s.gear_slot == "Back")
+    assert back.status == "upgrade"
+    assert back.recommended_id == 12
+    assert back.recommended_name == "Glinting Cloak of Fortune's Fool"
+    assert back.current_is_evolver is True
+    assert report.slots_changed == 1
+
+
+def test_catalog_evolver_outranks_current_expansion_t2_on_non_evolver_slot():
+    t2 = _cand(
+        item_id=11,
+        name="BiS Cloak of Resonant Fracture",
+        stats={"ac": 900, "hdex": 40, "hp": 20000},
+        classes=frozenset({"WAR"}),
+        slots=frozenset({"Back"}),
+        tier="T2",
+    )
+    newer = _cand(
+        item_id=12,
+        name="Glinting Cloak of Fortune's Fool",
+        stats={"ac": 700, "hdex": 30, "hp": 18000},
+        classes=frozenset({"WAR"}),
+        slots=frozenset({"Back"}),
+        source="EQ Resource evolver",
+        lore_group="Cloak of Fortune's Fool",
+    )
+    ch = CharacterGear(
+        character="Warlub",
+        server="test",
+        filepath="x",
+        class_abbr="WAR",
+    )
+    ch.slots["Back"] = EquippedItem(name="BiS Cloak of Resonant Fracture", item_id=11)
+    report = compare_character(
+        ch,
+        [t2, newer],
+        equipped_stats={11: t2},
+    )
+    back = next(s for s in report.slots if s.gear_slot == "Back")
+    assert back.status == "upgrade"
+    assert back.recommended_id == 12
+    assert back.current_is_evolver is False
+    assert report.slots_changed == 1
+
+
+def test_kept_evolver_does_not_block_other_slot_upgrades_from_totals():
+    t2 = _cand(
+        item_id=2,
+        name="BiS Chest of Resonant Fracture",
+        stats={"ac": 100, "hdex": 10, "hp": 2000},
+        classes=frozenset({"WAR"}),
+        slots=frozenset({"Chest"}),
+        tier="T2",
+    )
+    helm = _cand(
+        item_id=3,
+        name="BiS Head of Resonant Fracture",
+        stats={"ac": 90, "hdex": 8, "hp": 1500},
+        classes=frozenset({"WAR"}),
+        slots=frozenset({"Head"}),
+        tier="T2",
+    )
+    ch = CharacterGear(
+        character="Warlub",
+        server="test",
+        filepath="x",
+        class_abbr="WAR",
+    )
+    ch.slots["Chest"] = EquippedItem(name="Evolver Chest", item_id=1, is_evolver=True)
+    ch.slots["Head"] = EquippedItem(name="Old Head", item_id=4)
+    report = compare_character(
+        ch,
+        [t2, helm],
+        equipped_stats={
+            1: _cand(
+                item_id=1,
+                name="Evolver Chest",
+                stats={"ac": 40, "hdex": 4, "hp": 500},
+                slots=frozenset({"Chest"}),
+                tier="T1",
+            ),
+            4: _cand(
+                item_id=4,
+                name="Old Head",
+                stats={"ac": 20, "hdex": 2, "hp": 200},
+                slots=frozenset({"Head"}),
+                tier="T1",
+            ),
+        },
+    )
+    chest = next(s for s in report.slots if s.gear_slot == "Chest")
+    head = next(s for s in report.slots if s.gear_slot == "Head")
+    assert chest.status == "bis"
+    assert chest.current_is_evolver is True
+    assert chest.recommended_id == 1
+    assert chest.deltas == {}
+    assert head.status == "upgrade"
+    assert head.current_tier == "T1"
+    assert report.slots_changed == 1
+    assert head.deltas["ac"] == 70
+    assert report.total_deltas["ac"] == 70
+
+
+def test_serialize_raid_bis_includes_current_tier_and_equipped_augs():
+    from inventory_parser.raid_bis.build import RaidBisExport
+    from inventory_parser.raid_bis.html import serialize_raid_bis_section
+    from inventory_parser.raid_bis.models import RaidBisCatalog
+
+    t2 = _cand(
+        item_id=2,
+        name="BiS Chest of Resonant Fracture",
+        stats={"ac": 100, "hdex": 10, "hp": 2000},
+        classes=frozenset({"WAR"}),
+        slots=frozenset({"Chest"}),
+        tier="T2",
+    )
+    ch = CharacterGear(
+        character="Warlub",
+        server="test",
+        filepath="x",
+        class_abbr="WAR",
+    )
+    ch.slots["Chest"] = EquippedItem(name="Old Chest", item_id=1)
+    report = compare_character(
+        ch,
+        [t2],
+        equipped_stats={
+            1: _cand(
+                item_id=1,
+                name="Old Chest",
+                stats={"ac": 40, "hdex": 4, "hp": 500},
+                slots=frozenset({"Chest"}),
+                tier="T1",
+            ),
+        },
+    )
+    augs = [{"dumpSlot": 1, "itemId": 9, "name": "Chest Aug", "iconId": "12"}]
+    payload = serialize_raid_bis_section(
+        RaidBisExport(
+            catalog=RaidBisCatalog(items=[t2]),
+            characters=[report],
+        ),
+        equipped_augs_by_persona={ch.persona_key: {"Chest": augs}},
+    )
+    chest = next(
+        s for s in payload["characters"][0]["slots"] if s["gearSlot"] == "Chest"
+    )
+    assert chest["currentTier"] == "T1"
+    assert chest["recommendedTier"] == "T2"
+    assert chest["equippedAugs"] == augs
+    other = next(
+        s for s in payload["characters"][0]["slots"] if s["gearSlot"] == "Head"
+    )
+    assert "equippedAugs" not in other
 
 
 def test_fetch_catalog_uses_disk_cache_before_network(tmp_path, monkeypatch) -> None:
@@ -1702,12 +1913,15 @@ def test_ore_needs_total_excludes_evolver_slots_with_other_upgrades():
     )
     matrix = build_ore_needs_matrix(_ore_needs_bundle([report], vendor))
     by_name = {row.name: row for row in matrix.rows}
+    by_slot = {row.gear_slot: row for row in report.slots}
+    assert by_slot["Ear-1"].status == "bis"
+    assert by_slot["Ear-1"].recommended_id == 4
     assert by_name["Fractured Chest Armor Lining"].counts == [1]
     assert by_name["Fractured Chest Armor Lining"].evolvers == [False]
-    assert by_name["Fractured Earring Clasp"].counts == [0]
+    # Empty Ear-2 still needs the T2 ear; the evolver Ear-1 is kept and marked.
+    assert by_name["Fractured Earring Clasp"].counts == [1]
     assert by_name["Fractured Earring Clasp"].evolvers == [True]
-    # Total is chest only — evolver ear must not add 1
-    assert matrix.totals == [1]
+    assert matrix.totals == [2]
 
 
 def test_ore_needs_paired_wrists_one_evolver_counts_one_in_total():

@@ -92,7 +92,7 @@ Group and F2P use their own ladders — see [Gear T-Level](https://github.com/Ne
 | Laurion's Song | `{Tier} Emblem of the Forge` |
 | Night of Shadows | `{Tier} Symbol of Shar Vahl` *(Rune Inventory only)* |
 
-→ [[Spells]]
+HTML **Missing Runes** shows a bag chip next to each needed count for that character. Hover the count to see the missing spells behind it. → [[Spells]]
 
 ---
 

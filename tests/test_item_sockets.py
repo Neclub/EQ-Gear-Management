@@ -195,3 +195,85 @@ def test_collect_parent_ids_skips_primary_and_weapon_secondary():
         ],
     )
     assert collect_equipped_parent_ids(shield) == [173941]
+
+
+def test_sockets_cache_memory_reuses_parsed_json(monkeypatch) -> None:
+    import json
+    import time
+
+    from inventory_parser.slot2_augs import item_sockets as sockets_mod
+
+    path = sockets_mod.cache_path()
+    path.write_text(
+        json.dumps(
+            {
+                "1": {
+                    "sockets": [{"slot": 1, "type": 5}],
+                    "source": "cache",
+                    "fetched_at": "t",
+                }
+            },
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    sockets_mod.invalidate_item_sockets_cache_memory()
+
+    loads = {"n": 0}
+    original = json.loads
+
+    def counted(raw):
+        loads["n"] += 1
+        return original(raw)
+
+    monkeypatch.setattr(sockets_mod.json, "loads", counted)
+    first = sockets_mod._load_cache()
+    second = sockets_mod._get_cache_readonly()
+    assert first["1"]["sockets"][0]["type"] == 5
+    assert second["1"]["source"] == "cache"
+    assert loads["n"] == 1
+    first["99"] = {"sockets": [], "source": "mutated", "fetched_at": "t"}
+    assert "99" not in sockets_mod._get_cache_readonly()
+
+    time.sleep(0.02)
+    path.write_text(
+        json.dumps(
+            {
+                "2": {
+                    "sockets": [{"slot": 2, "type": 8}],
+                    "source": "reload",
+                    "fetched_at": "t2",
+                }
+            },
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    reloaded = sockets_mod._load_cache()
+    assert "1" not in reloaded
+    assert reloaded["2"]["source"] == "reload"
+    assert loads["n"] == 2
+
+    sockets_mod.invalidate_item_sockets_cache_memory()
+    sockets_mod._load_cache()
+    assert loads["n"] == 3
+
+
+def test_save_sockets_cache_writes_compact_json() -> None:
+    import json
+
+    from inventory_parser.slot2_augs import item_sockets as sockets_mod
+
+    sockets_mod._save_cache(
+        {
+            "9": {
+                "sockets": [{"slot": 1, "type": 7}],
+                "source": "eqresource",
+                "fetched_at": "now",
+            }
+        }
+    )
+    raw = sockets_mod.cache_path().read_text(encoding="utf-8")
+    assert "\n" not in raw
+    assert json.loads(raw)["9"]["sockets"][0]["type"] == 7
+    assert sockets_mod._get_cache_readonly()["9"]["source"] == "eqresource"

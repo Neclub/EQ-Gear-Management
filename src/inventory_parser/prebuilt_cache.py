@@ -442,7 +442,7 @@ def _merge_json_file(name: str, local_path: Path, remote_bytes: bytes) -> bool:
     if remote is None:
         return False
     local = _load_local_json(local_path)
-    compact = name == "raid_bis_item_cache.json"
+    compact = name in {"raid_bis_item_cache.json", "item_sockets_cache.json"}
     if name in _MAP_FILENAMES:
         merged = merge_map_cache(
             local,

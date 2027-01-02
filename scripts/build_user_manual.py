@@ -539,7 +539,7 @@ def build() -> Path:
         "Item names and Gear T-Level codes link to EQ Resource when the inventory includes item IDs. "
         "In HTML, hover a Team Gear name, Gear T-Level code, or Raid BiS equipped/recommended item "
         "for an EQ Resource–style inspect card; Excel shows the item name on T-code hover. "
-        "Team Gear and Gear T-Level cards show the equipped aug icon and name in each socket.",
+        "Team Gear, Gear T-Level, and equipped Raid BiS cards show the equipped aug icon and name in each socket.",
     )
 
     add_heading(doc, "6.1 Team Gear", 2)
@@ -550,6 +550,8 @@ def build() -> Path:
             "Rows are grouped visible gear first, then non-visible.",
             "Colors show tier bucket — same rules as Gear T-Level.",
             "Evolver bucket (purple by default) = Evolver (special augment slot).",
+            "HTML: each cell shows the item icon, wrapping name, and a T-code tag. Column headers show dump age, "
+            "caught-up / equipped counts, and a color bar. Focus, Sort, and the footer legend can dim slots that already match.",
             "HTML: hover an item name for an inspect card that shows currently equipped augs in their sockets.",
             "After the first generate for a team, HTML Team Gear can show a Changes since YYYY-MM-DD card "
             "with gear swaps and missing-count deltas.",
@@ -559,7 +561,9 @@ def build() -> Path:
     add_heading(doc, "6.2 Gear T-Level", 2)
     add_para(
         doc,
-        "Same layout as Team Gear, but cells show what tier is equipped in each slot.",
+        "Same layout as Team Gear, but cells show what tier is equipped in each slot. "
+        "In HTML, Focus, Sort, dump-age headers, and the clickable legend apply, Search matches item names or T-codes, "
+        "and a Needs column plus footer totals show who is still below current tier.",
     )
     add_table(
         doc,
@@ -639,10 +643,11 @@ def build() -> Path:
             "Enhanced Minion level only.",
             "Ears also compete with the previous Gear-up-to expansion when those score higher; those picks "
             "note Previous-expansion ear and show that expansion’s vendor currency/cost on hover.",
-            "When one finger wears an Evolver, the free finger gets the best ring and the Evolver finger "
-            "gets the second-best (replace-evolver reference only).",
-            "Evolvers are not scored and may still be BiS; they get a Best in slot pick and show vendor cost, "
-            "but that slot is skipped when choosing coin purchases. A pulsing magenta gem marks an Evolver on hover.",
+            "A catalog Evolver for a slot outranks current-expansion T2. A worn Evolver stays until a newer "
+            "same-slot Evolver is available. A pulsing magenta gem marks an Evolver on hover.",
+            "When a finger wears an Evolver and no catalog Evolver ring exists, the other finger gets the best "
+            "ring and the Evolver finger is left as-is. MAG/BST/NEC pet-focus ears skip a slot that already wears an Evolver.",
+            "Evolver slots are skipped when choosing coin purchases.",
             "Primary, Secondary, Ammo, and Power Source are shown on the paperdoll but not scored.",
             "Wrist items are not Lore, so both wrist slots can recommend the same bracer.",
             "An item already equipped is not suggested as BiS for a different slot.",
@@ -670,9 +675,10 @@ def build() -> Path:
     add_para(
         doc,
         "Excel: a Raid BiS sheet with current item, recommended item, tier, vendor cost/item, and stat changes. "
-        "HTML: inventory-window paperdoll (green outline = already BiS, gold = upgrade) plus a table of every "
-        "scored slot. Character names use a gold nameplate with a class badge. Hover equipped or recommended "
-        "items for an EQ Resource–style inspect card.",
+        "HTML: inventory-window paperdoll (green outline = already BiS, gold = upgrade, purple = Evolver kept) "
+        "plus a table of every scored slot. Equipped and recommended names show T1/T2 badges; stat changes are colored; "
+        "coin badges show the cost. Character names use a gold nameplate with a class badge. Hover equipped or recommended "
+        "items for an EQ Resource–style inspect card. Equipped cards show currently equipped augs in their sockets.",
     )
 
     add_heading(doc, "6.5 Missing Ores", 2)
@@ -724,8 +730,10 @@ def build() -> Path:
     )
     add_para(
         doc,
-        "Each expansion gets its own matrix. In HTML, Sort reorders character columns "
-        "(roster, name, class, or most missing); Expansion narrows to one expansion.",
+        "Each expansion gets its own matrix. In HTML, KPI cards summarize runes needed and bag coverage. "
+        "Expansion cards collapse. Sort reorders character columns (roster, name, class, or most missing); "
+        "Expansion narrows to one expansion. Hover a need-count pill to see the missing spells behind that number. "
+        "A bag chip next to each needed count shows how many matching runes that character already has.",
     )
 
     add_heading(doc, "7.2 Missing Spells", 2)
@@ -733,7 +741,8 @@ def build() -> Path:
         doc,
         "Every missing Rk. III spell at levels 121–130, including missing Rk. II and spells that were "
         "never purchased, displayed as Rk. III. Columns: Character · Level · Rune · Expansion · Spell. "
-        "Never-purchased spells show a Not Purchased label. Expansion is looked up from a bundled catalog "
+        "Never-purchased spells show a Not Purchased label. HTML KPI cards and a Not Purchased only filter "
+        "sit above the table. Expansion is looked up from a bundled catalog "
         "for levels 121–130 (levels 126–130 can mix Favors of Fortune and Shattering of Ro). "
         "Spells not in the catalog may list with a blank expansion and are not counted on Missing Runes.",
     )
@@ -749,7 +758,7 @@ def build() -> Path:
         "Current Rank is the rank already owned. The MissingSpells file lists the next rank to buy. "
         "A spell listed by name only is Missing. Rk. II in the log means current rank is Rk. I; "
         "Rk. III in the log means current rank is Rk. II. Matching is by class against the bundled catalog. "
-        "The sheet includes a credit link to Raccoo’s list.",
+        "HTML KPI cards and rank pills can filter the table. The sheet includes a credit link to Raccoo’s list.",
     )
 
     add_heading(doc, "7.4 Rune Inventory", 2)
@@ -757,7 +766,8 @@ def build() -> Path:
         doc,
         "On-hand raid spell rune items in General, Bank, and Shared Bank — no MissingSpells file required. "
         "Five sections (NoS, LS, ToB, SoR, FoF), each with a tier × character matrix. Cells show the stack "
-        "count when > 0. Inert and Covariant Engrams are not counted (ToB uses Energized engrams only).",
+        "count when > 0. In HTML, KPI cards summarize stock, Sort can put the character with the most runes first, "
+        "and Expansion narrows to one family. Inert and Covariant Engrams are not counted (ToB uses Energized engrams only).",
     )
     add_table(
         doc,
@@ -1006,7 +1016,7 @@ def build() -> Path:
             "colors immediately and is remembered in that browser. Use the panel button left of the title "
             "banner to hide or show the sidebar (also remembered).",
             "Main area — EQGM title banner (links to the GitHub repo), toolbar, and the active section’s table.",
-            "Footer — gear-tier color legend when viewing Team Gear.",
+            "Footer — gear-tier color legend when viewing Team Gear or Gear T-Level. Click a tier to focus it.",
         ],
     )
 
@@ -1032,7 +1042,7 @@ def build() -> Path:
                 "Character filter (chips)",
                 "Sidebar",
                 "Multi-select filter for gear columns, table rows, and Heroic AA totals. "
-                "All clears the filter. Chips show name and class.",
+                "All clears the filter. Chips show name, class, and dump age.",
             ],
             ["Search", "Toolbar", "Filters the active section"],
             ["Visible slots", "Toolbar (gear tabs)", "All / Visible / Non-visible"],
@@ -1042,6 +1052,8 @@ def build() -> Path:
                 "Filter to one character or persona",
             ],
             ["Rune type", "Missing Spells", "All / Minor / Lesser / Median / Greater / Glowing"],
+            ["Focus", "Team Gear, Gear T-Level", "All tiers, below current, or one legend bucket"],
+            ["Not Purchased only", "Missing Spells", "Show only spells that were never purchased"],
             [
                 "Expansion",
                 "Table tabs / Missing Runes / Rune Inventory",
@@ -1052,8 +1064,10 @@ def build() -> Path:
             ["Achievements", "Heroic AA", "All / Completed / Incomplete"],
             [
                 "Sort",
-                "Missing Runes, Missing Ores",
-                "Reorder character columns: roster, name, class, or most missing",
+                "Team Gear, Gear T-Level, Missing Runes, Missing Ores, Rune Inventory",
+                "Reorder character columns. Gear: roster, most upgrades needed, name, class. "
+                "Missing Runes / Missing Ores: roster, name, class, most missing. "
+                "Rune Inventory: roster, name, class, most on hand",
             ],
             ["Column headers", "Tables", "Click to sort"],
             ["Collection / Missing Item", "Missing Collections", "Hover for drop info; click item to copy"],
@@ -1064,8 +1078,9 @@ def build() -> Path:
         "Hover a Team Gear name, Gear T-Level code, Raid BiS equipped/recommended item, "
         "Type 7/8 Current / Upgrade to / Need to farm / Ranked reference aug, or Type 5 "
         "equipped / Recommended name for an EQ Resource–style inspect card. "
-        "Team Gear and Gear T-Level cards show equipped augs in their sockets. "
-        "Character filter chips include each inventory dump time; dumps 7 days or older are marked stale. "
+        "Team Gear, Gear T-Level, and equipped Raid BiS cards show equipped augs in their sockets. "
+        "Hover a Missing Runes need-count pill to see the spells behind that number. "
+        "Character filter chips and Team Gear / Gear T-Level column headers show each inventory dump age; dumps 7 days or older are marked stale. "
         "After the first generate for a team, Team Gear can show a Changes since YYYY-MM-DD card. "
         "If HTML looks outdated after an app update, regenerate the report.",
     )

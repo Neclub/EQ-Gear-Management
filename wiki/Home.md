@@ -69,12 +69,11 @@
   <img src="https://neclub.github.io/EQ-Gear-Management/img/eqgm-setup.png" alt="EQ Gear Management setup screen" width="720">
 </p>
 
-## What's new in 1.35.26
+## What's new in 1.35.27
 
-- **Cancel generate** — while a report is running, **Cancel** stops it. A second Generate click is ignored until the current run finishes. → [Setup Screen](https://github.com/Neclub/EQ-Gear-Management/wiki/Setup-Screen)
-- **Stale dump warnings** — the folder picker and roster show how old each `/outputfile` dump is. Ages of 7 days or more are highlighted so you can refresh files before generating. → [Getting Started](https://github.com/Neclub/EQ-Gear-Management/wiki/Getting-Started)
-- **HTML Changes card** — after the first generate for a team, Team Gear can show **Changes since YYYY-MM-DD** with gear swaps and missing-count deltas. → [Gear](https://github.com/Neclub/EQ-Gear-Management/wiki/Gear)
-- **Group / F2P BiS** — Raid, Group, and F2P are supported catalogs. Group and F2P hide raid-coin boxes and omit Missing Ores. → [Gear](https://github.com/Neclub/EQ-Gear-Management/wiki/Gear#raid-bis--group-bis--f2p-bis)
+- **HTML Team Gear / Gear T-Level** — item icons and T-code tags, dump-age headers, Focus and Sort, a clickable tier legend, and T-Level **Needs** counts. → [Gear](https://github.com/Neclub/EQ-Gear-Management/wiki/Gear)
+- **HTML spell and rune tabs** — KPI cards, filter pills, and collapsible expansion tables. Hover a Missing Runes count to see the spells behind it; a bag chip shows how many matching runes that character has. → [Spells](https://github.com/Neclub/EQ-Gear-Management/wiki/Spells)
+- **Raid BiS Evolvers** — a catalog Evolver outranks current T2, and a worn Evolver stays until a newer same-slot Evolver exists. HTML equipped inspect cards now show augs in their sockets. → [Gear](https://github.com/Neclub/EQ-Gear-Management/wiki/Gear#raid-bis--group-bis--f2p-bis)
 
 Full history: [changelog](https://neclub.github.io/EQ-Gear-Management/changelog.html).
 

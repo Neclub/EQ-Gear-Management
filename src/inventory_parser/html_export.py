@@ -419,6 +419,7 @@ def _serialize_rune_inventory(report: RuneInventoryReport) -> dict:
     expansion_options.sort(key=expansion_sort_key)
     return {
         "characters": [c.display_name for c in report.characters],
+        "classAbbrs": [(c.class_abbr or "") for c in report.characters],
         "families": families,
         "expansionOptions": expansion_options,
     }
@@ -607,7 +608,10 @@ def serialize_report(bundle: ExportBundle) -> dict:
                 "id": "raid_bis",
                 "title": bis_title,
                 "type": "raid_bis",
-                "data": serialize_raid_bis_section(bundle.raid_bis),
+                "data": serialize_raid_bis_section(
+                    bundle.raid_bis,
+                    equipped_augs_by_persona=equipped_augs_by_persona,
+                ),
             }
         )
         # Missing Ores is raid-vendor only.

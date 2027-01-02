@@ -62,6 +62,9 @@ const state = {
   raidBisWaist: {},
   raidBisCoins: {},
   gearFocus: {},
+  spellNotPurchased: {},
+  usefulRank: {},
+  spellCardCollapsed: {},
   copyBalloonTimer: 0,
   inspectCardTimer: 0,
 };
@@ -240,7 +243,7 @@ function sortedColumnIndices(section, blocks) {
       const byClass = compareValues(classAbbrForColumn(data, a), classAbbrForColumn(data, b));
       return byClass || compareValues(nameOf(a), nameOf(b));
     }
-    if (mode === "missing") {
+    if (mode === "missing" || mode === "onhand") {
       const byCount = columnMissingTotal(data, b, blocks) - columnMissingTotal(data, a, blocks);
       return byCount || compareValues(nameOf(a), nameOf(b));
     }
@@ -583,6 +586,24 @@ function updateToolbar() {
       ["name", "Name"],
       ["class", "Class"],
       ["missing", "Most missing"],
+    ];
+    sel.innerHTML = options.map(([value, label]) => optionHtml(value, label)).join("");
+    sel.value = state.colSorts[section.id] || "roster";
+    sel.addEventListener("change", () => {
+      state.colSorts[section.id] = sel.value;
+      refreshContent();
+    });
+    toolbar.appendChild(el("label", null, "Sort"));
+    toolbar.appendChild(sel);
+  }
+
+  if (section.type === "rune_inventory" && (section.data.characters || []).length) {
+    const sel = document.createElement("select");
+    const options = [
+      ["roster", "Roster order"],
+      ["name", "Name"],
+      ["class", "Class"],
+      ["onhand", "Most on hand"],
     ];
     sel.innerHTML = options.map(([value, label]) => optionHtml(value, label)).join("");
     sel.value = state.colSorts[section.id] || "roster";

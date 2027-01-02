@@ -5,6 +5,29 @@ All notable changes to EQ Gear Management (EQGM) are documented here. Version nu
 
 ## [Unreleased]
 
+## [1.35.27] - 2027-01-01
+
+### Added
+
+- **HTML Team Gear polish:** item icons, wrapping names, and T-code tags. Column headers show caught-up / equipped counts, how many slots still need an upgrade, a color bar, and dump age. **Focus** and **Sort** (roster, most upgrades needed, name, class) sit on the toolbar. Click a footer legend tier to dim everything else.
+- **HTML Gear T-Level polish:** the same Focus, Sort, dump-age headers, and clickable legend. A **Needs** column counts characters below current tier in each slot, with a footer total per character. Search matches item names or T-codes.
+- **HTML spell and rune tabs:** Missing Spells, Missing Useful Spells, Missing Runes, and Rune Inventory show KPI strips, clickable filter pills, and collapsible expansion cards. Missing Spells can filter **Not Purchased only**; Useful Spells can filter by current rank. Missing Runes and Rune Inventory keep expansion totals, and Rune Inventory **Sort** includes **Most on hand**.
+- **HTML Missing Runes spell tooltips:** hover a need-count pill to see the missing spells that make up that rune count.
+- **HTML Raid BiS inspect augs:** equipped Raid BiS items now show currently equipped augs in their sockets, the same as Team Gear.
+
+### Changed
+
+- **HTML Missing Runes bag stock:** the team Total column is gone. Each needed-count pill now shows how many matching runes that character has in bags, since runes are no-drop and cannot be shared.
+- **HTML table hover glow:** Gear T-Level, Missing Runes, and Rune Inventory no longer highlight cells or columns on mouseover.
+- **HTML dump age stamps:** character chips and Team Gear / Gear T-Level column headers show dump age for every persona (`today`, `2d`, `53d`, …). Ages of 7 days or more stay highlighted as stale.
+- **Raid BiS Evolvers:** a catalog Evolver for a slot outranks current-expansion T2. A worn Evolver stays until a newer same-slot Evolver is available. When a finger wears an Evolver and no catalog Evolver ring exists, the other finger gets the best ring and the Evolver finger is left as-is. MAG/BST/NEC pet-focus ears skip a slot that already wears an Evolver.
+- **HTML Raid BiS cards:** equipped and recommended names show T1/T2 badges, stat changes are colored, coin badges show the cost, and the legend includes a purple Evolver key.
+- **Report speed:** inspect cards, item sockets, and icons read from in-memory caches instead of reloading disk on every lookup.
+
+### Docs
+
+- **README / wiki / product page / User Manual / Discord:** HTML Team Gear, Gear T-Level, spell/rune tab polish, Missing Runes tooltips and bag chips, Raid BiS Evolver rules, and dump-age stamps.
+
 ## [1.35.26] - 2027-01-01
 
 ### Added
